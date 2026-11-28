@@ -3,13 +3,14 @@ import { CircleAlert } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { Celebration } from '@/components/celebration';
 import { EmptyState } from '@/components/empty-state';
 import { ActionButton } from '@/components/lesson/action-button';
 import { ExerciseStep } from '@/components/lesson/exercise-step';
 import { Notice } from '@/components/notice';
 import { StepBar } from '@/components/step-bar';
 import { ThemedText } from '@/components/themed-text';
-import { Space } from '@/constants/theme';
+import { Space, Tracks } from '@/constants/theme';
 import type { Word } from '@/content';
 import { t, type MessageKey } from '@/i18n';
 import { illustrations } from '@/pictures/illustrations';
@@ -74,18 +75,21 @@ function Nothing({ why }: { why: NothingDue }) {
   );
 }
 
+/** A review mixes tracks, so its burst takes every track's colour. */
+const trackHues = Object.values(Tracks);
+
 function Result({ correct, total }: { correct: number; total: number }) {
   return (
     <View style={styles.fill}>
-      <View style={styles.section}>
-        <ThemedText type="title" role="heading" aria-level={1}>
-          {t('review.resultTitle')}
-        </ThemedText>
-        <ThemedText type="lead" testID="score">
+      <ThemedText type="title" role="heading" aria-level={1}>
+        {t('review.resultTitle')}
+      </ThemedText>
+      <Celebration hue="ink" burst={trackHues} count={total} label={t('review.resultWords')}>
+        <ThemedText type="label" testID="score">
           {t('review.resultScore', { correct, total })}
         </ThemedText>
         <ThemedText>{t('review.resultNext')}</ThemedText>
-      </View>
+      </Celebration>
       <View style={styles.footer}>
         <HomeButton />
       </View>
@@ -191,6 +195,5 @@ export function ReviewSession({ store, profileId, now = systemClock, random = Ma
 
 const styles = StyleSheet.create({
   fill: { flexGrow: 1, gap: Space.xl },
-  section: { gap: Space.sm },
   footer: { marginTop: 'auto', gap: Space.md, paddingTop: Space.lg },
 });

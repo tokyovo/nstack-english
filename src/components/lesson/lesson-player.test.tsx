@@ -138,6 +138,10 @@ describe('Lesson screen', () => {
     const total = unit.exercises.length;
     expect(await screen.findByRole('heading', { name: 'Xong bài học!' })).toBeOnTheScreen();
     expect(screen.getByText(`Bạn trả lời đúng ${total - 1}/${total} câu.`)).toBeOnTheScreen();
+    // A tap ends the count-up at the unit's new words.
+    await fireEvent.press(screen.getByTestId('celebration'));
+    expect(screen.getByTestId('words-count')).toHaveTextContent(String(unit.words.length));
+    expect(screen.getByText('từ mới đã học')).toBeOnTheScreen();
 
     const progress = await createProgressStore().load(LOCAL_PROFILE_ID);
     expect(progress.lessons['everyday-a0-u1']).toMatchObject({ bestCorrect: total - 1, total, timesCompleted: 1 });

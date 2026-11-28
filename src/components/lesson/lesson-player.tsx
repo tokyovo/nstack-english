@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ActionButton } from '@/components/lesson/action-button';
-import { GridCard } from '@/components/grid-card';
+import { Celebration } from '@/components/celebration';
 import { ExerciseStep } from '@/components/lesson/exercise-step';
 import { LessonHue, useLessonHue } from '@/components/lesson/lesson-hue';
 import { WordCard } from '@/components/lesson/word-card';
@@ -140,17 +140,18 @@ function NextUnitButton({ next }: { next: UnitSummary }) {
 function Result({ unit, correct }: { unit: Unit; correct: number }) {
   const total = unit.exercises.length;
   const next = nextUnitAfter(unit);
+  const hue = useLessonHue();
   return (
     <View style={styles.fill}>
       <ThemedText type="title" role="heading" aria-level={1}>
         {t('lesson.resultTitle')}
       </ThemedText>
-      <GridCard hue={useLessonHue()}>
+      <Celebration hue={hue} burst={[hue]} count={unit.words.length} label={t('lesson.resultWords')}>
         <ThemedText type="label" testID="score">
           {t('lesson.resultScore', { correct, total })}
         </ThemedText>
         <ThemedText>{correct === total ? t('lesson.resultPerfect') : t('lesson.resultKeepGoing')}</ThemedText>
-      </GridCard>
+      </Celebration>
       <View style={styles.footer}>
         {next ? <NextUnitButton next={next} /> : null}
         <Link href={`/track/${unit.track}`} dismissTo asChild>

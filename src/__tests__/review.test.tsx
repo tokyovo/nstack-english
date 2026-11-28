@@ -136,6 +136,10 @@ describe('Review (/review)', () => {
 
     expect(await screen.findByRole('heading', { name: 'Xong phần ôn tập!' })).toBeOnTheScreen();
     expect(screen.getByText(`Bạn nhớ đúng ${total - 1}/${total} từ.`)).toBeOnTheScreen();
+    // A tap ends the count-up at the words reviewed.
+    await fireEvent.press(screen.getByTestId('celebration'));
+    expect(screen.getByTestId('words-count')).toHaveTextContent(String(total));
+    expect(screen.getByText('từ đã ôn')).toBeOnTheScreen();
     const progress = await createProgressStore().load(LOCAL_PROFILE_ID);
     expect(progress.answers[unit.words[0].id]).toEqual([expect.objectContaining({ correct: false })]);
     expect(progress.answers[unit.words[1].id]).toEqual([expect.objectContaining({ correct: true })]);
