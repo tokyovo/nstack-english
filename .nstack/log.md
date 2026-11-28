@@ -783,7 +783,7 @@
 - [x] 1. Branch. nstack/voices from origin/main 7aae365
 - [x] 2. Starting state. main fast checks passed after PR #7 merge (ship plans entry: typecheck 0, lint 0, jest 475, test:server 117, test:drive 6)
 - [x] 3. Dispatch. builder in worktree, Parallel: 2
-- [ ] 4. Read the reply
+- [x] 4. Read the reply. done 3e1c9a4: 575 MP3s (12 MB) in 747 s with 4 workers, second run renders 0; check --sample 1: 554 match, 21 excepted, 0 mismatch; Kokoro at speed 1 + ffmpeg rubberband to 0.85 (Kokoro below 1 adds a vowel before isolated words); spoken-form tweaks stored per entry; comparison widened (digits, $, homophones, listed names): accepted. 12 exceptions misheard by whisper-small too and 3 phrase exceptions break criterion 3 -> sent back to the builder: re-render with the other voice, re-check with larger models
 - [ ] 5. Prove it yourself.
 - [ ] 6. Record.
 - [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
@@ -916,3 +916,12 @@
 - [x] 5. Prove it yourself. ff-merged into nstack/colour: typecheck 0, lint 0, jest 540. Unit pictures read by the controller (34 titles vs slugs): all fit (Kế hoạch = beach_with_umbrella, loosest, the unit plans a holiday)
 - [x] 6. Record. Decision: a premium unit cached on a device before the picture fields fails to parse until fetched again; accepted because no build has been released (out of scope: publishing)
 - [x] Done when: merged on nstack/colour, items ticked.
+## 2026-11-28 build T39
+- Read: build/SKILL.md a069840
+- [x] 1. Branch. nstack/voices, builder based on T38 3e1c9a4
+- [x] 2. Starting state. T38 builder: typecheck 0, lint 0, jest 508, test:server 117, test:drive 6 at 3e1c9a4
+- [x] 3. Dispatch. builder in worktree, Parallel: 2
+- [ ] 4. Read the reply
+- [ ] 5. Prove it yourself.
+- [ ] 6. Record.
+- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
