@@ -874,28 +874,28 @@
 - [x] 1. Branch. nstack/colour at 1b36d41
 - [x] 2. Starting state. fast checks pass at 1b36d41 (jest 507)
 - [x] 3. Dispatch. builder in worktree, Parallel: 6
-- [ ] 4. Read the reply
-- [ ] 5. Prove it yourself.
-- [ ] 6. Record.
-- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- [x] 4. Read the reply. done 94e2145: lucide + react-native-svg, track cards in track fills with pictures and progress, track header band, unit tiles with first-pictured-word tile and Lucide lock; critique 9 lines pass (line 5 weak on /track/nope -> T44 not-found)
+- [x] 5. Prove it yourself. merged into nstack/colour; after T43/T44 merges (package conflicts resolved to expo's pinned react-native-svg 15.16.0; IconTile, sources and track screen conflicts kept both sides): typecheck 0, lint 0, jest 535, test:drive pass, e2e 55 passed, drive screens 44 shots exit 0; looked at /tmp/colA.png (home, track, kids dark, lesson intro): colours per track, pictures, lips; food unit shows a droplet (first pictured word)
+- [x] 6. Record. backlog: unit-level picture field; hover tint equals the Premium tag in dark
+- [x] Done when: merged on nstack/colour, items ticked.
 ## 2026-11-28 build T43
 - Read: build/SKILL.md a069840
 - [x] 1. Branch. nstack/colour at 1b36d41
 - [x] 2. Starting state. fast checks pass at 1b36d41 (jest 507)
 - [x] 3. Dispatch. builder in worktree, Parallel: 6
-- [ ] 4. Read the reply
-- [ ] 5. Prove it yourself.
-- [ ] 6. Record.
-- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- [x] 4. Read the reply. done de0ed67: LessonHue context, word card with picture on tinted ô-ly grid, picture choices, progress bar (progressbar role), success/danger sheet with icon, bounce; RN Animated (reanimated 4 does not load under jest-expo); Jest red first, the e2e sheet test written after the code
+- [x] 5. Prove it yourself. merged (see T42 line); looked at /tmp/colB.png (word, choices, right sheet, wrong sheet dark): all as design.md. Option "bố" has no picture next to pictured options (backlog). Maestro lesson flow: runs with the colour slice's android-build before verify (react-native-svg is native)
+- [x] 6. Record. backlog: mixed pictured/unpictured options; faded answered options
+- [x] Done when: merged on nstack/colour, items ticked.
 ## 2026-11-28 build T44
 - Read: build/SKILL.md a069840
 - [x] 1. Branch. nstack/colour at 1b36d41
 - [x] 2. Starting state. fast checks pass at 1b36d41 (jest 507)
 - [x] 3. Dispatch. builder in worktree, Parallel: 6
-- [ ] 4. Read the reply
-- [ ] 5. Prove it yourself.
-- [ ] 6. Record.
-- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- [x] 4. Read the reply. done cf32afc (branch nstack/colour-t44): empty-state, notice, not-found (+not-found route), IconHeading, illustrations from shipped pictures; account/profiles/premium/review/gate/offline restyled; critique 9 lines pass on each, keyboard focus seen
+- [x] 5. Prove it yourself. merged with conflict resolution (see T42 line); e2e 55 passed incl. a11y on the new not-found
+- [x] 6. Record. backlog: neutral Tactile invisible on white surfaces; track not-found shows two back links
+- [x] Done when: merged on nstack/colour, items ticked.
 
 ## 2026-11-28 ship hardening
 - Read: ship/SKILL.md b51cd2a
