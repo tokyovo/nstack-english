@@ -2,7 +2,7 @@
 // generated require map (src/pictures/files.ts). Used by `npm run pictures` and its tests.
 // Imports by path with the extension, so Node can load it too.
 import type { Unit } from '../content/schema.ts';
-import { avatarPicture } from './avatars.ts';
+import { avatars } from './avatars.ts';
 
 /** microsoft/fluentui-emoji (MIT), pinned so every run fetches the same pictures. */
 export const FLUENT_REPO = 'microsoft/fluentui-emoji';
@@ -13,7 +13,7 @@ export const PICTURE_SIZE = 192;
 
 /** Every slug the app draws: word pictures in content/ and the profile avatars, sorted, once each. */
 export function requiredPictures(units: readonly Unit[]): string[] {
-  const slugs = new Set(Object.values(avatarPicture));
+  const slugs = new Set(Object.values(avatars).map((avatar) => avatar.slug));
   for (const unit of units) {
     for (const word of unit.words) if (word.picture) slugs.add(word.picture);
   }

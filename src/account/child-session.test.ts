@@ -21,7 +21,7 @@ jest.mock('expo-secure-store', () => {
 });
 
 const owner = { id: 'p1', kind: 'owner', name: '', picture: null } as const;
-const na = { id: 'c1', kind: 'child', name: 'Bé Na', picture: '🐱' } as const;
+const na = { id: 'c1', kind: 'child', name: 'Bé Na', picture: '\u{1F431}' } as const;
 
 /**
  * A stand-in for the API server (server/accounts.ts, server/profiles.ts): the parent signs in with

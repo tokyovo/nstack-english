@@ -40,7 +40,7 @@ const finishedUnit1 = {
  * A stand-in for the API server (server/accounts.ts, server/profiles.ts, server/progress.ts):
  * one account with an owner profile and the child Bé Na, who finished everyday unit 1.
  */
-function fakeServer(children: Profile[] = [{ id: 'c1', kind: 'child', name: 'Bé Na', picture: '🐱' }]) {
+function fakeServer(children: Profile[] = [{ id: 'c1', kind: 'child', name: 'Bé Na', picture: '\u{1F431}' }]) {
   let profiles: Profile[] = [{ id: 'p1', kind: 'owner', name: '', picture: null }, ...children];
   let nextId = 2;
   jest.spyOn(global, 'fetch').mockImplementation(async (input, init) => {
@@ -134,7 +134,7 @@ describe('Profiles screen (/profiles)', () => {
 
     const added = await screen.findByTestId('profile-c2');
     expect(within(added).getByText('Bi')).toBeOnTheScreen();
-    expect(within(added).getByText('🐼', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(within(added).getByTestId('picture-panda', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(screen.getByLabelText('Tên gọi của bé').props.value).toBe('');
   });
 
@@ -154,7 +154,7 @@ describe('Profiles screen (/profiles)', () => {
   });
 
   it('offers no add form once there are four children', async () => {
-    const four = ['A', 'B', 'C', 'D'].map((name, i): Profile => ({ id: `k${i}`, kind: 'child', name, picture: '🐶' }));
+    const four = ['A', 'B', 'C', 'D'].map((name, i): Profile => ({ id: `k${i}`, kind: 'child', name, picture: '\u{1F436}' }));
     fakeServer(four);
     await signedIn();
 
@@ -177,7 +177,7 @@ describe('Profiles screen (/profiles)', () => {
 
     const child = screen.getByTestId('profile-c1');
     expect(await within(child).findByText('Na')).toBeOnTheScreen();
-    expect(within(child).getByText('🐰', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(within(child).getByTestId('picture-rabbit_face', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(screen.queryByLabelText('Tên gọi mới của Bé Na')).not.toBeOnTheScreen();
   });
 

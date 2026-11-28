@@ -1,6 +1,6 @@
 import { Link, Stack, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View, type TextInputInstance } from 'react-native';
+import { ScrollView, StyleSheet, View, type TextInputInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { loadAccount, startChildSession, type ChildSessionResult, type Profile } from '@/account';
@@ -19,12 +19,14 @@ import { useLearner } from '@/account/use-learner';
 import { BackLink } from '@/components/back-link';
 import { ActionButton } from '@/components/lesson/action-button';
 import { ParentGate } from '@/components/parent-gate';
-import { PicturePicker } from '@/components/picture-picker';
+import { Picture } from '@/components/picture';
+import { AVATAR_SIZE, PicturePicker } from '@/components/picture-picker';
 import { TextField } from '@/components/text-field';
 import { ThemedText } from '@/components/themed-text';
 import { Border, Fonts, FontSize, MaxContentWidth, MinTouchTarget, Radius, Space } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
+import { avatars } from '@/pictures/avatars';
 import { MAX_CHILDREN, MAX_NICKNAME, PROFILE_PICTURES } from '@/profiles/child-profile';
 
 type SummaryState = { status: 'loading' } | { status: 'ready'; summary: ProgressSummary } | { status: 'unavailable' };
@@ -180,9 +182,7 @@ function ProfileRow({ profile, summary, mode, onMode, onChanged, onDeleted }: Pr
       style={[styles.row, { backgroundColor: theme.surface, borderColor: theme.line }]}>
       <View style={styles.rowHeader}>
         {profile.picture && (
-          <Text style={styles.picture} aria-hidden>
-            {profile.picture}
-          </Text>
+          <Picture slug={avatars[profile.picture].slug} size={AVATAR_SIZE} />
         )}
         <View style={styles.rowText}>
           <ThemedText type="label">{name}</ThemedText>
@@ -425,7 +425,6 @@ const styles = StyleSheet.create({
   rowText: { flex: 1, minWidth: 0, gap: Space.xs },
   rowActions: { flexDirection: 'row', gap: Space.md },
   rowAction: { flex: 1 },
-  picture: { fontSize: FontSize.title, lineHeight: 44 },
   link: {
     alignSelf: 'flex-start',
     minHeight: MinTouchTarget,

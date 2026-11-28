@@ -30,7 +30,7 @@ const signedInBody = {
   user: { id: 'u1', email: demo.email },
   profiles: [
     { id: 'p1', kind: 'owner', name: '', picture: null },
-    { id: 'c1', kind: 'child', name: 'Bé Na', picture: '🐱' },
+    { id: 'c1', kind: 'child', name: 'Bé Na', picture: '\u{1F431}' },
   ],
 };
 
@@ -431,7 +431,7 @@ function twoAccountServer() {
       user: { id: name, email: accounts[name].email },
       profiles: [
         { id: accounts[name].profileId, kind: 'owner', name: '', picture: null },
-        { id: accounts[name].childId, kind: 'child', name: 'Bé', picture: '🐱' },
+        { id: accounts[name].childId, kind: 'child', name: 'Bé', picture: '\u{1F431}' },
       ],
     });
     const child = (name: 'a' | 'b') => body(name).profiles[1];
