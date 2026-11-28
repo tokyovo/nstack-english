@@ -40,4 +40,20 @@ describe('catalogOf', () => {
       { id: 'work-a0-u1', track: 'work', level: 'a0', number: 1, title: 'Bài 1', access: 'free' },
     ]);
   });
+
+  it('shows a unit by the picture of its first pictured word, and by none when every word is abstract', () => {
+    const food: Unit = {
+      ...unit('everyday', 'a0', 4),
+      words: [
+        { id: 'w1', en: 'hello', vi: 'xin chào', abstract: true },
+        { id: 'w2', en: 'rice', vi: 'cơm', picture: 'cooked_rice' },
+        { id: 'w3', en: 'tea', vi: 'trà', picture: 'teacup_without_handle' },
+      ],
+    };
+    const greetings: Unit = { ...unit('everyday', 'a0', 1), words: [{ id: 'w4', en: 'hi', vi: 'chào', abstract: true }] };
+
+    const [first, fourth] = catalogOf([greetings, food]);
+    expect(first).not.toHaveProperty('picture');
+    expect(fourth.picture).toBe('cooked_rice');
+  });
 });
