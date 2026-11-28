@@ -51,7 +51,7 @@ export function playEnglish(text: string) {
 }
 
 /** Whether "Nghe" can play the text: from its file, or with the device's English voice. */
-export function useCanListen(text: string): boolean {
+export function useCanListen(text: string | undefined): boolean {
   const canSpeak = useCanSpeak();
-  return hasAudioFile(text) || canSpeak;
+  return text !== undefined && (hasAudioFile(text) || canSpeak);
 }

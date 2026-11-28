@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useCanListen } from '@/audio/play';
 import { GridCard } from '@/components/grid-card';
 import { ActionButton } from '@/components/lesson/action-button';
 import { BuildSentence } from '@/components/lesson/build-sentence';
@@ -14,7 +15,6 @@ import type { Exercise, Word } from '@/content';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { rightAnswer } from '@/lesson/answers';
-import { useCanSpeak } from '@/lesson/speech';
 
 type Props = {
   exercise: Exercise;
@@ -60,9 +60,16 @@ function Feedback({ exercise, correct }: { exercise: Exercise; correct: boolean 
   );
 }
 
+/** The English a learner hears on "Nghe" in this exercise, if any. */
+function heardText(exercise: Exercise): string | undefined {
+  if (exercise.type === 'listen_choose') return exercise.audio;
+  if (exercise.type === 'speak') return exercise.text;
+  return undefined;
+}
+
 /** One exercise: instruction, prompt, the answer control, then feedback and "Tiếp tục". */
 export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: Props) {
-  const canSpeak = useCanSpeak();
+  const canListen = useCanListen(heardText(exercise));
   const [correct, setCorrect] = useState<boolean | null>(null);
   const answered = correct !== null;
 
@@ -87,8 +94,8 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
       control = <ChoiceList options={exercise.options} answer={exercise.answer} english onCheck={check} random={random} />;
       break;
     case 'listen_choose':
-      instruction = canSpeak ? t('lesson.listenChoose') : t('lesson.readChoose');
-      prompt = canSpeak ? (
+      instruction = canListen ? t('lesson.listenChoose') : t('lesson.readChoose');
+      prompt = canListen ? (
         <GridCard>
           <ListenButton text={exercise.audio} testID="listen-exercise" />
         </GridCard>
@@ -113,10 +120,10 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
         <GridCard>
           <EnglishText type="word">{exercise.text}</EnglishText>
           <ThemedText>{exercise.vi}</ThemedText>
-          {canSpeak ? <ListenButton text={exercise.text} testID="listen-exercise" /> : null}
+          {canListen ? <ListenButton text={exercise.text} testID="listen-exercise" /> : null}
         </GridCard>
       );
-      control = <SpeakAnswer exercise={exercise} canListen={canSpeak} answered={answered} onCheck={check} />;
+      control = <SpeakAnswer exercise={exercise} canListen={canListen} answered={answered} onCheck={check} />;
       break;
   }
 

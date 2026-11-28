@@ -1,8 +1,11 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
+import { createAudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
 
 import { ExpoSpeechRecognitionModule } from 'expo-speech-recognition';
 
+import { audioFiles } from '@/audio/files';
+import { audioKey } from '@/audio/key';
 import { ExerciseStep } from '@/components/lesson/exercise-step';
 import { getUnit, type Exercise } from '@/content';
 import { seeded } from '@/lesson/__fixtures__/seeded';
@@ -17,6 +20,10 @@ jest.mock('expo-speech', () => ({
 
 jest.mock('expo-speech-recognition', () => jest.requireActual('@/speech/__fixtures__/fake-recognition'));
 
+// The stand-in in __mocks__/expo-audio.ts.
+jest.mock('expo-audio');
+
+const { players } = jest.requireMock<typeof import('../../../__mocks__/expo-audio')>('expo-audio');
 const voices = jest.mocked(Speech.getAvailableVoicesAsync);
 const englishVoice = { identifier: 'en-us-1', name: 'Samantha', quality: Speech.VoiceQuality.Default, language: 'en-US' };
 
@@ -27,6 +34,16 @@ function exercise(id: string): Exercise {
 }
 
 const words = getUnit('everyday-a0-u1')?.words ?? [];
+
+/** An English text the course does not have, so it has no generated recording. */
+const notInTheCourse = 'The zebra crossing is over there.';
+
+/** The exercise with `notInTheCourse` as the English the learner hears. */
+function withoutRecording(item: Exercise): Exercise {
+  if (item.type === 'listen_choose') return { ...item, audio: notInTheCourse };
+  if (item.type === 'speak') return { ...item, text: notInTheCourse };
+  throw new Error(`${item.type} has nothing to hear`);
+}
 
 const onAnswer = jest.fn();
 const onContinue = jest.fn();
@@ -43,6 +60,7 @@ async function press(name: string) {
 beforeEach(() => {
   jest.clearAllMocks();
   fakeDevice.reset();
+  players.length = 0;
   voices.mockResolvedValue([englishVoice]);
 });
 
@@ -100,11 +118,14 @@ describe('choose_english', () => {
 });
 
 describe('listen_choose', () => {
-  it('speaks the audio on "Nghe" without showing it, and accepts what was heard', async () => {
+  it('plays the recording on "Nghe" without showing the text, and accepts what was heard', async () => {
+    voices.mockResolvedValue([]);
     await renderStep(exercise('e07'));
 
+    expect(screen.getByText('Nghe và chọn câu bạn nghe được')).toBeOnTheScreen();
     await press('Nghe');
-    expect(Speech.speak).toHaveBeenCalledWith('How are you?', expect.objectContaining({ language: 'en-US' }));
+    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('How are you?')]);
+    expect(Speech.speak).not.toHaveBeenCalled();
     // The words are shown only as options, not as the prompt.
     expect(screen.getAllByText('How are you?')).toHaveLength(1);
 
@@ -112,12 +133,21 @@ describe('listen_choose', () => {
     expect(onAnswer).toHaveBeenCalledWith(true);
   });
 
-  it('shows the audio text instead of "Nghe" when speech is unavailable', async () => {
+  it('speaks a text with no recording with the device voice', async () => {
+    await renderStep(withoutRecording(exercise('e07')));
+
+    await press('Nghe');
+
+    expect(Speech.speak).toHaveBeenCalledWith(notInTheCourse, expect.objectContaining({ language: 'en-US' }));
+  });
+
+  it('shows the text instead of "Nghe" when it has no recording and the device no English voice', async () => {
     voices.mockResolvedValue([]);
-    await renderStep(exercise('e07'));
+    await renderStep(withoutRecording(exercise('e07')));
 
     expect(screen.queryByRole('button', { name: 'Nghe' })).toBeNull();
-    expect(screen.getByTestId('listen-text')).toHaveTextContent('How are you?');
+    expect(screen.getByText('Chọn câu giống với câu này')).toBeOnTheScreen();
+    expect(screen.getByTestId('listen-text')).toHaveTextContent(notInTheCourse);
   });
 });
 
@@ -371,10 +401,31 @@ describe('speak', () => {
     expect(screen.queryByText('Bấm “Nghe” để nghe câu mẫu, nói to theo, rồi tự chấm.')).toBeNull();
   });
 
-  it('asks to read aloud when the device can neither recognise nor speak English', async () => {
+  it('offers "Nghe" from the recording where the device has no English voice', async () => {
     fakeDevice.available = false;
     voices.mockResolvedValue([]);
     await renderStep(exercise('e15'));
+
+    await press('Nghe');
+
+    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey("I'm fine, thank you.")]);
+    expect(screen.getByText('Bấm “Nghe” để nghe câu mẫu, nói to theo, rồi tự chấm.')).toBeOnTheScreen();
+  });
+
+  it('stops the recording before the recogniser starts', async () => {
+    fakeDevice.permission = 'granted';
+    await renderStep(exercise('e15'));
+    await press('Nghe');
+
+    await startSpeaking();
+
+    expect(players[0].remove).toHaveBeenCalled();
+  });
+
+  it('asks to read aloud when a text has no recording and the device can neither recognise nor speak English', async () => {
+    fakeDevice.available = false;
+    voices.mockResolvedValue([]);
+    await renderStep(withoutRecording(exercise('e15')));
 
     expect(screen.queryByRole('button', { name: 'Nghe' })).toBeNull();
     expect(screen.getByText('Bạn hãy đọc to câu ở trên, rồi tự chấm.')).toBeOnTheScreen();

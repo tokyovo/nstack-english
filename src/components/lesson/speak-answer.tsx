@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { stopEnglish } from '@/audio/play';
 import { ActionButton } from '@/components/lesson/action-button';
 import { EnglishText, ThemedText } from '@/components/themed-text';
 import { Space } from '@/constants/theme';
@@ -59,6 +60,8 @@ export function SpeakAnswer({ exercise, canListen, answered, onCheck }: Props) {
   /** Resolves when the recogniser ends; callers do not wait for it. */
   async function listen() {
     setPhase({ kind: 'listening' });
+    // The recogniser must not hear the model sentence.
+    stopEnglish();
     const listening = listenForEnglish();
     stopListening.current = listening.stop;
     const hearing = await listening.heard;
