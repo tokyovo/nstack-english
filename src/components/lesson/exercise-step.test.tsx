@@ -461,6 +461,18 @@ describe('choices', () => {
     expect(within(option('hai')).getByTestId('picture-keycap_2', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 
+  it('pictures a Vietnamese option that is one of its word’s meanings ("bố" of "bố, ba")', async () => {
+    await renderFrom(3, 'e01');
+
+    expect(within(option('bố')).getByTestId('picture-man', { includeHiddenElements: true })).toBeOnTheScreen();
+  });
+
+  it('keeps every option the same height and its text in line when only some have pictures', async () => {
+    await renderFrom(3, 'e01');
+
+    for (const text of ['mẹ', 'bố', 'vợ']) expect(option(text)).toHaveStyle({ minHeight: 64 });
+  });
+
   it('shows no picture for options that are not words of the unit', async () => {
     await renderFrom(3, 'e12');
 

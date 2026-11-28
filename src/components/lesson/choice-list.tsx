@@ -4,7 +4,7 @@ import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { Picture } from '@/components/picture';
 import { Tactile } from '@/components/tactile';
 import { EnglishText, ThemedText } from '@/components/themed-text';
-import { MinTouchTarget, Radius, Space, type ThemeColors } from '@/constants/theme';
+import { Radius, Space, type ThemeColors } from '@/constants/theme';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useTheme } from '@/hooks/use-theme';
 import { shuffled } from '@/lesson/shuffle';
@@ -63,6 +63,8 @@ export function ChoiceList({ options, answer, english, onCheck, pictureOf, rando
   const [shown] = useState(() => shuffled(options, random));
   const [chosen, setChosen] = useState<string | null>(null);
   const answered = chosen !== null;
+  // When some options have pictures, the others keep an empty slot so all texts line up.
+  const pictured = shown.some((option) => pictureOf?.(option) !== undefined);
   const scale = useBounce(chosen === answer);
 
   function choose(option: string) {
@@ -88,7 +90,11 @@ export function ChoiceList({ options, answer, english, onCheck, pictureOf, rando
               onPress={() => choose(option)}
               testID={`option-${index}`}
               style={[styles.option, answered && answeredColours(theme, isAnswer, option === chosen)]}>
-              {picture ? <Picture slug={picture} size={OPTION_PICTURE_SIZE} /> : null}
+              {picture ? (
+                <Picture slug={picture} size={OPTION_PICTURE_SIZE} />
+              ) : pictured ? (
+                <View style={styles.pictureSlot} />
+              ) : null}
               {english ? (
                 <EnglishText type="lead" style={[styles.text, textStyle]}>
                   {option}
@@ -109,7 +115,8 @@ export function ChoiceList({ options, answer, english, onCheck, pictureOf, rando
 const styles = StyleSheet.create({
   list: { gap: Space.md },
   option: {
-    minHeight: MinTouchTarget + Space.sm,
+    // A picture and its padding; above the 48 px touch target.
+    minHeight: OPTION_PICTURE_SIZE + 2 * Space.md,
     borderRadius: Radius.control,
     paddingHorizontal: Space.lg,
     paddingVertical: Space.md,
@@ -118,4 +125,5 @@ const styles = StyleSheet.create({
     gap: Space.md,
   },
   text: { flexShrink: 1, minWidth: 0 },
+  pictureSlot: { width: OPTION_PICTURE_SIZE },
 });

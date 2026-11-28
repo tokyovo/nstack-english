@@ -35,7 +35,7 @@ const ICON_SIZE = 24;
 
 /** The notebook card the prompt sits on, tinted in the lesson colour. */
 function PromptCard(props: ViewProps) {
-  return <GridCard hue={useLessonHue()} {...props} />;
+  return <GridCard hue={useLessonHue()} {...props} style={[styles.prompt, props.style]} />;
 }
 
 /** English being taught, large, in the lesson's deep colour. */
@@ -148,7 +148,10 @@ function Feedback({
 export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: Props) {
   const canSpeak = useCanSpeak();
   const englishPicture = (option: string) => words.find((word) => word.en === option)?.picture;
-  const vietnamesePicture = (option: string) => words.find((word) => word.vi === option)?.picture;
+  // An option may give one of a word's meanings: "bố" of "bố, ba".
+  const vietnamesePicture = (option: string) =>
+    words.find((word) => word.vi === option || word.vi.split(',').some((meaning) => meaning.trim() === option))
+      ?.picture;
   const [correct, setCorrect] = useState<boolean | null>(null);
   const answered = correct !== null;
 
@@ -260,6 +263,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 1,
     elevation: Elevation.android,
   },
+  prompt: { alignItems: 'center' },
   sheetText: { gap: Space.xs },
   sheetTitle: { flexDirection: 'row', alignItems: 'center', gap: Space.md },
   sheetIcon: {

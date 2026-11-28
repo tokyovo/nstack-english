@@ -51,7 +51,9 @@ export function StepBar({ label, current, total, hue = 'ink' }: Props) {
         accessible
         role="progressbar"
         aria-label={label}
-        accessibilityValue={{ min: 0, max: total, now: current }}
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-valuenow={current}
         style={[styles.track, { backgroundColor: theme.line }]}>
         <Animated.View testID="progress-fill" style={[styles.fill, { backgroundColor: theme[hue].base, width }]}>
           <View style={[styles.stripe, { backgroundColor: theme.onFill }]} />

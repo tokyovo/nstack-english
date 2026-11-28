@@ -3,7 +3,14 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import type { Exercise } from '../src/content/schema';
-import { button, collectErrors, expectNoSeriousAxeViolations, loadUnit, withoutSpeechRecognition } from './learner.ts';
+import {
+  button,
+  collectErrors,
+  expectNoSeriousAxeViolations,
+  loadUnit,
+  withoutSpeech,
+  withoutSpeechRecognition,
+} from './learner.ts';
 
 const unit = loadUnit('everyday/a0/u1.json');
 
@@ -228,3 +235,68 @@ test('an unknown lesson says so and links home', async ({ page }) => {
   await expect(page.getByText('Không tìm thấy bài học này.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Về trang chủ' })).toHaveAttribute('href', '/');
 });
+
+test('the answer sheet is tinted for right and wrong, and its Continue is the same colour', async ({ page }) => {
+  await withoutSpeech(page);
+  await page.goto(`/lesson/${unit.id}`);
+  await button(page, 'Bắt đầu học').click();
+  for (let i = 0; i < unit.words.length; i++) await button(page, 'Tiếp tục').click();
+  const [first, second] = unit.exercises;
+  if (first.type !== 'choose_meaning') throw new Error('expected u1 to open with choose_meaning');
+
+  await expect(page.getByTestId('feedback')).toHaveCount(0);
+  await button(page, first.options.find((o) => o !== first.answer) ?? '').click();
+  // danger-tint and danger-deep from design.md
+  await expect(page.getByTestId('feedback')).toHaveCSS('background-color', 'rgb(253, 230, 230)');
+  await expect(button(page, 'Tiếp tục')).toHaveCSS('background-color', 'rgb(168, 36, 36)');
+  await button(page, 'Tiếp tục').click();
+
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(unit.words.length + 1));
+  await answerRight(page, second);
+  // The bar grows as soon as the answer is right.
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(unit.words.length + 2));
+  // success-tint and success-deep
+  await expect(page.getByTestId('feedback')).toHaveCSS('background-color', 'rgb(226, 246, 234)');
+  await expect(button(page, 'Tiếp tục')).toHaveCSS('background-color', 'rgb(21, 119, 63)');
+  await expectNoSeriousAxeViolations(page);
+});
+
+// Evidence for the design critique: every lesson state at both widths in light and dark.
+// Runs only when SCREENS_DIR names a folder for the screenshots.
+const screensDir = process.env.SCREENS_DIR;
+for (const width of [1280, 390]) {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`lesson states at ${width} px, ${colorScheme}, for the critique`, async ({ page }) => {
+      test.skip(!screensDir, 'set SCREENS_DIR to save the lesson screenshots');
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+      await page.emulateMedia({ colorScheme });
+      await withoutSpeechRecognition(page);
+      await fakeVoices(page, ['en-US']);
+      const snap = (name: string) =>
+        page.screenshot({ path: `${screensDir}/lesson-${name}-${width}-${colorScheme}.png`, fullPage: true });
+
+      await page.goto(`/lesson/${unit.id}`);
+      await expect(page.getByRole('heading', { name: unit.title, level: 1 })).toBeVisible();
+      await snap('intro');
+      await button(page, 'Bắt đầu học').click();
+      await snap('word');
+      for (let i = 0; i < unit.words.length; i++) await button(page, 'Tiếp tục').click();
+
+      const [first, ...rest] = unit.exercises;
+      if (first.type !== 'choose_meaning') throw new Error('expected u1 to open with choose_meaning');
+      await snap('choices');
+      await button(page, first.options.find((o) => o !== first.answer) ?? '').click();
+      await expect(page.getByTestId('feedback')).toBeVisible();
+      await snap('sheet-wrong');
+      await button(page, 'Tiếp tục').click();
+      for (const [i, exercise] of rest.entries()) {
+        await answerRight(page, exercise);
+        await expect(page.getByText('Đúng rồi!')).toBeVisible();
+        if (i === 0) await snap('sheet-right');
+        await button(page, 'Tiếp tục').click();
+      }
+      await expect(page.getByRole('heading', { name: 'Xong bài học!' })).toBeVisible();
+      await snap('result');
+    });
+  }
+}
