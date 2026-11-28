@@ -6,6 +6,11 @@ import { Platform } from 'react-native';
 /** How long a browser may take to list its voices before the text is kept instead of "Nghe". */
 const VOICE_WAIT_MS = 2000;
 
+/** Some browsers have no Web Speech API, and expo-speech throws there. */
+function hasSpeechEngine(): boolean {
+  return Platform.OS !== 'web' || (typeof window !== 'undefined' && 'speechSynthesis' in window);
+}
+
 function isEnglish(language: string): boolean {
   return language.toLowerCase().startsWith('en');
 }
@@ -25,7 +30,7 @@ async function nativeCanSpeakEnglish(): Promise<boolean> {
  * the shown text never turns into a button mid-exercise. Returns the cleanup.
  */
 function watchWebEnglishVoice(onFound: () => void): () => void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return () => {};
+  if (!hasSpeechEngine()) return () => {};
   const synthesis = window.speechSynthesis;
   const hasEnglishVoice = () => synthesis.getVoices().some((voice) => isEnglish(voice.lang));
   if (hasEnglishVoice()) {
@@ -64,10 +69,12 @@ export function useCanSpeak(): boolean {
 }
 
 export function stopSpeaking() {
+  if (!hasSpeechEngine()) return;
   Speech.stop();
 }
 
 export function speakEnglish(text: string) {
-  stopSpeaking();
+  if (!hasSpeechEngine()) return;
+  Speech.stop();
   Speech.speak(text, { language: 'en-US', rate: 0.9 });
 }

@@ -2,8 +2,17 @@
 // Runs against the served web export (`npx expo export --platform web`); baseURL comes from the config.
 import { expect, test, type Page } from '@playwright/test';
 
+import { audioKey } from '../src/audio/key.ts';
 import type { Exercise } from '../src/content/schema';
-import { button, collectErrors, expectNoSeriousAxeViolations, loadUnit, withoutSpeechRecognition } from './learner.ts';
+import {
+  button,
+  collectErrors,
+  expectNoSeriousAxeViolations,
+  listen,
+  loadUnit,
+  watchPlayback,
+  withoutSpeechRecognition,
+} from './learner.ts';
 
 const unit = loadUnit('everyday/a0/u1.json');
 
@@ -91,7 +100,7 @@ async function playToSpeak(page: Page): Promise<Extract<Exercise, { type: 'speak
 test('a learner completes everyday A0 u1, reloads, and sees it completed', async ({ page }) => {
   const errors = collectErrors(page);
   await withoutSpeechRecognition(page);
-  // A browser with no voices, like headless or Linux Chromium: the listening text is shown instead of "Nghe".
+  // A browser with no voices, like headless or Linux Chromium: "Nghe" plays the generated recordings.
   await fakeVoices(page, []);
 
   await page.goto(`/lesson/${unit.id}`);
@@ -120,13 +129,13 @@ test('a learner completes everyday A0 u1, reloads, and sees it completed', async
   for (const exercise of rest) {
     await expectLanguagesMarked(page, exercise);
     if (exercise.type === 'listen_choose') {
-      await expect(page.getByTestId('listen-text')).toHaveText(exercise.audio);
-      await expect(button(page, 'Nghe')).toHaveCount(0);
+      await expect(page.getByTestId('listen-text')).toHaveCount(0);
+      await expect(page.getByTestId('listen-exercise')).toBeVisible();
     }
     if (exercise.type === 'speak') {
-      // No recogniser and no English voice: the learner reads the phrase aloud and marks themselves.
-      await expect(page.getByText('Bạn hãy đọc to câu ở trên, rồi tự chấm.')).toBeVisible();
-      await expect(button(page, 'Nghe')).toHaveCount(0);
+      // No recogniser: the learner listens to the recording, repeats aloud and marks themselves.
+      await expect(page.getByText('Bấm “Nghe” để nghe câu mẫu, nói to theo, rồi tự chấm.')).toBeVisible();
+      await expect(page.getByTestId('listen-exercise')).toBeVisible();
     }
     await answerRight(page, exercise);
     await expect(page.getByText('Đúng rồi!')).toBeVisible();
@@ -144,15 +153,22 @@ test('a learner completes everyday A0 u1, reloads, and sees it completed', async
   expect(errors).toEqual([]);
 });
 
-test('with an English voice, "Nghe" speaks the word and the listening item without showing its text', async ({ page }) => {
+test('"Nghe" plays the recordings of a word, its example and a listening item, not the device voice', async ({ page }) => {
+  const errors = collectErrors(page);
+  await watchPlayback(page);
   await fakeVoices(page, ['vi-VN', 'en-US']);
   await page.goto(`/lesson/${unit.id}`);
   await button(page, 'Bắt đầu học').click();
 
-  const [word] = unit.words;
-  await button(page, 'Nghe').click();
-  expect(await spoken(page)).toEqual([word.audio ?? word.en]);
-  for (let i = 0; i < unit.words.length; i++) await button(page, 'Tiếp tục').click();
+  const word = unit.words.find((w) => w.example);
+  if (!word?.example) throw new Error('expected a word with an example in u1');
+  for (const shown of unit.words.slice(0, unit.words.indexOf(word))) {
+    await expect(page.getByTestId('word-card')).toContainText(shown.en);
+    await button(page, 'Tiếp tục').click();
+  }
+  expect(await listen(page, page.getByTestId('listen-word'))).toBe(audioKey(word.audio ?? word.en));
+  expect(await listen(page, page.getByTestId('listen-example'))).toBe(audioKey(word.example.en));
+  for (let i = unit.words.indexOf(word); i < unit.words.length; i++) await button(page, 'Tiếp tục').click();
 
   const index = unit.exercises.findIndex((e) => e.type === 'listen_choose');
   const listening = unit.exercises[index];
@@ -162,10 +178,13 @@ test('with an English voice, "Nghe" speaks the word and the listening item witho
     await button(page, 'Tiếp tục').click();
   }
   await expect(page.getByTestId('listen-text')).toHaveCount(0);
-  await button(page, 'Nghe').click();
-  expect((await spoken(page)).at(-1)).toBe(listening.audio);
+  expect(await listen(page, page.getByTestId('listen-exercise'))).toBe(audioKey(listening.audio));
   await answerRight(page, listening);
   await expect(page.getByText('Đúng rồi!')).toBeVisible();
+
+  // The browser has an English voice, and the recordings were played instead.
+  expect(await spoken(page)).toEqual([]);
+  expect(errors).toEqual([]);
 });
 
 test('a learner leaves mid-lesson for the track list and keeps the answers given', async ({ page }) => {
