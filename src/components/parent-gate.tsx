@@ -1,12 +1,17 @@
+import { LockKeyhole } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import { StyleSheet, View, type TextInputInstance } from 'react-native';
 
 import type { Profile } from '@/account';
+import { IconTile } from '@/components/icon-tile';
 import { ActionButton } from '@/components/lesson/action-button';
+import { Picture } from '@/components/picture';
 import { TextField } from '@/components/text-field';
 import { ThemedText } from '@/components/themed-text';
-import { Space } from '@/constants/theme';
+import { Radius, Space } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
+import { avatars } from '@/pictures/avatars';
 import { isGateAnswer, newGateQuestion, type GateQuestion } from '@/profiles/parent-gate';
 import { leaveChildProfile } from '@/sync';
 
@@ -20,6 +25,7 @@ function questionText({ a, b }: GateQuestion): string {
  * a wrong one asks a new question and the child stays where they are.
  */
 export function ParentGate({ child }: { child: Profile }) {
+  const theme = useTheme();
   const [question, setQuestion] = useState(() => newGateQuestion());
   const [answer, setAnswer] = useState('');
   const [wrong, setWrong] = useState(false);
@@ -41,11 +47,17 @@ export function ParentGate({ child }: { child: Profile }) {
   }
 
   return (
-    <View style={styles.gate}>
-      <ThemedText type="heading" role="heading" aria-level={2}>
-        {t('gate.heading')}
-      </ThemedText>
-      <ThemedText>{t('gate.intro', { name: child.name })}</ThemedText>
+    <View style={[styles.gate, { backgroundColor: theme.surface }]}>
+      <View style={styles.row}>
+        <IconTile icon={LockKeyhole} hue="ink" />
+        <ThemedText type="heading" role="heading" aria-level={2} style={styles.text}>
+          {t('gate.heading')}
+        </ThemedText>
+      </View>
+      <View style={[styles.row, styles.child, { backgroundColor: theme.ink.tint }]}>
+        {child.picture && <Picture slug={avatars[child.picture].slug} size={AVATAR_SIZE} />}
+        <ThemedText style={styles.text}>{t('gate.intro', { name: child.name })}</ThemedText>
+      </View>
       <TextField
         ref={input}
         nativeID="parent-gate-answer"
@@ -74,6 +86,11 @@ export function ParentGate({ child }: { child: Profile }) {
   );
 }
 
+const AVATAR_SIZE = 48;
+
 const styles = StyleSheet.create({
-  gate: { gap: Space.lg },
+  gate: { gap: Space.lg, borderRadius: Radius.card, padding: Space.lg },
+  row: { flexDirection: 'row', alignItems: 'center', gap: Space.md },
+  child: { borderRadius: Radius.control, padding: Space.md },
+  text: { flex: 1, minWidth: 0 },
 });
