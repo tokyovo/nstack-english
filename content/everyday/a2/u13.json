@@ -73,7 +73,7 @@
       "id": "everyday-a2-u13-summer",
       "en": "summer",
       "vi": "mùa hè",
-      "picture": "beach_with_umbrella",
+      "abstract": true,
       "example": { "en": "It's very hot in summer.", "vi": "Mùa hè trời rất nóng." }
     },
     {

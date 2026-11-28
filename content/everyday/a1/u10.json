@@ -52,7 +52,7 @@
       "id": "everyday-a1-u10-kitchen",
       "en": "kitchen",
       "vi": "nhà bếp",
-      "picture": "cooking",
+      "abstract": true,
       "example": { "en": "Lan is in the kitchen.", "vi": "Lan đang ở trong bếp." }
     },
     {

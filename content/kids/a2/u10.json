@@ -12,11 +12,11 @@
   "source": "original",
   "words": [
     { "id": "kids-a2-u10-happy", "en": "happy", "vi": "vui", "picture": "grinning_face" },
-    { "id": "kids-a2-u10-sad", "en": "sad", "vi": "buồn", "picture": "crying_face" },
+    { "id": "kids-a2-u10-sad", "en": "sad", "vi": "buồn", "picture": "frowning_face" },
     { "id": "kids-a2-u10-angry", "en": "angry", "vi": "tức giận", "picture": "angry_face" },
     { "id": "kids-a2-u10-scared", "en": "scared", "vi": "sợ", "picture": "fearful_face" },
     { "id": "kids-a2-u10-tired", "en": "tired", "vi": "mệt", "picture": "tired_face" },
-    { "id": "kids-a2-u10-hungry", "en": "hungry", "vi": "đói", "picture": "fork_and_knife_with_plate" },
+    { "id": "kids-a2-u10-hungry", "en": "hungry", "vi": "đói", "abstract": true },
     {
       "id": "kids-a2-u10-i-m",
       "en": "I'm ...",

@@ -24,7 +24,7 @@
       "id": "everyday-a1-u8-its-oclock",
       "en": "It's ... o'clock",
       "vi": "Bây giờ là ... giờ",
-      "abstract": true,
+      "picture": "seven_oclock",
       "audio": "It's seven o'clock",
       "example": { "en": "It's seven o'clock.", "vi": "Bây giờ là bảy giờ." }
     },

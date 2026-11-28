@@ -22,7 +22,7 @@
       "id": "kids-a1-u8-friend",
       "en": "friend",
       "vi": "bạn",
-      "picture": "handshake",
+      "abstract": true,
       "example": { "en": "This is my friend.", "vi": "Đây là bạn của con." }
     },
     { "id": "kids-a1-u8-open-your-book", "en": "Open your book!", "vi": "Con mở sách ra nào!", "picture": "open_book" },

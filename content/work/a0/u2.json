@@ -38,21 +38,21 @@
       "id": "work-a0-u2-doctor",
       "en": "doctor",
       "vi": "bác sĩ",
-      "picture": "stethoscope",
+      "picture": "health_worker",
       "example": { "en": "Nam is a doctor.", "vi": "Anh Nam là bác sĩ." }
     },
     {
       "id": "work-a0-u2-nurse",
       "en": "nurse",
       "vi": "y tá",
-      "picture": "woman_health_worker",
+      "abstract": true,
       "example": { "en": "I'm a nurse.", "vi": "Tôi là y tá." }
     },
     {
       "id": "work-a0-u2-engineer",
       "en": "engineer",
       "vi": "kỹ sư",
-      "picture": "construction_worker",
+      "picture": "technologist",
       "example": { "en": "I'm an engineer.", "vi": "Tôi là kỹ sư." }
     },
     {
