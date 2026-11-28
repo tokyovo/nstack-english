@@ -15,7 +15,7 @@ type Props = {
   /** The options are English (choose_english, listen_choose) or Vietnamese (choose_meaning). */
   english: boolean;
   onCheck: (correct: boolean) => void;
-  /** The picture slug of an option that names a word with one. */
+  /** The picture slug of an option that names a word with one; pictures show only when every option has one. */
   pictureOf?: (option: string) => string | undefined;
   /** Orders the options; Math.random unless a test passes a seeded source. */
   random?: () => number;
@@ -54,8 +54,9 @@ function answeredColours(theme: ThemeColors, isAnswer: boolean, isChosen: boolea
 }
 
 /**
- * Options as tactile cards, with a picture where the option's word has one; the first tap is
- * the answer, then the right one is marked (and bounces when it was the choice).
+ * Options as tactile cards, each with its word's picture when every option has one (a lone
+ * unpictured option would stand out as the odd one); the first tap is the answer, then the
+ * right one is marked (and bounces when it was the choice).
  * Shuffled once per showing, since the content often lists the answer first.
  */
 export function ChoiceList({ options, answer, english, onCheck, pictureOf, random }: Props) {
@@ -63,8 +64,7 @@ export function ChoiceList({ options, answer, english, onCheck, pictureOf, rando
   const [shown] = useState(() => shuffled(options, random));
   const [chosen, setChosen] = useState<string | null>(null);
   const answered = chosen !== null;
-  // When some options have pictures, the others keep an empty slot so all texts line up.
-  const pictured = shown.some((option) => pictureOf?.(option) !== undefined);
+  const pictured = shown.every((option) => pictureOf?.(option) !== undefined);
   const scale = useBounce(chosen === answer);
 
   function choose(option: string) {
@@ -77,7 +77,7 @@ export function ChoiceList({ options, answer, english, onCheck, pictureOf, rando
     <View style={styles.list}>
       {shown.map((option, index) => {
         const isAnswer = option === answer;
-        const picture = pictureOf?.(option);
+        const picture = pictured ? pictureOf?.(option) : undefined;
         const textStyle = answered && isAnswer ? { color: theme.success.text } : null;
         return (
           <Animated.View
@@ -90,11 +90,7 @@ export function ChoiceList({ options, answer, english, onCheck, pictureOf, rando
               onPress={() => choose(option)}
               testID={`option-${index}`}
               style={[styles.option, answered && answeredColours(theme, isAnswer, option === chosen)]}>
-              {picture ? (
-                <Picture slug={picture} size={OPTION_PICTURE_SIZE} />
-              ) : pictured ? (
-                <View style={styles.pictureSlot} />
-              ) : null}
+              {picture && <Picture slug={picture} size={OPTION_PICTURE_SIZE} />}
               {english ? (
                 <EnglishText type="lead" style={[styles.text, textStyle]}>
                   {option}
@@ -125,5 +121,4 @@ const styles = StyleSheet.create({
     gap: Space.md,
   },
   text: { flexShrink: 1, minWidth: 0 },
-  pictureSlot: { width: OPTION_PICTURE_SIZE },
 });
