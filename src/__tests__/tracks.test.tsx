@@ -156,11 +156,12 @@ describe('Track screen (/track/<track>)', () => {
     expect(screen.getByRole('link', { name: 'Bài 1: Chào hỏi' })).toBeOnTheScreen();
   });
 
-  it('says so for a track that does not exist, with a way back', async () => {
+  it('says so for a track that does not exist, with one way back', async () => {
     await renderApp('/track/nope');
 
     expect(screen.getByRole('heading', { name: 'Không tìm thấy chủ đề này' })).toBeOnTheScreen();
-    await userEvent.press(screen.getByRole('link', { name: 'Về danh sách chủ đề' }));
+    expect(screen.queryByRole('link', { name: 'Về danh sách chủ đề' })).toBeNull();
+    await userEvent.press(screen.getByRole('link', { name: 'Về trang chủ' }));
     expect(screen).toHavePathname('/');
   });
 });

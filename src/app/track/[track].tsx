@@ -155,9 +155,11 @@ export default function TrackScreen() {
       <Stack.Screen options={{ title }} />
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.column}>
-          <BackLink href="/" label={t('track.back')} />
           {isTrack(track) ? (
-            <TrackUnits track={track} />
+            <>
+              <BackLink href="/" label={t('track.back')} />
+              <TrackUnits track={track} />
+            </>
           ) : (
             <NotFound title={title} />
           )}
