@@ -156,6 +156,16 @@ describe('child mode', () => {
     expect(screen.queryByText('Người học')).toBeNull();
   });
 
+  it("shows the learning child's picture on the parent gate", async () => {
+    fakeServer();
+    await signIn(user.email, 'hoc-english-demo');
+    await startChildSession('c1');
+    await renderApp('/account');
+
+    expect(await screen.findByRole('heading', { name: 'Dành cho bố mẹ' })).toBeOnTheScreen();
+    expect(screen.getByTestId('picture-cat_face', { includeHiddenElements: true })).toBeOnTheScreen();
+  });
+
   it('keeps the child learning after a wrong answer', async () => {
     const server = fakeServer();
     await switchToNa();

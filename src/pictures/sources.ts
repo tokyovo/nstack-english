@@ -4,6 +4,7 @@
 import type { Unit } from '../content/schema.ts';
 import { avatars } from './avatars.ts';
 import { trackPictures } from './tracks.ts';
+import { illustrations } from './illustrations.ts';
 
 /** microsoft/fluentui-emoji (MIT), pinned so every run fetches the same pictures. */
 export const FLUENT_REPO = 'microsoft/fluentui-emoji';
@@ -12,9 +13,13 @@ export const FLUENT_COMMIT = '1ffb34c752ecf5d402f04cfb4b392c77f57c54bc';
 /** Width and height of a shipped picture, in pixels. */
 export const PICTURE_SIZE = 192;
 
-/** Every slug the app draws: word pictures in content/, the profile avatars and the tracks, sorted, once each. */
+/** Every slug the app draws: word pictures in content/, profile avatars, track pictures and screen illustrations, sorted, once each. */
 export function requiredPictures(units: readonly Unit[]): string[] {
-  const slugs = new Set([...Object.values(avatars).map((avatar) => avatar.slug), ...Object.values(trackPictures)]);
+  const slugs = new Set<string>([
+    ...Object.values(avatars).map((avatar) => avatar.slug),
+    ...Object.values(trackPictures),
+    ...Object.values(illustrations),
+  ]);
   for (const unit of units) {
     for (const word of unit.words) if (word.picture) slugs.add(word.picture);
   }

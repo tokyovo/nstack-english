@@ -12,6 +12,10 @@ export const vi = {
   'home.parentArea': 'Dành cho bố mẹ',
   'home.parentAreaHint': 'Đổi người học hoặc mở tài khoản.',
 
+  'notFound.title': 'Không tìm thấy trang này',
+  'notFound.hint': 'Có thể địa chỉ đã cũ hoặc bị gõ nhầm. Về trang chủ để chọn bài học.',
+  'notFound.home': 'Về trang chủ',
+
   'gate.heading': 'Dành cho bố mẹ',
   'gate.intro': '{name} đang học trên máy này. Bố mẹ trả lời câu hỏi để quay về hồ sơ của mình.',
   'gate.question': 'Bố mẹ hãy tính: {a} nhân {b} bằng bao nhiêu?',
@@ -68,7 +72,10 @@ export const vi = {
   'profiles.intro': 'Mỗi người học có hồ sơ riêng, tiến độ không lẫn vào nhau.',
   'profiles.loading': 'Đang tải hồ sơ...',
   'profiles.signedOut': 'Đăng nhập để thêm hồ sơ cho con và xem bé học đến đâu.',
+  'profiles.signedOutTitle': 'Hồ sơ học cho cả nhà',
   'profiles.signIn': 'Đăng nhập',
+  'profiles.noChildren': 'Chưa có hồ sơ cho con',
+  'profiles.noChildrenHint': 'Thêm hồ sơ ở dưới để bé học với tiến độ riêng.',
   'profiles.learners': 'Người học',
   'profiles.owner': 'Bạn',
   'profiles.summary': 'Đã học xong {lessons} bài, {due} từ cần ôn',

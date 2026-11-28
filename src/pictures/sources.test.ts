@@ -20,7 +20,7 @@ function unit(id: string, pictures: (string | undefined)[]): Unit {
 }
 
 describe('requiredPictures', () => {
-  it('lists every word picture, every profile avatar and every track picture once, sorted', () => {
+  it('lists every word picture, profile avatar, track picture and screen illustration once, sorted', () => {
     const slugs = requiredPictures([unit('kids-a0-u1', ['dog_face', undefined, 'bird']), unit('kids-a0-u2', ['bird'])]);
     expect(slugs).toEqual([
       'balloon',
@@ -30,10 +30,15 @@ describe('requiredPictures', () => {
       'cat_face',
       'dog_face',
       'fox',
+      'hourglass_not_done',
       'koala',
+      'open_book',
       'panda',
+      'people_hugging',
       'rabbit_face',
       'steaming_bowl',
+      'thinking_face',
+      'thumbs_up',
       'tiger_face',
     ]);
   });

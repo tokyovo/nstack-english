@@ -1,4 +1,5 @@
 import { Stack } from 'expo-router';
+import { ChevronRight, CircleAlert, Mail, UserRound, Users } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View, type TextInputInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -7,12 +8,15 @@ import { signIn, signUp, type AccountError, type Profile, type User } from '@/ac
 import { useAccount } from '@/account/use-account';
 import { useLearner } from '@/account/use-learner';
 import { BackLink } from '@/components/back-link';
+import { IconHeading } from '@/components/icon-heading';
+import { IconTile } from '@/components/icon-tile';
 import { ActionButton } from '@/components/lesson/action-button';
 import { ListRow } from '@/components/list-row';
+import { Notice } from '@/components/notice';
 import { ParentGate } from '@/components/parent-gate';
 import { TextField } from '@/components/text-field';
 import { ThemedText } from '@/components/themed-text';
-import { MaxContentWidth, Space } from '@/constants/theme';
+import { MaxContentWidth, Radius, Space } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { signOutOfDevice } from '@/sync';
@@ -127,18 +131,14 @@ function AccountForm({ onSignedIn }: { onSignedIn: (user: User, profiles: Profil
 }
 
 function FormError({ message }: { message: string }) {
-  const theme = useTheme();
-  return (
-    <ThemedText role="alert" nativeID="account-form-error" style={{ color: theme.danger.text }}>
-      {message}
-    </ThemedText>
-  );
+  return <Notice icon={CircleAlert} hue="danger" role="alert" nativeID="account-form-error" message={message} />;
 }
 
 type SignOutStep = { status: 'idle' } | { status: 'signingOut' } | { status: 'unsaved'; reason: 'offline' | 'failed' };
 
 /** Signing out clears this device's progress; when it could not be saved first, the learner is asked. */
 function SignedIn({ user, onSignedOut }: { user: User; onSignedOut: () => void }) {
+  const theme = useTheme();
   const [step, setStep] = useState<SignOutStep>({ status: 'idle' });
 
   async function leave(discardUnsynced: boolean) {
@@ -154,13 +154,24 @@ function SignedIn({ user, onSignedOut }: { user: User; onSignedOut: () => void }
 
   return (
     <View style={styles.section}>
-      <ThemedText type="lead">{t('account.signedInAs', { email: user.email })}</ThemedText>
+      <View style={[styles.card, styles.row, { backgroundColor: theme.surface }]}>
+        <IconTile icon={Mail} hue="ink" />
+        <ThemedText type="lead" style={styles.rowText}>
+          {t('account.signedInAs', { email: user.email })}
+        </ThemedText>
+      </View>
       <ListRow
         href="/profiles"
         testID="account-profiles"
         accessibilityLabel={t('account.profilesLabel', { title: t('account.profiles'), hint: t('account.profilesHint') })}>
-        <ThemedText type="label">{t('account.profiles')}</ThemedText>
-        <ThemedText>{t('account.profilesHint')}</ThemedText>
+        <View style={styles.row}>
+          <IconTile icon={Users} hue="ink" />
+          <View style={styles.rowText}>
+            <ThemedText type="label">{t('account.profiles')}</ThemedText>
+            <ThemedText>{t('account.profilesHint')}</ThemedText>
+          </View>
+          <ChevronRight color={theme.ink.text} size={24} aria-hidden />
+        </View>
       </ListRow>
       {step.status === 'unsaved' ? (
         <>
@@ -202,9 +213,7 @@ export default function AccountScreen() {
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={styles.column}>
           <BackLink href="/" label={t('account.back')} />
-          <ThemedText type="title" role="heading" aria-level={1}>
-            {t('account.title')}
-          </ThemedText>
+          <IconHeading icon={UserRound} title={t('account.title')} level={1} />
           {learner.status === 'loading' || account.status === 'loading' ? (
             <ThemedText>{t('account.loading')}</ThemedText>
           ) : learner.child ? (
@@ -238,4 +247,11 @@ const styles = StyleSheet.create({
   section: {
     gap: Space.lg,
   },
+  card: {
+    gap: Space.lg,
+    borderRadius: Radius.card,
+    padding: Space.lg,
+  },
+  row: { flexDirection: 'row', alignItems: 'center', gap: Space.md },
+  rowText: { flex: 1, minWidth: 0 },
 });

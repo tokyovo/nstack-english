@@ -153,6 +153,24 @@ describe('Profiles screen (/profiles)', () => {
     expect(screen.queryByTestId('profile-c2')).not.toBeOnTheScreen();
   });
 
+  it('says there is no child profile yet, with a picture, and offers the add form', async () => {
+    fakeServer([]);
+    await signedIn();
+
+    expect(await screen.findByRole('heading', { name: 'Chưa có hồ sơ cho con' })).toBeOnTheScreen();
+    expect(screen.getByText('Thêm hồ sơ ở dưới để bé học với tiến độ riêng.')).toBeOnTheScreen();
+    expect(screen.getByTestId('picture-people_hugging', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByLabelText('Tên gọi của bé')).toBeOnTheScreen();
+  });
+
+  it('shows no empty state once a child has a profile', async () => {
+    fakeServer();
+    await signedIn();
+
+    expect(await screen.findByTestId('profile-c1')).toBeOnTheScreen();
+    expect(screen.queryByRole('heading', { name: 'Chưa có hồ sơ cho con' })).not.toBeOnTheScreen();
+  });
+
   it('offers no add form once there are four children', async () => {
     const four = ['A', 'B', 'C', 'D'].map((name, i): Profile => ({ id: `k${i}`, kind: 'child', name, picture: '\u{1F436}' }));
     fakeServer(four);

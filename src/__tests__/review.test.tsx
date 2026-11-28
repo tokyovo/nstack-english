@@ -89,6 +89,7 @@ describe('Review (/review)', () => {
 
     expect(await screen.findByText('Chưa có từ cần ôn')).toBeOnTheScreen();
     expect(screen.getByText('Học xong một bài để có từ ôn tập.')).toBeOnTheScreen();
+    expect(screen.getByTestId('picture-open_book', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(screen.getByRole('link', { name: 'Về trang chủ' })).toHaveProp('href', '/');
   });
 
@@ -98,6 +99,7 @@ describe('Review (/review)', () => {
 
     expect(await screen.findByText('Chưa có từ cần ôn')).toBeOnTheScreen();
     expect(screen.getByText('Từ bạn vừa học sẽ đến lúc ôn sau ít phút. Hãy quay lại sau nhé.')).toBeOnTheScreen();
+    expect(screen.getByTestId('picture-hourglass_not_done', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 
   it('says to come back later once the due words are reviewed', async () => {
@@ -107,6 +109,7 @@ describe('Review (/review)', () => {
 
     expect(await screen.findByText('Chưa có từ cần ôn')).toBeOnTheScreen();
     expect(screen.getByText('Bạn đã ôn hết từ đến hạn. Hãy quay lại sau nhé.')).toBeOnTheScreen();
+    expect(screen.getByTestId('picture-thumbs_up', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 
   it('asks about every word due a day after the lesson, records each under the word id, and shows the result', async () => {
