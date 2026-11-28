@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { Lip, type HueName, type ThemeColors } from '@/constants/theme';
+import { Border, Lip, type HueName, type ThemeColors } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 /** A coloured fill with white content, or a neutral surface with text-coloured content. */
@@ -38,6 +38,7 @@ function isFocusVisible(target: unknown): boolean {
 /**
  * The pressable button or card of design.md: a face on a 4 px lip that collapses while pressed
  * (the face moves down, the layout stays), with hover, focus-visible, disabled and loading states.
+ * A neutral card is also outlined in its lip colour.
  * The style is one flat object because Link's asChild on web drops style functions.
  */
 export function Tactile({
@@ -62,6 +63,8 @@ export function Tactile({
   const colors = toneColors(theme, tone);
   const inert = Boolean(disabled) || loading;
   const sunk = pressed && !inert;
+  // A neutral face is the surface colour, so it needs an outline to show on a white surface.
+  const outline = tone === 'neutral' ? Border : 0;
 
   return (
     <Pressable
@@ -98,9 +101,11 @@ export function Tactile({
       style={StyleSheet.flatten([
         {
           backgroundColor: tone === 'neutral' && hovered && !inert ? theme.ink.tint : colors.face,
+          borderColor: colors.lip,
+          borderWidth: outline,
           borderBottomColor: colors.lip,
-          borderBottomWidth: sunk ? 0 : Lip,
-          marginTop: sunk ? Lip : 0,
+          borderBottomWidth: sunk ? outline : Lip,
+          marginTop: sunk ? Lip - outline : 0,
           opacity: disabled && !loading ? 0.45 : 1,
         },
         focusVisible && [styles.focus, { outlineColor: theme.ink.base }],

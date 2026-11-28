@@ -49,6 +49,25 @@ describe('Tactile', () => {
     });
   });
 
+  it('outlines a neutral card in the line colour, so it shows on a white surface, and sinks onto its outline', async () => {
+    await render(
+      <Tactile tone="neutral" accessibilityLabel="Bài 1">
+        <Text>Bài 1</Text>
+      </Tactile>
+    );
+    const card = screen.getByRole('button', { name: 'Bài 1' });
+    expect(card).toHaveStyle({ borderColor: light.line, borderWidth: 1, borderBottomWidth: 4, marginTop: 0 });
+
+    await fireEvent(card, 'pressIn');
+    expect(card).toHaveStyle({ borderWidth: 1, borderBottomWidth: 1, marginTop: 3 });
+  });
+
+  it('gives a coloured button no outline, only its lip', async () => {
+    const { button } = await renderTactile({ tone: 'ocean' });
+
+    expect(button).toHaveStyle({ borderWidth: 0, borderBottomWidth: 4 });
+  });
+
   it('sinks onto its lip while pressed and rises again on release', async () => {
     const { button, onPress } = await renderTactile();
 

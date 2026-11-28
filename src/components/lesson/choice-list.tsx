@@ -46,10 +46,10 @@ function useBounce(run: boolean) {
   return scale;
 }
 
-/** Face and lip of an option once answered: the right one in success, a wrong choice in danger. */
+/** Face, outline and lip of an option once answered: the right one in success, a wrong choice in danger. */
 function answeredColours(theme: ThemeColors, isAnswer: boolean, isChosen: boolean) {
-  if (isAnswer) return { backgroundColor: theme.success.tint, borderBottomColor: theme.success.base, opacity: 1 };
-  if (isChosen) return { backgroundColor: theme.danger.tint, borderBottomColor: theme.danger.base, opacity: 1 };
+  if (isAnswer) return { backgroundColor: theme.success.tint, borderColor: theme.success.base, borderBottomColor: theme.success.base, opacity: 1 };
+  if (isChosen) return { backgroundColor: theme.danger.tint, borderColor: theme.danger.base, borderBottomColor: theme.danger.base, opacity: 1 };
   return null;
 }
 
