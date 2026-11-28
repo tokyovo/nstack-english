@@ -921,8 +921,21 @@
 - [x] 1. Branch. nstack/voices, builder based on T38 3e1c9a4
 - [x] 2. Starting state. T38 builder: typecheck 0, lint 0, jest 508, test:server 117, test:drive 6 at 3e1c9a4
 - [x] 3. Dispatch. builder in worktree, Parallel: 2
+- [x] 4. Read the reply. (run 2, before the OOM kill) done d4e3c75/9c62953/5c2887b, merged into voices cd6e145, then 5eb5d3e (Android audio-settings permission)
+- [x] 5. Prove it yourself. run 3 at 5eb5d3e: typecheck 0, lint 0, jest 539, test:server 0, test:drive 0, e2e 52 pass incl. "Nghe plays the recordings ... not the device voice", drive check pass; Android flow: see verify voices
+- [x] 6. Record. Run 2 was killed by out-of-memory during parallel Android builds; nothing lost (all committed except the T38 rework, saved as WIP b7fcd7a on nstack/t38-rework)
+- [x] Done when: merged on nstack/voices (cd6e145), items ticked.
+- colour sync 2026-11-28: origin/main (hardening #8) merged into nstack/colour (import conflict in lesson-player.test kept both); typecheck 0, lint 0, jest 551, test:server pass, test:drive pass; android-build 8m38s with permissions INTERNET, RECORD_AUDIO, own receiver; Maestro lesson flow passes with the colour APK; native screenshots /tmp/emu-pair.png (home, kids track) match the web design. (Before the sync the flow failed at "back does not reopen the result": the branch lacked T37.)
+
+## 2026-11-28 orient run 3
+- check-env ok; voices fast checks pass (jest 539); e2e 52; drive check pass; check-features 0; check-security failed on 3 high advisories (sharp 0.34 via @huggingface/transformers, devDependency of the audio tools) -> overrides sharp ^0.35.6, `npm run audio -- check --sample 0.02` still runs, audit 0 high (commit on voices)
+- Worktrees: agent-a139 (T47, on colour) and agent-a7be (T39, on voices) removed; agent-ae81 held the uncommitted T38 rework -> WIP commit b7fcd7a, branch nstack/t38-rework
+## 2026-11-28 build T38-rework
+- Read: build/SKILL.md 5dda6a0
+- [x] 1. Branch. nstack/t38-rework (worktree agent-ae81) from T38 3e1c9a4 + WIP b7fcd7a; merges into nstack/voices
+- [x] 2. Starting state. voices fast checks pass (orient run 3)
+- [x] 3. Dispatch. builder in the existing worktree; Android build of voices runs alongside (one Android build at a time)
 - [ ] 4. Read the reply
 - [ ] 5. Prove it yourself.
 - [ ] 6. Record.
 - [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
-- colour sync 2026-11-28: origin/main (hardening #8) merged into nstack/colour (import conflict in lesson-player.test kept both); typecheck 0, lint 0, jest 551, test:server pass, test:drive pass; android-build 8m38s with permissions INTERNET, RECORD_AUDIO, own receiver; Maestro lesson flow passes with the colour APK; native screenshots /tmp/emu-pair.png (home, kids track) match the web design. (Before the sync the flow failed at "back does not reopen the result": the branch lacked T37.)
