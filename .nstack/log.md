@@ -939,3 +939,32 @@
 - [ ] 5. Prove it yourself.
 - [ ] 6. Record.
 - [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- Interrupted 2026-11-28: the VM restarted (run 3 killed mid Android build); resumed below in run 4.
+
+## 2026-11-28 orient run 4
+- Machine now 16 CPUs, 62 GB (Android build limit 3). Branches: nstack/voices 45c0cc2 (here), nstack/colour 030eada (worktree nstack-english-colour), nstack/t38-rework b7fcd7a + uncommitted scripts/t38-pick.mts (temporary picker, nstack's). No open PRs.
+- Decision: T45/T46 start now on nstack/colour-audio (colour + voices merged, conflicts resolved once) instead of waiting for voices to reach main; the same merge is needed at the colour sync anyway. Reversible: drop the branch.
+## 2026-11-28 build T38-rework (run 4)
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/t38-rework (worktree .claude/worktrees/agent-ae81dba73be527add) at b7fcd7a; merges into nstack/voices
+- [x] 2. Starting state. voices fast checks passed in run 3 orient at 45c0cc2's code (only .nstack changed since)
+- [x] 3. Dispatch. builder in the existing worktree (resume from the WIP), Parallel: 3 (with the colour-audio merge builder; voices Android build alongside)
+- [ ] 4. Read the reply
+- [ ] 5. Prove it yourself.
+- [ ] 6. Record.
+- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- colour-audio 2026-11-28: builder merges nstack/voices into nstack/colour-audio (worktree ~/workspace/nstack-english-colour-audio), resolves conflicts, runs fast checks + e2e + drive check.
+## 2026-11-28 plan habit
+- Read: plan/SKILL.md e056824
+- [x] 1. Learn the ground truth. src/progress/schema.ts (v1: lessons, answers capped at KEPT_ANSWERS=7 per item, so day history must be stored), merge.ts (union laws), server/progress.ts (parseProgress, onlyKnown), src/app/index.tsx on colour (home cards). Backlog check: sliding sessions and most template deps are already done (backlog stale: improve cleans it)
+- [x] 2. Interrogate the goal yourself
+  - [x] 2.1. questions: what counts as practice, time zone of a day, fair streak rule, which track "next" uses, locked units, child profiles, old documents
+  - [x] 2.2. answered from code: child profiles have their own progress documents; server parses through parseProgress with MIGRATIONS
+  - [x] 2.3. Decision lines in the slice: answers count as practice; grace day instead of freezes; no released v1 clients
+- [x] 3. Write the spec. 4 criteria, out of scope listed
+- [x] 4. Cut tickets. T48 (schema, Migration: yes), T49 (Học tiếp, independent), T50 (week + streak, needs T48)
+- [ ] 5. Check the plan
+  - [x] 5.1. criteria 1->T48, 2->T49, 3->T50, 4->T49/T50 proofs
+  - [x] 5.2. fresh reader: 12 questions (server time zone for migration, v1 PUT, undercounted days, count semantics, future/unbounded keys, streak walk at today/yesterday, 0 wording, tie-break, unknown plan, card picture/order, proof setup, T49 independence) -> all answered in the slice; days became a sorted set (no counts), UTC migration, KEPT_DAYS 400, future keys 400
+  - [x] 5.3. slice in plan.md (habit, T48-T50)
+- [x] Done when: every criterion has a proof, the fresh reader's questions are answered in the plan, and the slice is in `plan.md`.
