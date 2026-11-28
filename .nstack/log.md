@@ -977,7 +977,16 @@
 - Read: build/SKILL.md db7dbe0
 - [x] 1. Branch. nstack/voices at 07a9f6f (builder in a worktree, merges back)
 - [x] 2. Starting state. typecheck 0, lint 0, jest 539 at 07a9f6f (orient run 5)
-- [ ] 3. Dispatch
+- [x] 3. Dispatch. builder in worktree from nstack/voices, Parallel: 2 (with T46)
+- [ ] 4. Read the reply
+- [ ] 5. Prove it yourself.
+- [ ] 6. Record.
+- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+## 2026-11-28 build T46
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/colour-audio at 773421b (colour + voices merged); builder in a worktree based on it
+- [x] 2. Starting state. typecheck 0, lint 0, jest 604 at 773421b
+- [x] 3. Dispatch. builder in worktree, Parallel: 2 (with T38)
 - [ ] 4. Read the reply
 - [ ] 5. Prove it yourself.
 - [ ] 6. Record.
