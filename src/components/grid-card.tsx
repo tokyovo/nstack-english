@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent, type ViewProps } from 'react-native';
 
-import { Border, GridCell, Radius, Space } from '@/constants/theme';
+import { Border, GridCell, Radius, Space, type HueName } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type Size = { width: number; height: number };
@@ -11,7 +11,12 @@ function offsets(length: number): number[] {
 }
 
 /** The "vở ô ly" signature: a card on a faint squared notebook grid, for English being taught. */
-export function GridCard({ style, children, ...rest }: ViewProps) {
+type Props = ViewProps & {
+  /** Tints the card and its squares in a colour (the lesson's); neutral surface and lines without. */
+  hue?: HueName;
+};
+
+export function GridCard({ hue, style, children, ...rest }: Props) {
   const theme = useTheme();
   const [size, setSize] = useState<Size>({ width: 0, height: 0 });
 
@@ -20,14 +25,17 @@ export function GridCard({ style, children, ...rest }: ViewProps) {
     setSize({ width, height });
   }
 
-  const line = { backgroundColor: theme.line };
+  const line = { backgroundColor: hue ? theme[hue].base : theme.line };
+  const face = hue
+    ? { backgroundColor: theme[hue].tint, borderColor: theme[hue].tint }
+    : { backgroundColor: theme.surface, borderColor: theme.line };
 
   return (
     <View
-      style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, style]}
+      style={[styles.card, face, style]}
       onLayout={onLayout}
       {...rest}>
-      <View style={styles.grid} pointerEvents="none" aria-hidden importantForAccessibility="no-hide-descendants">
+      <View style={[styles.grid, hue && styles.tintedGrid]} pointerEvents="none" aria-hidden importantForAccessibility="no-hide-descendants">
         {offsets(size.width).map((left) => (
           <View key={`v${left}`} style={[styles.vertical, line, { left }]} />
         ))}
@@ -52,6 +60,8 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFill,
     opacity: 0.5,
   },
+  // Squares in the full colour would compete with the word; a fifth of it reads as a notebook.
+  tintedGrid: { opacity: 0.2 },
   vertical: {
     position: 'absolute',
     top: 0,

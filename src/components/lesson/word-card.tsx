@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { GridCard } from '@/components/grid-card';
+import { useLessonHue } from '@/components/lesson/lesson-hue';
 import { ListenButton } from '@/components/lesson/listen-button';
 import { Picture } from '@/components/picture';
 import { EnglishText, ThemedText } from '@/components/themed-text';
@@ -10,28 +11,34 @@ import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { useCanSpeak } from '@/lesson/speech';
 
-const WORD_PICTURE_SIZE = 120;
+const WORD_PICTURE_SIZE = 144;
 
-/** A new word on the notebook grid: the English in purple ink, the Vietnamese below it. */
+/** A new word on the lesson-tinted notebook grid: picture, the English in the deep colour, the Vietnamese. */
 export function WordCard({ word }: { word: Word }) {
   const canSpeak = useCanSpeak();
   const theme = useTheme();
+  const hueName = useLessonHue();
+  const hue = theme[hueName];
 
   return (
     <View style={styles.step}>
       <ThemedText type="heading" role="heading" aria-level={2}>
         {t('lesson.newWord')}
       </ThemedText>
-      <GridCard testID="word-card">
-        {word.picture ? <Picture slug={word.picture} size={WORD_PICTURE_SIZE} /> : null}
-        <EnglishText type="word">{word.en}</EnglishText>
-        <ThemedText type="lead">{word.vi}</ThemedText>
-        {canSpeak ? <ListenButton text={word.audio ?? word.en} testID="listen-word" /> : null}
+      <GridCard testID="word-card" hue={hueName} style={styles.card}>
+        {word.picture ? <Picture slug={word.picture} size={WORD_PICTURE_SIZE} style={styles.picture} /> : null}
+        <EnglishText type="word" style={[styles.centred, { color: hue.text }]}>
+          {word.en}
+        </EnglishText>
+        <ThemedText type="lead" style={styles.centred}>
+          {word.vi}
+        </ThemedText>
+        {canSpeak ? <ListenButton text={word.audio ?? word.en} testID="listen-word" style={styles.listen} /> : null}
       </GridCard>
       {word.example ? (
-        <View style={[styles.example, { borderColor: theme.line }]}>
+        <View style={styles.example}>
           <ThemedText type="meta">{t('lesson.example')}</ThemedText>
-          <EnglishText style={{ color: theme.ink.text }}>{word.example.en}</EnglishText>
+          <EnglishText style={{ color: hue.text }}>{word.example.en}</EnglishText>
           <ThemedText>{word.example.vi}</ThemedText>
         </View>
       ) : null}
@@ -41,5 +48,9 @@ export function WordCard({ word }: { word: Word }) {
 
 const styles = StyleSheet.create({
   step: { gap: Space.lg },
-  example: { gap: Space.xs, paddingTop: Space.md, borderTopWidth: 1 },
+  card: { alignItems: 'center' },
+  picture: { marginBottom: Space.sm },
+  centred: { textAlign: 'center' },
+  listen: { alignSelf: 'center', marginTop: Space.sm },
+  example: { gap: Space.xs },
 });

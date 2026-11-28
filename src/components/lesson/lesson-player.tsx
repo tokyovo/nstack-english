@@ -1,13 +1,17 @@
 import { Link } from 'expo-router';
+import { Check, CircleCheck } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ActionButton } from '@/components/lesson/action-button';
+import { GridCard } from '@/components/grid-card';
 import { ExerciseStep } from '@/components/lesson/exercise-step';
+import { LessonHue, useLessonHue } from '@/components/lesson/lesson-hue';
 import { WordCard } from '@/components/lesson/word-card';
+import { Picture } from '@/components/picture';
 import { StepBar } from '@/components/step-bar';
 import { ThemedText } from '@/components/themed-text';
-import { Radius, Space } from '@/constants/theme';
+import { Elevation, Radius, Space, Tracks } from '@/constants/theme';
 import { unitsOf, type Exercise, type Unit, type UnitSummary, type Word } from '@/content';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
@@ -57,34 +61,52 @@ function useCompleted(store: ProgressStore, profileId: string, unitId: string): 
   return completed;
 }
 
+const BAND_PICTURE_SIZE = 96;
+const GOAL_ICON_SIZE = 20;
+
+/** The intro: a band in the track colour with the unit's first picture, its goals, the note and Start. */
 function Intro({ unit, completed, onStart }: { unit: Unit; completed: boolean; onStart: () => void }) {
   const theme = useTheme();
+  const hue = theme[useLessonHue()];
+  const picture = unit.words.find((word) => word.picture)?.picture;
+  const onFill = { color: theme.onFill };
   return (
     <View style={styles.fill}>
-      <View style={styles.section}>
-        <ThemedText type="meta">{t('lesson.unitNumber', { number: unit.number })}</ThemedText>
-        <ThemedText type="title" role="heading" aria-level={1}>
-          {unit.title}
-        </ThemedText>
-        <ThemedText type="meta">
-          {t('lesson.size', { words: unit.words.length, exercises: unit.exercises.length })}
-        </ThemedText>
-        {completed ? (
-          <ThemedText style={[styles.done, { color: theme.success.text, borderColor: theme.success.text }]} testID="completed">
+      <View style={[styles.band, { backgroundColor: hue.fill }]} testID="lesson-band">
+        <View style={styles.bandText}>
+          <ThemedText type="meta" style={onFill}>
+            {t('lesson.unitNumber', { number: unit.number })}
+          </ThemedText>
+          <ThemedText type="title" role="heading" aria-level={1} style={onFill}>
+            {unit.title}
+          </ThemedText>
+          <ThemedText type="meta" style={onFill}>
+            {t('lesson.size', { words: unit.words.length, exercises: unit.exercises.length })}
+          </ThemedText>
+        </View>
+        {picture ? <Picture slug={picture} size={BAND_PICTURE_SIZE} /> : null}
+      </View>
+      {completed ? (
+        <View style={[styles.done, { backgroundColor: theme.success.tint }]}>
+          <CircleCheck color={theme.success.text} size={GOAL_ICON_SIZE} aria-hidden />
+          <ThemedText style={{ color: theme.success.text }} testID="completed">
             {t('lesson.completed')}
           </ThemedText>
-        ) : null}
-      </View>
+        </View>
+      ) : null}
       <View style={styles.section}>
         <ThemedText type="heading" role="heading" aria-level={2}>
           {t('lesson.goals')}
         </ThemedText>
         {unit.goals.map((goal) => (
-          <ThemedText key={goal}>{goal}</ThemedText>
+          <View key={goal} style={styles.goal}>
+            <Check color={hue.text} size={GOAL_ICON_SIZE} strokeWidth={3} aria-hidden style={styles.goalIcon} />
+            <ThemedText style={styles.shrink}>{goal}</ThemedText>
+          </View>
         ))}
       </View>
       {unit.note_vi ? (
-        <View style={[styles.note, { backgroundColor: theme.surface, borderColor: theme.line }]}>
+        <View style={[styles.note, { backgroundColor: theme.raised, shadowColor: theme.shadow }]}>
           <ThemedText type="heading" role="heading" aria-level={2}>
             {t('lesson.note')}
           </ThemedText>
@@ -117,15 +139,15 @@ function Result({ unit, correct }: { unit: Unit; correct: number }) {
   const next = nextUnitAfter(unit);
   return (
     <View style={styles.fill}>
-      <View style={styles.section}>
-        <ThemedText type="title" role="heading" aria-level={1}>
-          {t('lesson.resultTitle')}
-        </ThemedText>
-        <ThemedText type="lead" testID="score">
+      <ThemedText type="title" role="heading" aria-level={1}>
+        {t('lesson.resultTitle')}
+      </ThemedText>
+      <GridCard hue={useLessonHue()}>
+        <ThemedText type="label" testID="score">
           {t('lesson.resultScore', { correct, total })}
         </ThemedText>
         <ThemedText>{correct === total ? t('lesson.resultPerfect') : t('lesson.resultKeepGoing')}</ThemedText>
-      </View>
+      </GridCard>
       <View style={styles.footer}>
         {next ? <NextUnitButton next={next} /> : null}
         <Link href={`/track/${unit.track}`} asChild>
@@ -148,13 +170,23 @@ type LessonPlayerProps = {
   profileId: string;
 };
 
-export function LessonPlayer({ unit, store, profileId }: LessonPlayerProps) {
+export function LessonPlayer(props: LessonPlayerProps) {
+  return (
+    <LessonHue.Provider value={Tracks[props.unit.track]}>
+      <LessonSteps {...props} />
+    </LessonHue.Provider>
+  );
+}
+
+function LessonSteps({ unit, store, profileId }: LessonPlayerProps) {
   const theme = useTheme();
   const steps = stepsOf(unit);
   const completed = useCompleted(store, profileId, unit.id);
   const saver = useAnswerSaver(store, profileId);
   const [phase, setPhase] = useState<Phase>({ kind: 'intro' });
   const [correct, setCorrect] = useState(0);
+  // Steps the bar shows as done: those passed, and the current one as soon as it is answered right.
+  const [filled, setFilled] = useState(0);
 
   async function finish() {
     setPhase({ kind: 'saving' });
@@ -168,12 +200,16 @@ export function LessonPlayer({ unit, store, profileId }: LessonPlayerProps) {
   }
 
   function advance(index: number) {
+    setFilled(index + 1);
     if (index + 1 < steps.length) setPhase({ kind: 'step', index: index + 1 });
     else finish();
   }
 
-  function onAnswer(exercise: Exercise, isCorrect: boolean) {
-    if (isCorrect) setCorrect((n) => n + 1);
+  function onAnswer(index: number, exercise: Exercise, isCorrect: boolean) {
+    if (isCorrect) {
+      setCorrect((n) => n + 1);
+      setFilled(index + 1);
+    }
     saver.record({ itemId: exercise.id, correct: isCorrect });
   }
 
@@ -185,6 +221,7 @@ export function LessonPlayer({ unit, store, profileId }: LessonPlayerProps) {
           completed={completed}
           onStart={() => {
             setCorrect(0);
+            setFilled(0);
             setPhase({ kind: 'step', index: 0 });
           }}
         />
@@ -195,8 +232,9 @@ export function LessonPlayer({ unit, store, profileId }: LessonPlayerProps) {
         <View style={styles.fill}>
           <StepBar
             label={t('lesson.step', { current: phase.index + 1, total: steps.length })}
-            current={phase.index + 1}
+            current={filled}
             total={steps.length}
+            hue={Tracks[unit.track]}
           />
           {step.kind === 'word' ? (
             <View style={styles.fill}>
@@ -210,7 +248,7 @@ export function LessonPlayer({ unit, store, profileId }: LessonPlayerProps) {
               key={step.exercise.id}
               exercise={step.exercise}
               words={unit.words}
-              onAnswer={(isCorrect) => onAnswer(step.exercise, isCorrect)}
+              onAnswer={(isCorrect) => onAnswer(phase.index, step.exercise, isCorrect)}
               onContinue={() => advance(phase.index)}
             />
           )}
@@ -239,13 +277,33 @@ const styles = StyleSheet.create({
   fill: { flexGrow: 1, gap: Space.xl },
   section: { gap: Space.sm },
   footer: { marginTop: 'auto', gap: Space.md, paddingTop: Space.lg },
+  band: {
+    borderRadius: Radius.card,
+    padding: Space.xl,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.lg,
+  },
+  bandText: { flex: 1, minWidth: 0, gap: Space.xs },
   done: {
     alignSelf: 'flex-start',
-    borderWidth: 1,
-    borderRadius: Radius.control,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.sm,
+    borderRadius: Radius.pill,
     paddingHorizontal: Space.md,
     paddingVertical: Space.xs,
-    marginTop: Space.sm,
   },
-  note: { borderWidth: 1, borderRadius: Radius.card, padding: Space.lg, gap: Space.sm },
+  goal: { flexDirection: 'row', gap: Space.sm },
+  goalIcon: { marginTop: 2 },
+  shrink: { flexShrink: 1, minWidth: 0 },
+  note: {
+    borderRadius: Radius.card,
+    padding: Space.lg,
+    gap: Space.sm,
+    shadowOffset: Elevation.offset,
+    shadowRadius: Elevation.radius,
+    shadowOpacity: 1,
+    elevation: Elevation.android,
+  },
 });

@@ -1,11 +1,13 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { ActionButton } from '@/components/lesson/action-button';
 import { t } from '@/i18n';
 import { speakEnglish } from '@/lesson/speech';
 
 /** Speaks the English text. Render it only when useCanSpeak() is true. */
-export function ListenButton({ text, testID }: { text: string; testID?: string }) {
+type Props = { text: string; testID?: string; style?: StyleProp<ViewStyle> };
+
+export function ListenButton({ text, testID, style }: Props) {
   return (
     <ActionButton
       kind="secondary"
@@ -13,7 +15,7 @@ export function ListenButton({ text, testID }: { text: string; testID?: string }
       accessibilityHint={t('lesson.listenHint')}
       onPress={() => speakEnglish(text)}
       testID={testID}
-      style={styles.listen}
+      style={[styles.listen, style]}
     />
   );
 }

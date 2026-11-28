@@ -1,16 +1,19 @@
-import { useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Check, X } from 'lucide-react-native';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Animated, Easing, StyleSheet, View, type ViewProps } from 'react-native';
 
 import { GridCard } from '@/components/grid-card';
 import { ActionButton } from '@/components/lesson/action-button';
 import { BuildSentence } from '@/components/lesson/build-sentence';
 import { ChoiceList } from '@/components/lesson/choice-list';
+import { useLessonHue } from '@/components/lesson/lesson-hue';
 import { ListenButton } from '@/components/lesson/listen-button';
 import { SpeakAnswer } from '@/components/lesson/speak-answer';
 import { TypeAnswer } from '@/components/lesson/type-answer';
 import { EnglishText, ThemedText } from '@/components/themed-text';
-import { Radius, Space } from '@/constants/theme';
+import { Elevation, Radius, Space, type HueName } from '@/constants/theme';
 import type { Exercise, Word } from '@/content';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { rightAnswer } from '@/lesson/answers';
@@ -27,6 +30,24 @@ type Props = {
   random?: () => number;
 };
 
+const ICON_TILE = 40;
+const ICON_SIZE = 24;
+
+/** The notebook card the prompt sits on, tinted in the lesson colour. */
+function PromptCard(props: ViewProps) {
+  return <GridCard hue={useLessonHue()} {...props} style={[styles.prompt, props.style]} />;
+}
+
+/** English being taught, large, in the lesson's deep colour. */
+function TaughtWord({ children }: { children: string }) {
+  const theme = useTheme();
+  return (
+    <EnglishText type="word" style={{ color: theme[useLessonHue()].text }}>
+      {children}
+    </EnglishText>
+  );
+}
+
 /** Vietnamese text the learner translates, shown large in plain text colour. */
 function VietnamesePrompt({ text }: { text: string }) {
   return <ThemedText type="heading">{text}</ThemedText>;
@@ -34,35 +55,104 @@ function VietnamesePrompt({ text }: { text: string }) {
 
 function EnglishPrompt({ text, testID }: { text: string; testID?: string }) {
   return (
-    <GridCard testID={testID}>
-      <EnglishText type="word">{text}</EnglishText>
-    </GridCard>
+    <PromptCard testID={testID}>
+      <TaughtWord>{text}</TaughtWord>
+    </PromptCard>
   );
 }
 
-function Feedback({ exercise, correct }: { exercise: Exercise; correct: boolean }) {
+const SHEET_RISE = 24;
+const SHEET_MS = 200;
+
+/** Slides the sheet up from just below its place; with reduced motion it is simply there. */
+function useRise() {
+  const reduced = useReducedMotion();
+  const [offset] = useState(() => new Animated.Value(SHEET_RISE));
+  useEffect(() => {
+    if (reduced) {
+      offset.setValue(0);
+      return;
+    }
+    const rise = Animated.timing(offset, {
+      toValue: 0,
+      duration: SHEET_MS,
+      easing: Easing.out(Easing.cubic),
+      // The JS driver: one short animation of one view, and the same values on web, native and in Jest.
+      useNativeDriver: false,
+    });
+    rise.start();
+    return () => rise.stop();
+  }, [offset, reduced]);
+  return offset;
+}
+
+/** The answer sheet: success or danger tint, an icon, the right answer to hear, and Continue. */
+function Feedback({
+  exercise,
+  correct,
+  canSpeak,
+  onContinue,
+}: {
+  exercise: Exercise;
+  correct: boolean;
+  canSpeak: boolean;
+  onContinue: () => void;
+}) {
   const theme = useTheme();
-  const colour = correct ? theme.success.text : theme.danger.text;
+  const sheetHue: HueName = correct ? 'success' : 'danger';
+  const hue = theme[sheetHue];
+  const Icon = correct ? Check : X;
+  const offset = useRise();
+  const answer = rightAnswer(exercise);
+  const answerIsEnglish = exercise.type !== 'choose_meaning';
 
   return (
-    <View
-      style={[styles.feedback, { borderColor: colour, backgroundColor: theme.surface }]}
-      role="status"
-      aria-live="polite"
-      accessibilityLiveRegion="polite"
+    <Animated.View
+      style={[
+        styles.sheet,
+        {
+          backgroundColor: hue.tint,
+          shadowColor: theme.shadow,
+          transform: [{ translateY: offset }],
+        },
+      ]}
       testID="feedback">
-      <ThemedText type="heading" style={{ color: colour }}>
-        {correct ? t('lesson.correct') : t('lesson.wrong')}
-      </ThemedText>
-      {correct ? null : <ThemedText>{t('lesson.rightAnswer', { answer: rightAnswer(exercise) })}</ThemedText>}
-      {!correct && exercise.hint_vi ? <ThemedText>{exercise.hint_vi}</ThemedText> : null}
-    </View>
+      <View role="status" aria-live="polite" accessibilityLiveRegion="polite" style={styles.sheetText}>
+        <View style={styles.sheetTitle}>
+          <View style={[styles.sheetIcon, { backgroundColor: hue.fill }]} aria-hidden>
+            <Icon
+              color={theme.onFill}
+              size={ICON_SIZE}
+              strokeWidth={3}
+              testID={correct ? 'feedback-icon-correct' : 'feedback-icon-wrong'}
+            />
+          </View>
+          <ThemedText type="heading" style={[styles.shrink, { color: hue.text }]}>
+            {correct ? t('lesson.correct') : t('lesson.wrong')}
+          </ThemedText>
+        </View>
+        {correct ? null : <ThemedText>{t('lesson.rightAnswer', { answer })}</ThemedText>}
+        {!correct && exercise.hint_vi ? <ThemedText>{exercise.hint_vi}</ThemedText> : null}
+      </View>
+      {!correct && answerIsEnglish && canSpeak ? <ListenButton text={answer} testID="listen-answer" /> : null}
+      <ActionButton
+        label={t('lesson.continue')}
+        hue={sheetHue}
+        onPress={onContinue}
+        testID="continue"
+      />
+    </Animated.View>
   );
 }
 
 /** One exercise: instruction, prompt, the answer control, then feedback and "Tiếp tục". */
 export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: Props) {
   const canSpeak = useCanSpeak();
+  const englishPicture = (option: string) => words.find((word) => word.en === option)?.picture;
+  // An option may give one of a word's meanings: "bố" of "bố, ba".
+  const vietnamesePicture = (option: string) =>
+    words.find((word) => word.vi === option || word.vi.split(',').some((meaning) => meaning.trim() === option))
+      ?.picture;
   const [correct, setCorrect] = useState<boolean | null>(null);
   const answered = correct !== null;
 
@@ -79,23 +169,50 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
     case 'choose_meaning':
       instruction = t('lesson.chooseMeaning');
       prompt = <EnglishPrompt text={words.find((word) => word.id === exercise.prompt)?.en ?? exercise.prompt} />;
-      control = <ChoiceList options={exercise.options} answer={exercise.answer} english={false} onCheck={check} random={random} />;
+      control = (
+        <ChoiceList
+          options={exercise.options}
+          answer={exercise.answer}
+          english={false}
+          pictureOf={vietnamesePicture}
+          onCheck={check}
+          random={random}
+        />
+      );
       break;
     case 'choose_english':
       instruction = t('lesson.chooseEnglish');
       prompt = <VietnamesePrompt text={exercise.prompt} />;
-      control = <ChoiceList options={exercise.options} answer={exercise.answer} english onCheck={check} random={random} />;
+      control = (
+        <ChoiceList
+          options={exercise.options}
+          answer={exercise.answer}
+          english
+          pictureOf={englishPicture}
+          onCheck={check}
+          random={random}
+        />
+      );
       break;
     case 'listen_choose':
       instruction = canSpeak ? t('lesson.listenChoose') : t('lesson.readChoose');
       prompt = canSpeak ? (
-        <GridCard>
+        <PromptCard>
           <ListenButton text={exercise.audio} testID="listen-exercise" />
-        </GridCard>
+        </PromptCard>
       ) : (
         <EnglishPrompt text={exercise.audio} testID="listen-text" />
       );
-      control = <ChoiceList options={exercise.options} answer={exercise.answer} english onCheck={check} random={random} />;
+      control = (
+        <ChoiceList
+          options={exercise.options}
+          answer={exercise.answer}
+          english
+          pictureOf={englishPicture}
+          onCheck={check}
+          random={random}
+        />
+      );
       break;
     case 'build_sentence':
       instruction = t('lesson.buildSentence');
@@ -110,11 +227,11 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
     case 'speak':
       instruction = t('lesson.speak');
       prompt = (
-        <GridCard>
-          <EnglishText type="word">{exercise.text}</EnglishText>
+        <PromptCard>
+          <TaughtWord>{exercise.text}</TaughtWord>
           <ThemedText>{exercise.vi}</ThemedText>
           {canSpeak ? <ListenButton text={exercise.text} testID="listen-exercise" /> : null}
-        </GridCard>
+        </PromptCard>
       );
       control = <SpeakAnswer exercise={exercise} canListen={canSpeak} answered={answered} onCheck={check} />;
       break;
@@ -129,12 +246,7 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
         {prompt}
         {control}
       </View>
-      {answered ? (
-        <View style={styles.footer}>
-          <Feedback exercise={exercise} correct={correct} />
-          <ActionButton label={t('lesson.continue')} onPress={onContinue} testID="continue" />
-        </View>
-      ) : null}
+      {answered ? <Feedback exercise={exercise} correct={correct} canSpeak={canSpeak} onContinue={onContinue} /> : null}
     </View>
   );
 }
@@ -142,7 +254,25 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
 const styles = StyleSheet.create({
   step: { flexGrow: 1, gap: Space.xl },
   body: { gap: Space.xl },
-  footer: { marginTop: 'auto', gap: Space.lg },
-  feedback: { borderWidth: 2, borderRadius: Radius.card, padding: Space.lg, gap: Space.xs },
+  sheet: {
+    marginTop: 'auto',
+    borderRadius: Radius.card,
+    padding: Space.xl,
+    gap: Space.lg,
+    shadowOffset: Elevation.offset,
+    shadowRadius: Elevation.radius,
+    shadowOpacity: 1,
+    elevation: Elevation.android,
+  },
+  prompt: { alignItems: 'center' },
+  sheetText: { gap: Space.xs },
+  sheetTitle: { flexDirection: 'row', alignItems: 'center', gap: Space.md },
+  sheetIcon: {
+    width: ICON_TILE,
+    height: ICON_TILE,
+    borderRadius: Radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  shrink: { flexShrink: 1, minWidth: 0 },
 });
-
