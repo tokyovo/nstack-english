@@ -42,7 +42,7 @@ function EnglishPrompt({ text, testID }: { text: string; testID?: string }) {
 
 function Feedback({ exercise, correct }: { exercise: Exercise; correct: boolean }) {
   const theme = useTheme();
-  const colour = correct ? theme.success : theme.danger;
+  const colour = correct ? theme.success.text : theme.danger.text;
 
   return (
     <View

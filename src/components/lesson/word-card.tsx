@@ -32,7 +32,7 @@ export function WordCard({ word }: { word: Word }) {
       {word.example ? (
         <View style={[styles.example, { borderColor: theme.line }]}>
           <ThemedText type="meta">{t('lesson.example')}</ThemedText>
-          <EnglishText style={{ color: theme.accent }}>{word.example.en}</EnglishText>
+          <EnglishText style={{ color: theme.ink.text }}>{word.example.en}</EnglishText>
           <ThemedText>{word.example.vi}</ThemedText>
         </View>
       ) : null}

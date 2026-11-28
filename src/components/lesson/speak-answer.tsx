@@ -122,7 +122,7 @@ export function SpeakAnswer({ exercise, canListen, answered, onCheck }: Props) {
       return (
         <View style={styles.body}>
           {phase.heardNothing ? (
-            <ThemedText role="alert" style={{ color: theme.danger }}>
+            <ThemedText role="alert" style={{ color: theme.danger.text }}>
               {t('lesson.heardNothing')}
             </ThemedText>
           ) : null}

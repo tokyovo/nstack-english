@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
   // Lines up with the screens' content column below it.
   text: {
     width: '100%',
-    maxWidth: MaxContentWidth,
+    maxWidth: MaxContentWidth.narrow,
     paddingHorizontal: Space.xl,
   },
 });

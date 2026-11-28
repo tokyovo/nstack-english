@@ -70,7 +70,7 @@ function PictureOption({
         styles.option,
         {
           backgroundColor: theme.surface,
-          borderColor: selected ? theme.accent : state.pressed ? theme.muted : theme.line,
+          borderColor: selected ? theme.ink.text : state.pressed ? theme.muted : theme.line,
           borderWidth: selected ? 3 : Border,
         },
         focused && { outlineColor: theme.text, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 },

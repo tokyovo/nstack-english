@@ -26,7 +26,7 @@ export const TextField = forwardRef<TextInputInstance, Props>(function TextField
   const hintId = `${nativeID}-hint`;
   const errorId = `${nativeID}-error`;
   const describedBy = error ? errorId : hint ? hintId : undefined;
-  const borderColor = error ? theme.danger : focused ? theme.accent : theme.line;
+  const borderColor = error ? theme.danger.text : focused ? theme.ink.text : theme.muted;
 
   return (
     <View style={styles.field}>
@@ -66,7 +66,7 @@ export const TextField = forwardRef<TextInputInstance, Props>(function TextField
         {...rest}
       />
       {error && (
-        <ThemedText nativeID={errorId} style={{ color: theme.danger }}>
+        <ThemedText nativeID={errorId} style={{ color: theme.danger.text }}>
           {error}
         </ThemedText>
       )}

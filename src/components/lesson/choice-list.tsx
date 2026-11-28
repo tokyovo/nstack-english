@@ -33,12 +33,12 @@ export function ChoiceList({ options, answer, english, onCheck, random }: Props)
 
   function colourOf(option: string) {
     if (chosen === null) return theme.line;
-    if (option === answer) return theme.success;
-    return option === chosen ? theme.danger : theme.line;
+    if (option === answer) return theme.success.text;
+    return option === chosen ? theme.danger.text : theme.line;
   }
 
   function textStyleOf(option: string) {
-    return chosen !== null && option === answer ? { color: theme.success } : null;
+    return chosen !== null && option === answer ? { color: theme.success.text } : null;
   }
 
   return (
@@ -60,7 +60,7 @@ export function ChoiceList({ options, answer, english, onCheck, random }: Props)
               borderWidth: chosen !== null && colourOf(option) !== theme.line ? 2 : Border,
               opacity: state.pressed ? 0.85 : 1,
             },
-            'focused' in state && state.focused ? { outlineColor: theme.accent, outlineWidth: 2, outlineOffset: 2 } : null,
+            'focused' in state && state.focused ? { outlineColor: theme.ink.text, outlineWidth: 2, outlineOffset: 2 } : null,
           ]}>
           {english ? (
             <EnglishText type="lead" style={textStyleOf(option)}>

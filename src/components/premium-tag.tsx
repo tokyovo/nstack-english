@@ -19,9 +19,9 @@ function Lock({ color }: { color: string }) {
 export function PremiumTag({ locked }: { locked: boolean }) {
   const theme = useTheme();
   return (
-    <View style={[styles.tag, { borderColor: theme.accent }]}>
-      {locked && <Lock color={theme.accent} />}
-      <ThemedText type="meta" style={[styles.text, { color: theme.accent }]}>
+    <View style={[styles.tag, { borderColor: theme.ink.text }]}>
+      {locked && <Lock color={theme.ink.text} />}
+      <ThemedText type="meta" style={[styles.text, { color: theme.ink.text }]}>
         {t('unit.premium')}
       </ThemedText>
     </View>

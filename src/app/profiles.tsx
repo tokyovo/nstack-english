@@ -151,7 +151,7 @@ function ChildForm(props: ChildFormProps) {
 function FormError({ message }: { message: string }) {
   const theme = useTheme();
   return (
-    <ThemedText role="alert" style={{ color: theme.danger }}>
+    <ThemedText role="alert" style={{ color: theme.danger.text }}>
       {message}
     </ThemedText>
   );
@@ -296,7 +296,7 @@ function SignedOut() {
   return (
     <View style={styles.section}>
       <ThemedText>{t('profiles.signedOut')}</ThemedText>
-      <Link href="/account" style={[styles.link, { color: theme.accent }]}>
+      <Link href="/account" style={[styles.link, { color: theme.ink.text }]}>
         {t('profiles.signIn')}
       </Link>
     </View>
@@ -408,7 +408,7 @@ const styles = StyleSheet.create({
   scroll: { flexGrow: 1, alignItems: 'center' },
   column: {
     width: '100%',
-    maxWidth: MaxContentWidth,
+    maxWidth: MaxContentWidth.narrow,
     paddingHorizontal: Space.xl,
     paddingVertical: Space.xxxl,
     gap: Space.xxl,

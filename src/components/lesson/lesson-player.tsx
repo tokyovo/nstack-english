@@ -70,7 +70,7 @@ function Intro({ unit, completed, onStart }: { unit: Unit; completed: boolean; o
           {t('lesson.size', { words: unit.words.length, exercises: unit.exercises.length })}
         </ThemedText>
         {completed ? (
-          <ThemedText style={[styles.done, { color: theme.success, borderColor: theme.success }]} testID="completed">
+          <ThemedText style={[styles.done, { color: theme.success.text, borderColor: theme.success.text }]} testID="completed">
             {t('lesson.completed')}
           </ThemedText>
         ) : null}
@@ -222,7 +222,7 @@ export function LessonPlayer({ unit, store, profileId }: LessonPlayerProps) {
     case 'saveFailed':
       return (
         <View style={styles.fill}>
-          <ThemedText role="alert" style={{ color: theme.danger }}>
+          <ThemedText role="alert" style={{ color: theme.danger.text }}>
             {t('lesson.saveError')}
           </ThemedText>
           <View style={styles.footer}>

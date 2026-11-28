@@ -37,11 +37,11 @@ export function ListRow({ href, accessibilityLabel, testID, children }: ListRowP
           styles.row,
           {
             backgroundColor: theme.surface,
-            borderColor: hovered || pressed ? theme.accent : theme.line,
+            borderColor: hovered || pressed ? theme.ink.text : theme.line,
             opacity: pressed ? 0.85 : 1,
           },
           focused && styles.focused,
-          focused && { outlineColor: theme.accent },
+          focused && { outlineColor: theme.ink.text },
         ])}>
         {children}
       </Pressable>

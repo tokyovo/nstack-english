@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
   },
   column: {
     width: '100%',
-    maxWidth: MaxContentWidth,
+    maxWidth: MaxContentWidth.narrow,
     paddingHorizontal: Space.xl,
     paddingVertical: Space.xxxl,
     gap: Space.xxl,

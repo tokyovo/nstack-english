@@ -36,7 +36,7 @@ function About() {
         <View role="list" style={styles.list}>
           {includes.map((key) => (
             <View key={key} role="listitem" style={styles.item}>
-              <View style={[styles.bullet, { backgroundColor: theme.accent }]} />
+              <View style={[styles.bullet, { backgroundColor: theme.ink.text }]} />
               <ThemedText style={styles.itemText}>{t(key)}</ThemedText>
             </View>
           ))}
@@ -54,7 +54,7 @@ function About() {
           <ThemedText>{t('premium.how')}</ThemedText>
         )}
         {account.status === 'signedOut' && (
-          <Link href="/account" style={[styles.link, { color: theme.accent }]}>
+          <Link href="/account" style={[styles.link, { color: theme.ink.text }]}>
             {t('premium.signIn')}
           </Link>
         )}
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
   scroll: { flexGrow: 1, alignItems: 'center' },
   column: {
     width: '100%',
-    maxWidth: MaxContentWidth,
+    maxWidth: MaxContentWidth.narrow,
     paddingHorizontal: Space.xl,
     paddingVertical: Space.xxxl,
     gap: Space.xxl,

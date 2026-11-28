@@ -19,7 +19,7 @@ export function BackLink({ href, label, accessibilityLabel }: Props) {
       href={href}
       accessibilityLabel={accessibilityLabel}
       aria-label={accessibilityLabel}
-      style={[styles.back, { color: theme.accent }]}>
+      style={[styles.back, { color: theme.ink.text }]}>
       {label}
     </Link>
   );

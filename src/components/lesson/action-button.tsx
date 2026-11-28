@@ -15,7 +15,7 @@ type Props = Omit<PressableProps, 'children'> & {
  */
 export function ActionButton({ label, kind = 'primary', disabled, style, role = 'button', ...rest }: Props) {
   const theme = useTheme();
-  const filled = kind === 'secondary' ? null : kind === 'danger' ? theme.danger : theme.accent;
+  const filled = kind === 'secondary' ? null : kind === 'danger' ? theme.danger.text : theme.ink.text;
 
   return (
     <Pressable

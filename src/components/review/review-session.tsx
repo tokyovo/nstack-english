@@ -139,7 +139,7 @@ export function ReviewSession({ store, profileId, now = systemClock, random = Ma
     case 'loadFailed':
       return (
         <View style={styles.fill}>
-          <ThemedText role="alert" style={{ color: theme.danger }}>
+          <ThemedText role="alert" style={{ color: theme.danger.text }}>
             {t('review.loadError')}
           </ThemedText>
           <View style={styles.footer}>
@@ -176,7 +176,7 @@ export function ReviewSession({ store, profileId, now = systemClock, random = Ma
     case 'saveFailed':
       return (
         <View style={styles.fill}>
-          <ThemedText role="alert" style={{ color: theme.danger }}>
+          <ThemedText role="alert" style={{ color: theme.danger.text }}>
             {t('lesson.saveError')}
           </ThemedText>
           <View style={styles.footer}>

@@ -49,7 +49,7 @@ function UnitRow({ unit, progress, plan }: { unit: UnitSummary; progress: Progre
       </View>
       <ThemedText type="label">{unit.title}</ThemedText>
       {status && (
-        <ThemedText type="meta" style={completed && [styles.completed, { color: theme.success }]}>
+        <ThemedText type="meta" style={completed && [styles.completed, { color: theme.success.text }]}>
           {status}
         </ThemedText>
       )}
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   },
   column: {
     width: '100%',
-    maxWidth: MaxContentWidth,
+    maxWidth: MaxContentWidth.narrow,
     paddingHorizontal: Space.xl,
     paddingTop: Space.xl,
     paddingBottom: Space.xxxl,

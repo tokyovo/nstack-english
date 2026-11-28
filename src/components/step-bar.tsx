@@ -11,7 +11,7 @@ export function StepBar({ label, current, total }: { label: string; current: num
     <View style={styles.stepBar}>
       <ThemedText type="meta">{label}</ThemedText>
       <View style={[styles.track, { backgroundColor: theme.line }]} aria-hidden>
-        <View style={[styles.bar, { backgroundColor: theme.accent, width: `${(current / total) * 100}%` }]} />
+        <View style={[styles.bar, { backgroundColor: theme.ink.text, width: `${(current / total) * 100}%` }]} />
       </View>
     </View>
   );

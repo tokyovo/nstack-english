@@ -128,7 +128,7 @@ function AccountForm({ onSignedIn }: { onSignedIn: (user: User, profiles: Profil
 function FormError({ message }: { message: string }) {
   const theme = useTheme();
   return (
-    <ThemedText role="alert" nativeID="account-form-error" style={{ color: theme.danger }}>
+    <ThemedText role="alert" nativeID="account-form-error" style={{ color: theme.danger.text }}>
       {message}
     </ThemedText>
   );
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
   },
   column: {
     width: '100%',
-    maxWidth: MaxContentWidth,
+    maxWidth: MaxContentWidth.narrow,
     paddingHorizontal: Space.xl,
     paddingVertical: Space.xxxl,
     gap: Space.xl,
