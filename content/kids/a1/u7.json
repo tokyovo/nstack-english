@@ -4,6 +4,7 @@
   "level": "a1",
   "number": 7,
   "title": "Đồ chơi",
+  "picture": "teddy_bear",
   "goals": [
     "Con gọi được tên tám món đồ chơi",
     "Con nói được mình có đồ chơi gì: “I have a ball.”",

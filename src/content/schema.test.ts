@@ -12,6 +12,7 @@ function validUnit() {
     level: 'a0',
     number: 9,
     title: 'Thử',
+    picture: 'waving_hand',
     goals: ['Có thể chào hỏi'],
     source: 'original',
     names: ['Lan'],
@@ -50,6 +51,7 @@ describe('parseUnit', () => {
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.unit.id).toBe('everyday-a0-u9');
+    expect(result.unit.picture).toBe('waving_hand');
     expect(result.unit.words[4].audio).toBe('My name is');
     expect(result.unit.exercises[3]).toMatchObject({ type: 'build_sentence', answer: ['My', 'name', 'is', 'Lan'] });
   });
@@ -65,6 +67,7 @@ describe('parseUnit', () => {
         'everyday-a0-u1: needs at least 10 exercises, has 7',
         'everyday-a0-u1: needs at least 2 speak items, has 0',
         'everyday-a0-u1.title: missing or empty',
+        'everyday-a0-u1.picture: missing or empty',
         'everyday-a0-u1.colour: unknown field',
         'everyday-a0-u1-hello.vi: missing or empty',
         'everyday-a0-u1-bye.example.vi: missing or empty',
@@ -164,5 +167,11 @@ describe('parseUnit', () => {
       'everyday-a0-u9-hello: needs a picture, or "abstract": true when nothing can picture it',
       'everyday-a0-u9-thanks: has a picture, so it is not abstract',
     ]);
+  });
+
+  it('requires a picture of the unit itself, which shows it in lists even when every word is abstract', () => {
+    const { picture: _, ...unit } = validUnit();
+    expect(parseUnit(unit)).toEqual({ ok: false, errors: ['everyday-a0-u9.picture: missing or empty'] });
+    expect(parseUnit({ ...unit, picture: ' ' })).toEqual({ ok: false, errors: ['everyday-a0-u9.picture: missing or empty'] });
   });
 });

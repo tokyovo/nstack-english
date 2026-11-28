@@ -4,6 +4,7 @@
   "level": "a1",
   "number": 7,
   "title": "Mua sắm và giá cả",
+  "picture": "shopping_cart",
   "goals": [
     "Có thể hỏi giá một món đồ: “How much is this?”",
     "Có thể hiểu giá tiền đơn giản: “Ten dollars.”",

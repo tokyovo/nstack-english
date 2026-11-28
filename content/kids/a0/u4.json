@@ -4,6 +4,7 @@
   "level": "a0",
   "number": 4,
   "title": "Hoa quả",
+  "picture": "red_apple",
   "goals": [
     "Con gọi được tên tám loại quả",
     "Con nói được màu của một loại quả: “It's a yellow banana.”"

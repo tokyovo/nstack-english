@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { BookOpen, CircleCheck } from 'lucide-react-native';
+import { CircleCheck } from 'lucide-react-native';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -65,11 +65,7 @@ function UnitTile({ unit, progress, plan, width }: UnitTileProps) {
       testID={`unit-${unit.id}`}
       style={[styles.tile, width !== undefined && { width }]}
       accessibilityLabel={rowLabel(unit, status, locked)}>
-      {unit.picture ? (
-        <IconTile hue={hue} picture={unit.picture} size={UNIT_TILE_SIZE} />
-      ) : (
-        <IconTile hue={hue} icon={BookOpen} size={UNIT_TILE_SIZE} />
-      )}
+      <IconTile hue={hue} picture={unit.picture} size={UNIT_TILE_SIZE} />
       <View style={styles.tileText}>
         <View style={styles.tileTop}>
           <ThemedText type="meta">{t('unit.number', { number: unit.number })}</ThemedText>

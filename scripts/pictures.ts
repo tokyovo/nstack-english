@@ -1,5 +1,5 @@
-// `npm run pictures`: fetches the Fluent Emoji 3D picture of every slug the app draws (word
-// pictures in content/, profile avatars) from a pinned commit, resizes each to 192 px with ffmpeg
+// `npm run pictures`: fetches the Fluent Emoji 3D picture of every slug the app draws (unit
+// and word pictures in content/, profile avatars) from a pinned commit, resizes each to 192 px with ffmpeg
 // into assets/pictures/, deletes pictures no longer used, and rewrites the require map and the list
 // in content/SOURCES.md. Idempotent: a picture already on disk is not fetched again.
 import { execFileSync } from 'node:child_process';

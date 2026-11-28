@@ -4,6 +4,7 @@
   "level": "a1",
   "number": 8,
   "title": "Trường học",
+  "picture": "backpack",
   "goals": [
     "Con gọi được tên đồ dùng học tập",
     "Con hiểu và làm theo được câu “Open your book!” và “Close your book!”"

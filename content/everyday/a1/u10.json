@@ -4,6 +4,7 @@
   "level": "a1",
   "number": 10,
   "title": "Nhà cửa",
+  "picture": "house",
   "goals": [
     "Có thể gọi tên các phòng và một số đồ vật trong nhà",
     "Có thể nói trong nhà có gì: “There are three rooms.”",

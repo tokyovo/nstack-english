@@ -13,7 +13,7 @@ export const FLUENT_COMMIT = '1ffb34c752ecf5d402f04cfb4b392c77f57c54bc';
 /** Width and height of a shipped picture, in pixels. */
 export const PICTURE_SIZE = 192;
 
-/** Every slug the app draws: word pictures in content/, profile avatars, track pictures and screen illustrations, sorted, once each. */
+/** Every slug the app draws: unit and word pictures in content/, profile avatars, track pictures and screen illustrations, sorted, once each. */
 export function requiredPictures(units: readonly Unit[]): string[] {
   const slugs = new Set<string>([
     ...Object.values(avatars).map((avatar) => avatar.slug),
@@ -21,6 +21,7 @@ export function requiredPictures(units: readonly Unit[]): string[] {
     ...Object.values(illustrations),
   ]);
   for (const unit of units) {
+    slugs.add(unit.picture);
     for (const word of unit.words) if (word.picture) slugs.add(word.picture);
   }
   return [...slugs].sort();

@@ -8,6 +8,7 @@ function unit(track: Track, level: Level, number: number): Unit {
     level,
     number,
     title: `Bài ${number}`,
+    picture: 'open_book',
     goals: [],
     source: 'original',
     words: [],
@@ -37,23 +38,16 @@ describe('catalogOf', () => {
 
   it('keeps the title, level and number for listing a unit without its body', () => {
     expect(catalogOf([unit('work', 'a0', 1)])).toEqual([
-      { id: 'work-a0-u1', track: 'work', level: 'a0', number: 1, title: 'Bài 1', access: 'free' },
+      { id: 'work-a0-u1', track: 'work', level: 'a0', number: 1, title: 'Bài 1', access: 'free', picture: 'open_book' },
     ]);
   });
 
-  it('shows a unit by the picture of its first pictured word, and by none when every word is abstract', () => {
+  it('shows a unit by its own picture, not by the picture of a word', () => {
     const food: Unit = {
       ...unit('everyday', 'a0', 4),
-      words: [
-        { id: 'w1', en: 'hello', vi: 'xin chào', abstract: true },
-        { id: 'w2', en: 'rice', vi: 'cơm', picture: 'cooked_rice' },
-        { id: 'w3', en: 'tea', vi: 'trà', picture: 'teacup_without_handle' },
-      ],
+      picture: 'steaming_bowl',
+      words: [{ id: 'w1', en: 'water', vi: 'nước', picture: 'droplet' }],
     };
-    const greetings: Unit = { ...unit('everyday', 'a0', 1), words: [{ id: 'w4', en: 'hi', vi: 'chào', abstract: true }] };
-
-    const [first, fourth] = catalogOf([greetings, food]);
-    expect(first).not.toHaveProperty('picture');
-    expect(fourth.picture).toBe('cooked_rice');
+    expect(catalogOf([food])[0].picture).toBe('steaming_bowl');
   });
 });

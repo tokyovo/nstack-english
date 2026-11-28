@@ -4,6 +4,7 @@
   "level": "a0",
   "number": 2,
   "title": "Màu sắc",
+  "picture": "artist_palette",
   "goals": [
     "Con gọi được tên tám màu",
     "Con nói được màu của một con vật: “It's a red bird.”"

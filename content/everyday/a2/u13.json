@@ -4,6 +4,7 @@
   "level": "a2",
   "number": 13,
   "title": "Thời tiết",
+  "picture": "sun_behind_cloud",
   "goals": [
     "Có thể hỏi thời tiết: “What's the weather like today?”",
     "Có thể nói trời nóng, lạnh, nắng hay đang mưa: “It's very hot.”",

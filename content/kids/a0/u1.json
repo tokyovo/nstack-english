@@ -4,6 +4,7 @@
   "level": "a0",
   "number": 1,
   "title": "Con vật",
+  "picture": "cat_face",
   "goals": [
     "Con gọi được tên tám con vật quen thuộc",
     "Con nói được “It's a ...” khi nhìn một con vật"

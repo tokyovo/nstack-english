@@ -4,6 +4,7 @@
   "level": "a0",
   "number": 2,
   "title": "Số 1-10",
+  "picture": "input_numbers",
   "goals": [
     "Có thể đếm từ 1 đến 10",
     "Có thể nghe và nhận ra các số từ 1 đến 10"

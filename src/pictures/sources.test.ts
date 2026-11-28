@@ -1,13 +1,14 @@
 import type { Unit } from '../content/schema';
 import { fluentPath, pictureMapSource, picturesListSource, requiredPictures } from './sources';
 
-function unit(id: string, pictures: (string | undefined)[]): Unit {
+function unit(id: string, pictures: (string | undefined)[], picture = 'cat_face'): Unit {
   return {
     id,
     track: 'kids',
     level: 'a0',
     number: 1,
     title: 'Thử',
+    picture,
     goals: [],
     source: 'original',
     words: pictures.map((picture, i) =>
@@ -20,8 +21,11 @@ function unit(id: string, pictures: (string | undefined)[]): Unit {
 }
 
 describe('requiredPictures', () => {
-  it('lists every word picture, profile avatar, track picture and screen illustration once, sorted', () => {
-    const slugs = requiredPictures([unit('kids-a0-u1', ['dog_face', undefined, 'bird']), unit('kids-a0-u2', ['bird'])]);
+  it('lists every unit and word picture, profile avatar, track picture and screen illustration once, sorted', () => {
+    const slugs = requiredPictures([
+      unit('kids-a0-u1', ['dog_face', undefined, 'bird'], 'dog_face'),
+      unit('kids-a0-u2', ['bird'], 'teddy_bear'),
+    ]);
     expect(slugs).toEqual([
       'balloon',
       'bear',
@@ -37,6 +41,7 @@ describe('requiredPictures', () => {
       'people_hugging',
       'rabbit_face',
       'steaming_bowl',
+      'teddy_bear',
       'thinking_face',
       'thumbs_up',
       'tiger_face',

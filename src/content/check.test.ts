@@ -9,6 +9,7 @@ function unit(id: string, words: Word[], exercises: Exercise[], extra: Partial<U
     level: level as Unit['level'],
     number: Number(n.slice(1)),
     title: 'Thử',
+    picture: 'open_book',
     goals: ['Có thể thử'],
     source: 'original',
     words,
@@ -165,11 +166,13 @@ describe('checkContent', () => {
 });
 
 describe('picturesWithoutFile', () => {
-  it('reports each word whose picture slug has no file, and passes abstract words', () => {
+  it('reports each unit and word whose picture slug has no file, and passes abstract words', () => {
     const cat: Word = { id: 'kids-a0-u1-cat', en: 'cat', vi: 'con mèo', picture: 'cat_face' };
     const dog: Word = { id: 'kids-a0-u1-dog', en: 'dog', vi: 'con chó', picture: 'dog_fase' };
     const hi: Word = { id: 'kids-a0-u1-hi', en: 'Hi', vi: 'Chào', abstract: true };
-    expect(picturesWithoutFile([unit('kids-a0-u1', [cat, dog, hi], [])], ['cat_face', 'dog_face'])).toEqual([
+    const animals = unit('kids-a0-u1', [cat, dog, hi], [], { picture: 'paw_prints' });
+    expect(picturesWithoutFile([animals], ['cat_face', 'dog_face'])).toEqual([
+      'kids-a0-u1: picture "paw_prints" has no file in assets/pictures/ (run `npm run pictures`)',
       'kids-a0-u1-dog: picture "dog_fase" has no file in assets/pictures/ (run `npm run pictures`)',
     ]);
   });

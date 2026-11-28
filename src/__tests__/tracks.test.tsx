@@ -111,11 +111,13 @@ describe('Track screen (/track/<track>)', () => {
     expect(await within(band).findByText(/^Đã học xong 1\/\d+ bài$/)).toBeOnTheScreen();
   });
 
-  it('shows each unit with the picture of its words', async () => {
-    await renderApp('/track/kids');
+  it('shows each unit with its own picture, also a unit of greetings with no pictured word', async () => {
+    await renderApp('/track/everyday');
 
-    const animals = await screen.findByRole('link', { name: /^Bài 1: Con vật/ });
-    expect(within(animals).getByTestId(/^picture-/, { includeHiddenElements: true })).toBeOnTheScreen();
+    const greetings = await screen.findByRole('link', { name: /^Bài 1: Chào hỏi/ });
+    expect(within(greetings).getByTestId('picture-waving_hand', { includeHiddenElements: true })).toBeOnTheScreen();
+    const food = screen.getByRole('link', { name: /^Bài 4: Đồ ăn và đồ uống/ });
+    expect(within(food).getByTestId('picture-steaming_bowl', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 
   it('marks a completed unit as completed', async () => {

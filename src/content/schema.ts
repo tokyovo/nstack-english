@@ -73,6 +73,8 @@ export type Unit = {
   level: Level;
   number: number;
   title: string;
+  /** Slug of the Fluent Emoji 3D picture that shows the unit in lists (assets/pictures/). */
+  picture: string;
   goals: string[];
   /** Short usage or grammar note in Vietnamese; required from A1 up. */
   note_vi?: string;
@@ -87,7 +89,7 @@ export type ParseResult = { ok: true; unit: Unit } | { ok: false; errors: string
 
 type Fields = Record<string, unknown>;
 
-const unitKeys = ['id', 'track', 'level', 'number', 'title', 'goals', 'note_vi', 'source', 'names', 'words', 'exercises'];
+const unitKeys = ['id', 'track', 'level', 'number', 'title', 'picture', 'goals', 'note_vi', 'source', 'names', 'words', 'exercises'];
 const wordKeys = ['id', 'en', 'vi', 'audio', 'example', 'picture', 'abstract', 'source'];
 const exerciseKeys: Record<ExerciseType, string[]> = {
   choose_meaning: ['prompt', 'options', 'answer'],
@@ -315,6 +317,7 @@ export function parseUnit(data: unknown): ParseResult {
     level,
     number: typeof number === 'number' ? number : 0,
     title: r.text(fields, 'title', at),
+    picture: r.text(fields, 'picture', at),
     goals: r.texts(fields, 'goals', at),
     source: r.text(fields, 'source', at),
     words: r.list(fields, 'words', at).map((w, i) => parseWord(r, w, `${at}.words.${i}`, id)),

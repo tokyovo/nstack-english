@@ -4,6 +4,7 @@
   "level": "a2",
   "number": 9,
   "title": "Báo cáo sự cố",
+  "picture": "wrench",
   "goals": [
     "Có thể báo máy móc ở nơi làm việc bị hỏng hoặc không chạy",
     "Có thể gọi điện báo sự cố và nhờ người sửa",
