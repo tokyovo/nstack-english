@@ -150,7 +150,9 @@ function Result({ unit, correct }: { unit: Unit; correct: number }) {
         <ThemedText type="label" testID="score">
           {t('lesson.resultScore', { correct, total })}
         </ThemedText>
-        <ThemedText>{correct === total ? t('lesson.resultPerfect') : t('lesson.resultKeepGoing')}</ThemedText>
+        <ThemedText style={styles.centred}>
+          {correct === total ? t('lesson.resultPerfect') : t('lesson.resultKeepGoing')}
+        </ThemedText>
       </Celebration>
       <View style={styles.footer}>
         {next ? <NextUnitButton next={next} /> : null}
@@ -301,6 +303,7 @@ const styles = StyleSheet.create({
   goal: { flexDirection: 'row', gap: Space.sm },
   goalIcon: { marginTop: 2 },
   shrink: { flexShrink: 1, minWidth: 0 },
+  centred: { textAlign: 'center' },
   note: {
     borderRadius: Radius.card,
     padding: Space.lg,

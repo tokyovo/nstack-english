@@ -88,7 +88,7 @@ function Result({ correct, total }: { correct: number; total: number }) {
         <ThemedText type="label" testID="score">
           {t('review.resultScore', { correct, total })}
         </ThemedText>
-        <ThemedText>{t('review.resultNext')}</ThemedText>
+        <ThemedText style={styles.centred}>{t('review.resultNext')}</ThemedText>
       </Celebration>
       <View style={styles.footer}>
         <HomeButton />
@@ -196,4 +196,5 @@ export function ReviewSession({ store, profileId, now = systemClock, random = Ma
 const styles = StyleSheet.create({
   fill: { flexGrow: 1, gap: Space.xl },
   footer: { marginTop: 'auto', gap: Space.md, paddingTop: Space.lg },
+  centred: { textAlign: 'center' },
 });
