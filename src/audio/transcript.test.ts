@@ -51,6 +51,7 @@ describe('sameWords', () => {
     expect(sameWords('I like tea.', 'I like T.')).toBe(true);
     expect(sameWords('son', 'Sun')).toBe(true);
     expect(sameWords('eye', 'I')).toBe(true);
+    expect(sameWords('Hi, Lan!', 'High Lan', ['Lan'])).toBe(true);
   });
 
   it('lets a listed proper name be spelt any way, in one or two words', () => {

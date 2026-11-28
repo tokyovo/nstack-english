@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-import { audioTexts, checkAudio, filesSource, readAudioDir } from '@/audio/catalogue';
+import { audioTexts, checkAudio, entryFiles, filesSource, readAudioDir } from '@/audio/catalogue';
 
 import { checkContent } from './check';
 import { unitFiles } from './files';
@@ -74,12 +74,13 @@ describe('generated audio (content/audio)', () => {
     expect(committed).toBe(filesSource(stored.manifest));
   });
 
-  it('excepts fewer than 5% of the keys from the transcription check, each with a reason', () => {
+  it('excepts fewer than 5% of the keys from the transcription check, each a clip of the catalogue with a reason', () => {
     const exceptions: Record<string, { reason?: string }> = JSON.parse(
       readFileSync(join(audioDir, 'check-exceptions.json'), 'utf8')
     );
     const keys = Object.keys(stored.manifest);
-    expect(Object.keys(exceptions).filter((key) => !keys.includes(key))).toEqual([]);
+    const clips = Object.values(stored.manifest).flatMap(entryFiles).map((file) => file.replace(/\.mp3$/, ''));
+    expect(Object.keys(exceptions).filter((id) => !clips.includes(id))).toEqual([]);
     expect(Object.entries(exceptions).filter(([, entry]) => !entry.reason?.trim())).toEqual([]);
     expect(Object.keys(exceptions).length).toBeLessThan(keys.length * 0.05);
   });

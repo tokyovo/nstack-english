@@ -4,7 +4,19 @@ import { join } from 'node:path';
 
 import type { Unit } from '@/content/schema';
 
-import { audioTexts, checkAudio, filesSource, readAudioDir, spokenText, voiceFor, type AudioManifest } from './catalogue';
+import {
+  audioSettings,
+  audioTexts,
+  checkAudio,
+  filesSource,
+  levelProblems,
+  plannedEntry,
+  readAudioDir,
+  renderFilters,
+  spokenText,
+  voiceFor,
+  type AudioManifest,
+} from './catalogue';
 
 const fixtures = join(__dirname, '..', 'content', '__fixtures__', 'audio');
 const stored = readAudioDir(fixtures);
@@ -29,9 +41,35 @@ describe('checkAudio', () => {
   });
 
   it('fails on an entry rendered with other settings', () => {
-    const manifest = withEntry(hello, { speed: 1, revision: 'old' });
+    const manifest = withEntry(hello, { speed: 0.85, revision: 'old' });
     expect(checkAudio(texts, { ...stored, manifest })).toEqual([
-      `${hello}: "Hello" is stale (speed 1, now 0.85; revision old, now 1939ad2a8e416c0acfeecc08a694d14ef25f2231); run \`npm run audio -- generate\``,
+      `${hello}: "Hello" is stale (speed 0.85, now 1; revision old, now 1939ad2a8e416c0acfeecc08a694d14ef25f2231); run \`npm run audio -- generate\``,
+    ]);
+  });
+
+  it('fails on an entry rendered with another loudness target, trim or bitrate', () => {
+    const manifest = withEntry(hello, { loudness: -23, trim: 0.5, bitrate: 64 });
+    expect(checkAudio(texts, { ...stored, manifest })).toEqual([
+      `${hello}: "Hello" is stale (bitrate 64, now 96; loudness -23, now -16; trim 0.5, now 0.1); run \`npm run audio -- generate\``,
+    ]);
+  });
+
+  it('fails on a phrase whose slow clip is missing from the manifest or was rendered at another speed', () => {
+    const noSlow = withEntry(thanks, { slow: undefined });
+    expect(checkAudio(texts, { ...stored, manifest: noSlow })).toEqual([
+      `${thanks}: "Thank you." is stale (slow none, now 0.8 ${thanks}-slow.mp3); run \`npm run audio -- generate\``,
+      `${thanks}-slow.mp3: orphan file, not in content/audio/manifest.json`,
+    ]);
+    const otherSpeed = withEntry(thanks, { slow: { speed: 0.6, file: `${thanks}-slow.mp3` } });
+    expect(checkAudio(texts, { ...stored, manifest: otherSpeed })).toEqual([
+      `${thanks}: "Thank you." is stale (slow 0.6 ${thanks}-slow.mp3, now 0.8 ${thanks}-slow.mp3); run \`npm run audio -- generate\``,
+    ]);
+  });
+
+  it('fails on a missing slow clip file', () => {
+    const files = stored.files.filter((file) => file !== `${thanks}-slow.mp3`);
+    expect(checkAudio(texts, { ...stored, files })).toEqual([
+      `${thanks}: "Thank you." has no file ${thanks}-slow.mp3; run \`npm run audio -- generate\``,
     ]);
   });
 
@@ -102,11 +140,67 @@ describe('audioTexts', () => {
   });
 });
 
+describe('plannedEntry', () => {
+  it('renders a single word at the voice\'s normal speed and gives it no slow clip', () => {
+    const { entry } = plannedEntry('fish');
+    expect(entry.speed).toBe(1);
+    expect(entry.slow).toBeUndefined();
+  });
+
+  it('renders a phrase or sentence at 0.9 and a slow clip at 0.8', () => {
+    expect(plannedEntry('Thank you.').entry).toMatchObject({ speed: 0.9, slow: { speed: 0.8, file: `${thanks}-slow.mp3` } });
+  });
+
+  it('renders a text at the pace it was found to be heard right at', () => {
+    expect(plannedEntry('next to').entry).toMatchObject({ speed: 0.9, slow: { speed: 0.85, file: '19859c8a55aa7dd1-slow.mp3' } });
+    expect(plannedEntry("It's a").entry).toMatchObject({ speed: 0.95, slow: { speed: 0.85 } });
+  });
+});
+
+describe('renderFilters', () => {
+  const measured = { input_i: '-16.9', input_tp: '-2.5', input_lra: '1.2', input_thresh: '-27.0', target_offset: '0.1' };
+  const passes = [renderFilters(), renderFilters({ gain: 3.7 }), renderFilters({ gain: 3.7, measured })];
+
+  it('never time-stretches: pace comes from the voice\'s own speed', () => {
+    for (const filters of passes) expect(filters).not.toMatch(/rubberband|atempo/);
+    expect(Object.keys(audioSettings)).not.toContain('stretch');
+  });
+
+  it('trims the silence at both ends to 0.1 s and normalises to -16 LUFS with a true peak of -1.5 dBTP', () => {
+    const final = passes[2];
+    expect(final).toContain('silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.1');
+    expect(final).toContain('loudnorm=I=-16:TP=-1.5:linear=true:measured_I=-16.9:measured_TP=-2.5');
+    expect(final).toContain('volume=3.7dB');
+  });
+});
+
+describe('levelProblems', () => {
+  const good = { loudness: -16.4, truePeak: -2, leading: 0.09, trailing: 0.1, bitrate: 96000, channels: 1 };
+
+  it('passes a file at -16 +/- 1 LUFS, peaks at or under -1.5 dBTP, at most 0.15 s silence at each end, 96 kbps mono', () => {
+    expect(levelProblems(good)).toEqual([]);
+    expect(levelProblems({ ...good, loudness: -15, truePeak: -1.5, leading: 0.15, trailing: 0.15 })).toEqual([]);
+  });
+
+  it('names every measure out of range', () => {
+    expect(levelProblems({ loudness: -17.2, truePeak: -1.2, leading: 0.3, trailing: 0.2, bitrate: 64000, channels: 2 })).toEqual([
+      'loudness -17.2 LUFS (want -16 +/- 1)',
+      'true peak -1.2 dBTP (want <= -1.5)',
+      'leading silence 0.3 s (want <= 0.15)',
+      'trailing silence 0.2 s (want <= 0.15)',
+      'bitrate 64 kbps (want 96)',
+      '2 channels (want mono)',
+    ]);
+  });
+});
+
 describe('filesSource', () => {
-  it('maps each key to its file by key alone, never by the text', () => {
+  it('maps each key to its file and slow clip by key alone, never by the text', () => {
     const source = filesSource(stored.manifest);
-    expect(source).toContain(`'${hello}': require('../../content/audio/${hello}.mp3'),`);
-    expect(source).toContain(`'${thanks}': require('../../content/audio/${thanks}.mp3'),`);
+    expect(source).toContain(`'${hello}': { normal: require('../../content/audio/${hello}.mp3') },`);
+    expect(source).toContain(
+      `'${thanks}': { normal: require('../../content/audio/${thanks}.mp3'), slow: require('../../content/audio/${thanks}-slow.mp3') },`
+    );
     expect(source).not.toContain('Hello');
   });
 });
@@ -127,7 +221,8 @@ describe('spokenText', () => {
 
   it('gives a text the ending it was found to be said clearly with, keeping its words', () => {
     expect(spokenText('next to')).toBe('next to…');
-    expect(spokenText('This is a pen.')).toBe('This is a pen…');
+    expect(spokenText("It's a cat.")).toBe("It's a cat…");
     expect(spokenText('arm')).toBe('arm!');
+    expect(spokenText('home')).toBe('home');
   });
 });

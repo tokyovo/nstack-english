@@ -124,7 +124,7 @@ describe('listen_choose', () => {
 
     expect(screen.getByText('Nghe và chọn câu bạn nghe được')).toBeOnTheScreen();
     await press('Nghe');
-    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('How are you?')]);
+    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('How are you?')].normal);
     expect(Speech.speak).not.toHaveBeenCalled();
     // The words are shown only as options, not as the prompt.
     expect(screen.getAllByText('How are you?')).toHaveLength(1);
@@ -408,7 +408,7 @@ describe('speak', () => {
 
     await press('Nghe');
 
-    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey("I'm fine, thank you.")]);
+    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey("I'm fine, thank you.")].normal);
     expect(screen.getByText('Bấm “Nghe” để nghe câu mẫu, nói to theo, rồi tự chấm.')).toBeOnTheScreen();
   });
 
