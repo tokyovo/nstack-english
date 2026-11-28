@@ -11,16 +11,16 @@
   "note_vi": "Bố mẹ cùng con đếm ngón tay, bậc cầu thang hoặc đồ chơi: “one, two, three...”.",
   "source": "original",
   "words": [
-    { "id": "kids-a0-u3-one", "en": "one", "vi": "một", "picture": "1️⃣" },
-    { "id": "kids-a0-u3-two", "en": "two", "vi": "hai", "picture": "2️⃣" },
-    { "id": "kids-a0-u3-three", "en": "three", "vi": "ba", "picture": "3️⃣" },
-    { "id": "kids-a0-u3-four", "en": "four", "vi": "bốn", "picture": "4️⃣" },
-    { "id": "kids-a0-u3-five", "en": "five", "vi": "năm", "picture": "5️⃣" },
-    { "id": "kids-a0-u3-six", "en": "six", "vi": "sáu", "picture": "6️⃣" },
-    { "id": "kids-a0-u3-seven", "en": "seven", "vi": "bảy", "picture": "7️⃣" },
-    { "id": "kids-a0-u3-eight", "en": "eight", "vi": "tám", "picture": "8️⃣" },
-    { "id": "kids-a0-u3-nine", "en": "nine", "vi": "chín", "picture": "9️⃣" },
-    { "id": "kids-a0-u3-ten", "en": "ten", "vi": "mười", "picture": "🔟" }
+    { "id": "kids-a0-u3-one", "en": "one", "vi": "một", "picture": "keycap_1" },
+    { "id": "kids-a0-u3-two", "en": "two", "vi": "hai", "picture": "keycap_2" },
+    { "id": "kids-a0-u3-three", "en": "three", "vi": "ba", "picture": "keycap_3" },
+    { "id": "kids-a0-u3-four", "en": "four", "vi": "bốn", "picture": "keycap_4" },
+    { "id": "kids-a0-u3-five", "en": "five", "vi": "năm", "picture": "keycap_5" },
+    { "id": "kids-a0-u3-six", "en": "six", "vi": "sáu", "picture": "keycap_6" },
+    { "id": "kids-a0-u3-seven", "en": "seven", "vi": "bảy", "picture": "keycap_7" },
+    { "id": "kids-a0-u3-eight", "en": "eight", "vi": "tám", "picture": "keycap_8" },
+    { "id": "kids-a0-u3-nine", "en": "nine", "vi": "chín", "picture": "keycap_9" },
+    { "id": "kids-a0-u3-ten", "en": "ten", "vi": "mười", "picture": "keycap_10" }
   ],
   "exercises": [
     {

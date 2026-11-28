@@ -77,11 +77,11 @@ describe('Word card', () => {
     expect(screen.getByText('My name is ...')).toBeOnTheScreen();
   });
 
-  it('shows the picture of a kids word', async () => {
+  it('shows the picture of a word that has one', async () => {
     voices.mockResolvedValue([]);
-    await renderCard({ id: 'kids-a0-u1-cat', en: 'cat', vi: 'con mèo', picture: '🐱' });
+    await renderCard({ id: 'everyday-a0-u4-tea', en: 'tea', vi: 'trà', picture: 'teacup_without_handle' });
 
     // Hidden from screen readers: the word itself is read out.
-    expect(screen.getByText('🐱', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByTestId('picture-teacup_without_handle', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 });

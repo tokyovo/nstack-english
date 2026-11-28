@@ -1,5 +1,5 @@
 import { Link } from 'expo-router';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { type AccountState, type Profile } from '@/account';
@@ -7,12 +7,15 @@ import { useAccount } from '@/account/use-account';
 import { useLearner } from '@/account/use-learner';
 import { ActionButton } from '@/components/lesson/action-button';
 import { ListRow } from '@/components/list-row';
+import { Picture } from '@/components/picture';
+import { AVATAR_SIZE } from '@/components/picture-picker';
 import { nothingDueHint } from '@/components/review/review-session';
 import { ThemedText } from '@/components/themed-text';
-import { Border, FontSize, MaxContentWidth, Radius, Space } from '@/constants/theme';
+import { Border, MaxContentWidth, Radius, Space } from '@/constants/theme';
 import { tracks, unitsOf, type Track } from '@/content';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
+import { avatars } from '@/pictures/avatars';
 import { useReviewUnits } from '@/premium/use-premium';
 import { isLessonCompleted } from '@/progress';
 import { useProgress, type ProgressState } from '@/progress/use-progress';
@@ -104,9 +107,7 @@ export default function HomeScreen() {
             {child && (
               <View style={styles.greeting}>
                 {child.picture && (
-                  <Text style={styles.picture} aria-hidden>
-                    {child.picture}
-                  </Text>
+                  <Picture slug={avatars[child.picture].slug} size={AVATAR_SIZE} />
                 )}
                 <ThemedText type="heading">{t('home.greeting', { name: child.name })}</ThemedText>
               </View>
@@ -170,10 +171,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Space.md,
-  },
-  picture: {
-    fontSize: FontSize.title,
-    lineHeight: 44,
   },
   list: {
     gap: Space.md,

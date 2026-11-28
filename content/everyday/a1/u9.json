@@ -17,60 +17,70 @@
       "id": "everyday-a1-u9-excuse-me",
       "en": "Excuse me",
       "vi": "Xin lỗi (khi muốn hỏi ai)",
+      "abstract": true,
       "example": { "en": "Excuse me, where is the station?", "vi": "Xin lỗi, nhà ga ở đâu ạ?" }
     },
     {
       "id": "everyday-a1-u9-can-you-help-me",
       "en": "Can you help me?",
       "vi": "Bạn giúp tôi được không?",
+      "abstract": true,
       "example": { "en": "Excuse me, can you help me?", "vi": "Xin lỗi, bạn giúp tôi được không?" }
     },
     {
       "id": "everyday-a1-u9-station",
       "en": "station",
       "vi": "nhà ga",
+      "picture": "station",
       "example": { "en": "Where is the station?", "vi": "Nhà ga ở đâu?" }
     },
     {
       "id": "everyday-a1-u9-go",
       "en": "go",
       "vi": "đi",
+      "abstract": true,
       "example": { "en": "I go to the station.", "vi": "Tôi đi đến nhà ga." }
     },
     {
       "id": "everyday-a1-u9-by",
       "en": "by",
       "vi": "bằng (phương tiện)",
+      "abstract": true,
       "example": { "en": "I go by taxi.", "vi": "Tôi đi bằng taxi." }
     },
     {
       "id": "everyday-a1-u9-bus",
       "en": "bus",
       "vi": "xe buýt",
+      "picture": "bus",
       "example": { "en": "I go to work by bus.", "vi": "Tôi đi làm bằng xe buýt." }
     },
     {
       "id": "everyday-a1-u9-taxi",
       "en": "taxi",
       "vi": "xe taxi",
+      "picture": "taxi",
       "example": { "en": "You can go by taxi.", "vi": "Bạn có thể đi bằng taxi." }
     },
     {
       "id": "everyday-a1-u9-turn",
       "en": "turn",
       "vi": "rẽ",
+      "abstract": true,
       "example": { "en": "Turn left at the station.", "vi": "Đến nhà ga thì rẽ trái." }
     },
     {
       "id": "everyday-a1-u9-left",
       "en": "left",
       "vi": "bên trái",
+      "picture": "left_arrow",
       "example": { "en": "Turn left.", "vi": "Rẽ trái." }
     },
     {
       "id": "everyday-a1-u9-right",
       "en": "right",
       "vi": "bên phải",
+      "picture": "right_arrow",
       "example": { "en": "Turn right.", "vi": "Rẽ phải." }
     }
   ],

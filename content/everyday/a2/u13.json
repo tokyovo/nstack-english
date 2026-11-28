@@ -17,60 +17,70 @@
       "id": "everyday-a2-u13-weather",
       "en": "weather",
       "vi": "thời tiết",
+      "picture": "sun_behind_cloud",
       "example": { "en": "The weather is nice today.", "vi": "Hôm nay thời tiết đẹp." }
     },
     {
       "id": "everyday-a2-u13-whats-the-weather-like",
       "en": "What's the weather like?",
       "vi": "Thời tiết thế nào?",
+      "abstract": true,
       "example": { "en": "What's the weather like in Hanoi?", "vi": "Thời tiết ở Hà Nội thế nào?" }
     },
     {
       "id": "everyday-a2-u13-hot",
       "en": "hot",
       "vi": "nóng",
+      "picture": "hot_face",
       "example": { "en": "It's hot today.", "vi": "Hôm nay trời nóng." }
     },
     {
       "id": "everyday-a2-u13-cold",
       "en": "cold",
       "vi": "lạnh",
+      "picture": "cold_face",
       "example": { "en": "It's cold in the morning.", "vi": "Buổi sáng trời lạnh." }
     },
     {
       "id": "everyday-a2-u13-warm",
       "en": "warm",
       "vi": "ấm",
+      "abstract": true,
       "example": { "en": "It's warm in Da Nang.", "vi": "Ở Đà Nẵng trời ấm." }
     },
     {
       "id": "everyday-a2-u13-sunny",
       "en": "sunny",
       "vi": "có nắng",
+      "picture": "sun",
       "example": { "en": "It's sunny today.", "vi": "Hôm nay trời nắng." }
     },
     {
       "id": "everyday-a2-u13-raining",
       "en": "It's raining",
       "vi": "Trời đang mưa",
+      "picture": "cloud_with_rain",
       "example": { "en": "It's raining. Take an umbrella.", "vi": "Trời đang mưa. Mang theo ô nhé." }
     },
     {
       "id": "everyday-a2-u13-very",
       "en": "very",
       "vi": "rất",
+      "abstract": true,
       "example": { "en": "It's very hot today.", "vi": "Hôm nay trời rất nóng." }
     },
     {
       "id": "everyday-a2-u13-summer",
       "en": "summer",
       "vi": "mùa hè",
+      "picture": "beach_with_umbrella",
       "example": { "en": "It's very hot in summer.", "vi": "Mùa hè trời rất nóng." }
     },
     {
       "id": "everyday-a2-u13-winter",
       "en": "winter",
       "vi": "mùa đông",
+      "picture": "snowflake",
       "example": { "en": "It's cold in Hanoi in winter.", "vi": "Mùa đông ở Hà Nội trời lạnh." }
     }
   ],

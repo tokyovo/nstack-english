@@ -29,7 +29,7 @@ jest.mock('expo-secure-store', () => {
 
 const user = { id: 'u1', email: 'demo@hocenglish.test' };
 const owner = { id: 'p1', kind: 'owner', name: '', picture: null };
-const na = { id: 'c1', kind: 'child', name: 'Bé Na', picture: '🐱' };
+const na = { id: 'c1', kind: 'child', name: 'Bé Na', picture: '\u{1F431}' };
 
 /**
  * A stand-in for the API server (server/accounts.ts, server/profiles.ts, server/progress.ts): the

@@ -2,12 +2,15 @@ import { StyleSheet, View } from 'react-native';
 
 import { GridCard } from '@/components/grid-card';
 import { ListenButton } from '@/components/lesson/listen-button';
+import { Picture } from '@/components/picture';
 import { EnglishText, ThemedText } from '@/components/themed-text';
 import { Space } from '@/constants/theme';
 import type { Word } from '@/content';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { useCanSpeak } from '@/lesson/speech';
+
+const WORD_PICTURE_SIZE = 120;
 
 /** A new word on the notebook grid: the English in purple ink, the Vietnamese below it. */
 export function WordCard({ word }: { word: Word }) {
@@ -20,11 +23,7 @@ export function WordCard({ word }: { word: Word }) {
         {t('lesson.newWord')}
       </ThemedText>
       <GridCard testID="word-card">
-        {word.picture ? (
-          <ThemedText style={styles.picture} aria-hidden>
-            {word.picture}
-          </ThemedText>
-        ) : null}
+        {word.picture ? <Picture slug={word.picture} size={WORD_PICTURE_SIZE} /> : null}
         <EnglishText type="word">{word.en}</EnglishText>
         <ThemedText type="lead">{word.vi}</ThemedText>
         {canSpeak ? <ListenButton text={word.audio ?? word.en} testID="listen-word" /> : null}
@@ -42,6 +41,5 @@ export function WordCard({ word }: { word: Word }) {
 
 const styles = StyleSheet.create({
   step: { gap: Space.lg },
-  picture: { fontSize: 56, lineHeight: 68 },
   example: { gap: Space.xs, paddingTop: Space.md, borderTopWidth: 1 },
 });

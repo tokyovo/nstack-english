@@ -17,54 +17,63 @@
       "id": "everyday-a0-u4-water",
       "en": "water",
       "vi": "nước",
+      "picture": "droplet",
       "example": { "en": "Water, please.", "vi": "Cho tôi xin nước." }
     },
     {
       "id": "everyday-a0-u4-tea",
       "en": "tea",
       "vi": "trà",
+      "picture": "teacup_without_handle",
       "example": { "en": "I like tea.", "vi": "Tôi thích trà." }
     },
     {
       "id": "everyday-a0-u4-coffee",
       "en": "coffee",
       "vi": "cà phê",
+      "picture": "hot_beverage",
       "example": { "en": "Coffee, please.", "vi": "Cho tôi xin cà phê." }
     },
     {
       "id": "everyday-a0-u4-milk",
       "en": "milk",
       "vi": "sữa",
+      "picture": "glass_of_milk",
       "example": { "en": "I like milk.", "vi": "Tôi thích sữa." }
     },
     {
       "id": "everyday-a0-u4-rice",
       "en": "rice",
       "vi": "cơm, gạo",
+      "picture": "cooked_rice",
       "example": { "en": "I like rice and chicken.", "vi": "Tôi thích cơm và thịt gà." }
     },
     {
       "id": "everyday-a0-u4-bread",
       "en": "bread",
       "vi": "bánh mì",
+      "picture": "baguette_bread",
       "example": { "en": "Bread and milk, please.", "vi": "Cho tôi xin bánh mì và sữa." }
     },
     {
       "id": "everyday-a0-u4-chicken",
       "en": "chicken",
       "vi": "thịt gà",
+      "picture": "poultry_leg",
       "example": { "en": "I like chicken.", "vi": "Tôi thích thịt gà." }
     },
     {
       "id": "everyday-a0-u4-and",
       "en": "and",
       "vi": "và",
+      "abstract": true,
       "example": { "en": "Tea and coffee.", "vi": "Trà và cà phê." }
     },
     {
       "id": "everyday-a0-u4-i-like",
       "en": "I like ...",
       "vi": "Tôi thích ...",
+      "abstract": true,
       "audio": "I like",
       "example": { "en": "I like coffee.", "vi": "Tôi thích cà phê." }
     },
@@ -72,6 +81,7 @@
       "id": "everyday-a0-u4-please",
       "en": "please",
       "vi": "làm ơn, vui lòng",
+      "abstract": true,
       "example": { "en": "Tea, please.", "vi": "Cho tôi xin trà." }
     }
   ],

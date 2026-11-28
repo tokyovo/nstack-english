@@ -11,22 +11,22 @@
   "note_vi": "Ở lớp, cô giáo hay nói những câu ngắn để bảo các con làm gì: “Open your book!” (Con mở sách ra nào!), “Close your book!” (Con đóng sách lại nào!). Câu bắt đầu ngay bằng việc cần làm: “open” là mở, “close” là đóng; “your” nghĩa là “của con”: “your book” là sách của con. Con đã gặp kiểu câu này ở bài Cơ thể: “Touch your nose!”. Bố mẹ nói câu, con làm theo, rồi đổi vai.",
   "source": "original",
   "words": [
-    { "id": "kids-a1-u8-school", "en": "school", "vi": "trường học", "picture": "🏫" },
-    { "id": "kids-a1-u8-book", "en": "book", "vi": "quyển sách (cuốn sách)", "picture": "📘" },
-    { "id": "kids-a1-u8-pen", "en": "pen", "vi": "bút bi (cây viết)", "picture": "🖊️" },
-    { "id": "kids-a1-u8-pencil", "en": "pencil", "vi": "bút chì", "picture": "✏️" },
-    { "id": "kids-a1-u8-crayon", "en": "crayon", "vi": "bút sáp màu", "picture": "🖍️" },
-    { "id": "kids-a1-u8-ruler", "en": "ruler", "vi": "thước kẻ", "picture": "📏" },
-    { "id": "kids-a1-u8-bag", "en": "bag", "vi": "cặp sách, túi", "picture": "🎒" },
+    { "id": "kids-a1-u8-school", "en": "school", "vi": "trường học", "picture": "school" },
+    { "id": "kids-a1-u8-book", "en": "book", "vi": "quyển sách (cuốn sách)", "picture": "blue_book" },
+    { "id": "kids-a1-u8-pen", "en": "pen", "vi": "bút bi (cây viết)", "picture": "pen" },
+    { "id": "kids-a1-u8-pencil", "en": "pencil", "vi": "bút chì", "picture": "pencil" },
+    { "id": "kids-a1-u8-crayon", "en": "crayon", "vi": "bút sáp màu", "picture": "crayon" },
+    { "id": "kids-a1-u8-ruler", "en": "ruler", "vi": "thước kẻ", "picture": "straight_ruler" },
+    { "id": "kids-a1-u8-bag", "en": "bag", "vi": "cặp sách, túi", "picture": "backpack" },
     {
       "id": "kids-a1-u8-friend",
       "en": "friend",
       "vi": "bạn",
-      "picture": "👫",
+      "picture": "handshake",
       "example": { "en": "This is my friend.", "vi": "Đây là bạn của con." }
     },
-    { "id": "kids-a1-u8-open-your-book", "en": "Open your book!", "vi": "Con mở sách ra nào!", "picture": "📖" },
-    { "id": "kids-a1-u8-close-your-book", "en": "Close your book!", "vi": "Con đóng sách lại nào!", "picture": "📕" }
+    { "id": "kids-a1-u8-open-your-book", "en": "Open your book!", "vi": "Con mở sách ra nào!", "picture": "open_book" },
+    { "id": "kids-a1-u8-close-your-book", "en": "Close your book!", "vi": "Con đóng sách lại nào!", "picture": "closed_book" }
   ],
   "exercises": [
     {

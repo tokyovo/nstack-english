@@ -16,60 +16,70 @@
       "id": "everyday-a0-u2-one",
       "en": "one",
       "vi": "một",
+      "picture": "keycap_1",
       "example": { "en": "One, two, three!", "vi": "Một, hai, ba!" }
     },
     {
       "id": "everyday-a0-u2-two",
       "en": "two",
       "vi": "hai",
+      "picture": "keycap_2",
       "example": { "en": "One, two.", "vi": "Một, hai." }
     },
     {
       "id": "everyday-a0-u2-three",
       "en": "three",
       "vi": "ba",
+      "picture": "keycap_3",
       "example": { "en": "One, two, three!", "vi": "Một, hai, ba!" }
     },
     {
       "id": "everyday-a0-u2-four",
       "en": "four",
       "vi": "bốn",
+      "picture": "keycap_4",
       "example": { "en": "Two, four, six.", "vi": "Hai, bốn, sáu." }
     },
     {
       "id": "everyday-a0-u2-five",
       "en": "five",
       "vi": "năm",
+      "picture": "keycap_5",
       "example": { "en": "Four, five, six.", "vi": "Bốn, năm, sáu." }
     },
     {
       "id": "everyday-a0-u2-six",
       "en": "six",
       "vi": "sáu",
+      "picture": "keycap_6",
       "example": { "en": "Five, six, seven.", "vi": "Năm, sáu, bảy." }
     },
     {
       "id": "everyday-a0-u2-seven",
       "en": "seven",
       "vi": "bảy",
+      "picture": "keycap_7",
       "example": { "en": "Six, seven, eight.", "vi": "Sáu, bảy, tám." }
     },
     {
       "id": "everyday-a0-u2-eight",
       "en": "eight",
       "vi": "tám",
+      "picture": "keycap_8",
       "example": { "en": "Seven, eight, nine.", "vi": "Bảy, tám, chín." }
     },
     {
       "id": "everyday-a0-u2-nine",
       "en": "nine",
       "vi": "chín",
+      "picture": "keycap_9",
       "example": { "en": "Eight, nine, ten.", "vi": "Tám, chín, mười." }
     },
     {
       "id": "everyday-a0-u2-ten",
       "en": "ten",
       "vi": "mười",
+      "picture": "keycap_10",
       "example": { "en": "Eight, nine, ten!", "vi": "Tám, chín, mười!" }
     }
   ],

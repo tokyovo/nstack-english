@@ -146,3 +146,12 @@ function unmovedPhrases(units: readonly Unit[]): string[] {
 export function checkContent(units: readonly Unit[], sourceIds: readonly string[]): string[] {
   return [...duplicateIds(units), ...unlistedSources(units, sourceIds), ...wordOrder(units), ...templatesAsked(units), ...unmovedPhrases(units)];
 }
+
+/** Words whose picture slug is not among `pictureSlugs` (the files in assets/pictures/). */
+export function picturesWithoutFile(units: readonly Unit[], pictureSlugs: readonly string[]): string[] {
+  return units.flatMap((u) =>
+    u.words
+      .filter((w) => w.picture !== undefined && !pictureSlugs.includes(w.picture))
+      .map((w) => `${w.id}: picture "${w.picture}" has no file in assets/pictures/ (run \`npm run pictures\`)`)
+  );
+}
