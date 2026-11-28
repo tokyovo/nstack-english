@@ -140,6 +140,7 @@ function ChildForm(props: ChildFormProps) {
       <ActionButton
         label={submitting ? props.submittingLabel : props.submitLabel}
         disabled={!canSubmit}
+        loading={submitting}
         onPress={submit}
         testID={`${nativeID}-submit`}
       />
@@ -253,7 +254,7 @@ function HandToChild({ profile }: { profile: Profile }) {
         kind="secondary"
         label={switching ? t('profiles.switching') : t('profiles.switch')}
         accessibilityLabel={t('profiles.switchLabel', { name: profile.name })}
-        disabled={switching}
+        loading={switching}
         onPress={start}
         testID={`profile-${profile.id}-switch`}
       />
@@ -282,7 +283,7 @@ function DeleteConfirmation({ profile, onKeep, onDeleted }: { profile: Profile; 
       <ActionButton
         kind="danger"
         label={deleting ? t('profiles.deleting') : t('profiles.deleteConfirm')}
-        disabled={deleting}
+        loading={deleting}
         onPress={confirm}
         testID={`profile-${profile.id}-confirm-delete`}
       />

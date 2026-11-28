@@ -117,6 +117,7 @@ function AccountForm({ onSignedIn }: { onSignedIn: (user: User, profiles: Profil
       <ActionButton
         label={t(submitting ? text.submitting : text.submit)}
         disabled={!canSubmit}
+        loading={submitting}
         onPress={submit}
         testID="account-submit"
       />
@@ -178,7 +179,7 @@ function SignedIn({ user, onSignedOut }: { user: User; onSignedOut: () => void }
           <ActionButton
             kind="secondary"
             label={signOutLabel}
-            disabled={signingOut}
+            loading={signingOut}
             onPress={() => leave(false)}
             testID="account-signout"
           />

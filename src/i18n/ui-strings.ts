@@ -42,6 +42,7 @@ const NON_UI_KEYS = new Set([
   'animation',
   'presentation',
   'kind',
+  'tone',
   'submitBehavior',
   'keyboardShouldPersistTaps',
   // live-region politeness, not text
