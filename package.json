@@ -66,7 +66,8 @@
     "test:drive": "node --test \"scripts/**/*.test.mjs\"",
     "content:manifest": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/content-manifest.ts",
     "pictures": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/pictures.ts",
-    "audio": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/audio.ts"
+    "audio": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/audio.ts",
+    "sounds": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sounds.ts"
   },
   "private": true,
   "jest": {

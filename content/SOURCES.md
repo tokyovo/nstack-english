@@ -12,6 +12,8 @@ Outside data may be added only with a licence that allows commercial use, checke
 
 Device speech (`expo-speech`, the browser's `speechSynthesis`) is used only when a generated file cannot play.
 
+The feedback sounds in `assets/sounds/` (correct, wrong, celebrate) are original: `npm run sounds` (`scripts/sounds.ts`) synthesises them from sine tones with ffmpeg. Owned by the app's publisher, no attribution needed.
+
 ## Pictures
 
 Word pictures and profile avatars are Microsoft Fluent Emoji 3D ([microsoft/fluentui-emoji](https://github.com/microsoft/fluentui-emoji), MIT licence, Copyright (c) Microsoft Corporation; commercial use allowed). `npm run pictures` fetches the 3D PNG of each slug from the commit pinned in `src/pictures/sources.ts`, resizes it to 192 px with ffmpeg into `assets/pictures/`, and rewrites the list below. A word names its picture by slug (`"picture": "cat_face"`); a word nothing can picture says `"abstract": true`.
