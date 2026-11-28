@@ -8,6 +8,7 @@ import { signIn, signUp, type AccountError, type Profile, type User } from '@/ac
 import { useAccount } from '@/account/use-account';
 import { useLearner } from '@/account/use-learner';
 import { BackLink } from '@/components/back-link';
+import { IconHeading } from '@/components/icon-heading';
 import { IconTile } from '@/components/icon-tile';
 import { ActionButton } from '@/components/lesson/action-button';
 import { ListRow } from '@/components/list-row';
@@ -41,7 +42,6 @@ const copy = {
 
 /** Sign in or create an account; what the learner typed stays after an error. */
 function AccountForm({ onSignedIn }: { onSignedIn: (user: User, profiles: Profile[]) => void }) {
-  const theme = useTheme();
   const [mode, setMode] = useState<Mode>('signIn');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -74,7 +74,7 @@ function AccountForm({ onSignedIn }: { onSignedIn: (user: User, profiles: Profil
   }
 
   return (
-    <View style={[styles.card, { backgroundColor: theme.surface }]}>
+    <View style={styles.section}>
       <ThemedText type="heading" role="heading" aria-level={2}>
         {t(text.heading)}
       </ThemedText>
@@ -213,12 +213,7 @@ export default function AccountScreen() {
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={styles.column}>
           <BackLink href="/" label={t('account.back')} />
-          <View style={styles.row}>
-            <IconTile icon={UserRound} hue="ink" size={56} />
-            <ThemedText type="title" role="heading" aria-level={1} style={styles.rowText}>
-              {t('account.title')}
-            </ThemedText>
-          </View>
+          <IconHeading icon={UserRound} title={t('account.title')} level={1} />
           {learner.status === 'loading' || account.status === 'loading' ? (
             <ThemedText>{t('account.loading')}</ThemedText>
           ) : learner.child ? (

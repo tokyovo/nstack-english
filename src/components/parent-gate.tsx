@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { StyleSheet, View, type TextInputInstance } from 'react-native';
 
 import type { Profile } from '@/account';
-import { IconTile } from '@/components/icon-tile';
+import { IconHeading } from '@/components/icon-heading';
 import { ActionButton } from '@/components/lesson/action-button';
 import { Picture } from '@/components/picture';
 import { TextField } from '@/components/text-field';
@@ -48,12 +48,7 @@ export function ParentGate({ child }: { child: Profile }) {
 
   return (
     <View style={[styles.gate, { backgroundColor: theme.surface }]}>
-      <View style={styles.row}>
-        <IconTile icon={LockKeyhole} hue="ink" />
-        <ThemedText type="heading" role="heading" aria-level={2} style={styles.text}>
-          {t('gate.heading')}
-        </ThemedText>
-      </View>
+      <IconHeading icon={LockKeyhole} title={t('gate.heading')} level={2} />
       <View style={[styles.row, styles.child, { backgroundColor: theme.ink.tint }]}>
         {child.picture && <Picture slug={avatars[child.picture].slug} size={AVATAR_SIZE} />}
         <ThemedText style={styles.text}>{t('gate.intro', { name: child.name })}</ThemedText>

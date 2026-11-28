@@ -1,5 +1,5 @@
 import { Link, Stack, useRouter } from 'expo-router';
-import { CircleAlert, CircleCheck, Info, UserPlus, UserRound, Users, type LucideIcon } from 'lucide-react-native';
+import { CircleAlert, CircleCheck, House, Info, UserPlus, UserRound, Users } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View, type TextInputInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -19,6 +19,7 @@ import { useAccount } from '@/account/use-account';
 import { useLearner } from '@/account/use-learner';
 import { BackLink } from '@/components/back-link';
 import { EmptyState } from '@/components/empty-state';
+import { IconHeading } from '@/components/icon-heading';
 import { IconTile } from '@/components/icon-tile';
 import { ActionButton } from '@/components/lesson/action-button';
 import { Notice } from '@/components/notice';
@@ -27,7 +28,7 @@ import { Picture } from '@/components/picture';
 import { AVATAR_SIZE, PicturePicker } from '@/components/picture-picker';
 import { TextField } from '@/components/text-field';
 import { ThemedText } from '@/components/themed-text';
-import { MaxContentWidth, Radius, Space } from '@/constants/theme';
+import { Border, MaxContentWidth, Radius, Space } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { avatars } from '@/pictures/avatars';
@@ -174,17 +175,6 @@ function Avatar({ profile }: { profile: Profile }) {
   );
 }
 
-/** A section heading with its icon tile. */
-function SectionHeading({ icon, title }: { icon: LucideIcon; title: string }) {
-  return (
-    <View style={styles.sectionHeading}>
-      <IconTile icon={icon} hue="ink" size={40} />
-      <ThemedText type="heading" role="heading" aria-level={2} style={styles.rowText}>
-        {title}
-      </ThemedText>
-    </View>
-  );
-}
 
 type ProfileRowProps = {
   profile: Profile;
@@ -204,7 +194,7 @@ function ProfileRow({ profile, summary, mode, onMode, onChanged, onDeleted }: Pr
   const close = () => onMode('view');
 
   return (
-    <View testID={`profile-${profile.id}`} style={[styles.row, { backgroundColor: theme.surface }]}>
+    <View testID={`profile-${profile.id}`} style={[styles.row, { borderColor: theme.line }]}>
       <View style={styles.rowHeader}>
         <Avatar profile={profile} />
         <View style={styles.rowText}>
@@ -345,7 +335,7 @@ function Profiles({ profiles, onChanged }: { profiles: Profile[]; onChanged: () 
   return (
     <>
       <View style={styles.section}>
-        <SectionHeading icon={Users} title={t('profiles.learners')} />
+        <IconHeading icon={Users} title={t('profiles.learners')} level={2} />
         {notice && <Notice icon={CircleCheck} hue="success" role="status" message={notice} />}
         {profiles.map((profile) => (
           <ProfileRow
@@ -371,7 +361,7 @@ function Profiles({ profiles, onChanged }: { profiles: Profile[]; onChanged: () 
         )}
       </View>
       <View style={styles.section}>
-        <SectionHeading icon={UserPlus} title={t('profiles.addHeading')} />
+        <IconHeading icon={UserPlus} title={t('profiles.addHeading')} level={2} />
         {children.length >= MAX_CHILDREN ? (
           <Notice icon={Info} hue="ink" message={t('profiles.full')} />
         ) : (
@@ -408,9 +398,7 @@ export default function ProfilesScreen() {
         <View style={styles.column}>
           <BackLink href="/account" label={t('profiles.back')} />
           <View style={styles.section}>
-            <ThemedText type="title" role="heading" aria-level={1}>
-              {t('profiles.title')}
-            </ThemedText>
+            <IconHeading icon={House} title={t('profiles.title')} level={1} />
             <ThemedText>{t('profiles.intro')}</ThemedText>
           </View>
           {learner.status === 'loading' || account.status === 'loading' ? (
@@ -440,8 +428,9 @@ const styles = StyleSheet.create({
   },
   section: { gap: Space.lg },
   form: { gap: Space.lg },
-  sectionHeading: { flexDirection: 'row', alignItems: 'center', gap: Space.md },
+  // A grouped row on the page background, so its white buttons and fields stand out.
   row: {
+    borderWidth: Border,
     borderRadius: Radius.card,
     padding: Space.lg,
     gap: Space.lg,

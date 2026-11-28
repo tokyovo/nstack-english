@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAccount } from '@/account/use-account';
 import { useLearner } from '@/account/use-learner';
 import { BackLink } from '@/components/back-link';
+import { IconHeading } from '@/components/icon-heading';
 import { IconTile } from '@/components/icon-tile';
 import { ActionButton } from '@/components/lesson/action-button';
 import { Notice } from '@/components/notice';
@@ -78,12 +79,7 @@ export default function PremiumScreen() {
         <View style={styles.column}>
           <BackLink href="/" label={t('premium.back')} />
           <View style={styles.section}>
-            <View style={styles.item}>
-              <IconTile icon={Crown} hue="ink" size={56} />
-              <ThemedText type="title" role="heading" aria-level={1} style={styles.itemText}>
-                {t('premium.title')}
-              </ThemedText>
-            </View>
+            <IconHeading icon={Crown} title={t('premium.title')} level={1} />
             <ThemedText>{t('premium.intro')}</ThemedText>
           </View>
           {/* Plans and payment are for the parent; a child sees the gate. */}
