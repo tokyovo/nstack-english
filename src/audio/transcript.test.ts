@@ -24,6 +24,15 @@ describe('spokenWords', () => {
     ]);
   });
 
+  it('reads a longer run of digits one by one, as a recogniser writes a counted list', () => {
+    expect(spokenWords('456')).toEqual(['four', 'five', 'six']);
+  });
+
+  it('reads a dollar amount as the number and "dollars"', () => {
+    expect(spokenWords('$10.')).toEqual(['ten', 'dollars']);
+    expect(spokenWords('$1')).toEqual(['one', 'dollar']);
+  });
+
   it('splits hyphenated words', () => {
     expect(spokenWords('twenty-one T-shirts')).toEqual(['twenty', 'one', 't', 'shirts']);
   });
@@ -33,6 +42,8 @@ describe('sameWords', () => {
   it('matches a transcript that writes the same words differently', () => {
     expect(sameWords("It's 9 o'clock.", " It is nine o'clock.")).toBe(true);
     expect(sameWords('I have 5 years of experience.', 'I have five years of experience.')).toBe(true);
+    expect(sameWords('Four, five, six.', '456')).toBe(true);
+    expect(sameWords('The bag is ten dollars.', 'The bag is $10.')).toBe(true);
   });
 
   it('does not match a transcript with a different word', () => {

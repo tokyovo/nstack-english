@@ -1,5 +1,6 @@
 // Compares a text with what a speech recogniser heard in its audio file, ignoring how either
-// writes the same words: case, punctuation, contractions and numbers up to 100.
+// writes the same words: case, punctuation, contractions, numbers up to 100, digit lists
+// ("456" for "four, five, six") and dollar amounts.
 
 const ones = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
   'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
@@ -32,9 +33,15 @@ const suffixes: [string, string][] = [
   ["'d", 'would'],
 ];
 
+function digits(word: string): string[] {
+  if (Number(word) <= 100) return numberWords(Number(word));
+  return [...word].flatMap((digit) => numberWords(Number(digit)));
+}
+
 function expand(word: string): string[] {
   if (irregular[word]) return irregular[word];
-  if (/^\d+$/.test(word) && Number(word) <= 100) return numberWords(Number(word));
+  if (word.startsWith('$')) return [...digits(word.slice(1)), word === '$1' ? 'dollar' : 'dollars'];
+  if (/^\d+$/.test(word)) return digits(word);
   for (const [suffix, full] of suffixes) {
     if (word.endsWith(suffix) && word.length > suffix.length) return [word.slice(0, -suffix.length), full];
   }
@@ -45,7 +52,7 @@ function expand(word: string): string[] {
 
 /** The words of `text` as spoken, in a form two spellings of the same speech share. */
 export function spokenWords(text: string): string[] {
-  const words = text.toLowerCase().replace(/[‘’]/g, "'").match(/[a-z0-9]+(?:'[a-z]+)*/g) ?? [];
+  const words = text.toLowerCase().replace(/[‘’]/g, "'").match(/\$?[a-z0-9]+(?:'[a-z]+)*/g) ?? [];
   return words.flatMap(expand);
 }
 
