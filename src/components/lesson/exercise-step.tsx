@@ -11,7 +11,7 @@ import { ListenButton } from '@/components/lesson/listen-button';
 import { SpeakAnswer } from '@/components/lesson/speak-answer';
 import { TypeAnswer } from '@/components/lesson/type-answer';
 import { EnglishText, ThemedText } from '@/components/themed-text';
-import { Elevation, Radius, Space } from '@/constants/theme';
+import { Elevation, Radius, Space, type HueName } from '@/constants/theme';
 import type { Exercise, Word } from '@/content';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useTheme } from '@/hooks/use-theme';
@@ -99,7 +99,8 @@ function Feedback({
   onContinue: () => void;
 }) {
   const theme = useTheme();
-  const hue = correct ? theme.success : theme.danger;
+  const sheetHue: HueName = correct ? 'success' : 'danger';
+  const hue = theme[sheetHue];
   const Icon = correct ? Check : X;
   const offset = useRise();
   const answer = rightAnswer(exercise);
@@ -136,7 +137,7 @@ function Feedback({
       {!correct && answerIsEnglish && canSpeak ? <ListenButton text={answer} testID="listen-answer" /> : null}
       <ActionButton
         label={t('lesson.continue')}
-        hue={correct ? 'success' : 'danger'}
+        hue={sheetHue}
         onPress={onContinue}
         testID="continue"
       />
