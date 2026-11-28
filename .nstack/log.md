@@ -907,3 +907,12 @@
 - [ ] 6. Merge
 - [ ] 7. Confirm and clean up.
 - [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
+## 2026-11-28 build T47
+- Read: build/SKILL.md a069840
+- [x] 1. Branch. nstack/colour at c4b94f1
+- [x] 2. Starting state. jest 535, e2e 55 at c4b94f1
+- [x] 3. Dispatch. builder in worktree, Parallel: 2
+- [ ] 4. Read the reply
+- [ ] 5. Prove it yourself.
+- [ ] 6. Record.
+- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
