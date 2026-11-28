@@ -109,3 +109,21 @@ export async function listen(page: Page, nghe: Locator): Promise<string> {
     .toContainEqual(expect.stringContaining(key));
   return key;
 }
+
+/**
+ * Does what makes a feedback sound play (assets/sounds, `npm run sounds`), then checks that its file
+ * answered (200 whole, or 206 for the range the browser asks for) and started playing (watchPlayback).
+ */
+export async function expectSound(page: Page, name: 'correct' | 'wrong' | 'celebrate', action: () => Promise<void>) {
+  const file = new RegExp(`/sounds/${name}\\.[^/]*mp3(\\?|$)`);
+  const loading = page.waitForResponse((response) => file.test(response.url()));
+  await action();
+  const loaded = await loading;
+  expect([200, 206]).toContain(loaded.status());
+  const whole = await page.request.get(loaded.url());
+  expect(whole.status()).toBe(200);
+  expect(whole.headers()['content-type']).toBe('audio/mpeg');
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { startedAudio: string[] }).startedAudio))
+    .toContainEqual(expect.stringMatching(file));
+}

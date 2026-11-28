@@ -120,9 +120,12 @@ export function Celebration({ hue, burst, count, label, children }: Props) {
       testID="celebration"
       onPress={() => setSkipped(true)}
       accessible={false}
-      focusable={false}
-      style={styles.hero}>
+      focusable={false}>
       <GridCard hue={hue} style={styles.card}>
+        {/* First, so the squares fly behind the words and stay inside the notebook card. */}
+        {animate && !burstOver ? (
+          <Burst progress={progress} colours={burst.flatMap((name) => [theme[name].base, theme[name].deep])} />
+        ) : null}
         <ThemedText testID="words-count" style={[styles.count, { color: colour }]}>
           {animate ? counted : count}
         </ThemedText>
@@ -131,16 +134,11 @@ export function Celebration({ hue, burst, count, label, children }: Props) {
         </ThemedText>
         {children}
       </GridCard>
-      {animate && !burstOver ? (
-        <Burst progress={progress} colours={burst.flatMap((name) => [theme[name].base, theme[name].deep])} />
-      ) : null}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  // Above the buttons below it, so squares fly over them; the burst lets taps through.
-  hero: { zIndex: 1 },
   card: { alignItems: 'center' },
   count: {
     fontFamily: Fonts.extraBold,
@@ -148,7 +146,7 @@ const styles = StyleSheet.create({
     lineHeight: 68,
     fontVariant: ['tabular-nums'],
   },
-  burst: { ...StyleSheet.absoluteFill, overflow: 'visible' },
+  burst: StyleSheet.absoluteFill,
   square: {
     position: 'absolute',
     left: '50%',

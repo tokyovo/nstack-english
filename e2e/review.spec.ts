@@ -8,6 +8,7 @@ import {
   button,
   collectErrors,
   expectNoSeriousAxeViolations,
+  expectSound,
   listen,
   loadUnit,
   watchPlayback,
@@ -102,11 +103,17 @@ test('a learner reviews the words of a lesson a day later and sees the due count
     if (i === 1) await expectNoSeriousAxeViolations(page);
     await answerReviewStep(page);
     await expect(page.getByText('Đúng rồi!')).toBeVisible();
-    await button(page, 'Tiếp tục').click();
+    const next = () => button(page, 'Tiếp tục').click();
+    // The result celebrates with the rising sound.
+    await (i === total ? expectSound(page, 'celebrate', next) : next());
   }
 
   await expect(page.getByRole('heading', { name: 'Xong phần ôn tập!' })).toBeVisible();
   await expect(page.getByText(`Bạn nhớ đúng ${total}/${total} từ.`)).toBeVisible();
+  await expect(page.getByTestId('burst')).toHaveCount(0, { timeout: 5000 });
+  await expect(page.getByTestId('words-count')).toHaveText(String(total));
+  await expect(page.getByText('từ đã ôn')).toBeVisible();
+  if (process.env.SCREENS_DIR) await page.screenshot({ path: `${process.env.SCREENS_DIR}/review-result.png`, fullPage: true });
   await expectNoSeriousAxeViolations(page);
 
   await page.getByRole('link', { name: 'Về trang chủ', exact: true }).click();
