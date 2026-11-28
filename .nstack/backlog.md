@@ -50,3 +50,4 @@
 - Choice options mix pictured and unpictured words (e.g. "bố" without a picture beside "mẹ"): picture both or neither (controller critique, 2026-11-28).
 - Neutral Tactile has no border, so it vanishes on white surfaces; dark hover tint equals the Premium tag (T44/T42 builders).
 - Track not-found shows both "Về danh sách chủ đề" and "Về trang chủ" (T44 builder).
+- npm warns about the `.npmrc` key `onnxruntime-node-install-cuda` (unknown to npm; it still reaches the install script). Move the CUDA skip to an env var in CI/README if a future npm turns the warning into an error. (from T38, 2026-11-28)

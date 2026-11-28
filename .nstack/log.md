@@ -978,10 +978,10 @@
 - [x] 1. Branch. nstack/voices at 07a9f6f (builder in a worktree, merges back)
 - [x] 2. Starting state. typecheck 0, lint 0, jest 539 at 07a9f6f (orient run 5)
 - [x] 3. Dispatch. builder in worktree from nstack/voices, Parallel: 2 (with T46)
-- [ ] 4. Read the reply
-- [ ] 5. Prove it yourself.
-- [ ] 6. Record.
-- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- [x] 4. Read the reply. done 546bcd1: 575 texts, 965 files (575 normal, 390 slow), 6 exceptions (1.0%: an, he, mouth, fish, ear, o'clock), render 359 s and check 352 s on 6 workers. SPEC departures logged in plan.md: slow clips at 0.8 (0.7 added a sound before the first word in 31/390), second-pass whisper-small.en; loudness via gain + limiter + linear loudnorm (loudnorm alone stopped at -17.9)
+- [x] 5. Prove it yourself. merged e51ead7 on voices: typecheck 0, lint 0, jest 552, test:server 0, test:drive 0; no rubberband/atempo outside tests; `audio -- generate` 0 rendered (exit 0); `audio -- check --sample 1` exit 0 (959 match, 6 excepted, 0 mismatch, 360 s); 12 random files measured with ebur128: -16.4 LUFS, true peak -2.6 to -3.5, 96 kbps mono, leading silence ~0.09 s; excepted words 0.67-0.91 s long (same as cat/dog/book: no added syllable); e2e 52 pass; drive check pass. Android re-run in the slice verify
+- [x] 6. Record. plan spec changes (0.8, small.en); T45 note (hasSlowAudioFile); backlog .npmrc warning; needs-human: a person listens to sample clips and the 6 excepted words (not blocking)
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
 ## 2026-11-28 build T46
 - Read: build/SKILL.md db7dbe0
 - [x] 1. Branch. nstack/colour-audio at 773421b (colour + voices merged); builder in a worktree based on it
