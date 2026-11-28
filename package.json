@@ -73,6 +73,9 @@
   "jest": {
     "preset": "jest-expo",
     "testTimeout": 20000,
+    "transform": {
+      "\\.mp3$": "<rootDir>/jest/named-asset-transformer.js"
+    },
     "moduleNameMapper": {
       "^lucide-react-native$": "<rootDir>/node_modules/lucide-react-native/dist/cjs/lucide-react-native.js"
     },

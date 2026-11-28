@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Animated, Easing, StyleSheet, View, type ViewProps } from 'react-native';
 
 import { useCanListen } from '@/audio/play';
+import { playSound } from '@/audio/sounds';
 import { GridCard } from '@/components/grid-card';
 import { ActionButton } from '@/components/lesson/action-button';
 import { BuildSentence } from '@/components/lesson/build-sentence';
@@ -165,6 +166,7 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
   function check(isCorrect: boolean) {
     if (answered) return;
     setCorrect(isCorrect);
+    playSound(isCorrect ? 'correct' : 'wrong');
     onAnswer(isCorrect);
   }
 

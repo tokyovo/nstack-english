@@ -130,6 +130,25 @@ describe('answer sheet', () => {
     expect(screen.getByRole('button', { name: 'Tiếp tục' })).toHaveStyle({ backgroundColor: light.danger.fill });
   });
 
+  it('plays the right-answer sound once with the sheet after a right answer', async () => {
+    await renderStep(exercise('e01'));
+    expect(createAudioPlayer).not.toHaveBeenCalled();
+
+    await press('Xin chào');
+
+    expect(jest.mocked(createAudioPlayer).mock.calls).toEqual([[{ testUri: 'assets/sounds/correct.mp3' }]]);
+    expect(players[0].play).toHaveBeenCalledTimes(1);
+  });
+
+  it('plays the wrong-answer sound with the sheet after a wrong answer', async () => {
+    await renderStep(exercise('e01'));
+
+    await press('Tạm biệt');
+
+    expect(jest.mocked(createAudioPlayer).mock.calls).toEqual([[{ testUri: 'assets/sounds/wrong.mp3' }]]);
+    expect(players[0].play).toHaveBeenCalledTimes(1);
+  });
+
   it('plays the recording of the right English answer from the sheet after a wrong one', async () => {
     await renderStep(exercise('e04'));
 
