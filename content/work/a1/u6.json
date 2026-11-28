@@ -16,12 +16,14 @@
       "id": "work-a1-u6-how-can-i-help-you",
       "en": "How can I help you?",
       "vi": "Tôi có thể giúp gì cho anh/chị?",
+      "abstract": true,
       "example": { "en": "Good morning. How can I help you?", "vi": "Chào buổi sáng. Tôi có thể giúp gì cho anh/chị?" }
     },
     {
       "id": "work-a1-u6-customer",
       "en": "customer / customers",
       "vi": "khách hàng",
+      "abstract": true,
       "audio": "customer, customers",
       "example": { "en": "Mr. Brown is a customer.", "vi": "Ông Brown là khách hàng." }
     },
@@ -29,48 +31,56 @@
       "id": "work-a1-u6-please-take-a-seat",
       "en": "Please take a seat",
       "vi": "Mời anh/chị ngồi",
+      "picture": "chair",
       "example": { "en": "Hello, Ms. Hoa. Please take a seat.", "vi": "Xin chào chị Hoa. Mời chị ngồi." }
     },
     {
       "id": "work-a1-u6-please-wait-here",
       "en": "Please wait here",
       "vi": "Mời anh/chị chờ ở đây",
+      "abstract": true,
       "example": { "en": "Please wait here. Just a moment.", "vi": "Mời anh/chị chờ ở đây. Xin chờ một chút." }
     },
     {
       "id": "work-a1-u6-here-you-are",
       "en": "Here you are",
       "vi": "Của anh/chị đây",
+      "abstract": true,
       "example": { "en": "Your pen? Here you are.", "vi": "Bút của anh/chị à? Của anh/chị đây." }
     },
     {
       "id": "work-a1-u6-sorry",
       "en": "Sorry",
       "vi": "Xin lỗi",
+      "abstract": true,
       "example": { "en": "Sorry, Mr. Brown is not here.", "vi": "Xin lỗi, ông Brown không có ở đây." }
     },
     {
       "id": "work-a1-u6-there-is",
       "en": "there is",
       "vi": "có (một thứ)",
+      "abstract": true,
       "example": { "en": "There is a printer here.", "vi": "Ở đây có một máy in." }
     },
     {
       "id": "work-a1-u6-there-are",
       "en": "there are",
       "vi": "có (nhiều thứ)",
+      "abstract": true,
       "example": { "en": "There are 3 customers.", "vi": "Có 3 khách hàng." }
     },
     {
       "id": "work-a1-u6-toilet",
       "en": "toilet",
       "vi": "nhà vệ sinh",
+      "picture": "toilet",
       "example": { "en": "Is there a toilet here? Yes, there is.", "vi": "Ở đây có nhà vệ sinh không? Có." }
     },
     {
       "id": "work-a1-u6-how-much-is-it",
       "en": "How much is it?",
       "vi": "Bao nhiêu tiền ạ?",
+      "abstract": true,
       "example": { "en": "Thank you. How much is it?", "vi": "Cảm ơn. Bao nhiêu tiền ạ?" }
     }
   ],

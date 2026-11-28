@@ -8,9 +8,9 @@
   "goals": ["Có thể chào hỏi"],
   "source": "original",
   "words": [
-    { "id": "everyday-a0-u1-hello", "en": "Hello", "vi": "" },
-    { "id": "everyday-a0-u1-bye", "en": "Goodbye", "vi": "Tạm biệt", "example": { "en": "Goodbye!" } },
-    { "id": "other-x1", "en": "Hi", "vi": "Chào" }
+    { "id": "everyday-a0-u1-hello", "en": "Hello", "vi": "", "abstract": true },
+    { "id": "everyday-a0-u1-bye", "en": "Goodbye", "vi": "Tạm biệt", "example": { "en": "Goodbye!" }, "abstract": true },
+    { "id": "other-x1", "en": "Hi", "vi": "Chào", "abstract": true }
   ],
   "exercises": [
     { "id": "everyday-a0-u1-e01", "type": "choose_meaning", "prompt": "everyday-a0-u1-hello", "options": ["Xin chào", "Tạm biệt", "Chào buổi sáng"], "answer": "Cảm ơn" },

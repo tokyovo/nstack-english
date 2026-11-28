@@ -16,6 +16,7 @@
       "id": "work-a1-u5-can-i-speak-to",
       "en": "Can I speak to ...?",
       "vi": "Cho tôi gặp ... được không?",
+      "abstract": true,
       "audio": "Can I speak to",
       "example": { "en": "Hello. Can I speak to Mr. Brown?", "vi": "Xin chào. Cho tôi gặp ông Brown được không?" }
     },
@@ -23,48 +24,56 @@
       "id": "work-a1-u5-just-a-moment",
       "en": "Just a moment",
       "vi": "Xin chờ một chút",
+      "picture": "hourglass_not_done",
       "example": { "en": "Just a moment, Ms. Hoa.", "vi": "Xin chờ một chút, chị Hoa." }
     },
     {
       "id": "work-a1-u5-hes-not-here",
       "en": "He's not here",
       "vi": "Anh ấy không có ở đây",
+      "abstract": true,
       "example": { "en": "Tom? He's not here.", "vi": "Anh Tom à? Anh ấy không có ở đây." }
     },
     {
       "id": "work-a1-u5-can-i-take-a-message",
       "en": "Can I take a message?",
       "vi": "Anh/chị có muốn để lại lời nhắn không?",
+      "picture": "memo",
       "example": { "en": "He's not here. Can I take a message?", "vi": "Anh ấy không có ở đây. Anh/chị có muốn để lại lời nhắn không?" }
     },
     {
       "id": "work-a1-u5-can-you-call-me-back",
       "en": "Can you call me back?",
       "vi": "Anh/chị gọi lại cho tôi được không?",
+      "picture": "telephone_receiver",
       "example": { "en": "I have a meeting. Can you call me back?", "vi": "Tôi có cuộc họp. Anh/chị gọi lại cho tôi được không?" }
     },
     {
       "id": "work-a1-u5-whats-your-phone-number",
       "en": "What's your phone number?",
       "vi": "Số điện thoại của anh/chị là gì?",
+      "abstract": true,
       "example": { "en": "Nice to meet you. What's your phone number?", "vi": "Rất vui được gặp anh/chị. Số điện thoại của anh/chị là gì?" }
     },
     {
       "id": "work-a1-u5-send-an-email",
       "en": "send an email",
       "vi": "gửi email",
+      "picture": "e-mail",
       "example": { "en": "Can you send an email to Mr. Brown?", "vi": "Anh/chị gửi email cho ông Brown được không?" }
     },
     {
       "id": "work-a1-u5-thank-you",
       "en": "Thank you",
       "vi": "Cảm ơn",
+      "abstract": true,
       "example": { "en": "Thank you, Lan. Goodbye.", "vi": "Cảm ơn chị Lan. Tạm biệt." }
     },
     {
       "id": "work-a1-u5-yes-of-course",
       "en": "Yes, of course",
       "vi": "Vâng, tất nhiên rồi",
+      "abstract": true,
       "example": { "en": "Can you call me back? Yes, of course.", "vi": "Anh/chị gọi lại cho tôi được không? Vâng, tất nhiên rồi." }
     }
   ],

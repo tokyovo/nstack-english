@@ -17,60 +17,70 @@
       "id": "everyday-a2-u14-yesterday",
       "en": "yesterday",
       "vi": "hôm qua",
+      "abstract": true,
       "example": { "en": "I worked yesterday.", "vi": "Hôm qua tôi đi làm." }
     },
     {
       "id": "everyday-a2-u14-last-night",
       "en": "last night",
       "vi": "tối qua",
+      "abstract": true,
       "example": { "en": "I cooked fish last night.", "vi": "Tối qua tôi nấu cá." }
     },
     {
       "id": "everyday-a2-u14-was",
       "en": "was",
       "vi": "đã là, đã ở (quá khứ của am, is)",
+      "abstract": true,
       "example": { "en": "I was tired yesterday.", "vi": "Hôm qua tôi mệt." }
     },
     {
       "id": "everyday-a2-u14-were",
       "en": "were",
       "vi": "đã là, đã ở (quá khứ của are)",
+      "abstract": true,
       "example": { "en": "You were at the restaurant yesterday.", "vi": "Hôm qua bạn ở nhà hàng." }
     },
     {
       "id": "everyday-a2-u14-went",
       "en": "went",
       "vi": "đã đi (quá khứ của go)",
+      "abstract": true,
       "example": { "en": "Lan went to the station.", "vi": "Lan đã đi đến nhà ga." }
     },
     {
       "id": "everyday-a2-u14-had",
       "en": "had",
       "vi": "đã có, đã ăn, đã bị (quá khứ của have, has)",
+      "abstract": true,
       "example": { "en": "I had noodles yesterday.", "vi": "Hôm qua tôi ăn mì." }
     },
     {
       "id": "everyday-a2-u14-worked",
       "en": "worked",
       "vi": "đã làm việc (quá khứ của work)",
+      "abstract": true,
       "example": { "en": "Nam worked on Saturday.", "vi": "Nam đã làm việc vào thứ Bảy." }
     },
     {
       "id": "everyday-a2-u14-cooked",
       "en": "cooked",
       "vi": "đã nấu (quá khứ của cook)",
+      "abstract": true,
       "example": { "en": "My mother cooked rice.", "vi": "Mẹ tôi đã nấu cơm." }
     },
     {
       "id": "everyday-a2-u14-home",
       "en": "home",
       "vi": "nhà, về nhà",
+      "picture": "house_with_garden",
       "example": { "en": "I went home by bus.", "vi": "Tôi về nhà bằng xe buýt." }
     },
     {
       "id": "everyday-a2-u14-did",
       "en": "did",
       "vi": "(dùng để hỏi về quá khứ)",
+      "abstract": true,
       "example": { "en": "Did you go to work yesterday?", "vi": "Hôm qua bạn có đi làm không?" }
     }
   ],

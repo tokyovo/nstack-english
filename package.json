@@ -63,7 +63,8 @@
     "drive": "node scripts/drive.mjs",
     "e2e": "playwright test",
     "test:drive": "node --test \"scripts/**/*.test.mjs\"",
-    "content:manifest": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/content-manifest.ts"
+    "content:manifest": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/content-manifest.ts",
+    "pictures": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/pictures.ts"
   },
   "private": true,
   "jest": {
