@@ -304,6 +304,12 @@ async function takeScreens(url, dir) {
           page.on('response', (r) => ownRequest(r.url()) && r.status() >= 400 && errors.push(`${label}: ${r.status()} ${r.url()}`));
           await page.goto(url + screen.path, { waitUntil: 'networkidle' });
           await page.evaluate(() => document.fonts.ready);
+          // networkidle comes before React's first paint on a loaded machine: wait for text, and
+          // report a screen that never renders instead of saving a blank picture.
+          const rendered = await page
+            .waitForFunction(() => (document.body?.innerText ?? '').trim().length > 0, null, { timeout: 30_000 })
+            .then(() => true, () => false);
+          if (!rendered) errors.push(`${label}: blank screen (no text rendered within 30 s)`);
           const file = join(dir, `${screen.name}-${width}-${colorScheme}.png`);
           await page.screenshot({ path: file, fullPage: true });
           files.push(file);
