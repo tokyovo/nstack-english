@@ -36,7 +36,7 @@ export function WordCard({ word }: { word: Word }) {
         {canSpeak ? <ListenButton text={word.audio ?? word.en} testID="listen-word" style={styles.listen} /> : null}
       </GridCard>
       {word.example ? (
-        <View style={[styles.example, { borderColor: theme.line }]}>
+        <View style={styles.example}>
           <ThemedText type="meta">{t('lesson.example')}</ThemedText>
           <EnglishText style={{ color: hue.text }}>{word.example.en}</EnglishText>
           <ThemedText>{word.example.vi}</ThemedText>
@@ -52,5 +52,5 @@ const styles = StyleSheet.create({
   picture: { marginBottom: Space.sm },
   centred: { textAlign: 'center' },
   listen: { alignSelf: 'center', marginTop: Space.sm },
-  example: { gap: Space.xs, paddingTop: Space.md, borderTopWidth: 1 },
+  example: { gap: Space.xs },
 });
