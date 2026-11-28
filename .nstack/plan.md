@@ -67,12 +67,12 @@ Answers for builders:
   11. testIDs `feedback` and `continue` stay; the sheet appears only after check and covers the bottom of the screen, never the options before an answer; a tap on a result cuts the burst and count-up only.
   12. Widths: lesson, review session, account, profiles and premium 480 px; home and track 640 px (`MaxContentWidth` gains a `wide` value).
 
-- [ ] T40 Tokens, track colours and pressable primitives (lip, states). Proof: Jest theme and primitive tests, `drive screens` at both widths. Needs: none
-- [ ] T41 Pictures: fetch script, require map, `Picture` component, every concrete word pictured in all tracks, emoji removed. Proof: content test (red first on a missing picture and a bad slug), emoji scan test, native reader verdict on picture fit, screenshot of word cards. Content: yes. Needs: none
-- [ ] T42 Home and track screens redesigned. Proof: Jest, e2e tracks/premium, drive screens + critique at 1280/390 light/dark. Needs: T40, T41
-- [ ] T43 Lesson screens redesigned with answer sheet, bounce and progress bar. Proof: Jest lesson-player/exercise-step, e2e lesson, drive screens + critique, Maestro lesson flow on the emulator. Platforms: web, Android. Needs: T40, T41
-- [ ] T44 Review session, account, profiles, premium, not-found, gate, offline notice and empty states redesigned. Proof: Jest, e2e account/profiles/child-mode/review, drive screens + critique, axe e2e. Needs: T40, T41
-- [ ] T47 Critique fixes: a unit-level `picture` in content for unit tiles (content test: every unit has one), options of one exercise are all pictured or none, neutral Tactile visible on white surfaces (border or tint), track not-found shows one way back. Proof: content test red first, Jest on choice-list and Tactile, drive screens of track, a choice step and not-found. Content: yes. Needs: T42, T43, T44
+- [x] T40 Tokens, track colours and pressable primitives (lip, states). Proof: Jest theme and primitive tests, `drive screens` at both widths. Needs: none
+- [x] T41 Pictures: fetch script, require map, `Picture` component, every concrete word pictured in all tracks, emoji removed. Proof: content test (red first on a missing picture and a bad slug), emoji scan test, native reader verdict on picture fit, screenshot of word cards. Content: yes. Needs: none
+- [x] T42 Home and track screens redesigned. Proof: Jest, e2e tracks/premium, drive screens + critique at 1280/390 light/dark. Needs: T40, T41
+- [x] T43 Lesson screens redesigned with answer sheet, bounce and progress bar. Proof: Jest lesson-player/exercise-step, e2e lesson, drive screens + critique, Maestro lesson flow on the emulator. Platforms: web, Android. Needs: T40, T41
+- [x] T44 Review session, account, profiles, premium, not-found, gate, offline notice and empty states redesigned. Proof: Jest, e2e account/profiles/child-mode/review, drive screens + critique, axe e2e. Needs: T40, T41
+- [x] T47 Critique fixes: a unit-level `picture` in content for unit tiles (content test: every unit has one), options of one exercise are all pictured or none, neutral Tactile visible on white surfaces (border or tint), track not-found shows one way back. Proof: content test red first, Jest on choice-list and Tactile, drive screens of track, a choice step and not-found. Content: yes. Needs: T42, T43, T44
 - [ ] T45 Nghe chậm (slow replay) on word cards and listen exercises. Proof: Jest (rate 0.75 passed to the player), e2e. Needs: T43, voices merged
 - [ ] T46 Celebration and sounds: result bursts, count-up, answer sounds, `npm run sounds`. Proof: Jest (reduced motion skips the burst), e2e results, Maestro flows, screenshots of the result mid-burst. Platforms: web, Android. Needs: T43, voices merged
 

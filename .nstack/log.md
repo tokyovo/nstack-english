@@ -912,7 +912,7 @@
 - [x] 1. Branch. nstack/colour at c4b94f1
 - [x] 2. Starting state. jest 535, e2e 55 at c4b94f1
 - [x] 3. Dispatch. builder in worktree, Parallel: 2
-- [ ] 4. Read the reply
-- [ ] 5. Prove it yourself.
-- [ ] 6. Record.
-- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- [x] 4. Read the reply. done 7168035: unit-level `picture` required (8 new slugs), options pictured all-or-none, neutral Tactile 1 px line outline, track not-found one way back; red first on each
+- [x] 5. Prove it yourself. ff-merged into nstack/colour: typecheck 0, lint 0, jest 540. Unit pictures read by the controller (34 titles vs slugs): all fit (Kế hoạch = beach_with_umbrella, loosest, the unit plans a holiday)
+- [x] 6. Record. Decision: a premium unit cached on a device before the picture fields fails to parse until fetched again; accepted because no build has been released (out of scope: publishing)
+- [x] Done when: merged on nstack/colour, items ticked.
