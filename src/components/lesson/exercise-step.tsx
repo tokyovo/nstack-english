@@ -1,6 +1,6 @@
 import { Check, X } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Animated, Easing, Platform, StyleSheet, View } from 'react-native';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
 
 import { GridCard } from '@/components/grid-card';
 import { ActionButton } from '@/components/lesson/action-button';
@@ -61,7 +61,8 @@ function useRise() {
       toValue: 0,
       duration: SHEET_MS,
       easing: Easing.out(Easing.cubic),
-      useNativeDriver: Platform.OS !== 'web',
+      // The JS driver: one short animation of one view, and the same values on web, native and in Jest.
+      useNativeDriver: false,
     });
     rise.start();
     return () => rise.stop();
@@ -70,7 +71,12 @@ function useRise() {
 }
 
 /** The answer sheet: success or danger tint, an icon, the right answer to hear, and Continue. */
-function Feedback({ exercise, correct, canSpeak, onContinue }: {
+function Feedback({
+  exercise,
+  correct,
+  canSpeak,
+  onContinue,
+}: {
   exercise: Exercise;
   correct: boolean;
   canSpeak: boolean;
@@ -87,7 +93,11 @@ function Feedback({ exercise, correct, canSpeak, onContinue }: {
     <Animated.View
       style={[
         styles.sheet,
-        { backgroundColor: hue.tint, shadowColor: theme.shadow, transform: [{ translateY: offset }] },
+        {
+          backgroundColor: hue.tint,
+          shadowColor: theme.shadow,
+          transform: [{ translateY: offset }],
+        },
       ]}
       testID="feedback">
       <View role="status" aria-live="polite" accessibilityLiveRegion="polite" style={styles.sheetText}>
@@ -121,6 +131,8 @@ function Feedback({ exercise, correct, canSpeak, onContinue }: {
 /** One exercise: instruction, prompt, the answer control, then feedback and "Tiếp tục". */
 export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: Props) {
   const canSpeak = useCanSpeak();
+  const englishPicture = (option: string) => words.find((word) => word.en === option)?.picture;
+  const vietnamesePicture = (option: string) => words.find((word) => word.vi === option)?.picture;
   const [correct, setCorrect] = useState<boolean | null>(null);
   const answered = correct !== null;
 
@@ -137,12 +149,30 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
     case 'choose_meaning':
       instruction = t('lesson.chooseMeaning');
       prompt = <EnglishPrompt text={words.find((word) => word.id === exercise.prompt)?.en ?? exercise.prompt} />;
-      control = <ChoiceList options={exercise.options} answer={exercise.answer} english={false} onCheck={check} random={random} />;
+      control = (
+        <ChoiceList
+          options={exercise.options}
+          answer={exercise.answer}
+          english={false}
+          pictureOf={vietnamesePicture}
+          onCheck={check}
+          random={random}
+        />
+      );
       break;
     case 'choose_english':
       instruction = t('lesson.chooseEnglish');
       prompt = <VietnamesePrompt text={exercise.prompt} />;
-      control = <ChoiceList options={exercise.options} answer={exercise.answer} english onCheck={check} random={random} />;
+      control = (
+        <ChoiceList
+          options={exercise.options}
+          answer={exercise.answer}
+          english
+          pictureOf={englishPicture}
+          onCheck={check}
+          random={random}
+        />
+      );
       break;
     case 'listen_choose':
       instruction = canSpeak ? t('lesson.listenChoose') : t('lesson.readChoose');
@@ -153,7 +183,16 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
       ) : (
         <EnglishPrompt text={exercise.audio} testID="listen-text" />
       );
-      control = <ChoiceList options={exercise.options} answer={exercise.answer} english onCheck={check} random={random} />;
+      control = (
+        <ChoiceList
+          options={exercise.options}
+          answer={exercise.answer}
+          english
+          pictureOf={englishPicture}
+          onCheck={check}
+          random={random}
+        />
+      );
       break;
     case 'build_sentence':
       instruction = t('lesson.buildSentence');
@@ -187,9 +226,7 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
         {prompt}
         {control}
       </View>
-      {answered ? (
-        <Feedback exercise={exercise} correct={correct} canSpeak={canSpeak} onContinue={onContinue} />
-      ) : null}
+      {answered ? <Feedback exercise={exercise} correct={correct} canSpeak={canSpeak} onContinue={onContinue} /> : null}
     </View>
   );
 }
@@ -218,4 +255,3 @@ const styles = StyleSheet.create({
   },
   shrink: { flexShrink: 1, minWidth: 0 },
 });
-

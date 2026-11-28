@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import * as Speech from 'expo-speech';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 
 import { ExpoSpeechRecognitionModule } from 'expo-speech-recognition';
 
@@ -427,6 +428,97 @@ describe('speak', () => {
 
     expect(screen.queryByRole('button', { name: 'Nghe' })).toBeNull();
     expect(screen.getByText('Bạn hãy đọc to câu ở trên, rồi tự chấm.')).toBeOnTheScreen();
+  });
+});
+
+describe('choices', () => {
+  const light = Colors.light;
+  /** An exercise of a free everyday A0 unit, shown with that unit's words. */
+  async function renderFrom(unitNumber: number, id: string) {
+    const unit = getUnit(`everyday-a0-u${unitNumber}`);
+    const item = unit?.exercises.find((e) => e.id === `everyday-a0-u${unitNumber}-${id}`);
+    if (!unit || !item) throw new Error(`no exercise ${id} in everyday A0 u${unitNumber}`);
+    await render(<ExerciseStep exercise={item} words={unit.words} onAnswer={onAnswer} onContinue={onContinue} />);
+    await act(() => Promise.resolve());
+  }
+
+  /** The option button whose text is `text`. */
+  function option(text: string) {
+    return screen.getByRole('button', { name: text });
+  }
+
+  it('shows the picture of each English option whose word has one', async () => {
+    await renderFrom(2, 'e02');
+
+    for (const slug of ['keycap_2', 'keycap_3', 'keycap_10']) {
+      expect(screen.getByTestId(`picture-${slug}`, { includeHiddenElements: true })).toBeOnTheScreen();
+    }
+  });
+
+  it('shows the picture beside a Vietnamese meaning whose word has one', async () => {
+    await renderFrom(2, 'e01');
+
+    expect(within(option('hai')).getByTestId('picture-keycap_2', { includeHiddenElements: true })).toBeOnTheScreen();
+  });
+
+  it('shows no picture for options that are not words of the unit', async () => {
+    await renderFrom(3, 'e12');
+
+    expect(screen.queryAllByTestId(/^picture-/, { includeHiddenElements: true })).toHaveLength(0);
+  });
+
+  it('marks the right option in success and a wrong choice in danger once answered', async () => {
+    await renderFrom(2, 'e02');
+
+    await fireEvent.press(option('two'));
+
+    expect(option('three')).toHaveStyle({ backgroundColor: light.success.tint, borderBottomColor: light.success.base });
+    expect(option('two')).toHaveStyle({ backgroundColor: light.danger.tint, borderBottomColor: light.danger.base });
+    expect(option('ten')).toHaveStyle({ backgroundColor: light.surface });
+  });
+
+  describe('bounce', () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => {
+      jest.useRealTimers();
+      jest.restoreAllMocks();
+    });
+
+    function scaleOf(text: string): number {
+      const transform = StyleSheet.flatten(screen.getByTestId(`bounce-${text}`).props.style)?.transform ?? [];
+      const entry = transform.find((t: object) => 'scale' in t) as { scale: number } | undefined;
+      return entry?.scale ?? 1;
+    }
+
+    it('bounces a right choice once: up to 1.06, back to 1 in 180 ms', async () => {
+      await renderFrom(2, 'e02');
+
+      await fireEvent.press(option('three'));
+      await act(() => jest.advanceTimersByTime(90));
+      expect(scaleOf('three')).toBeCloseTo(1.06, 2);
+      await act(() => jest.advanceTimersByTime(120));
+      expect(scaleOf('three')).toBe(1);
+    });
+
+    it('does not bounce a wrong choice', async () => {
+      await renderFrom(2, 'e02');
+
+      await fireEvent.press(option('two'));
+      await act(() => jest.advanceTimersByTime(90));
+
+      expect(scaleOf('two')).toBe(1);
+      expect(scaleOf('three')).toBe(1);
+    });
+
+    it('does not bounce when the system asks for reduced motion', async () => {
+      jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
+      await renderFrom(2, 'e02');
+
+      await fireEvent.press(option('three'));
+      await act(() => jest.advanceTimersByTime(90));
+
+      expect(scaleOf('three')).toBe(1);
+    });
   });
 });
 
