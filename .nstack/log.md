@@ -925,3 +925,4 @@
 - [ ] 5. Prove it yourself.
 - [ ] 6. Record.
 - [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- colour sync 2026-11-28: origin/main (hardening #8) merged into nstack/colour (import conflict in lesson-player.test kept both); typecheck 0, lint 0, jest 551, test:server pass, test:drive pass; android-build 8m38s with permissions INTERNET, RECORD_AUDIO, own receiver; Maestro lesson flow passes with the colour APK; native screenshots /tmp/emu-pair.png (home, kids track) match the web design. (Before the sync the flow failed at "back does not reopen the result": the branch lacked T37.)
