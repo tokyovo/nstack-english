@@ -4,7 +4,21 @@
 # Lives in steps/ so `maestro test .maestro` does not run it as a flow of its own.
 appId: app.hocenglish
 ---
-# A word card: on to the next.
+# A word card: play its recording and its example's (expo-audio; a crash fails the flow), then on.
+- runFlow:
+    when:
+      visible:
+        id: "listen-word"
+    commands:
+      - tapOn:
+          id: "listen-word"
+- runFlow:
+    when:
+      visible:
+        id: "listen-example"
+    commands:
+      - tapOn:
+          id: "listen-example"
 - runFlow:
     when:
       visible:
@@ -12,6 +26,17 @@ appId: app.hocenglish
     commands:
       - tapOn:
           id: "continue"
+
+# A listening or speak exercise: play its recording first. A second tap restarts it.
+- runFlow:
+    when:
+      visible:
+        id: "listen-exercise"
+    commands:
+      - tapOn:
+          id: "listen-exercise"
+      - tapOn:
+          id: "listen-exercise"
 
 # Options (choose_meaning, choose_english, listen_choose): the first one shown.
 - runFlow:
