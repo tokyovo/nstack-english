@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import type { Unit } from '@/content/schema';
 
-import { audioTexts, checkAudio, filesSource, readAudioDir, voiceFor, type AudioManifest } from './catalogue';
+import { audioTexts, checkAudio, filesSource, readAudioDir, spokenText, voiceFor, type AudioManifest } from './catalogue';
 
 const fixtures = join(__dirname, '..', 'content', '__fixtures__', 'audio');
 const stored = readAudioDir(fixtures);
@@ -108,5 +108,26 @@ describe('filesSource', () => {
     expect(source).toContain(`'${hello}': require('../../content/audio/${hello}.mp3'),`);
     expect(source).toContain(`'${thanks}': require('../../content/audio/${thanks}.mp3'),`);
     expect(source).not.toContain('Hello');
+  });
+});
+
+describe('spokenText', () => {
+  it('spells "Ms." as it is said, because the voice would read it as "Miss"', () => {
+    expect(spokenText('Good afternoon, Ms. Hoa.')).toBe('Good afternoon, Mizz Hoa.');
+  });
+
+  it('leaves other text as written', () => {
+    expect(spokenText('Good morning, Mr. Brown.')).toBe('Good morning, Mr. Brown.');
+    expect(spokenText('Where is it?')).toBe('Where is it?');
+  });
+
+  it('ends a word or phrase with a full stop, which the voice says more clearly than a bare word', () => {
+    expect(spokenText('fish')).toBe('fish.');
+  });
+
+  it('gives a text the ending it was found to be said clearly with, keeping its words', () => {
+    expect(spokenText('next to')).toBe('next to…');
+    expect(spokenText('This is a pen.')).toBe('This is a pen…');
+    expect(spokenText('arm')).toBe('arm!');
   });
 });

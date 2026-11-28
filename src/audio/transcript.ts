@@ -56,7 +56,39 @@ export function spokenWords(text: string): string[] {
   return words.flatMap(expand);
 }
 
-/** Whether a transcript says exactly the words of the text. */
-export function sameWords(text: string, transcript: string): boolean {
-  return spokenWords(text).join(' ') === spokenWords(transcript).join(' ');
+/** Words that sound the same, so a recogniser cannot tell which was said: each to one spelling. */
+const homophones: Record<string, string> = { buy: 'by', bye: 'by', t: 'tea', i: 'eye', sun: 'son', too: 'to', two: 'to', pair: 'pear' };
+
+const nameSlot = Symbol('name');
+type Slot = string | typeof nameSlot;
+
+/** The text's words with each listed proper name as one slot. */
+function slots(words: string[], names: readonly string[][]): Slot[] {
+  const result: Slot[] = [];
+  for (let i = 0; i < words.length; ) {
+    const name = names.find((parts) => parts.every((part, j) => words[i + j] === part));
+    result.push(name ? nameSlot : words[i]);
+    i += name ? name.length : 1;
+  }
+  return result;
+}
+
+/** A name slot stands for one or two heard words: a recogniser spells a name it does not know as it can. */
+function matches(expected: Slot[], heard: string[]): boolean {
+  if (expected.length === 0) return heard.length === 0;
+  const [first, ...rest] = expected;
+  if (first === nameSlot) return [1, 2].some((n) => heard.length >= n && matches(rest, heard.slice(n)));
+  return heard[0] === first && matches(rest, heard.slice(1));
+}
+
+function canonical(text: string): string[] {
+  return spokenWords(text).map((word) => homophones[word] ?? word);
+}
+
+/**
+ * Whether a transcript says exactly the words of the text. Homophones count as the same word,
+ * and each of `names` (proper names such as "Nam" or "Da Nang") as any one or two words.
+ */
+export function sameWords(text: string, transcript: string, names: readonly string[] = []): boolean {
+  return matches(slots(canonical(text), names.map(canonical)), canonical(transcript));
 }

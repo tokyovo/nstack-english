@@ -46,6 +46,23 @@ describe('sameWords', () => {
     expect(sameWords('The bag is ten dollars.', 'The bag is $10.')).toBe(true);
   });
 
+  it('matches words that sound the same, which no listener can tell apart', () => {
+    expect(sameWords('We go by bus.', 'We go buy bus.')).toBe(true);
+    expect(sameWords('I like tea.', 'I like T.')).toBe(true);
+    expect(sameWords('son', 'Sun')).toBe(true);
+    expect(sameWords('eye', 'I')).toBe(true);
+  });
+
+  it('lets a listed proper name be spelt any way, in one or two words', () => {
+    const names = ['Nam', 'Da Nang'];
+    expect(sameWords('Nam is a doctor.', 'NAMM is a doctor.', names)).toBe(true);
+    expect(sameWords('He works in Da Nang.', 'He works in Donang.', names)).toBe(true);
+    expect(sameWords('I work in Da Nang.', 'I work in Don Nang.', names)).toBe(true);
+    expect(sameWords('Nam is a doctor.', 'is a doctor.', names)).toBe(false);
+    expect(sameWords('Nam is a doctor.', 'NAMM is a teacher.', names)).toBe(false);
+    expect(sameWords('Nam is a doctor.', 'NAMM is a doctor.')).toBe(false);
+  });
+
   it('does not match a transcript with a different word', () => {
     expect(sameWords('Good afternoon, Ms. Hoa.', 'Good afternoon, Miss Hoa.')).toBe(false);
     expect(sameWords('cat', 'cats')).toBe(false);

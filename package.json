@@ -36,6 +36,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@huggingface/transformers": "^3.8.1",
     "@playwright/test": "1.65.0",
     "@testing-library/react-native": "^14.1.0",
     "@types/jest": "^30.0.0",
@@ -45,6 +46,7 @@
     "eslint-config-expo": "~58.0.4",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.16",
+    "kokoro-js": "1.2.1",
     "test-renderer": "^1.3.1",
     "typescript": "~6.0.3"
   },
@@ -63,7 +65,8 @@
     "drive": "node scripts/drive.mjs",
     "e2e": "playwright test",
     "test:drive": "node --test \"scripts/**/*.test.mjs\"",
-    "content:manifest": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/content-manifest.ts"
+    "content:manifest": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/content-manifest.ts",
+    "audio": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/audio.ts"
   },
   "private": true,
   "jest": {
