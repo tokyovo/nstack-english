@@ -10,8 +10,8 @@ type Props = {
   /** A Fluent Emoji 3D slug from src/pictures/illustrations.ts. */
   picture: string;
   title: string;
-  /** 1 when the state is the whole screen (not found), else 2 under the screen's title. */
-  level?: 1 | 2;
+  /** The heading level: 1 when the state is the whole screen (not found), else under the screen's headings. */
+  level?: 1 | 2 | 3;
   /** What to do next. */
   hint?: string;
   /** The tint behind the picture: the track's colour, or ink where no track applies. */
@@ -29,7 +29,7 @@ export function EmptyState({ picture, title, level = 2, hint, hue = 'ink', child
         <Picture slug={picture} size={PICTURE_SIZE} />
       </View>
       <View style={styles.text}>
-        <ThemedText type={level === 1 ? 'title' : 'heading'} role="heading" aria-level={level} style={styles.centred}>
+        <ThemedText type={headingType[level]} role="heading" aria-level={level} style={styles.centred}>
           {title}
         </ThemedText>
         {hint && <ThemedText style={styles.centred}>{hint}</ThemedText>}
@@ -38,6 +38,8 @@ export function EmptyState({ picture, title, level = 2, hint, hue = 'ink', child
     </View>
   );
 }
+
+const headingType = { 1: 'title', 2: 'heading', 3: 'label' } as const;
 
 const PICTURE_SIZE = 96;
 

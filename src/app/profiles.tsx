@@ -1,4 +1,5 @@
 import { Link, Stack, useRouter } from 'expo-router';
+import { CircleAlert, CircleCheck, Info, UserPlus, UserRound, Users, type LucideIcon } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View, type TextInputInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -17,17 +18,24 @@ import {
 import { useAccount } from '@/account/use-account';
 import { useLearner } from '@/account/use-learner';
 import { BackLink } from '@/components/back-link';
+import { EmptyState } from '@/components/empty-state';
+import { IconTile } from '@/components/icon-tile';
 import { ActionButton } from '@/components/lesson/action-button';
+import { Notice } from '@/components/notice';
 import { ParentGate } from '@/components/parent-gate';
 import { Picture } from '@/components/picture';
 import { AVATAR_SIZE, PicturePicker } from '@/components/picture-picker';
 import { TextField } from '@/components/text-field';
 import { ThemedText } from '@/components/themed-text';
-import { Border, Fonts, FontSize, MaxContentWidth, MinTouchTarget, Radius, Space } from '@/constants/theme';
+import { MaxContentWidth, Radius, Space } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { avatars } from '@/pictures/avatars';
+import { illustrations } from '@/pictures/illustrations';
 import { MAX_CHILDREN, MAX_NICKNAME, PROFILE_PICTURES } from '@/profiles/child-profile';
+
+/** The tile an avatar sits on, beside a profile's name. */
+const AVATAR_DISC = 56;
 
 type SummaryState = { status: 'loading' } | { status: 'ready'; summary: ProgressSummary } | { status: 'unavailable' };
 
@@ -152,11 +160,29 @@ function ChildForm(props: ChildFormProps) {
 }
 
 function FormError({ message }: { message: string }) {
+  return <Notice icon={CircleAlert} hue="danger" role="alert" message={message} />;
+}
+
+/** A child's chosen picture, or a person icon for the parent, on a disc of the same size. */
+function Avatar({ profile }: { profile: Profile }) {
   const theme = useTheme();
+  if (!profile.picture) return <IconTile icon={UserRound} hue="ink" size={AVATAR_DISC} />;
   return (
-    <ThemedText role="alert" style={{ color: theme.danger.text }}>
-      {message}
-    </ThemedText>
+    <View style={[styles.avatar, { backgroundColor: theme.ink.tint }]}>
+      <Picture slug={avatars[profile.picture].slug} size={AVATAR_SIZE} />
+    </View>
+  );
+}
+
+/** A section heading with its icon tile. */
+function SectionHeading({ icon, title }: { icon: LucideIcon; title: string }) {
+  return (
+    <View style={styles.sectionHeading}>
+      <IconTile icon={icon} hue="ink" size={40} />
+      <ThemedText type="heading" role="heading" aria-level={2} style={styles.rowText}>
+        {title}
+      </ThemedText>
+    </View>
   );
 }
 
@@ -178,13 +204,9 @@ function ProfileRow({ profile, summary, mode, onMode, onChanged, onDeleted }: Pr
   const close = () => onMode('view');
 
   return (
-    <View
-      testID={`profile-${profile.id}`}
-      style={[styles.row, { backgroundColor: theme.surface, borderColor: theme.line }]}>
+    <View testID={`profile-${profile.id}`} style={[styles.row, { backgroundColor: theme.surface }]}>
       <View style={styles.rowHeader}>
-        {profile.picture && (
-          <Picture slug={avatars[profile.picture].slug} size={AVATAR_SIZE} />
-        )}
+        <Avatar profile={profile} />
         <View style={styles.rowText}>
           <ThemedText type="label">{name}</ThemedText>
           <ThemedText type="meta">{summaryLine(summary)}</ThemedText>
@@ -293,14 +315,12 @@ function DeleteConfirmation({ profile, onKeep, onDeleted }: { profile: Profile; 
 }
 
 function SignedOut() {
-  const theme = useTheme();
   return (
-    <View style={styles.section}>
-      <ThemedText>{t('profiles.signedOut')}</ThemedText>
-      <Link href="/account" style={[styles.link, { color: theme.ink.text }]}>
-        {t('profiles.signIn')}
+    <EmptyState picture={illustrations.noChildren} title={t('profiles.signedOutTitle')} hint={t('profiles.signedOut')}>
+      <Link href="/account" asChild>
+        <ActionButton label={t('profiles.signIn')} />
       </Link>
-    </View>
+    </EmptyState>
   );
 }
 
@@ -325,10 +345,8 @@ function Profiles({ profiles, onChanged }: { profiles: Profile[]; onChanged: () 
   return (
     <>
       <View style={styles.section}>
-        <ThemedText type="heading" role="heading" aria-level={2}>
-          {t('profiles.learners')}
-        </ThemedText>
-        {notice && <ThemedText role="status">{notice}</ThemedText>}
+        <SectionHeading icon={Users} title={t('profiles.learners')} />
+        {notice && <Notice icon={CircleCheck} hue="success" role="status" message={notice} />}
         {profiles.map((profile) => (
           <ProfileRow
             key={profile.id}
@@ -343,13 +361,19 @@ function Profiles({ profiles, onChanged }: { profiles: Profile[]; onChanged: () 
             }}
           />
         ))}
+        {children.length === 0 && (
+          <EmptyState
+            picture={illustrations.noChildren}
+            title={t('profiles.noChildren')}
+            level={3}
+            hint={t('profiles.noChildrenHint')}
+          />
+        )}
       </View>
       <View style={styles.section}>
-        <ThemedText type="heading" role="heading" aria-level={2}>
-          {t('profiles.addHeading')}
-        </ThemedText>
+        <SectionHeading icon={UserPlus} title={t('profiles.addHeading')} />
         {children.length >= MAX_CHILDREN ? (
-          <ThemedText>{t('profiles.full')}</ThemedText>
+          <Notice icon={Info} hue="ink" message={t('profiles.full')} />
         ) : (
           <ChildForm
             nativeID="profile-new"
@@ -416,21 +440,21 @@ const styles = StyleSheet.create({
   },
   section: { gap: Space.lg },
   form: { gap: Space.lg },
+  sectionHeading: { flexDirection: 'row', alignItems: 'center', gap: Space.md },
   row: {
-    borderWidth: Border,
     borderRadius: Radius.card,
     padding: Space.lg,
     gap: Space.lg,
   },
   rowHeader: { flexDirection: 'row', alignItems: 'center', gap: Space.md },
+  avatar: {
+    width: AVATAR_DISC,
+    height: AVATAR_DISC,
+    borderRadius: Radius.control,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   rowText: { flex: 1, minWidth: 0, gap: Space.xs },
   rowActions: { flexDirection: 'row', gap: Space.md },
   rowAction: { flex: 1 },
-  link: {
-    alignSelf: 'flex-start',
-    minHeight: MinTouchTarget,
-    paddingVertical: Space.md,
-    fontFamily: Fonts.semiBold,
-    fontSize: FontSize.body,
-  },
 });
