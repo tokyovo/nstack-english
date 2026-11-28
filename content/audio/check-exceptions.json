@@ -1,128 +1,38 @@
 {
-  "00611d19135a7119": {
-    "text": "bus",
-    "voice": "am_michael",
-    "heard": "Buzz",
-    "reason": "whisper-small.en hears the text exactly in this file; whisper-base.en is wrong on it"
-  },
   "089c3807b5458406": {
     "text": "an",
     "voice": "af_heart",
-    "heard": "And",
-    "reason": "whisper-small.en hears \"Anne\", which sounds the same as \"an\"; no recogniser can tell them apart on their own"
+    "heard": "And (base), and (small)",
+    "reason": "\"an\" and \"and\" sound the same on their own (/ən/); both recognisers write the commoner word, with every ending tried (. ! … , ? ; none)"
   },
   "08ba5307b55eaf76": {
     "text": "he",
     "voice": "af_heart",
-    "heard": "T",
-    "reason": "whisper-base.en and whisper-small.en both mishear it (small: \"T\") and no ending fixed it; needs a listener to confirm the file says \"he\""
+    "heard": "tier (base), T (small)",
+    "reason": "both recognisers mishear the isolated word with every ending tried (. ! … , ? ; none); needs a listener to confirm the file says \"he\""
   },
   "0d6a8a92ed62461c": {
     "text": "mouth",
     "voice": "af_heart",
-    "heard": "mouse",
-    "reason": "whisper-base.en and whisper-small.en both mishear it (small: \"mouse\") and no ending fixed it; needs a listener to confirm the file says \"mouth\""
-  },
-  "114b3ef607c41870": {
-    "text": "I'd like ...",
-    "voice": "af_heart",
-    "heard": "I'd liked.",
-    "reason": "whisper-base.en and whisper-small.en both mishear it (small: \"I'd liked\") and no ending fixed it; needs a listener to confirm the file says \"I'd like ...\""
-  },
-  "28b2b0041ac21a2d": {
-    "text": "It's a cat.",
-    "voice": "am_michael",
-    "heard": "It's a cab.",
-    "reason": "whisper-small.en hears the text exactly in this file; whisper-base.en is wrong on it"
-  },
-  "2951474913e7a843": {
-    "text": "shirt",
-    "voice": "am_michael",
-    "heard": "Shurd",
-    "reason": "whisper-base.en and whisper-small.en both mishear it (small: \"shard\") and no ending fixed it; needs a listener to confirm the file says \"shirt\""
-  },
-  "3d7002f619df51a3": {
-    "text": "went",
-    "voice": "am_michael",
-    "heard": "when to",
-    "reason": "whisper-small.en hears the text exactly in this file; whisper-base.en is wrong on it"
-  },
-  "3db3f1f61a19018c": {
-    "text": "were",
-    "voice": "af_heart",
-    "heard": "WER.",
-    "reason": "whisper-small.en hears the text exactly in this file; whisper-base.en is wrong on it"
-  },
-  "442b521696b8c0f0": {
-    "text": "headache",
-    "voice": "af_heart",
-    "heard": "HADIC",
-    "reason": "whisper-base.en and whisper-small.en both mishear it (small: \"HATTAKE\") and no ending fixed it; needs a listener to confirm the file says \"headache\""
-  },
-  "56f5c9194461d57c": {
-    "text": "the",
-    "voice": "af_heart",
-    "heard": "Thai",
-    "reason": "whisper-base.en and whisper-small.en both mishear it (small: \"Thy\") and no ending fixed it; needs a listener to confirm the file says \"the\""
+    "heard": "mouse (base), mouse (small)",
+    "reason": "\"mouth\" and \"mouse\" differ only in the last consonant; both recognisers hear \"mouse\" with every ending tried (. ! … , ? ; none); needs a listener to confirm"
   },
   "7aa9791c016d889f": {
     "text": "o'clock",
     "voice": "am_michael",
-    "heard": "A clock.",
-    "reason": "whisper-base.en and whisper-small.en both mishear it (small: \"A clock.\") and no ending fixed it; needs a listener to confirm the file says \"o'clock\""
-  },
-  "82488b195cec9f4b": {
-    "text": "six",
-    "voice": "am_michael",
-    "heard": "ZIXA",
-    "reason": "whisper-small.en hears the text exactly in this file; whisper-base.en is wrong on it"
-  },
-  "8305ce76371fb040": {
-    "text": "cheap",
-    "voice": "af_heart",
-    "heard": "SHIB",
-    "reason": "whisper-base.en and whisper-small.en both mishear it (small: \"Sheep\") and no ending fixed it; needs a listener to confirm the file says \"cheap\""
-  },
-  "842015fde3e37d00": {
-    "text": "at 8 o'clock",
-    "voice": "af_heart",
-    "heard": "Add 8 o'clock",
-    "reason": "whisper-small.en hears the text exactly in this file; whisper-base.en is wrong on it"
-  },
-  "9a13d89ba9fbca24": {
-    "text": "ball",
-    "voice": "af_heart",
-    "heard": "Baal",
-    "reason": "whisper-small.en hears the text exactly in this file; whisper-base.en is wrong on it"
-  },
-  "a5eaf767427cb518": {
-    "text": "desk",
-    "voice": "af_heart",
-    "heard": "Dask",
-    "reason": "whisper-small.en hears the text exactly in this file; whisper-base.en is wrong on it"
+    "heard": "A clock. (base), A clock. (small)",
+    "reason": "\"o'clock\" is said /əˈklɒk/, the same sounds as \"a clock\"; no recogniser can tell them apart without a number before it"
   },
   "aa7b1678efe232a3": {
     "text": "fish",
     "voice": "am_michael",
-    "heard": "Fishing",
-    "reason": "whisper-base.en and whisper-small.en both mishear it (small: \"VISHING\") and no ending fixed it; needs a listener to confirm the file says \"fish\""
-  },
-  "b1cdcc8e4464eb31": {
-    "text": "cough",
-    "voice": "am_michael",
-    "heard": "Go off.",
-    "reason": "whisper-small.en hears the text exactly in this file; whisper-base.en is wrong on it"
+    "heard": "Vishing (base), Vöschen (small)",
+    "reason": "both recognisers mishear the isolated word with every ending tried (. ! … , ? ; none); needs a listener to confirm the file says \"fish\""
   },
   "c2c3ff18f02e0e53": {
     "text": "ear",
     "voice": "am_michael",
-    "heard": "Dear.",
-    "reason": "whisper-base.en and whisper-small.en both mishear it (small: \"Dear\") and no ending fixed it; needs a listener to confirm the file says \"ear\""
-  },
-  "f5e307190ce4a327": {
-    "text": "cat",
-    "voice": "am_michael",
-    "heard": "Get.",
-    "reason": "whisper-base.en and whisper-small.en both mishear it (small: \"Can\") and no ending fixed it; needs a listener to confirm the file says \"cat\""
+    "heard": "Here. (base), year (small)",
+    "reason": "\"ear\", \"year\" and \"here\" differ only in a soft onset; both recognisers add one with every ending tried (. ! … , ? ; none); needs a listener to confirm"
   }
 }

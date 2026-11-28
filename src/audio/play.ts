@@ -8,8 +8,9 @@ import { speakEnglish, stopSpeaking, useCanSpeak } from '@/lesson/speech';
 
 let current: AudioPlayer | null = null;
 
-function fileFor(text: string): number | undefined {
-  return audioFiles[audioKey(text)];
+function fileFor(text: string, slow = false): number | undefined {
+  const clips = audioFiles[audioKey(text)];
+  return slow ? (clips?.slow ?? clips?.normal) : clips?.normal;
 }
 
 export function hasAudioFile(text: string): boolean {
@@ -23,10 +24,13 @@ export function stopEnglish() {
   stopSpeaking();
 }
 
-/** Plays the text from the start, replacing whatever was playing. */
-export function playEnglish(text: string) {
+/**
+ * Plays the text from the start, replacing whatever was playing. `slow` plays its slow clip
+ * (phrases and sentences have one, rendered slower by the voice); a single word plays as usual.
+ */
+export function playEnglish(text: string, { slow = false }: { slow?: boolean } = {}) {
   stopEnglish();
-  const file = fileFor(text);
+  const file = fileFor(text, slow);
   if (file === undefined) {
     speakEnglish(text);
     return;
