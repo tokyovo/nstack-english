@@ -2,6 +2,7 @@ import { Check, X } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Animated, Easing, StyleSheet, View, type ViewProps } from 'react-native';
 
+import { useCanListen } from '@/audio/play';
 import { GridCard } from '@/components/grid-card';
 import { ActionButton } from '@/components/lesson/action-button';
 import { BuildSentence } from '@/components/lesson/build-sentence';
@@ -17,7 +18,6 @@ import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { rightAnswer } from '@/lesson/answers';
-import { useCanSpeak } from '@/lesson/speech';
 
 type Props = {
   exercise: Exercise;
@@ -90,12 +90,10 @@ function useRise() {
 function Feedback({
   exercise,
   correct,
-  canSpeak,
   onContinue,
 }: {
   exercise: Exercise;
   correct: boolean;
-  canSpeak: boolean;
   onContinue: () => void;
 }) {
   const theme = useTheme();
@@ -105,6 +103,7 @@ function Feedback({
   const offset = useRise();
   const answer = rightAnswer(exercise);
   const answerIsEnglish = exercise.type !== 'choose_meaning';
+  const canListen = useCanListen(answerIsEnglish ? answer : undefined);
 
   return (
     <Animated.View
@@ -134,7 +133,7 @@ function Feedback({
         {correct ? null : <ThemedText>{t('lesson.rightAnswer', { answer })}</ThemedText>}
         {!correct && exercise.hint_vi ? <ThemedText>{exercise.hint_vi}</ThemedText> : null}
       </View>
-      {!correct && answerIsEnglish && canSpeak ? <ListenButton text={answer} testID="listen-answer" /> : null}
+      {!correct && canListen ? <ListenButton text={answer} testID="listen-answer" /> : null}
       <ActionButton
         label={t('lesson.continue')}
         hue={sheetHue}
@@ -145,9 +144,16 @@ function Feedback({
   );
 }
 
+/** The English a learner hears on "Nghe" in this exercise, if any. */
+function heardText(exercise: Exercise): string | undefined {
+  if (exercise.type === 'listen_choose') return exercise.audio;
+  if (exercise.type === 'speak') return exercise.text;
+  return undefined;
+}
+
 /** One exercise: instruction, prompt, the answer control, then feedback and "Tiếp tục". */
 export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: Props) {
-  const canSpeak = useCanSpeak();
+  const canListen = useCanListen(heardText(exercise));
   const englishPicture = (option: string) => words.find((word) => word.en === option)?.picture;
   // An option may give one of a word's meanings: "bố" of "bố, ba".
   const vietnamesePicture = (option: string) =>
@@ -195,8 +201,8 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
       );
       break;
     case 'listen_choose':
-      instruction = canSpeak ? t('lesson.listenChoose') : t('lesson.readChoose');
-      prompt = canSpeak ? (
+      instruction = canListen ? t('lesson.listenChoose') : t('lesson.readChoose');
+      prompt = canListen ? (
         <PromptCard>
           <ListenButton text={exercise.audio} testID="listen-exercise" />
         </PromptCard>
@@ -230,10 +236,10 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
         <PromptCard>
           <TaughtWord>{exercise.text}</TaughtWord>
           <ThemedText>{exercise.vi}</ThemedText>
-          {canSpeak ? <ListenButton text={exercise.text} testID="listen-exercise" /> : null}
+          {canListen ? <ListenButton text={exercise.text} testID="listen-exercise" /> : null}
         </PromptCard>
       );
-      control = <SpeakAnswer exercise={exercise} canListen={canSpeak} answered={answered} onCheck={check} />;
+      control = <SpeakAnswer exercise={exercise} canListen={canListen} answered={answered} onCheck={check} />;
       break;
   }
 
@@ -246,7 +252,7 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
         {prompt}
         {control}
       </View>
-      {answered ? <Feedback exercise={exercise} correct={correct} canSpeak={canSpeak} onContinue={onContinue} /> : null}
+      {answered ? <Feedback exercise={exercise} correct={correct} onContinue={onContinue} /> : null}
     </View>
   );
 }

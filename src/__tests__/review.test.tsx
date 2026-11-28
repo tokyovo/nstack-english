@@ -13,7 +13,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock')
 );
 
-// No English voice: listen_choose shows the English text instead of "Nghe".
+// No English voice: "Nghe" plays the recordings (expo-audio as jest-expo stubs it).
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
   stop: jest.fn(() => Promise.resolve()),

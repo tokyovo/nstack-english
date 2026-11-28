@@ -18,7 +18,7 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "permissions": ["android.permission.INTERNET", "android.permission.RECORD_AUDIO"],
+      "permissions": ["android.permission.INTERNET", "android.permission.MODIFY_AUDIO_SETTINGS", "android.permission.RECORD_AUDIO"],
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
@@ -58,7 +58,8 @@
         }
       ],
       ["expo-secure-store", { "faceIDPermission": false }],
-      "./plugins/with-android-no-backup"
+      "./plugins/with-android-no-backup",
+      ["expo-audio", { "enableBackgroundPlayback": false, "recordAudioAndroid": false }]
     ],
     "experiments": {
       "typedRoutes": true,

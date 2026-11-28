@@ -1,6 +1,6 @@
 // What a learner's browser session needs in more than one spec: content, buttons, axe, speech switched off.
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -68,10 +68,44 @@ export async function withoutSpeechRecognition(page: Page) {
   });
 }
 
-/** No English voice either: listening steps show the English text, as on devices with no voice. */
+/** No device voice either: "Nghe" can only play the generated recordings. */
 export async function withoutSpeech(page: Page) {
   await withoutSpeechRecognition(page);
   await page.addInitScript(() => {
     delete (window as { speechSynthesis?: unknown }).speechSynthesis;
   });
+}
+
+/** Records the source of each media element once it really starts playing. Call before goto. */
+export async function watchPlayback(page: Page) {
+  await page.addInitScript(() => {
+    const started: string[] = [];
+    Object.assign(window, { startedAudio: started });
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      this.addEventListener('playing', () => started.push(this.currentSrc), { once: true });
+      return play.call(this);
+    };
+  });
+}
+
+/**
+ * Presses a "Nghe", waits for its recording to load and start playing (watchPlayback), and returns
+ * the recording's key (src/audio/key.ts). The browser asks for a byte range, answered 206; the same
+ * file fetched whole answers 200 as audio/mpeg.
+ */
+export async function listen(page: Page, nghe: Locator): Promise<string> {
+  const loading = page.waitForResponse((response) => /\.mp3(\?|$)/.test(response.url()));
+  await nghe.click();
+  const loaded = await loading;
+  expect([200, 206]).toContain(loaded.status());
+  const whole = await page.request.get(loaded.url());
+  expect(whole.status()).toBe(200);
+  expect(whole.headers()['content-type']).toBe('audio/mpeg');
+  const key = /\/([0-9a-f]{16})[^/]*\.mp3/.exec(loaded.url())?.[1];
+  if (!key) throw new Error(`no audio key in ${loaded.url()}`);
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { startedAudio: string[] }).startedAudio))
+    .toContainEqual(expect.stringContaining(key));
+  return key;
 }

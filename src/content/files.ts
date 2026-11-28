@@ -4,11 +4,14 @@ import { join } from 'node:path';
 
 import { parseUnit, type Unit } from './schema.ts';
 
-/** Every .json file under `dir`, at any depth. */
+/** content/audio holds generated audio and its manifest, not units. */
+const notUnits = ['audio'];
+
+/** Every .json file under `dir`, at any depth, outside content/audio. */
 export function unitFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) return unitFiles(path);
+    if (entry.isDirectory()) return notUnits.includes(entry.name) ? [] : unitFiles(path);
     return entry.name.endsWith('.json') ? [path] : [];
   });
 }

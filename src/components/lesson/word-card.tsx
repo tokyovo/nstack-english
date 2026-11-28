@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
+import { useCanListen } from '@/audio/play';
 import { GridCard } from '@/components/grid-card';
 import { useLessonHue } from '@/components/lesson/lesson-hue';
 import { ListenButton } from '@/components/lesson/listen-button';
@@ -9,13 +10,14 @@ import { Space } from '@/constants/theme';
 import type { Word } from '@/content';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
-import { useCanSpeak } from '@/lesson/speech';
 
 const WORD_PICTURE_SIZE = 144;
 
 /** A new word on the lesson-tinted notebook grid: picture, the English in the deep colour, the Vietnamese. */
 export function WordCard({ word }: { word: Word }) {
-  const canSpeak = useCanSpeak();
+  const heard = word.audio ?? word.en;
+  const canListen = useCanListen(heard);
+  const canListenToExample = useCanListen(word.example?.en);
   const theme = useTheme();
   const hueName = useLessonHue();
   const hue = theme[hueName];
@@ -33,13 +35,16 @@ export function WordCard({ word }: { word: Word }) {
         <ThemedText type="lead" style={styles.centred}>
           {word.vi}
         </ThemedText>
-        {canSpeak ? <ListenButton text={word.audio ?? word.en} testID="listen-word" style={styles.listen} /> : null}
+        {canListen ? <ListenButton text={heard} testID="listen-word" style={styles.listen} /> : null}
       </GridCard>
       {word.example ? (
         <View style={styles.example}>
           <ThemedText type="meta">{t('lesson.example')}</ThemedText>
           <EnglishText style={{ color: hue.text }}>{word.example.en}</EnglishText>
           <ThemedText>{word.example.vi}</ThemedText>
+          {canListenToExample ? (
+            <ListenButton text={word.example.en} testID="listen-example" hint={t('lesson.listenExampleHint')} />
+          ) : null}
         </View>
       ) : null}
     </View>
