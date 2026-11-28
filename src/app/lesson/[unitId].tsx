@@ -6,6 +6,7 @@ import { useLearner } from '@/account/use-learner';
 import { BackLink } from '@/components/back-link';
 import { ActionButton } from '@/components/lesson/action-button';
 import { LessonPlayer } from '@/components/lesson/lesson-player';
+import { NotFound } from '@/components/not-found';
 import { ThemedText } from '@/components/themed-text';
 import { MaxContentWidth, Space } from '@/constants/theme';
 import { getUnit, unitSummary, type Unit } from '@/content';
@@ -34,19 +35,14 @@ function Lesson({ unit }: { unit: Unit }) {
   );
 }
 
-function Missing({ message, onRetry }: { message: string; onRetry?: () => void }) {
+/** A premium lesson that could not be loaded, with a retry. */
+function Missing({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
     <View style={styles.missing}>
-      {onRetry ? (
-        <ThemedText role="alert">{message}</ThemedText>
-      ) : (
-        <ThemedText type="heading" role="heading" aria-level={1}>
-          {message}
-        </ThemedText>
-      )}
-      {onRetry && <ActionButton label={t('lesson.retryLoad')} onPress={onRetry} testID="retry-load" />}
+      <ThemedText role="alert">{message}</ThemedText>
+      <ActionButton label={t('lesson.retryLoad')} onPress={onRetry} testID="retry-load" />
       <Link href="/" asChild>
-        <ActionButton label={t('lesson.home')} kind={onRetry ? 'secondary' : 'primary'} testID="home" />
+        <ActionButton label={t('lesson.home')} kind="secondary" testID="home" />
       </Link>
     </View>
   );
@@ -85,7 +81,7 @@ export default function LessonScreen() {
           ) : summary?.access === 'premium' ? (
             <PremiumLesson key={summary.id} unitId={summary.id} />
           ) : (
-            <Missing message={t('lesson.notFound')} />
+            <NotFound title={t('lesson.notFound')} />
           )}
         </View>
       </ScrollView>

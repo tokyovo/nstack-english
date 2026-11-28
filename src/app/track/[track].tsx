@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useLearner } from '@/account/use-learner';
 import { BackLink } from '@/components/back-link';
+import { NotFound } from '@/components/not-found';
 import { ListRow } from '@/components/list-row';
 import { PremiumTag } from '@/components/premium-tag';
 import { ThemedText } from '@/components/themed-text';
@@ -95,10 +96,16 @@ export default function TrackScreen() {
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.column}>
           <BackLink href="/" label={t('track.back')} />
-          <ThemedText type="title" role="heading" aria-level={1}>
-            {title}
-          </ThemedText>
-          {isTrack(track) && <TrackUnits track={track} />}
+          {isTrack(track) ? (
+            <>
+              <ThemedText type="title" role="heading" aria-level={1}>
+                {title}
+              </ThemedText>
+              <TrackUnits track={track} />
+            </>
+          ) : (
+            <NotFound title={title} />
+          )}
         </View>
       </ScrollView>
     </SafeAreaView>

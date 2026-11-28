@@ -12,6 +12,10 @@ export const vi = {
   'home.parentArea': 'Dành cho bố mẹ',
   'home.parentAreaHint': 'Đổi người học hoặc mở tài khoản.',
 
+  'notFound.title': 'Không tìm thấy trang này',
+  'notFound.hint': 'Có thể địa chỉ đã cũ hoặc bị gõ nhầm. Về trang chủ để chọn bài học.',
+  'notFound.home': 'Về trang chủ',
+
   'gate.heading': 'Dành cho bố mẹ',
   'gate.intro': '{name} đang học trên máy này. Bố mẹ trả lời câu hỏi để quay về hồ sơ của mình.',
   'gate.question': 'Bố mẹ hãy tính: {a} nhân {b} bằng bao nhiêu?',
