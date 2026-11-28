@@ -63,7 +63,11 @@ export function useCanSpeak(): boolean {
   return canSpeak;
 }
 
-export function speakEnglish(text: string) {
+export function stopSpeaking() {
   Speech.stop();
+}
+
+export function speakEnglish(text: string) {
+  stopSpeaking();
   Speech.speak(text, { language: 'en-US', rate: 0.9 });
 }
