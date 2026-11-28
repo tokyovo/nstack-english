@@ -72,6 +72,7 @@ Answers for builders:
 - [ ] T42 Home and track screens redesigned. Proof: Jest, e2e tracks/premium, drive screens + critique at 1280/390 light/dark. Needs: T40, T41
 - [ ] T43 Lesson screens redesigned with answer sheet, bounce and progress bar. Proof: Jest lesson-player/exercise-step, e2e lesson, drive screens + critique, Maestro lesson flow on the emulator. Platforms: web, Android. Needs: T40, T41
 - [ ] T44 Review session, account, profiles, premium, not-found, gate, offline notice and empty states redesigned. Proof: Jest, e2e account/profiles/child-mode/review, drive screens + critique, axe e2e. Needs: T40, T41
+- [ ] T47 Critique fixes: a unit-level `picture` in content for unit tiles (content test: every unit has one), options of one exercise are all pictured or none, neutral Tactile visible on white surfaces (border or tint), track not-found shows one way back. Proof: content test red first, Jest on choice-list and Tactile, drive screens of track, a choice step and not-found. Content: yes. Needs: T42, T43, T44
 - [ ] T45 Nghe chậm (slow replay) on word cards and listen exercises. Proof: Jest (rate 0.75 passed to the player), e2e. Needs: T43, voices merged
 - [ ] T46 Celebration and sounds: result bursts, count-up, answer sounds, `npm run sounds`. Proof: Jest (reduced motion skips the burst), e2e results, Maestro flows, screenshots of the result mid-burst. Platforms: web, Android. Needs: T43, voices merged
 
