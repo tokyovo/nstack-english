@@ -3,12 +3,15 @@
 import { readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
+import { audioTexts, checkAudio, filesSource, readAudioDir } from '@/audio/catalogue';
+
 import { checkContent } from './check';
 import { unitFiles } from './files';
 import { bundledUnits, getUnit, unitsOf } from './index';
 import { parseUnit, type Unit } from './schema';
 
 const contentDir = join(__dirname, '..', '..', 'content');
+const audioDir = join(contentDir, 'audio');
 
 /** Source ids are the first column of the table in SOURCES.md, written as `id`. */
 function listedSources(): string[] {
@@ -56,5 +59,28 @@ describe('content files', () => {
       expect.arrayContaining(['everyday-a0-u3', 'work-a0-u3', 'kids-a0-u3'])
     );
     expect(bundledUnits.map((u) => u.id)).not.toContain('kids-a0-u4');
+  });
+});
+
+describe('generated audio (content/audio)', () => {
+  const stored = readAudioDir(audioDir);
+
+  it('has a current file for every text a learner hears, and nothing else', () => {
+    expect(checkAudio(audioTexts(valid), stored)).toEqual([]);
+  });
+
+  it('matches src/audio/files.ts (run `npm run audio -- generate` after changing content)', () => {
+    const committed = readFileSync(join(__dirname, '..', 'audio', 'files.ts'), 'utf8');
+    expect(committed).toBe(filesSource(stored.manifest));
+  });
+
+  it('excepts fewer than 5% of the keys from the transcription check, each with a reason', () => {
+    const exceptions: Record<string, { reason?: string }> = JSON.parse(
+      readFileSync(join(audioDir, 'check-exceptions.json'), 'utf8')
+    );
+    const keys = Object.keys(stored.manifest);
+    expect(Object.keys(exceptions).filter((key) => !keys.includes(key))).toEqual([]);
+    expect(Object.entries(exceptions).filter(([, entry]) => !entry.reason?.trim())).toEqual([]);
+    expect(Object.keys(exceptions).length).toBeLessThan(keys.length * 0.05);
   });
 });

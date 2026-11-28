@@ -149,6 +149,7 @@ export const vi = {
   'lesson.example': 'Ví dụ',
   'lesson.listen': 'Nghe',
   'lesson.listenHint': 'Phát âm tiếng Anh',
+  'lesson.listenExampleHint': 'Phát âm câu ví dụ',
   'lesson.chooseMeaning': 'Chọn nghĩa đúng',
   'lesson.chooseEnglish': 'Chọn câu tiếng Anh đúng',
   'lesson.listenChoose': 'Nghe và chọn câu bạn nghe được',

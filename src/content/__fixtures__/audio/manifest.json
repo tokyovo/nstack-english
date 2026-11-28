@@ -1,0 +1,28 @@
+{
+  "1b2127d025026962": {
+    "text": "Thank you.",
+    "spoken": "Thank you.",
+    "voice": "af_heart",
+    "speed": 0.85,
+    "stretch": "rubberband",
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 64,
+    "sampleRate": 24000,
+    "file": "1b2127d025026962.mp3"
+  },
+  "63f0bfacf2c00f6b": {
+    "text": "Hello",
+    "spoken": "Hello.",
+    "voice": "am_michael",
+    "speed": 0.85,
+    "stretch": "rubberband",
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 64,
+    "sampleRate": 24000,
+    "file": "63f0bfacf2c00f6b.mp3"
+  }
+}

@@ -2,8 +2,17 @@
 // The browser's clock is set by Playwright (`page.clock`), so the app needs no test-only switch.
 import { expect, test, type Page } from '@playwright/test';
 
+import { audioKey } from '../src/audio/key.ts';
 import { isTemplate, type Exercise } from '../src/content/schema';
-import { button, collectErrors, expectNoSeriousAxeViolations, loadUnit, withoutSpeech } from './learner.ts';
+import {
+  button,
+  collectErrors,
+  expectNoSeriousAxeViolations,
+  listen,
+  loadUnit,
+  watchPlayback,
+  withoutSpeech,
+} from './learner.ts';
 
 const unit = loadUnit('everyday/a0/u1.json');
 const START = new Date('2026-11-27T08:00:00+07:00');
@@ -48,9 +57,11 @@ async function answerReviewStep(page: Page) {
     const en = await page.locator('[lang="en"]').first().innerText();
     const word = unit.words.find((w) => w.en === en);
     await button(page, word?.vi ?? `no word "${en}"`).click();
-  } else if (instruction === 'Chọn câu giống với câu này') {
-    const en = await page.getByTestId('listen-text').innerText();
-    await button(page, en).click();
+  } else if (instruction === 'Nghe và chọn câu bạn nghe được') {
+    // The learner hears the word: the recording that plays names it.
+    const key = await listen(page, page.getByTestId('listen-exercise'));
+    const word = unit.words.find((w) => audioKey(w.audio ?? w.en) === key);
+    await button(page, word?.en ?? `no word recorded as ${key}`).click();
   } else if (instruction === 'Viết bằng tiếng Anh') {
     // Only complete words: a template ("My name is ...") is never asked to be typed.
     let typed = 'no complete word shown';
@@ -67,6 +78,7 @@ async function answerReviewStep(page: Page) {
 test('a learner reviews the words of a lesson a day later and sees the due count drop', async ({ page }) => {
   const errors = collectErrors(page);
   await withoutSpeech(page);
+  await watchPlayback(page);
   await page.clock.install({ time: START });
 
   await page.goto('/');

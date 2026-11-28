@@ -58,7 +58,8 @@
         }
       ],
       ["expo-secure-store", { "faceIDPermission": false }],
-      "./plugins/with-android-no-backup"
+      "./plugins/with-android-no-backup",
+      ["expo-audio", { "enableBackgroundPlayback": false, "recordAudioAndroid": false }]
     ],
     "experiments": {
       "typedRoutes": true,
