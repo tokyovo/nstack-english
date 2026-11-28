@@ -4,6 +4,7 @@ import * as Speech from 'expo-speech';
 import { ExpoSpeechRecognitionModule } from 'expo-speech-recognition';
 
 import { ExerciseStep } from '@/components/lesson/exercise-step';
+import { Colors } from '@/constants/theme';
 import { getUnit, type Exercise } from '@/content';
 import { seeded } from '@/lesson/__fixtures__/seeded';
 import { fakeDevice } from '@/speech/__fixtures__/fake-recognition';
@@ -77,6 +78,54 @@ describe('choose_meaning', () => {
 
     expect(onAnswer).toHaveBeenCalledTimes(1);
     expect(onAnswer).toHaveBeenCalledWith(false);
+  });
+});
+
+describe('answer sheet', () => {
+  const light = Colors.light;
+
+  it('is not shown before an answer, so it never covers the options', async () => {
+    await renderStep(exercise('e01'));
+
+    expect(screen.queryByTestId('feedback')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Tiếp tục' })).toBeNull();
+  });
+
+  it('slides up in the success tint with a tick and a success Continue after a right answer', async () => {
+    await renderStep(exercise('e01'));
+
+    await press('Xin chào');
+
+    expect(screen.getByTestId('feedback')).toHaveStyle({ backgroundColor: light.success.tint });
+    expect(screen.getByTestId('feedback-icon-correct', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Tiếp tục' })).toHaveStyle({ backgroundColor: light.success.fill });
+  });
+
+  it('slides up in the danger tint with a cross and a danger Continue after a wrong answer', async () => {
+    await renderStep(exercise('e01'));
+
+    await press('Tạm biệt');
+
+    expect(screen.getByTestId('feedback')).toHaveStyle({ backgroundColor: light.danger.tint });
+    expect(screen.getByTestId('feedback-icon-wrong', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Tiếp tục' })).toHaveStyle({ backgroundColor: light.danger.fill });
+  });
+
+  it('plays the right English answer from the sheet after a wrong one', async () => {
+    await renderStep(exercise('e04'));
+
+    await press('Goodbye');
+    await fireEvent.press(within(screen.getByTestId('feedback')).getByRole('button', { name: 'Nghe' }));
+
+    expect(Speech.speak).toHaveBeenCalledWith('Good morning', expect.objectContaining({ language: 'en-US' }));
+  });
+
+  it('offers no play button when the right answer is Vietnamese', async () => {
+    await renderStep(exercise('e01'));
+
+    await press('Tạm biệt');
+
+    expect(within(screen.getByTestId('feedback')).queryByRole('button', { name: 'Nghe' })).toBeNull();
   });
 });
 

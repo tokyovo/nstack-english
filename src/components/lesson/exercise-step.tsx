@@ -1,5 +1,6 @@
-import { useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Check, X } from 'lucide-react-native';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Animated, Easing, Platform, StyleSheet, View } from 'react-native';
 
 import { GridCard } from '@/components/grid-card';
 import { ActionButton } from '@/components/lesson/action-button';
@@ -9,8 +10,9 @@ import { ListenButton } from '@/components/lesson/listen-button';
 import { SpeakAnswer } from '@/components/lesson/speak-answer';
 import { TypeAnswer } from '@/components/lesson/type-answer';
 import { EnglishText, ThemedText } from '@/components/themed-text';
-import { Radius, Space } from '@/constants/theme';
+import { Elevation, Radius, Space } from '@/constants/theme';
 import type { Exercise, Word } from '@/content';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { rightAnswer } from '@/lesson/answers';
@@ -27,6 +29,9 @@ type Props = {
   random?: () => number;
 };
 
+const ICON_TILE = 40;
+const ICON_SIZE = 24;
+
 /** Vietnamese text the learner translates, shown large in plain text colour. */
 function VietnamesePrompt({ text }: { text: string }) {
   return <ThemedText type="heading">{text}</ThemedText>;
@@ -40,23 +45,76 @@ function EnglishPrompt({ text, testID }: { text: string; testID?: string }) {
   );
 }
 
-function Feedback({ exercise, correct }: { exercise: Exercise; correct: boolean }) {
+const SHEET_RISE = 24;
+const SHEET_MS = 200;
+
+/** Slides the sheet up from just below its place; with reduced motion it is simply there. */
+function useRise() {
+  const reduced = useReducedMotion();
+  const [offset] = useState(() => new Animated.Value(SHEET_RISE));
+  useEffect(() => {
+    if (reduced) {
+      offset.setValue(0);
+      return;
+    }
+    const rise = Animated.timing(offset, {
+      toValue: 0,
+      duration: SHEET_MS,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: Platform.OS !== 'web',
+    });
+    rise.start();
+    return () => rise.stop();
+  }, [offset, reduced]);
+  return offset;
+}
+
+/** The answer sheet: success or danger tint, an icon, the right answer to hear, and Continue. */
+function Feedback({ exercise, correct, canSpeak, onContinue }: {
+  exercise: Exercise;
+  correct: boolean;
+  canSpeak: boolean;
+  onContinue: () => void;
+}) {
   const theme = useTheme();
-  const colour = correct ? theme.success.text : theme.danger.text;
+  const hue = correct ? theme.success : theme.danger;
+  const Icon = correct ? Check : X;
+  const offset = useRise();
+  const answer = rightAnswer(exercise);
+  const answerIsEnglish = exercise.type !== 'choose_meaning';
 
   return (
-    <View
-      style={[styles.feedback, { borderColor: colour, backgroundColor: theme.surface }]}
-      role="status"
-      aria-live="polite"
-      accessibilityLiveRegion="polite"
+    <Animated.View
+      style={[
+        styles.sheet,
+        { backgroundColor: hue.tint, shadowColor: theme.shadow, transform: [{ translateY: offset }] },
+      ]}
       testID="feedback">
-      <ThemedText type="heading" style={{ color: colour }}>
-        {correct ? t('lesson.correct') : t('lesson.wrong')}
-      </ThemedText>
-      {correct ? null : <ThemedText>{t('lesson.rightAnswer', { answer: rightAnswer(exercise) })}</ThemedText>}
-      {!correct && exercise.hint_vi ? <ThemedText>{exercise.hint_vi}</ThemedText> : null}
-    </View>
+      <View role="status" aria-live="polite" accessibilityLiveRegion="polite" style={styles.sheetText}>
+        <View style={styles.sheetTitle}>
+          <View style={[styles.sheetIcon, { backgroundColor: hue.fill }]} aria-hidden>
+            <Icon
+              color={theme.onFill}
+              size={ICON_SIZE}
+              strokeWidth={3}
+              testID={correct ? 'feedback-icon-correct' : 'feedback-icon-wrong'}
+            />
+          </View>
+          <ThemedText type="heading" style={[styles.shrink, { color: hue.text }]}>
+            {correct ? t('lesson.correct') : t('lesson.wrong')}
+          </ThemedText>
+        </View>
+        {correct ? null : <ThemedText>{t('lesson.rightAnswer', { answer })}</ThemedText>}
+        {!correct && exercise.hint_vi ? <ThemedText>{exercise.hint_vi}</ThemedText> : null}
+      </View>
+      {!correct && answerIsEnglish && canSpeak ? <ListenButton text={answer} testID="listen-answer" /> : null}
+      <ActionButton
+        label={t('lesson.continue')}
+        hue={correct ? 'success' : 'danger'}
+        onPress={onContinue}
+        testID="continue"
+      />
+    </Animated.View>
   );
 }
 
@@ -130,10 +188,7 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
         {control}
       </View>
       {answered ? (
-        <View style={styles.footer}>
-          <Feedback exercise={exercise} correct={correct} />
-          <ActionButton label={t('lesson.continue')} onPress={onContinue} testID="continue" />
-        </View>
+        <Feedback exercise={exercise} correct={correct} canSpeak={canSpeak} onContinue={onContinue} />
       ) : null}
     </View>
   );
@@ -142,7 +197,25 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
 const styles = StyleSheet.create({
   step: { flexGrow: 1, gap: Space.xl },
   body: { gap: Space.xl },
-  footer: { marginTop: 'auto', gap: Space.lg },
-  feedback: { borderWidth: 2, borderRadius: Radius.card, padding: Space.lg, gap: Space.xs },
+  sheet: {
+    marginTop: 'auto',
+    borderRadius: Radius.card,
+    padding: Space.xl,
+    gap: Space.lg,
+    shadowOffset: Elevation.offset,
+    shadowRadius: Elevation.radius,
+    shadowOpacity: 1,
+    elevation: Elevation.android,
+  },
+  sheetText: { gap: Space.xs },
+  sheetTitle: { flexDirection: 'row', alignItems: 'center', gap: Space.md },
+  sheetIcon: {
+    width: ICON_TILE,
+    height: ICON_TILE,
+    borderRadius: Radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  shrink: { flexShrink: 1, minWidth: 0 },
 });
 
