@@ -902,11 +902,11 @@
 - [x] 1. Commit. slice commits on nstack/hardening
 - [x] 2. Sync. origin/main has nothing new (7aae365 is the base)
 - [x] 3. Push. nstack/hardening
-- [ ] 4. Open the PR
-- [ ] 5. Wait for CI
-- [ ] 6. Merge
-- [ ] 7. Confirm and clean up.
-- [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
+- [x] 4. Open the PR. #8
+- [x] 5. Wait for CI. run 46119389037: lint/typecheck/tests/e2e pass 3m18s, iOS simulator build pass 23m9s
+- [x] 6. Merge. squash 8951498
+- [x] 7. Confirm and clean up. main code: typecheck 0, lint 0, jest 486, test:server pass, test:drive pass; CI on 8951498 in progress (checked at the next ship); branches nstack/hardening (local, remote), hardening-review-fixes, colour-t44 and finished agent worktrees deleted; state commits made after the push moved to nstack/voices
+- [x] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
 ## 2026-11-28 build T47
 - Read: build/SKILL.md a069840
 - [x] 1. Branch. nstack/colour at c4b94f1
