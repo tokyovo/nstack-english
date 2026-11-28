@@ -1,7 +1,9 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import * as Speech from 'expo-speech';
 
+import { LessonHue } from '@/components/lesson/lesson-hue';
 import { WordCard } from '@/components/lesson/word-card';
+import { Colors } from '@/constants/theme';
 import type { Word } from '@/content';
 
 jest.mock('expo-speech', () => ({
@@ -75,6 +77,19 @@ describe('Word card', () => {
 
     expect(screen.queryByRole('button', { name: 'Nghe' })).toBeNull();
     expect(screen.getByText('My name is ...')).toBeOnTheScreen();
+  });
+
+  it('sits on the tint of the lesson colour, the English in its deep colour', async () => {
+    voices.mockResolvedValue([]);
+    await render(
+      <LessonHue.Provider value="ocean">
+        <WordCard word={myNameIs} />
+      </LessonHue.Provider>
+    );
+    await act(() => Promise.resolve());
+
+    expect(screen.getByTestId('word-card')).toHaveStyle({ backgroundColor: Colors.light.ocean.tint });
+    expect(screen.getByText('My name is ...')).toHaveStyle({ color: Colors.light.ocean.text });
   });
 
   it('shows the picture of a word that has one', async () => {

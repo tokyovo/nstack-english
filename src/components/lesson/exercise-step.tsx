@@ -1,11 +1,12 @@
 import { Check, X } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { Animated, Easing, StyleSheet, View, type ViewProps } from 'react-native';
 
 import { GridCard } from '@/components/grid-card';
 import { ActionButton } from '@/components/lesson/action-button';
 import { BuildSentence } from '@/components/lesson/build-sentence';
 import { ChoiceList } from '@/components/lesson/choice-list';
+import { useLessonHue } from '@/components/lesson/lesson-hue';
 import { ListenButton } from '@/components/lesson/listen-button';
 import { SpeakAnswer } from '@/components/lesson/speak-answer';
 import { TypeAnswer } from '@/components/lesson/type-answer';
@@ -32,6 +33,21 @@ type Props = {
 const ICON_TILE = 40;
 const ICON_SIZE = 24;
 
+/** The notebook card the prompt sits on, tinted in the lesson colour. */
+function PromptCard(props: ViewProps) {
+  return <GridCard hue={useLessonHue()} {...props} />;
+}
+
+/** English being taught, large, in the lesson's deep colour. */
+function TaughtWord({ children }: { children: string }) {
+  const theme = useTheme();
+  return (
+    <EnglishText type="word" style={{ color: theme[useLessonHue()].text }}>
+      {children}
+    </EnglishText>
+  );
+}
+
 /** Vietnamese text the learner translates, shown large in plain text colour. */
 function VietnamesePrompt({ text }: { text: string }) {
   return <ThemedText type="heading">{text}</ThemedText>;
@@ -39,9 +55,9 @@ function VietnamesePrompt({ text }: { text: string }) {
 
 function EnglishPrompt({ text, testID }: { text: string; testID?: string }) {
   return (
-    <GridCard testID={testID}>
-      <EnglishText type="word">{text}</EnglishText>
-    </GridCard>
+    <PromptCard testID={testID}>
+      <TaughtWord>{text}</TaughtWord>
+    </PromptCard>
   );
 }
 
@@ -177,9 +193,9 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
     case 'listen_choose':
       instruction = canSpeak ? t('lesson.listenChoose') : t('lesson.readChoose');
       prompt = canSpeak ? (
-        <GridCard>
+        <PromptCard>
           <ListenButton text={exercise.audio} testID="listen-exercise" />
-        </GridCard>
+        </PromptCard>
       ) : (
         <EnglishPrompt text={exercise.audio} testID="listen-text" />
       );
@@ -207,11 +223,11 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
     case 'speak':
       instruction = t('lesson.speak');
       prompt = (
-        <GridCard>
-          <EnglishText type="word">{exercise.text}</EnglishText>
+        <PromptCard>
+          <TaughtWord>{exercise.text}</TaughtWord>
           <ThemedText>{exercise.vi}</ThemedText>
           {canSpeak ? <ListenButton text={exercise.text} testID="listen-exercise" /> : null}
-        </GridCard>
+        </PromptCard>
       );
       control = <SpeakAnswer exercise={exercise} canListen={canSpeak} answered={answered} onCheck={check} />;
       break;

@@ -4,6 +4,7 @@ import { renderRouter, screen as routerScreen } from 'expo-router/testing-librar
 import { Text } from 'react-native';
 
 import LessonScreen from '@/app/lesson/[unitId]';
+import { Colors } from '@/constants/theme';
 import { getUnit, type Exercise } from '@/content';
 import { createProgressStore, isLessonCompleted, LOCAL_PROFILE_ID } from '@/progress';
 
@@ -100,6 +101,41 @@ describe('Lesson screen', () => {
     expect(progress.lessons['everyday-a0-u1']).toMatchObject({ bestCorrect: total - 1, total, timesCompleted: 1 });
     expect(progress.answers['everyday-a0-u1-e01']).toEqual([expect.objectContaining({ correct: false })]);
     expect(progress.answers['everyday-a0-u1-e02']).toEqual([expect.objectContaining({ correct: true })]);
+  });
+
+  it('opens in the colour of its track: an Đời sống lesson on a lotus band with a lotus start button', async () => {
+    await openLesson();
+
+    expect(await screen.findByTestId('lesson-band')).toHaveStyle({ backgroundColor: Colors.light.lotus.fill });
+    expect(screen.getByRole('button', { name: 'Bắt đầu học' })).toHaveStyle({ backgroundColor: Colors.light.lotus.fill });
+  });
+
+  it('shows a Trẻ em lesson in mango', async () => {
+    await openLesson('kids-a0-u1');
+
+    expect(await screen.findByTestId('lesson-band')).toHaveStyle({ backgroundColor: Colors.light.mango.fill });
+  });
+
+  it('fills the lotus progress bar as steps are passed, at once on a right answer', async () => {
+    await openLesson();
+    await press('Bắt đầu học');
+    const bar = () => screen.getByRole('progressbar');
+
+    expect(bar()).toHaveAccessibilityValue({ min: 0, max: 25, now: 0 });
+    expect(screen.getByTestId('progress-fill')).toHaveStyle({ backgroundColor: Colors.light.lotus.base });
+    for (let i = 0; i < unit.words.length; i++) await press('Tiếp tục');
+    expect(bar()).toHaveAccessibilityValue({ now: 9 });
+
+    // A wrong answer moves it only on "Tiếp tục"; a right one as soon as it is checked.
+    const [first, second] = unit.exercises;
+    await answer(first, false);
+    expect(bar()).toHaveAccessibilityValue({ now: 9 });
+    await press('Tiếp tục');
+    expect(bar()).toHaveAccessibilityValue({ now: 10 });
+    await answer(second, true);
+    expect(bar()).toHaveAccessibilityValue({ now: 11 });
+    await press('Tiếp tục');
+    expect(bar()).toHaveAccessibilityValue({ now: 11 });
   });
 
   it('shows a completed lesson as done when it is opened again', async () => {
