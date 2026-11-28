@@ -935,10 +935,10 @@
 - [x] 1. Branch. nstack/t38-rework (worktree agent-ae81) from T38 3e1c9a4 + WIP b7fcd7a; merges into nstack/voices
 - [x] 2. Starting state. voices fast checks pass (orient run 3)
 - [x] 3. Dispatch. builder in the existing worktree; Android build of voices runs alongside (one Android build at a time)
-- [ ] 4. Read the reply
-- [ ] 5. Prove it yourself.
-- [ ] 6. Record.
-- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- [x] 4. n/a: abandoned by owner decision 2026-11-28 (run 5): rubberband approach dropped
+- [x] 5. n/a: abandoned (run 5)
+- [x] 6. n/a: abandoned (run 5); WIP b7fcd7a deleted with its branch
+- [x] Done when (n/a, abandoned): the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
 - Interrupted 2026-11-28: the VM restarted (run 3 killed mid Android build); resumed below in run 4.
 
 ## 2026-11-28 orient run 4
@@ -949,10 +949,10 @@
 - [x] 1. Branch. nstack/t38-rework (worktree .claude/worktrees/agent-ae81dba73be527add) at b7fcd7a; merges into nstack/voices
 - [x] 2. Starting state. voices fast checks passed in run 3 orient at 45c0cc2's code (only .nstack changed since)
 - [x] 3. Dispatch. builder in the existing worktree (resume from the WIP), Parallel: 3 (with the colour-audio merge builder; voices Android build alongside)
-- [ ] 4. Read the reply
-- [ ] 5. Prove it yourself.
-- [ ] 6. Record.
-- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- [x] 4. n/a: abandoned by owner decision 2026-11-28 (run 5): rubberband approach dropped
+- [x] 5. n/a: abandoned (run 5)
+- [x] 6. n/a: abandoned (run 5); WIP b7fcd7a deleted with its branch
+- [x] Done when (n/a, abandoned): the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
 - colour-audio 2026-11-28: builder merges nstack/voices into nstack/colour-audio (worktree ~/workspace/nstack-english-colour-audio), resolves conflicts, runs fast checks + e2e + drive check.
 ## 2026-11-28 plan habit
 - Read: plan/SKILL.md e056824
@@ -968,3 +968,17 @@
   - [x] 5.2. fresh reader: 12 questions (server time zone for migration, v1 PUT, undercounted days, count semantics, future/unbounded keys, streak walk at today/yesterday, 0 wording, tie-break, unknown plan, card picture/order, proof setup, T49 independence) -> all answered in the slice; days became a sorted set (no counts), UTC migration, KEPT_DAYS 400, future keys 400
   - [x] 5.3. slice in plan.md (habit, T48-T50)
 - [x] Done when: every criterion has a proof, the fresh reader's questions are answered in the plan, and the slice is in `plan.md`.
+
+## 2026-11-28 orient run 5
+- Owner decision (overrides T38's approach): the 575 rubberband clips (Kokoro speed 1 + rubberband 0.85, 64 kbps, mean -27 dB) sound robotic. Regenerate all per the updated content skill: Kokoro speed only (words 1.0, phrases/sentences 0.9), loudnorm I=-16 TP=-1.5, silence trimmed to ~0.1 s, MP3 96 kbps mono; Nghe chậm uses separately rendered slow clips, not a playback rate. Spec change logged in plan.md (T38 criteria 1-2, spec change answers; colour answer 2, criterion 5, T45 proof).
+- Decision: slow clips at Kokoro speed 0.7 for phrases and sentences only; isolated words get no slow clip and show no Nghe chậm (word cards show it for their example). Reversible: render word slow clips later if a way avoids the added vowel.
+- check-env ok; voices at 07a9f6f: typecheck 0, lint 0, jest 539, check-features 0. No open PRs. Abandoned nstack/t38-rework (worktree removed, branch deleted, was b7fcd7a). colour-audio holds only merges (T45/T46 not started).
+## 2026-11-28 build T38
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/voices at 07a9f6f (builder in a worktree, merges back)
+- [x] 2. Starting state. typecheck 0, lint 0, jest 539 at 07a9f6f (orient run 5)
+- [ ] 3. Dispatch
+- [ ] 4. Read the reply
+- [ ] 5. Prove it yourself.
+- [ ] 6. Record.
+- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
