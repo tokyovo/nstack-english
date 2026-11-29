@@ -1212,10 +1212,12 @@
 - [x] 1. Branch. nstack/drills from nstack/polish c304bf7 (ships after polish #12); builders on nstack/drills-t55, -t56
 - [x] 2. Starting state. polish head: typecheck 0, lint 0, jest 722, e2e 63
 - [x] 3. Dispatch. two builders in worktrees, Parallel: 2 (T55 owns the shared rule, schema field, check --keys)
-- [ ] 4. Read the reply
-- [ ] 5. Prove it yourself.
-- [ ] 6. Record.
-- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- [x] 4. Read the reply. lines below
+- [x] 5. Prove it yourself. merged drills: jest 738, generate 0; full gate in verify drills
+- [x] 6. Record. lines below; backlog lines added
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
 - T55 done 76ace1a (0819a26 judgeSpeech pair test, 00a584b kind field, 551f445 pronunciation rule, a4aaaf8 `audio -- check --keys`, 71227f7 u16 + generated files, 76ace1a e2e u16 as Premium): builder proof jest 734, content red on a bad pair, `check --keys` 12 match, premium e2e 5/5. Pairs: cup/cut, sheep/sheet, book/boot, card/cart, loose/lose, price/prize; 3 swaps (cat/cap, seed/seat, peace/peas) + kid/kit dropped over the limit (Whisper hears kit as kid), sheep/sheet added; 0 exceptions (cup, sheet use endings). Native reader not run by the builder (no subagents) -> controller runs it. Merged on drills: typecheck 0, lint 0, jest 734
 - T56 done 3e75c57 (7c005df schema): u17 pairs think/sink, three/tree, street/treat, then/den, price/prize, clock/lock (3 swaps), full audio check 970 match, 0 exceptions added, native reader pass with fixes (4 fixed). Conflicts with T55 in schema and generated files; repeats price/prize -> spec change: no pair in two drill units; merge builder dispatched
 - Native reader u16 (controller-run fresh subagent): problems: book/boot not a minimal pair (vowel differs) -> true k/t pair; e15 tip follows; e05 tip wrong (lips not closed does not give "cut") -> e09 wording; cup meaning "cái cốc (cái ly)". Other pairs and tips correct. All sent to the merge builder
+- drills-merge a32268b merged: T56 combined (T55's schema kept), generated files rebuilt by their scripts, rule `minimalPairs` (red first, then u17 price/prize failed) -> u17 bus/buzz (sip/zip: "sip" heard as zip with every ending); u16 reader fixes: book/boot -> bike/bite, e05/e15 tips, cup meaning, hot_beverage picture. Merged: typecheck 0, lint 0, jest 738, `audio -- generate` 0 to render; builder: `check --keys` u16 12/12, u17 12/12, sample 0.05 50/50, e2e premium/tracks/a11y 32 passed
+- Native reader on changed items (fresh subagent): problems, 2 minor: u16-e15 tip vague -> names the back of the tongue; u17 goal 2 wording -> fixed (text replacements, jest content 119 pass). Everything else pass

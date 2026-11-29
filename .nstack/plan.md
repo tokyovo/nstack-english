@@ -30,8 +30,8 @@ Answers for builders:
   9. Units sort by level then number (unitsOf); regenerate and commit whatever generated files the content pipeline uses (content manifest, src/audio/files.ts); the u16 e2e is a new test in e2e/premium.spec.ts using the drive-seeded Premium demo account.
   10. Passing = the full gate (lint, typecheck, jest, test:server, e2e, audio check exit 0, exceptions under 5%); the native reader is a fresh subagent briefed with content/SKILL.md section 3 rule 4, its verdict goes in the ticket's log entry (the controller writes it from the builder's reply).
 
-- [ ] T55 Unit "Âm cuối" (final consonants), the pronunciation content rule, judgeSpeech pair test. Proof: content test red first on a bad pair, `audio -- check` on new keys, Jest judgeSpeech, e2e u16 as Premium, native reader. Content: yes. Needs: none
-- [ ] T56 Unit "Âm th, s và z, cụm phụ âm". Proof: content test, `audio -- check` on new keys, native reader, drive screens of /track/everyday. Content: yes. Needs: none
+- [x] T55 Unit "Âm cuối" (final consonants), the pronunciation content rule, judgeSpeech pair test. Proof: content test red first on a bad pair, `audio -- check` on new keys, Jest judgeSpeech, e2e u16 as Premium, native reader. Content: yes. Needs: none
+- [x] T56 Unit "Âm th, s và z, cụm phụ âm". Proof: content test, `audio -- check` on new keys, native reader, drive screens of /track/everyday. Content: yes. Needs: none
 
 
 ## Done
