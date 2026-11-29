@@ -1104,3 +1104,11 @@
 - [ ] 8. No new warnings or errors
 - [x] 9. Access is enforced. progress route changed (days): deny proof server/progress.test.ts "another user's profile answers 404 and changes nothing" passes; check-security exit 0 (13 deny proofs) after the generated-audio row became public
 - [ ] Done when: every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
+## 2026-11-29 review habit
+- Read: review/SKILL.md c151f88
+- [x] 1. Dispatch. reviewer at c70c2c8, diff nstack/colour-audio...c70c2c8
+- [x] 2. Second reviewer. focus security and failure modes (server progress format changed), same commit
+- [ ] 3. Act on every finding.
+- [ ] 4. Review the fixes
+- [ ] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
+- Round 1: both reviewers, important: one day later than UTC tomorrow makes the PUT 400 and the device keeps sending it, so the profile stops syncing until that date passes -> spec change in plan (server drops future days); nits: v1 body with future answers now 400 (resolved by the same change), next-lesson tie-break `earlierTrack` never exercised -> fix builder dispatched
