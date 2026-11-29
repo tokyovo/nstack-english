@@ -45,6 +45,13 @@ describe('Celebration', () => {
     expect(players[0].play).toHaveBeenCalledTimes(1);
   });
 
+  it('shows 0, not the final count, before the motion setting is read', async () => {
+    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockReturnValueOnce(new Promise(() => {}));
+    await render(<Celebration hue="lotus" burst={['lotus']} count={8} label="từ mới đã học" />);
+
+    expect(shownCount()).toBe('0');
+  });
+
   it('bursts ô-ly squares for 1.6 s while the words learned count up from 0', async () => {
     await renderCelebration();
 
