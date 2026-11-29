@@ -44,3 +44,4 @@
 - 5 (v1 r1 c4) Content test: a listen_choose that repeats another listen_choose of the same unit is not caught. Evidence: polish fix builder
 - 6 (v2 r2 c2) TalkBack check on Android: profiles delete focus moves (sendAccessibilityEvent) and the picture picker next/previous actions were proved in Jest and web e2e only. Evidence: polish verify
 - 7 (v1 r3 c3) CI warns that actions/checkout@v4 and actions/setup-node@v4 target the deprecated Node.js 20 (forced onto Node 24); move to versions built for Node 24 before GitHub drops 20. Evidence: main CI 2026-11-29
+- 6 (v2 r2 c3) A pronunciation listen_choose falls back to showing its audio text when no clip can play and the device has no English voice, which gives the answer away; hide the item or say so instead. Evidence: T56 builder

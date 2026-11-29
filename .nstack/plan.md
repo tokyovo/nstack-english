@@ -46,4 +46,4 @@ Answers for builders:
 - voices: T38-T39, PR #9
 - colour: T40-T47, PR #10
 - habit: T48-T50, PR #11
-- polish: T51-T54, PR #(pending)
+- polish: T51-T54, PR #12

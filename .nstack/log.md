@@ -1188,11 +1188,11 @@
 - [x] 1. Commit. slice on nstack/polish; plan Done line, verify.md results
 - [x] 2. Sync. origin/main c41cbce merged earlier (tree unchanged), nothing newer
 - [x] 3. Push. nstack/polish
-- [x] 4. Open the PR. see below
-- [ ] 5. Wait for CI
-- [ ] 6. Merge
-- [ ] 7. Confirm and clean up.
-- [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
+- [x] 4. Open the PR. #12
+- [x] 5. Wait for CI. run 46232813954: tests 5m19s, iOS 8m52s pass
+- [x] 6. Merge. squash 7a43bc4
+- [x] 7. Confirm and clean up. main 7a43bc4: npm ci 0, typecheck 0, lint 0, jest 722, test:server 0, test:drive 0; CI success. nstack/polish (local, remote), polish-fix and the polish worktree deleted (contained in nstack/drills)
+- [x] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
 ## 2026-11-29 improve (after polish)
 - Read: improve/SKILL.md c8daf07
 - [x] 1. Gather evidence. sources as in the improve entry above (same day): no broken checks, no issues, goal items covered, research 1 day old; polish fixed the score-8 UX items
