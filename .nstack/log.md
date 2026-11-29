@@ -987,10 +987,10 @@
 - [x] 1. Branch. nstack/colour-audio at 773421b (colour + voices merged); builder in a worktree based on it
 - [x] 2. Starting state. typecheck 0, lint 0, jest 604 at 773421b
 - [x] 3. Dispatch. builder in worktree, Parallel: 2 (with T38)
-- [ ] 4. Read the reply
-- [ ] 5. Prove it yourself.
-- [ ] 6. Record.
-- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- [x] 4. Read the reply. done 4b24100 (df0b8b5 sounds, 51a077a answer sounds, 80a3a61 celebration, 314aea3 e2e+screens, f6b02b6, 4b24100 Maestro review flow scrolls to the review panel, below the track cards since T42). Builder: Maestro lesson + review pass at f6b02b6/4b24100; `npm run sounds` byte-identical twice
+- [x] 5. Prove it yourself. ff-merged into nstack/colour-audio 4b24100: npm ci 0, typecheck 0, lint 0, jest 615, test:drive 0, `npm run sounds` leaves the tree clean; full e2e 57 passed, 4 skipped (screenshot-only tests without SCREENS_DIR, from T43); screens /tmp/t46-screens/lesson-result-burst-390-light.png, lesson-result-1280-dark.png, review-result.png pass the critique (one nit: mid-burst squares cross the label). Android re-proved after voices is merged in (rebuild needed then)
+- [x] 6. Record. Decisions (builder): lesson count = the unit's new words, review count = words reviewed; answer/result sounds playsInSilentMode false (design.md); useMotionPreference avoids a burst flash before the setting is read. Backlog: useRise flash on reduced motion; mid-burst squares cross the label
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
 ## 2026-11-28 verify voices
 - Read: verify/SKILL.md adc6a8a
 - [x] 1. Clean tree. nstack/voices c9c84b7 (code e51ead7), git status clean
