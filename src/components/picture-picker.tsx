@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useRef, useState, type Ref } from 'react';
+import { Pressable, StyleSheet, View, type AccessibilityActionEvent, type KeyDownEvent, type PressableInstance } from 'react-native';
 
+import { moveFocus } from '@/components/move-focus';
 import { Picture } from '@/components/picture';
 import { ThemedText } from '@/components/themed-text';
 import { Border, MinTouchTarget, Radius, Space } from '@/constants/theme';
@@ -17,17 +18,61 @@ type Props = {
   nativeID: string;
 };
 
-/** One animal picture out of the fixed set, as a group of radio buttons. */
+/** Arrow keys of the radio group pattern: Left and Up go back, Right and Down go on. */
+const ARROW_STEPS: Readonly<Record<string, -1 | 1>> = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };
+
+/** The same steps for a screen reader, as actions on each option. */
+const ACTION_STEPS: Readonly<Record<string, -1 | 1>> = { previous: -1, next: 1 };
+const ACTIONS = [
+  { name: 'next', label: t('profiles.pictureNext') },
+  { name: 'previous', label: t('profiles.picturePrevious') },
+];
+
+/**
+ * One animal picture out of the fixed set, as a radio group: one Tab stop (the selected picture),
+ * and the arrow keys or a screen reader's next and previous actions move and select within it, wrapping.
+ */
 export function PicturePicker({ label, value, onChange, nativeID }: Props) {
   const labelId = `${nativeID}-label`;
+  const options = useRef<(PressableInstance | null)[]>([]);
+  const selected = Math.max(0, PROFILE_PICTURES.indexOf(value));
+
+  function step(by: -1 | 1) {
+    const next = (selected + by + PROFILE_PICTURES.length) % PROFILE_PICTURES.length;
+    onChange(PROFILE_PICTURES[next]);
+    moveFocus(options.current[next] ?? null);
+  }
+
+  function onKeyDown(event: KeyDownEvent) {
+    const by = ARROW_STEPS[event.nativeEvent.key];
+    if (!by) return;
+    event.preventDefault();
+    step(by);
+  }
+
+  function onAccessibilityAction(event: AccessibilityActionEvent) {
+    const by = ACTION_STEPS[event.nativeEvent.actionName];
+    if (by) step(by);
+  }
+
   return (
     <View style={styles.field}>
       <ThemedText type="label" nativeID={labelId}>
         {label}
       </ThemedText>
       <View role="radiogroup" aria-labelledby={labelId} nativeID={nativeID} style={styles.grid}>
-        {PROFILE_PICTURES.map((picture) => (
-          <PictureOption key={picture} picture={picture} selected={picture === value} onSelect={onChange} />
+        {PROFILE_PICTURES.map((picture, index) => (
+          <PictureOption
+            key={picture}
+            ref={(option) => {
+              options.current[index] = option;
+            }}
+            picture={picture}
+            selected={index === selected}
+            onSelect={onChange}
+            onKeyDown={onKeyDown}
+            onAccessibilityAction={onAccessibilityAction}
+          />
         ))}
       </View>
     </View>
@@ -35,24 +80,35 @@ export function PicturePicker({ label, value, onChange, nativeID }: Props) {
 }
 
 function PictureOption({
+  ref,
   picture,
   selected,
   onSelect,
+  onKeyDown,
+  onAccessibilityAction,
 }: {
+  ref: Ref<PressableInstance>;
   picture: ProfilePicture;
   selected: boolean;
   onSelect: (picture: ProfilePicture) => void;
+  onKeyDown: (event: KeyDownEvent) => void;
+  onAccessibilityAction: (event: AccessibilityActionEvent) => void;
 }) {
   const theme = useTheme();
   const [focused, setFocused] = useState(false);
   const name = t(avatars[picture].name);
   return (
     <Pressable
+      ref={ref}
       role="radio"
       aria-checked={selected}
       accessibilityState={{ checked: selected }}
       accessibilityLabel={name}
       aria-label={name}
+      tabIndex={selected ? 0 : -1}
+      accessibilityActions={ACTIONS}
+      onAccessibilityAction={onAccessibilityAction}
+      onKeyDown={onKeyDown}
       onPress={() => onSelect(picture)}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}

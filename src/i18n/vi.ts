@@ -125,6 +125,8 @@ export const vi = {
   'profiles.name': 'Tên gọi của bé',
   'profiles.nameHint': 'Tên ở nhà là đủ, ví dụ: Bi, Na. Từ 1 đến 20 ký tự.',
   'profiles.picture': 'Hình của bé',
+  'profiles.pictureNext': 'Hình tiếp theo',
+  'profiles.picturePrevious': 'Hình trước',
   'profiles.add': 'Thêm hồ sơ',
   'profiles.adding': 'Đang thêm...',
   'profiles.full': 'Đã có đủ 4 hồ sơ cho con. Xóa một hồ sơ nếu muốn thêm bé khác.',

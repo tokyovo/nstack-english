@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { ActionButton } from '@/components/lesson/action-button';
-import { Border, Fonts, FontSize, MinTouchTarget, Radius, Space } from '@/constants/theme';
+import { inputStyle } from '@/components/text-field';
+import { Space } from '@/constants/theme';
 import type { Exercise } from '@/content';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
@@ -46,15 +47,7 @@ export function TypeAnswer({ exercise, answered, onCheck }: Props) {
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         testID="answer-input"
-        style={[
-          styles.input,
-          {
-            color: theme.text,
-            backgroundColor: theme.surface,
-            borderColor: focused ? theme.ink.text : theme.muted,
-            borderWidth: focused ? 2 : Border,
-          },
-        ]}
+        style={inputStyle(theme, { focused })}
       />
       {answered ? null : (
         <ActionButton label={t('lesson.check')} disabled={empty} onPress={check} testID="check" />
@@ -65,11 +58,4 @@ export function TypeAnswer({ exercise, answered, onCheck }: Props) {
 
 const styles = StyleSheet.create({
   body: { gap: Space.xl },
-  input: {
-    minHeight: MinTouchTarget + Space.sm,
-    borderRadius: Radius.control,
-    paddingHorizontal: Space.lg,
-    fontFamily: Fonts.regular,
-    fontSize: FontSize.large,
-  },
 });

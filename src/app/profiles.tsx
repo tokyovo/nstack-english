@@ -1,7 +1,7 @@
 import { Link, Stack, useRouter } from 'expo-router';
 import { CircleAlert, CircleCheck, House, Info, UserPlus, UserRound, Users } from 'lucide-react-native';
-import { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View, type TextInputInstance } from 'react-native';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import { ScrollView, StyleSheet, View, type PressableInstance, type TextInputInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { loadAccount, startChildSession, type ChildSessionResult, type Profile } from '@/account';
@@ -22,6 +22,7 @@ import { EmptyState } from '@/components/empty-state';
 import { IconHeading } from '@/components/icon-heading';
 import { IconTile } from '@/components/icon-tile';
 import { ActionButton } from '@/components/lesson/action-button';
+import { moveFocus } from '@/components/move-focus';
 import { Notice } from '@/components/notice';
 import { ParentGate } from '@/components/parent-gate';
 import { Picture } from '@/components/picture';
@@ -91,6 +92,8 @@ type ChildFormProps = {
   onDone: () => void;
   /** Editing an existing child: the form opens with the nickname focused and can be closed. */
   onCancel?: () => void;
+  /** The nickname input, for moving focus to it. */
+  nameRef?: RefObject<TextInputInstance | null>;
 };
 
 /** A child's nickname and picture; what the parent typed stays after an error. */
@@ -100,7 +103,8 @@ function ChildForm(props: ChildFormProps) {
   const [picture, setPicture] = useState(initial.picture);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<ProfileError | null>(null);
-  const nameInput = useRef<TextInputInstance>(null);
+  const ownNameInput = useRef<TextInputInstance>(null);
+  const nameInput = props.nameRef ?? ownNameInput;
   const message = error && t(`profiles.error.${error.code}`);
   const canSubmit = name !== '' && !submitting;
 
@@ -192,6 +196,19 @@ function ProfileRow({ profile, summary, mode, onMode, onChanged, onDeleted }: Pr
   const startEditing = () => onMode('edit');
   const startDeleting = () => onMode('delete');
   const close = () => onMode('view');
+  const deleteButton = useRef<PressableInstance>(null);
+  // Keeping the child puts focus back on the Xóa button the confirmation replaced.
+  const refocusDelete = useRef(false);
+  const keep = () => {
+    refocusDelete.current = true;
+    close();
+  };
+
+  useEffect(() => {
+    if (mode !== 'view' || !refocusDelete.current) return;
+    refocusDelete.current = false;
+    moveFocus(deleteButton.current);
+  }, [mode]);
 
   return (
     <View testID={`profile-${profile.id}`} style={[styles.row, { borderColor: theme.line }]}>
@@ -214,6 +231,7 @@ function ProfileRow({ profile, summary, mode, onMode, onChanged, onDeleted }: Pr
             testID={`profile-${profile.id}-edit`}
           />
           <ActionButton
+            ref={deleteButton}
             kind="secondary"
             label={t('profiles.delete')}
             accessibilityLabel={t('profiles.deleteLabel', { name })}
@@ -236,7 +254,7 @@ function ProfileRow({ profile, summary, mode, onMode, onChanged, onDeleted }: Pr
         />
       )}
       {child && mode === 'delete' && (
-        <DeleteConfirmation profile={profile} onKeep={close} onDeleted={() => onDeleted(name)} />
+        <DeleteConfirmation profile={profile} onKeep={keep} onDeleted={() => onDeleted(name)} />
       )}
     </View>
   );
@@ -278,6 +296,10 @@ function HandToChild({ profile }: { profile: Profile }) {
 function DeleteConfirmation({ profile, onKeep, onDeleted }: { profile: Profile; onKeep: () => void; onDeleted: () => void }) {
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<ProfileError | null>(null);
+  const keepButton = useRef<PressableInstance>(null);
+
+  // Focus starts on the safe choice, not on the deletion.
+  useEffect(() => moveFocus(keepButton.current), []);
 
   async function confirm() {
     setDeleting(true);
@@ -299,7 +321,13 @@ function DeleteConfirmation({ profile, onKeep, onDeleted }: { profile: Profile; 
         onPress={confirm}
         testID={`profile-${profile.id}-confirm-delete`}
       />
-      <ActionButton kind="secondary" label={t('profiles.keep')} onPress={onKeep} />
+      <ActionButton
+        ref={keepButton}
+        kind="secondary"
+        label={t('profiles.keep')}
+        onPress={onKeep}
+        testID={`profile-${profile.id}-keep`}
+      />
     </View>
   );
 }
@@ -319,6 +347,17 @@ function Profiles({ profiles, onChanged }: { profiles: Profile[]; onChanged: () 
   const [open, setOpen] = useState<{ id: string; mode: RowMode } | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const children = profiles.filter((profile) => profile.kind === 'child');
+  // After a deletion the row is gone; focus goes to adding a profile once the add form is there.
+  // Its nickname rather than its button: the button is disabled while the nickname is empty,
+  // and a disabled button cannot take focus on web.
+  const addName = useRef<TextInputInstance>(null);
+  const [focusAdd, setFocusAdd] = useState(false);
+
+  useEffect(() => {
+    if (!focusAdd || !addName.current) return;
+    setFocusAdd(false);
+    moveFocus(addName.current);
+  }, [focusAdd, profiles]);
 
   const modeOf = (id: string): RowMode => (open?.id === id ? open.mode : 'view');
 
@@ -347,6 +386,7 @@ function Profiles({ profiles, onChanged }: { profiles: Profile[]; onChanged: () 
             onChanged={changed}
             onDeleted={(name) => {
               setNotice(t('profiles.deleted', { name }));
+              setFocusAdd(true);
               changed();
             }}
           />
@@ -372,6 +412,7 @@ function Profiles({ profiles, onChanged }: { profiles: Profile[]; onChanged: () 
             submitLabel={t('profiles.add')}
             submittingLabel={t('profiles.adding')}
             clearOnSuccess
+            nameRef={addName}
             onSubmit={(input) => {
               setNotice(null);
               return addChild(input);
