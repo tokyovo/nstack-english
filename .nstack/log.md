@@ -1227,12 +1227,12 @@
 - [x] 2. Project checks. typecheck 0, lint 0, jest 738, test:server 0, test:drive 0, e2e 64 passed + 4 skipped (load average 31); android: item 5
 - [x] 3. Every acceptance criterion in scope has a passing check. 1-2 content.test + check.test (pronunciation rule, minimalPairs); 3 `audio -- check --keys` u16 12/12, u17 12/12 (builder) + 0 new exceptions; 4 score.test judgeSpeech pair cases; 5 e2e premium u16 + /track/everyday screenshot. check-features 0 (drills row added)
 - [x] 4. Every new check bites. content rule red on a bad pair (T55) and on u17 price/prize (merge builder); judgeSpeech threshold 0 -> 4 failed; minimalPairs unit test red first
-- [ ] 5. The real thing runs.
-- [ ] 6. Every changed screen looks right.
+- [x] 5. The real thing runs. saved e2e 64 passed at 9b7c2a9 (u16 played through as Premium, row says Luyện phát âm); Android at 9b7c2a9: build 229 s, Maestro lesson 0, review 0 (also both on the earlier APK)
+- [x] 6. Every changed screen looks right. /tmp/drills-label/track-390.png (A1: Bài 8-10, two Luyện phát âm tiles, then A2), reviewer screens at 1280/390 of the track and a u17 lesson; 1280 label wrap and intro picture in backlog
 - [x] 7. Nothing got weaker. no skips/any/disables in the diff (scan below at ship)
 - [x] 8. No new warnings or errors. none beyond the npm .npmrc warning
 - [x] 9. Access is enforced. units are premium through the existing route; check-security 0 (14 deny proofs)
-- [ ] Done when: every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
+- [x] Done when: (Not verified: the drill clips were checked by Whisper, not by a listener; the needs-human listening item covers the voice) every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
 - Critique /tmp/drills-shots/track-390-light.png: A1 group reads Bài 8, 9, 10, 16, 17 then A2 Bài 11: the numbers look broken -> fix: drill units show "Luyện phát âm" instead of "Bài n" wherever a unit number is shown (track row and its label, Học tiếp card); spec change logged in plan
 ## 2026-11-29 review drills
 - Read: review/SKILL.md c151f88
@@ -1243,3 +1243,13 @@
 - [x] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
 - Round 1: 1 important (same as the controller critique): A1 reads Bài 16/17 before A2 Bài 11 -> label builder dispatched ("Luyện phát âm"); reviewer also proved: cross-unit rule bites, `check --keys` 24/24, API 401/403/200 for u16/u17, premium text not in the bundle
 - Round 1 fix f075d69 merged: `unitLabel(unit)` (src/content/unit-label.ts) used by track rows and their labels, Học tiếp card, lesson intro; UnitSummary carries `kind`; Jest red then green (2 tests); premium e2e 5 passed; /tmp/drills-label/track-390.png: Bài 8-10, then two "Luyện phát âm" tiles, then A2 Bài 11 (controller read it). jest 740 merged. 95 lines -> round 2 reviewer
+## 2026-11-29 ship drills
+- Read: ship/SKILL.md b51cd2a
+- [x] 1. Commit. slice on nstack/drills; plan Done line, verify.md results, drills feature row
+- [x] 2. Sync. origin/main 7a43bc4 merged (tree unchanged), nothing newer
+- [x] 3. Push. nstack/drills
+- [x] 4. Open the PR. see the Done line
+- [ ] 5. Wait for CI
+- [ ] 6. Merge
+- [ ] 7. Confirm and clean up.
+- [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
