@@ -1242,3 +1242,4 @@
 - [ ] 4. Review the fixes
 - [ ] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
 - Round 1: 1 important (same as the controller critique): A1 reads Bài 16/17 before A2 Bài 11 -> label builder dispatched ("Luyện phát âm"); reviewer also proved: cross-unit rule bites, `check --keys` 24/24, API 401/403/200 for u16/u17, premium text not in the bundle
+- Round 1 fix f075d69 merged: `unitLabel(unit)` (src/content/unit-label.ts) used by track rows and their labels, Học tiếp card, lesson intro; UnitSummary carries `kind`; Jest red then green (2 tests); premium e2e 5 passed; /tmp/drills-label/track-390.png: Bài 8-10, then two "Luyện phát âm" tiles, then A2 Bài 11 (controller read it). jest 740 merged. 95 lines -> round 2 reviewer
