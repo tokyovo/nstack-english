@@ -997,16 +997,69 @@
 - [x] 2. Project checks. typecheck 0, lint 0, jest 552, test:server 0, test:drive 0, e2e 52 passed (0 skipped), drive check pass (40 screenshots); android: see item 5
 - [x] 3. Every acceptance criterion in scope has a passing check. 1: catalogue.test pace/filters + `audio -- generate` (0 rendered on rerun); 2: content.test (missing, stale, orphan, collision); 3: `audio -- check --sample 1` exit 0 (959 match, 6 excepted = 1.0%, 0 mismatch); 4: play.test (file, slow, fallback) + e2e "Nghe plays the recordings..."; 5: SOURCES.md lists Kokoro, whisper-base.en, whisper-small.en. check-features 0
 - [x] 4. Every new check bites. injected atempo in renderFilters -> catalogue.test 1 failed; word pace 0.9 -> catalogue 11 failed, content 1 failed; slow clip ignored in play.ts -> play.test 1 failed; bitrate 64 -> content.test 1 failed (stale); restored: 55 + 75 pass, tree clean
-- [ ] 5. The real thing runs.
+- [x] 5. The real thing runs. e2e (saved, runs in CI) "Nghe plays the recordings ... not the device voice" passes at a9d1e90 (52 passed); Android at a9d1e90: android-build 249 s, Maestro lesson.yaml (taps listen-word/listen-exercise) exit 0, review.yaml exit 0 on emulator-5554
 - [x] 6. Every changed screen looks right. word card + example Nghe at /tmp/voices-shots/word-{1280-light,390-light,390-dark}.png: hierarchy word > gloss > Nghe, no overflow, controls readable in dark, 0 console errors (colour slice restyles this screen)
 - [x] 7. Nothing got weaker. no any/ts-ignore/eslint-disable/skip in origin/main...HEAD; removed tests are the "device voice speaks" ones rewritten under T39's logged spec change (Nghe from the file), each with its replacement (word-card.test 105/113, exercise-step.test 425, native-config.test 40, e2e lesson 156)
 - [x] 8. No new warnings or errors. jest/e2e/check output: one npm warning (Unknown project config "onnxruntime-node-install-cuda") on every npm command, from the slice's .npmrc. Decision: kept; onnxruntime-node reads the skip only from that config or an env var, and without it a plain `npm ci` tries the CUDA download that fails; backlog line covers a future npm. No other warnings; verify.md counts updated after Android
 - [x] 9. Access is enforced. no route/auth change; check-security against a drive copy exit 0 (12 deny proofs, no secrets in bundle, headers ok, npm audit 0 high)
-- [ ] Done when: every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
+- [x] Done when: (Not verified: none; the 6 excepted words wait for a person's ear, parked non-blocking in needs-human.md) every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
 ## 2026-11-29 review voices
 - Read: review/SKILL.md c151f88
 - [x] 1. Dispatch. reviewer in worktree at c9c84b7 (code e51ead7), diff origin/main...HEAD
 - [x] 2. n/a: no auth, payments, migrations, concurrency or public API in the slice
-- [ ] 3. Act on every finding.
-- [ ] 4. Review the fixes
-- [ ] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
+- [x] 3. Act on every finding. round 1: 1 important (review speak text) fixed cc790fb, bite seen; round 2 (3f20613): pass, 2 nits: isTemplate doc fixed 662c787, .npmrc warning already in backlog
+- [x] 4. Review the fixes. round 2 reviewer: pass (jest 553, mutation of session.ts red, drive + Playwright word card ok)
+- [x] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
+- colour-audio 2026-11-29: merged nstack/voices (natural audio) at a04fa49: package.json conflict, both sides added an mp3 Jest transform -> kept jest/named-asset-transformer.js, removed __mocks__/mp3-transformer.js; exercise-step answer-sheet test expects `.normal` of the { normal, slow } map; typecheck 0, lint 0, jest 628, test:drive 0
+## 2026-11-29 build T45
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/colour-audio at a04fa49; builder on nstack/colour-t45
+- [x] 2. Starting state. typecheck 0, lint 0, jest 628 at a04fa49
+- [x] 3. Dispatch. builder in worktree, Parallel: 2 (with the voices reviewer)
+- [x] 4. Read the reply. done 327af52 (1a902de, 3672565): hasSlowAudioFile in play.ts, ListenButton `withSlow` on word card (word and example) and listen_choose/speak prompts, testID `<id>-slow`, device fallback rate 0.6; a phrase-word with a slow clip shows Nghe chậm too
+- [x] 5. Prove it yourself. ff-merged on colour-audio 327af52: typecheck 0, lint 0, jest 639, e2e 58 passed (4 screenshot-only skipped); no setPlaybackRate in src; bite: hasSlowAudioFile -> true gives 5 failed, restored 147 pass; /tmp/t45-shots/word-card-390-light.png critique ok (word Nghe only, example Nghe + Nghe chậm, focus ring). Android with the colour slice verify
+- [x] 6. Record. builder decisions above; no backlog
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+## 2026-11-29 review voices round 1 findings
+- Reviewer (7f90ef6): 1 important: review speak step uses `word.en` (src/review/session.ts:52) while the catalogue renders `word.audio ?? word.en`; 3 work words have no clip for `en` -> fix builder dispatched on voices. Noted, not findings: render workers 6 vs the plan's 4 (machine is now 16 CPUs; plan updated); "fish" clip in needs-human for a listener
+- Round 1 fix: cc790fb merged a9d1e90 (`wordAudio(word)` helper used by catalogue, word card, review listen and speak; content test runs reviewSession over every word): typecheck 0, lint 0, jest 553, test:server 0, test:drive 0; bite: speak text back to word.en -> content.test 1 failed, restored 76 pass. 55 changed lines -> round 2 reviewer. Backlog: longestPhraseIndex ranks by `en` length, not the spoken text (harmless now)
+- Android at e51ead7 (before the fix): build 195 s; Maestro lesson.yaml exit 0, review.yaml exit 0 on emulator-5554
+## 2026-11-29 review voices round 2
+- reviewer dispatched at 3f20613 (whole slice incl. cc790fb); e2e 52 pass at a9d1e90; Android rebuild + both flows running at a9d1e90
+## 2026-11-29 build T48
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/habit created from nstack/colour-audio 327af52 (habit ships after colour); builder on nstack/habit-t48
+- [x] 2. Starting state. colour-audio 327af52: typecheck 0, lint 0, jest 639, e2e 58 (T45 proof)
+- [x] 3. Dispatch. builder in worktree, Parallel: 3 (T49, voices reviewer)
+- [x] 4. Read the reply. done a91a29c (1bd7be5 schema v2/migration/merge/store, c463a63 server, a91a29c sync e2e); migrate checks by builder on a drive DB: repeatable (2nd GET/PUT byte-identical), realistic 2660 answers over ~690 days -> 400 days, expand only (v1 PUT accepted), data kept (row count 2/2); revert not clean (v1 refuses v2) accepted: no build released
+- [x] 5. Prove it yourself. merged into habit (merge commit): typecheck 0, lint 0, jest 674, test:server 0, test:drive 0; bites: mergeDays -> [...a] gives 8 failed; server without { now } gives 1 fail; restored green, tree clean
+- [x] 6. Record. Decisions (builder): future-day check only on the server (`parseProgress(..., { now })`), so a device with a wrong clock never sets its progress aside; unsorted/duplicate days normalised on parse; merge laws as example tests (no fast-check). No backlog
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+## 2026-11-29 build T49
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/habit 327af52; builder on nstack/habit-t49
+- [x] 2. Starting state. as T48
+- [x] 3. Dispatch. builder in worktree, Parallel: 3 (T48, voices reviewer)
+- [x] 4. Read the reply. done 841c3c5 (f698290 nextLesson, 2386f61 card, 841c3c5 e2e); builder: 8 nextLesson tests red then green; card tests red first; critique 9 lines pass at /tmp/t49-shots/home-continue-{1280,390}-{light,dark}.png
+- [x] 5. Prove it yourself. ff-merged into nstack/habit (worktree ~/workspace/nstack-english-habit): npm ci 0, typecheck 0, lint 0, jest 652; e2e tracks + a11y 26 passed
+- [x] 6. Record. Decision (builder): premium opens only for plan.kind premium, unknown plan = locked (as spec), rule kept inline in home since the track screen differs; no backlog
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+## 2026-11-29 build T50
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/habit (T48 + T49 merged); builder on nstack/habit-t50
+- [x] 2. Starting state. habit: typecheck 0, lint 0, jest 674, test:server 0
+- [x] 3. Dispatch. builder in worktree, Parallel: 2
+- [x] 4. Read the reply. done 6a9f0fa (ddfd7c9, d25275d): streak/weekOf pure functions (13 tests red first), week panel on home between Học tiếp and tracks, e2e in Asia/Ho_Chi_Minh with page.clock (fails when today is the UTC date), .maestro/lesson.yaml asserts "Chuỗi 1 ngày" (guarded by maestro-flows.test)
+- [x] 5. Prove it yourself. ff-merged on habit 6a9f0fa: typecheck 0, lint 0, jest 692, test:server 0, e2e 61 passed (4 screenshot-only skipped); bite: streak `missed < 3` -> 2 failed, restored; /tmp/t50-shots/out/home-week-390-light.png critique ok. Android flow at the habit slice verify
+- [x] 6. Record. Decisions (builder): day names in vi.ts (same on Hermes and web); dots are labelled images, panel not focusable; days after today ignored. No backlog
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+## 2026-11-29 ship voices
+- Read: ship/SKILL.md b51cd2a
+- [x] 1. Commit. slice commits on nstack/voices; plan Done line, verify.md results, features row
+- [x] 2. Sync. origin/main has nothing new since 8951498
+- [x] 3. Push. nstack/voices
+- [x] 4. Open the PR. #9
+- [ ] 5. Wait for CI
+- [ ] 6. Merge
+- [ ] 7. Confirm and clean up.
+- [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.

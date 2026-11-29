@@ -53,3 +53,4 @@
 - npm warns about the `.npmrc` key `onnxruntime-node-install-cuda` (unknown to npm; it still reaches the install script). Move the CUDA skip to an env var in CI/README if a future npm turns the warning into an error. (from T38, 2026-11-28)
 - The answer sheet's rise animation (useRise) can flash for one frame on reduced-motion devices; use useMotionPreference as the celebration does. (T46, 2026-11-29)
 - Mid-burst, a few squares of the result celebration cross the "từ mới đã học" label at 390 px; keep the burst clear of the text lines. (T46, 2026-11-29)
+- `longestPhraseIndex` (src/review/session.ts) ranks the speak word by `en` length, not by the spoken `wordAudio` text; harmless now. (voices review, 2026-11-29)

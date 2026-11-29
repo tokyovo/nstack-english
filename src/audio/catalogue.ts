@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import type { Unit } from '../content/schema.ts';
+import { wordAudio, type Unit } from '../content/schema.ts';
 import { audioKey, audioText } from './key.ts';
 
 export const voices = ['af_heart', 'am_michael'] as const;
@@ -194,7 +194,7 @@ export function levelProblems(levels: Levels): string[] {
 /** Every distinct English text the lesson player speaks: word audio (or the word), examples, listen and speak items. */
 export function audioTexts(units: readonly Unit[]): string[] {
   const texts = units.flatMap((unit) => [
-    ...unit.words.flatMap((word) => [word.audio ?? word.en, ...(word.example ? [word.example.en] : [])]),
+    ...unit.words.flatMap((word) => [wordAudio(word), ...(word.example ? [word.example.en] : [])]),
     ...unit.exercises.flatMap((exercise) => {
       if (exercise.type === 'listen_choose') return [exercise.audio];
       if (exercise.type === 'speak') return [exercise.text];
