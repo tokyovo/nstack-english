@@ -12,7 +12,7 @@ import { Picture } from '@/components/picture';
 import { StepBar } from '@/components/step-bar';
 import { ThemedText } from '@/components/themed-text';
 import { Elevation, Radius, Space, Tracks } from '@/constants/theme';
-import { unitsOf, type Exercise, type Unit, type UnitSummary, type Word } from '@/content';
+import { unitLabel, unitsOf, type Exercise, type Unit, type UnitSummary, type Word } from '@/content';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { usePlan } from '@/premium/use-premium';
@@ -75,7 +75,7 @@ function Intro({ unit, completed, onStart }: { unit: Unit; completed: boolean; o
       <View style={[styles.band, { backgroundColor: hue.fill }]} testID="lesson-band">
         <View style={styles.bandText}>
           <ThemedText type="meta" style={onFill}>
-            {t('lesson.unitNumber', { number: unit.number })}
+            {unitLabel(unit)}
           </ThemedText>
           <ThemedText type="title" role="heading" aria-level={1} style={onFill}>
             {unit.title}

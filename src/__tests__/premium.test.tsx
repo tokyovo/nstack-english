@@ -113,6 +113,32 @@ describe('premium units on the track screen', () => {
     expect(screen).toHavePathname('/lesson/everyday-a0-u4');
     expect(await screen.findByRole('heading', { name: 'Đồ ăn và đồ uống' })).toBeOnTheScreen();
   });
+
+  it('names a pronunciation unit "Luyện phát âm", not by its number out of order', async () => {
+    fakeServer('free');
+    await renderApp('/track/everyday');
+
+    const drill = await screen.findByRole('link', { name: 'Luyện phát âm: Âm cuối. Premium, chưa mở khoá' });
+    expect(within(drill).getByText('Luyện phát âm')).toBeOnTheScreen();
+    expect(screen.queryByText('Bài 16')).toBeNull();
+    expect(screen.queryByText('Bài 17')).toBeNull();
+    expect(screen.getByText('Bài 10')).toBeOnTheScreen();
+  });
+});
+
+describe('the Học tiếp card for a pronunciation unit', () => {
+  it('says "Luyện phát âm", not "Bài 16"', async () => {
+    fakeServer('premium');
+    const store = createProgressStore();
+    for (const id of ['a0-u1', 'a0-u2', 'a0-u3', 'a0-u4', 'a0-u5', 'a1-u6', 'a1-u7', 'a1-u8', 'a1-u9', 'a1-u10']) {
+      await store.completeLesson(LOCAL_PROFILE_ID, { unitId: `everyday-${id}`, correct: 10, total: 12 });
+    }
+    await signIn(user.email, 'hoc-english-demo');
+    await renderApp('/');
+
+    const card = await screen.findByRole('link', { name: 'Học tiếp: Luyện phát âm: Âm cuối. Đời sống' });
+    expect(within(card).getByText('Đời sống · Luyện phát âm')).toBeOnTheScreen();
+  });
 });
 
 describe('a premium lesson', () => {

@@ -9,7 +9,7 @@ export const FREE_UNITS_PER_TRACK = 3;
 export type Access = 'free' | 'premium';
 
 /** What the app knows of every unit, free or premium, without its words and exercises. */
-export type UnitSummary = Pick<Unit, 'id' | 'track' | 'level' | 'number' | 'title' | 'picture'> & {
+export type UnitSummary = Pick<Unit, 'id' | 'track' | 'level' | 'number' | 'title' | 'kind' | 'picture'> & {
   access: Access;
 };
 
@@ -17,12 +17,13 @@ export type UnitSummary = Pick<Unit, 'id' | 'track' | 'level' | 'number' | 'titl
 export function catalogOf(units: readonly Unit[]): UnitSummary[] {
   return tracks.flatMap((track) =>
     inTeachingOrder(units.filter((unit) => unit.track === track)).map(
-      ({ id, level, number, title, picture }, i): UnitSummary => ({
+      ({ id, level, number, title, kind, picture }, i): UnitSummary => ({
         id,
         track,
         level,
         number,
         title,
+        ...(kind && { kind }),
         access: i < FREE_UNITS_PER_TRACK ? 'free' : 'premium',
         picture,
       })
