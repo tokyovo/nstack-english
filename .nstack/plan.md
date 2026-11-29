@@ -5,7 +5,7 @@ From improve 2026-11-29 (score-8 backlog items on existing screens). Learners me
 
 Acceptance criteria:
 1. On the web, a focused TextField or TypeAnswer input shows one clear focus indication: the browser's default outline is off and the 2 px border in Tactile's focus colour (`ink.base`; danger when a TextField is in error) is the indication; Jest checks the focused style has `outlineWidth: 0` and that border, and the a11y e2e stays green.
-2. Profiles: pressing "Xóa" moves focus to the confirmation's "Giữ lại", "Giữ lại" returns focus to that row's "Xóa" button, and after a confirmed delete focus goes to "Thêm hồ sơ"; the picture picker is one Tab stop (the selected option, or the first) and Left/Right/Up/Down move and select within it (radiogroup pattern). Jest on both; an e2e drives delete-confirm with the keyboard only.
+2. Profiles: pressing "Xóa" moves focus to the confirmation's "Giữ lại", "Giữ lại" returns focus to that row's "Xóa" button, and after a confirmed delete focus goes to the add form's nickname field (spec change: "Thêm hồ sơ" is disabled while empty and cannot take focus); the picture picker is one Tab stop (the selected option, or the first) and Left/Right/Up/Down move and select within it (radiogroup pattern). Jest on both; an e2e drives delete-confirm with the keyboard only.
 3. A self-marked speak step shows self-assessment wording on the answer sheet ("Bạn tự chấm: nói được" / "Bạn tự chấm: chưa được", new vi.ts keys), never "Đúng rồi!"/"Chưa đúng"; machine-checked answers keep their wording. Jest on the sheet for both paths.
 4. Speech scoring: a number a recogniser wrote as digits that also matches the expected words read one by one passes: "One, two" heard as "12" passes, "One, two, three" heard as "123" still passes, "twelve" expected and "12" heard still passes. score.test cases for each.
 5. The answer sheet's rise animation does not move until the motion setting is known and never moves when it is reduced (uses `useMotionPreference`); Jest with the setting held unresolved and with reduced.
@@ -34,10 +34,10 @@ Answers for builders:
   11. Midnight: the whole panel (week, dots, streak) recomputes from the new day; other home values are out of scope. Foreground = AppState "active" (react-native-web maps it to visibilitychange).
   12. "Under 3 s": the summed test durations from `npx jest src/components/celebration.test.tsx --json` (warm cache), checked by hand in the proof, not a test. Mid-burst screenshot: the existing SCREENS_DIR e2e with page.clock (600 ms into the burst).
 
-- [ ] T51 Focus: input outlines, profiles delete focus, picture picker arrows. Proof: Jest (styles, focus moves, arrows), e2e keyboard delete, a11y e2e, drive screens of profiles and a type_answer step. Needs: none
-- [ ] T52 Honest feedback: self-check wording, "12" scoring, rise waits for the motion setting. Proof: Jest (sheet wording both paths, score cases, rise unresolved/reduced). Needs: none
-- [ ] T53 Celebration clear of text and fast; week panel follows the clock. Proof: Jest (no overlap at sampled frames, file under 3 s, midnight and foreground), screenshot mid-burst at 390 px. Needs: none
-- [ ] T54 Kids A0 without typing. Proof: content test red first, native reader verdict, e2e kids lesson. Content: yes. Needs: none
+- [x] T51 Focus: input outlines, profiles delete focus, picture picker arrows. Proof: Jest (styles, focus moves, arrows), e2e keyboard delete, a11y e2e, drive screens of profiles and a type_answer step. Needs: none
+- [x] T52 Honest feedback: self-check wording, "12" scoring, rise waits for the motion setting. Proof: Jest (sheet wording both paths, score cases, rise unresolved/reduced). Needs: none
+- [x] T53 Celebration clear of text and fast; week panel follows the clock. Proof: Jest (no overlap at sampled frames, file under 3 s, midnight and foreground), screenshot mid-burst at 390 px. Needs: none
+- [x] T54 Kids A0 without typing. Proof: content test red first, native reader verdict, e2e kids lesson. Content: yes. Needs: none
 
 
 Later slices (from the backlog): pronunciation drills (score 8).
