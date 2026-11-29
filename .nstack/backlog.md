@@ -54,3 +54,4 @@
 - The answer sheet's rise animation (useRise) can flash for one frame on reduced-motion devices; use useMotionPreference as the celebration does. (T46, 2026-11-29)
 - Mid-burst, a few squares of the result celebration cross the "từ mới đã học" label at 390 px; keep the burst clear of the text lines. (T46, 2026-11-29)
 - `longestPhraseIndex` (src/review/session.ts) ranks the speak word by `en` length, not by the spoken `wordAudio` text; harmless now. (voices review, 2026-11-29)
+- drive keeps emulator state per checkout (.drive/): an emulator started from one worktree is "not running" for another, whose android-start then launches a second instance that never boots (AVD locked). Seen 2026-11-29 (colour flows). Fix: android-start/android-test find a booted emulator through adb before starting one. (run 5)
