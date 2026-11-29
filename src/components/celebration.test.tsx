@@ -1,6 +1,6 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { createAudioPlayer } from 'expo-audio';
-import { AccessibilityInfo, StyleSheet } from 'react-native';
+import { AccessibilityInfo, StyleSheet, Text } from 'react-native';
 
 import { burstSquare, Celebration } from '@/components/celebration';
 import { GridCell } from '@/constants/theme';
@@ -11,11 +11,16 @@ jest.mock('expo-audio');
 const { players } = jest.requireMock<typeof import('../../__mocks__/expo-audio')>('expo-audio');
 const celebrateSound = { testUri: 'assets/sounds/celebrate.mp3' };
 
-/** The count and its label as laid out on a 390 px phone: one block, 150 x 92. */
-const TEXT_BLOCK = { x: 104, y: 32, width: 150, height: 92 };
+/** All the card's text (count, label, score and message) as laid out on a 390 px phone: 290 x 200. */
+const TEXT_BLOCK = { x: 34, y: 34, width: 290, height: 200 };
 
 async function renderCelebration() {
-  await render(<Celebration hue="lotus" burst={['lotus']} count={8} label="từ mới đã học" />);
+  await render(
+    <Celebration hue="lotus" burst={['lotus']} count={8} label="từ mới đã học">
+      <Text>Bạn trả lời đúng 15/16 câu.</Text>
+      <Text>Học lại bài này bất cứ lúc nào để nhớ lâu hơn.</Text>
+    </Celebration>,
+  );
   // The reduced-motion setting is read asynchronously.
   await act(() => Promise.resolve());
   await fireEvent(screen.getByTestId('celebration-text'), 'layout', { nativeEvent: { layout: TEXT_BLOCK } });
@@ -95,8 +100,13 @@ describe('Celebration', () => {
     expect(screen.getByText('từ mới đã học')).toBeOnTheScreen();
   });
 
-  it('keeps every square clear of the count and its label at every frame of the burst', async () => {
+  it('keeps every square clear of all the card text (count, label, score, message) at every frame', async () => {
     await renderCelebration();
+    const block = within(screen.getByTestId('celebration-text'));
+    expect(block.getByTestId('words-count')).toBeOnTheScreen();
+    for (const text of ['từ mới đã học', 'Bạn trả lời đúng 15/16 câu.', /^Học lại bài này/]) {
+      expect(block.getByText(text)).toBeOnTheScreen();
+    }
 
     // 1.6 s in steps of 0.05 of the burst.
     for (let step = 1; step < 20; step++) {
@@ -107,8 +117,8 @@ describe('Celebration', () => {
     }
   });
 
-  it('plans every square clear of a narrow or a wide text block at each step of 0.05 to the end', () => {
-    for (const box of [{ width: 40, height: 92 }, TEXT_BLOCK, { width: 320, height: 120 }]) {
+  it('plans every square clear of a narrow, a wide or a tall text block at each step of 0.05 to the end', () => {
+    for (const box of [{ width: 40, height: 92 }, { width: 150, height: 92 }, TEXT_BLOCK, { width: 320, height: 260 }]) {
       for (let step = 1; step <= 20; step++) {
         for (let index = 0; index < 16; index++) {
           const { x, y, scale } = burstSquare(index, step / 20, box);
