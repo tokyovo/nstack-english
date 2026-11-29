@@ -270,11 +270,35 @@ describe('profile progress', () => {
       assert.deepEqual(((await response.json()) as { days: string[] }).days, ['2026-11-30']);
     });
 
-    test('a practised day that is not a calendar date, or later than tomorrow (UTC), answers 400 and changes nothing', async () => {
+    test('a practised day later than tomorrow (UTC) is dropped, and the rest of the document is saved', async () => {
+      const { token, profileId } = await signUp();
+      const wrongClock = { ...document(profileId), days: ['2026-11-27', '2026-12-01', '2027-11-27'] };
+
+      const response = await putProgress(profileId, wrongClock, token);
+
+      assert.equal(response.status, 200);
+      assert.deepEqual(await response.json(), document(profileId));
+      assert.deepEqual(await (await getProgress(profileId, token)).json(), document(profileId));
+    });
+
+    test('a version 1 document with an answer dated later than tomorrow (UTC) saves without that day', async () => {
+      const { token, profileId } = await signUp();
+      const v1 = version1Document(profileId);
+      const lateAnswer = { at: '2027-01-01T00:00:00.000Z', correct: true };
+      const body = { ...v1, answers: { ...v1.answers, 'everyday-a0-u1-e02': [lateAnswer] } };
+
+      const response = await putProgress(profileId, body, token);
+
+      assert.equal(response.status, 200);
+      const saved = { ...document(profileId), answers: { ...v1.answers, 'everyday-a0-u1-e02': [lateAnswer] } };
+      assert.deepEqual(await response.json(), saved);
+    });
+
+    test('a practised day that is not a calendar date answers 400 and changes nothing', async () => {
       const { token, profileId } = await signUp();
       await putProgress(profileId, document(profileId), token);
 
-      for (const days of [['2026-12-01'], ['2027-11-27'], ['2026-02-30'], ['27/11/2026'], '2026-11-27', [1]]) {
+      for (const days of [['2026-02-30'], ['27/11/2026'], '2026-11-27', [1]]) {
         const response = await putProgress(profileId, { ...document(profileId), days }, token);
         assert.equal(response.status, 400, JSON.stringify(days));
         assert.deepEqual(await response.json(), { error: 'invalid_progress' });

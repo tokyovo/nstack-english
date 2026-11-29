@@ -85,14 +85,21 @@ describe('parseProgress', () => {
       ]);
     });
 
-    it('refuses a day later than that', () => {
-      expect(parseProgress(withDays(['2026-11-29', '2026-12-01']), 'p1', { now })).toBeNull();
+    it('drops a day later than that and keeps the rest', () => {
+      expect(parseProgress(withDays(['2026-11-29', '2026-12-01']), 'p1', { now })?.days).toEqual(['2026-11-29']);
     });
 
-    it('refuses a version 1 document with an answer dated later than that', () => {
-      const future = { ...version1, answers: { item: [{ at: '2027-01-01T00:00:00.000Z', correct: true }] } };
+    it('keeps a version 1 document with an answer dated later than that, without that day', () => {
+      const answers = { item: [{ at: '2027-01-01T00:00:00.000Z', correct: true }] };
 
-      expect(parseProgress(future, 'p1', { now })).toBeNull();
+      const parsed = parseProgress({ ...version1, answers }, 'p1', { now });
+
+      expect(parsed?.answers).toEqual(answers);
+      expect(parsed?.days).toEqual([]);
+    });
+
+    it('still refuses a day that is not in the calendar', () => {
+      expect(parseProgress(withDays(['2026-11-29', '2026-02-30']), 'p1', { now })).toBeNull();
     });
   });
 });

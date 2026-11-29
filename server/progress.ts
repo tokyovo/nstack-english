@@ -18,8 +18,8 @@ const invalidProgress = { error: 'invalid_progress' };
  * profile, or a child's token for that child only; any other profile answers 404, so ids
  * reveal nothing. PUT merges the client's copy into the stored one and returns the result. Units
  * and items that are not in the content are dropped, and the merge keeps a few answers per item,
- * so a stored document stays small. Practised days are kept; one later than tomorrow (UTC) makes
- * the document invalid, so a wrong device clock cannot fill the future.
+ * so a stored document stays small. Practised days are kept, except those later than tomorrow
+ * (UTC): a wrong device clock cannot fill the future, and the rest of its document still saves.
  */
 export function progressRoutes(db: DatabaseSync, now: () => Date, units: readonly Unit[]) {
   const app = new Hono<AuthEnv>();

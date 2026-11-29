@@ -129,8 +129,8 @@ function isDay(value: unknown): value is string {
   );
 }
 
-function isDays(value: unknown, latest: string | undefined): value is string[] {
-  return Array.isArray(value) && value.every((day) => isDay(day) && (latest === undefined || day <= latest));
+function isDays(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every(isDay);
 }
 
 /** The latest day a learner anywhere can be in at `now`: the UTC date plus one, as east of UTC it is already tomorrow. */
@@ -143,7 +143,10 @@ function isRecordOf<T>(value: unknown, isEntry: (entry: unknown) => entry is T):
 }
 
 type ParseOptions = {
-  /** When given, a practised day later than the UTC date of `now` plus one day makes the document unreadable. */
+  /**
+   * When given, practised days later than the UTC date of `now` plus one day are dropped, so a
+   * wrong device clock neither fills the future nor stops the rest of the document from saving.
+   */
   now?: Date;
 };
 
@@ -155,15 +158,17 @@ export function parseProgress(saved: unknown, profileId: string, { now }: ParseO
     document.profileId !== profileId ||
     !isRecordOf(document.lessons, isLessonCompletion) ||
     !isRecordOf(document.answers, isAnswerHistory) ||
-    !isDays(document.days, now && latestDayAt(now))
+    !isDays(document.days)
   ) {
     return null;
   }
+  const latest = now && latestDayAt(now);
+  const days = latest === undefined ? document.days : document.days.filter((day) => day <= latest);
   return {
     schemaVersion: PROGRESS_SCHEMA_VERSION,
     profileId,
     lessons: document.lessons,
     answers: document.answers,
-    days: mergeDays(document.days, []),
+    days: mergeDays(days, []),
   };
 }
