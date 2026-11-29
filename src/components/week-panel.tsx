@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { IconTile } from '@/components/icon-tile';
 import { ThemedText } from '@/components/themed-text';
-import { Elevation, Radius, Space } from '@/constants/theme';
+import { Elevation, Fonts, Radius, Space } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { localDay } from '@/progress';
@@ -26,8 +26,8 @@ function DayDot({ weekday, practised, today }: DayProps) {
   return (
     <View role="img" accessible accessibilityLabel={label} style={styles.day}>
       <ThemedText
-        type={today ? 'label' : 'meta'}
-        style={today ? { color: theme.ink.text } : undefined}
+        type="meta"
+        style={today ? [styles.today, { color: theme.ink.text }] : undefined}
         aria-hidden
         accessible={false}>
         {t(`weekday.short.${weekday}`)}
@@ -108,6 +108,10 @@ const styles = StyleSheet.create({
   day: {
     alignItems: 'center',
     gap: Space.sm,
+  },
+  // Same size as the other days, so every dot sits on one line; only the weight and colour mark today.
+  today: {
+    fontFamily: Fonts.bold,
   },
   ring: {
     borderWidth: TODAY_RING,
