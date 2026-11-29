@@ -354,14 +354,21 @@ test('a tap on the result cuts the burst and the count-up', async ({ page }) => 
   await page.goto(`/lesson/${unit.id}`);
   await button(page, 'Bắt đầu học').click();
   for (let i = 0; i < unit.words.length; i++) await button(page, 'Tiếp tục').click();
-  for (const exercise of unit.exercises) {
+  for (const [i, exercise] of unit.exercises.entries()) {
     await answerRight(page, exercise);
-    await button(page, 'Tiếp tục').click();
+    if (i < unit.exercises.length - 1) await button(page, 'Tiếp tục').click();
   }
-  // Time stands still, so the burst stays on screen until the tap.
+  // Time stands still before the result opens, so its burst cannot end before the tap, however
+  // slow the runner (pausing after the result appeared let a 1.6 s stall end the burst first).
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 200));
+  await button(page, 'Tiếp tục').click();
   await expect(page.getByRole('heading', { name: 'Xong bài học!' })).toBeVisible();
-  await expect(page.getByTestId('burst')).toHaveCount(1);
+  // onLayout measures in a timer, so the burst mounts only once time moves: a millisecond a try,
+  // a few at most, far from its 1.6 s.
+  await expect(async () => {
+    await page.clock.runFor(1);
+    await expect(page.getByTestId('burst')).toHaveCount(1, { timeout: 0 });
+  }).toPass({ timeout: 5000 });
 
   await page.getByTestId('celebration').click();
 

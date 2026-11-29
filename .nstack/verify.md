@@ -6,7 +6,7 @@
 | unit | fast | npm test | pass, 740 tests (2026-11-29, 9b7c2a9) |
 | server | fast | npm run test:server | pass (2026-11-29, 9b7c2a9) |
 | drive | fast | npm run test:drive | pass (2026-11-29, 9b7c2a9) |
-| e2e | full | npm run e2e | pass, 64 tests + 4 screenshot-only skipped (2026-11-29, 9b7c2a9); under load average > 16 two specs time out, run with the machine otherwise idle |
+| e2e | full | npm run e2e | pass, 64 tests + 4 screenshot-only skipped (2026-11-29, ce03c87); under load average > 16 two specs time out, run with the machine otherwise idle |
 | drive check | full | npm run drive -- check | pass (2026-11-29, c70c2c8) |
 | android | full | npm run drive -- android-build && npm run drive -- android-start && npm run drive -- android-test | build 229 s (x86_64); Maestro lesson + review pass (2026-11-29, 9b7c2a9); review waits 10+ real minutes, run it alone with a long timeout; start the emulator from the same checkout that runs the flows |
 

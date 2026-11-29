@@ -294,3 +294,43 @@
 - audit-log .nstack/log.md 2026-11-28: after trimming the log to this run (it was 1261 lines; earlier entries are in git history) only "ship drills" was open, closed above; two voices review notes that were written as headings became bullets
 - Cleaned: all agent worktrees and branches, nstack-english-{colour,colour-audio,habit,polish,drills} worktrees, merged nstack/* branches local and remote; emulator killed, adb server and Gradle/Kotlin daemons stopped, drive instances stopped (temporary databases deleted). Left alone: a python3 on 127.0.0.1:3500 (~/.local/share/nstack-english/spa_*, started 2026-11-28 21:21, not started by this run)
 - What slowed the run: (1) the Maestro review flow takes 10-20 minutes per run and every slice ran it twice (before and after review fixes) -> run Android once, after review; (2) merging main's squash of a slice into the next slice branch brought back duplicate lines (vi.ts keys, mp3 transform, log/backlog) three times -> check `git diff <pre-merge> HEAD` is empty after such a merge (recorded as a lesson); (3) drive emulator state per checkout (fixed in habit #11); (4) iOS simulator CI takes 9-30 minutes per PR
+## 2026-11-29 debug flaky e2e burst
+- Read: debug/SKILL.md d67a39b
+- [x] 1. Reproduce. CI run 46249814837 failed e2e/lesson.spec.ts:351 (burst count 0); locally 10/10 pass unthrottled, 5/5 at CPU throttle 6; a 1.8 s stall between the last click and pauseAt fails 3/3 with the same error (1.0 s stall: 3/3 pass)
+- [x] 2. Shrink it. one test, one variable: the delay between the result mounting and the clock pausing (>1.6 s = the burst's length)
+- [x] 3. Read the evidence. CI log: heading visible, burst count 0 for 5 s; test paused the clock only after the result appeared; celebration.tsx BURST_MS 1600
+- [x] 4. Hypothesize, then test one thing. H1 burst over before the pause: confirmed by the stall (above). Pausing before the click then showed H2: burst never mounts with time stopped -> react-native-web UIManager.measure (onLayout) runs in setTimeout, so the text box is never measured
+- [x] 5. Fix the cause, not the symptom. the test pauses the clock before the click that opens the result, then steps it 1 ms per try (toPass) until the burst mounts: a few ms of fake time at most, whatever the runner speed. No timeout bump, product unchanged
+- [x] 6. Prove the fix. with fix: stall 0/1.8 s/5 s 3/3 each pass; 30/30 at --workers 6; old test with 1.8 s stall 3/3 fail; mutation (tap no-op) fails "burst expected 0 received 1"
+- [x] 7. Look for siblings. clock use in e2e: lesson.spec.ts:414 screenshot test already pauses before the click and runs 600 ms; review/tracks/sync install with a fixed time only, no burst-before-pause race
+- [x] Done when: the reproduction passes, fails again with the fix reverted, is kept as a test (the test itself, :351), and no `[DEBUG-` lines remain (grep 0)
+- Cause: the clock was paused after the result mounted, so a stall over 1.6 s on a slow runner let the burst end first. Fix: pause before the click, step 1 ms until onLayout's timer has measured the text and the burst mounts.
+## 2026-11-29 verify flaky-burst
+- Read: verify/SKILL.md adc6a8a
+- [x] 1. Clean tree. ce03c87 on nstack/flaky-burst, clean
+- [x] 2. Project checks. typecheck 0, lint 0, jest 740, test:server 0, test:drive 0, e2e 64 passed + 4 skipped (load 3.6), drive check 0; android n/a: test-only change to a web e2e spec, no app code
+- [x] 3. Every acceptance criterion in scope has a passing check. ticket = the test is stable on a slow runner: stall 0/1.8/5 s 3/3 each, 30/30 at --workers 6; check-features 0
+- [x] 4. Every new check bites. old test + 1.8 s stall: 3/3 red; new test + tap made a no-op in celebration.tsx: red (burst expected 0, received 1), restored, tree clean
+- [x] 5. The real thing runs. the saved e2e drives the exported app in Chromium (full suite above)
+- [x] 6. n/a: no screen changed (e2e spec only)
+- [x] 7. Nothing got weaker. diff: one expect moved into toPass with the same count 1; no skip/only/any/disable
+- [x] 8. No new warnings or errors. only the npm .npmrc warning, as before
+- [x] 9. n/a: no route, query or auth code touched
+- [x] Done when: every gate item ticked; Not verified: none
+## 2026-11-29 review flaky-burst
+- Read: review/SKILL.md c151f88
+- [x] 1. Dispatch. reviewer at d139f41 in a worktree, diff main...d139f41
+- [x] 2. n/a: e2e spec only; no auth, payments, migrations, concurrency or public API
+- [x] 3. Act on every finding. none: pass (5/5 repeat; 3 s stall at five points after the last answer 3/3; tap no-op mutation red; typecheck 0; lesson.spec 10 passed + 4 skipped)
+- [x] 4. n/a: no fixes, so no new round
+- [x] Done when: latest round has no important findings, verify passed at ce03c87 (later commits .nstack only), no nits
+## 2026-11-29 ship flaky-burst
+- Read: ship/SKILL.md b51cd2a
+- [x] 1. Commit. ce03c87 (test fix), d139f41 + state commit (plan Done line, verify.md e2e result, log)
+- [x] 2. Sync. origin/main 3685bc3 = branch base, nothing newer
+- [x] 3. Push. nstack/flaky-burst
+- [ ] 4. Open the PR
+- [ ] 5. Wait for CI
+- [ ] 6. Merge
+- [ ] 7. Confirm and clean up.
+- [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
