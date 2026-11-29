@@ -8,6 +8,11 @@ export class FakePlayer {
   play = jest.fn();
   pause = jest.fn();
   remove = jest.fn();
+  /** expo-audio's rate control: "Nghe chậm" must never use it (the slow clip is rendered slower). */
+  playbackRate = 1;
+  setPlaybackRate = jest.fn((rate: number) => {
+    this.playbackRate = rate;
+  });
   private listeners: ((status: Status) => void)[] = [];
   addListener(_event: 'playbackStatusUpdate', listener: (status: Status) => void) {
     this.listeners.push(listener);

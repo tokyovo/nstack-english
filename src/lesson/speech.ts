@@ -73,8 +73,11 @@ export function stopSpeaking() {
   Speech.stop();
 }
 
-export function speakEnglish(text: string) {
+/** The device voice's pace, and its pace for "Nghe chậm" when a text has no file that can play. */
+const rate = { normal: 0.9, slow: 0.6 } as const;
+
+export function speakEnglish(text: string, { slow = false }: { slow?: boolean } = {}) {
   if (!hasSpeechEngine()) return;
   Speech.stop();
-  Speech.speak(text, { language: 'en-US', rate: 0.9 });
+  Speech.speak(text, { language: 'en-US', rate: slow ? rate.slow : rate.normal });
 }
