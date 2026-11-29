@@ -17,7 +17,7 @@ import { ThemedText } from '@/components/themed-text';
 import { WeekPanel } from '@/components/week-panel';
 import { progressLine, TrackProgress } from '@/components/track-progress';
 import { Elevation, MaxContentWidth, Radius, Space, Tracks } from '@/constants/theme';
-import { tracks, unitsOf, type Track, type UnitSummary } from '@/content';
+import { tracks, unitLabel, unitsOf, type Track, type UnitSummary } from '@/content';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { avatars } from '@/pictures/avatars';
@@ -124,11 +124,11 @@ function ContinueCard({ state }: { state: ProgressState }) {
           tone={Tracks[next.track]}
           role="link"
           testID="continue-lesson"
-          accessibilityLabel={t('home.continueLabel', { number: next.number, title: next.title, track })}
+          accessibilityLabel={t('home.continueLabel', { unit: unitLabel(next), title: next.title, track })}
           style={styles.continueCard}>
           <IconTile hue={Tracks[next.track]} picture={next.picture} size={NEXT_PICTURE_SIZE} />
           <View style={styles.trackText}>
-            <ThemedText style={onFill}>{t('home.continueWhere', { track, number: next.number })}</ThemedText>
+            <ThemedText style={onFill}>{t('home.continueWhere', { track, unit: unitLabel(next) })}</ThemedText>
             <ThemedText type="heading" style={onFill}>
               {next.title}
             </ThemedText>

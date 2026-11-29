@@ -19,6 +19,10 @@ export const exerciseTypes = [
 ] as const;
 export type ExerciseType = (typeof exerciseTypes)[number];
 
+/** Unit kinds beyond an ordinary topic unit: a pronunciation drill trains minimal pairs (cat / cap). */
+export const unitKinds = ['pronunciation'] as const;
+export type UnitKind = (typeof unitKinds)[number];
+
 export const MIN_WORDS = 6;
 export const MIN_EXERCISES = 10;
 export const MIN_SPEAK = 2;
@@ -78,6 +82,8 @@ export type Unit = {
   level: Level;
   number: number;
   title: string;
+  /** Left out for an ordinary topic unit. In a pronunciation unit a listen_choose offers a minimal pair. */
+  kind?: UnitKind;
   /** Slug of the Fluent Emoji 3D picture that shows the unit in lists (assets/pictures/). */
   picture: string;
   goals: string[];
@@ -94,7 +100,7 @@ export type ParseResult = { ok: true; unit: Unit } | { ok: false; errors: string
 
 type Fields = Record<string, unknown>;
 
-const unitKeys = ['id', 'track', 'level', 'number', 'title', 'picture', 'goals', 'note_vi', 'source', 'names', 'words', 'exercises'];
+const unitKeys = ['id', 'track', 'level', 'number', 'title', 'kind', 'picture', 'goals', 'note_vi', 'source', 'names', 'words', 'exercises'];
 const wordKeys = ['id', 'en', 'vi', 'audio', 'example', 'picture', 'abstract', 'source'];
 const exerciseKeys: Record<ExerciseType, string[]> = {
   choose_meaning: ['prompt', 'options', 'answer'],
@@ -227,7 +233,7 @@ function checkTiles(r: Reader, id: string, tiles: string[], answer: string[], ac
 }
 
 /** Returns undefined when the type is unknown: its other fields cannot be checked. */
-function parseExercise(r: Reader, value: unknown, at: string, unitId: string): Exercise | undefined {
+function parseExercise(r: Reader, value: unknown, at: string, unitId: string, kind?: UnitKind): Exercise | undefined {
   const raw = typeof value === 'object' && value !== null && 'type' in value ? value.type : undefined;
   const type = exerciseTypes.find((t) => t === raw);
   const fields = r.fields(value, at, type && ['id', 'type', 'hint_vi', 'source', ...exerciseKeys[type]]);
@@ -261,7 +267,8 @@ function parseExercise(r: Reader, value: unknown, at: string, unitId: string): E
         ...base,
         type: 'listen_choose' as const,
         audio: r.text(fields, 'audio', id),
-        options: r.texts(fields, 'options', id, choice),
+        // A minimal pair is two options; check.ts holds a pronunciation unit to exactly that.
+        options: r.texts(fields, 'options', id, kind === 'pronunciation' ? { min: 2, max: 4 } : choice),
         answer: r.text(fields, 'answer', id),
       };
       checkOptions(r, id, exercise.options, exercise.answer);
@@ -328,9 +335,11 @@ export function parseUnit(data: unknown): ParseResult {
     words: r.list(fields, 'words', at).map((w, i) => parseWord(r, w, `${at}.words.${i}`, id)),
     exercises: [],
   };
+  const kind = fields.kind === undefined ? undefined : r.oneOf(fields, 'kind', at, unitKinds);
+  if (kind) unit.kind = kind;
   const exercises = r.list(fields, 'exercises', at);
   for (const [i, value] of exercises.entries()) {
-    const exercise = parseExercise(r, value, `${at}.exercises.${i}`, id);
+    const exercise = parseExercise(r, value, `${at}.exercises.${i}`, id, kind);
     if (exercise) unit.exercises.push(exercise);
   }
   const note = level === 'a0' ? r.optionalText(fields, 'note_vi', at) : r.text(fields, 'note_vi', at);

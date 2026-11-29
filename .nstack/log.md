@@ -1188,7 +1188,67 @@
 - [x] 1. Commit. slice on nstack/polish; plan Done line, verify.md results
 - [x] 2. Sync. origin/main c41cbce merged earlier (tree unchanged), nothing newer
 - [x] 3. Push. nstack/polish
-- [x] 4. Open the PR. see below
+- [x] 4. Open the PR. #12
+- [x] 5. Wait for CI. run 46232813954: tests 5m19s, iOS 8m52s pass
+- [x] 6. Merge. squash 7a43bc4
+- [x] 7. Confirm and clean up. main 7a43bc4: npm ci 0, typecheck 0, lint 0, jest 722, test:server 0, test:drive 0; CI success. nstack/polish (local, remote), polish-fix and the polish worktree deleted (contained in nstack/drills)
+- [x] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
+## 2026-11-29 improve (after polish)
+- Read: improve/SKILL.md c8daf07
+- [x] 1. Gather evidence. sources as in the improve entry above (same day): no broken checks, no issues, goal items covered, research 1 day old; polish fixed the score-8 UX items
+- [x] 2. Score. remaining at the bar: pronunciation drills 8 (v4 r2 c2); next: 7s (offline premium wait, offline notice, UI-string checker)
+- [x] 3. Decide. plan slice "drills" (T55-T56)
+- [x] Done when: slice planned
+## 2026-11-29 plan drills
+- Read: plan/SKILL.md e056824
+- [x] 1. Learn the ground truth. unit format (number unique per track across levels, note_vi, source), listen_choose + speak exist, FREE_UNITS_PER_TRACK 3, research need 5
+- [x] 2. Interrogate the goal yourself. Decisions in the slice: unit kind field, numbers 16/17, drills Premium under the current split
+- [x] 3. Write the spec. 5 criteria, out of scope listed
+- [x] 4. Cut tickets. T55 (unit + rule + judgeSpeech test), T56 (unit), independent
+- [x] 5. Check the plan. 5.1 criteria 1-3,5 -> T55/T56, 4 -> T55; 5.2 fresh reader 10 questions answered in the slice; 5.3 in plan.md
+- [x] Done when: every criterion has a proof, questions answered, slice in plan.md
+## 2026-11-29 build T55-T56 (one wave)
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/drills from nstack/polish c304bf7 (ships after polish #12); builders on nstack/drills-t55, -t56
+- [x] 2. Starting state. polish head: typecheck 0, lint 0, jest 722, e2e 63
+- [x] 3. Dispatch. two builders in worktrees, Parallel: 2 (T55 owns the shared rule, schema field, check --keys)
+- [x] 4. Read the reply. lines below
+- [x] 5. Prove it yourself. merged drills: jest 738, generate 0; full gate in verify drills
+- [x] 6. Record. lines below; backlog lines added
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- T55 done 76ace1a (0819a26 judgeSpeech pair test, 00a584b kind field, 551f445 pronunciation rule, a4aaaf8 `audio -- check --keys`, 71227f7 u16 + generated files, 76ace1a e2e u16 as Premium): builder proof jest 734, content red on a bad pair, `check --keys` 12 match, premium e2e 5/5. Pairs: cup/cut, sheep/sheet, book/boot, card/cart, loose/lose, price/prize; 3 swaps (cat/cap, seed/seat, peace/peas) + kid/kit dropped over the limit (Whisper hears kit as kid), sheep/sheet added; 0 exceptions (cup, sheet use endings). Native reader not run by the builder (no subagents) -> controller runs it. Merged on drills: typecheck 0, lint 0, jest 734
+- T56 done 3e75c57 (7c005df schema): u17 pairs think/sink, three/tree, street/treat, then/den, price/prize, clock/lock (3 swaps), full audio check 970 match, 0 exceptions added, native reader pass with fixes (4 fixed). Conflicts with T55 in schema and generated files; repeats price/prize -> spec change: no pair in two drill units; merge builder dispatched
+- Native reader u16 (controller-run fresh subagent): problems: book/boot not a minimal pair (vowel differs) -> true k/t pair; e15 tip follows; e05 tip wrong (lips not closed does not give "cut") -> e09 wording; cup meaning "cái cốc (cái ly)". Other pairs and tips correct. All sent to the merge builder
+- drills-merge a32268b merged: T56 combined (T55's schema kept), generated files rebuilt by their scripts, rule `minimalPairs` (red first, then u17 price/prize failed) -> u17 bus/buzz (sip/zip: "sip" heard as zip with every ending); u16 reader fixes: book/boot -> bike/bite, e05/e15 tips, cup meaning, hot_beverage picture. Merged: typecheck 0, lint 0, jest 738, `audio -- generate` 0 to render; builder: `check --keys` u16 12/12, u17 12/12, sample 0.05 50/50, e2e premium/tracks/a11y 32 passed
+- Native reader on changed items (fresh subagent): problems, 2 minor: u16-e15 tip vague -> names the back of the tongue; u17 goal 2 wording -> fixed (text replacements, jest content 119 pass). Everything else pass
+## 2026-11-29 verify drills
+- Read: verify/SKILL.md adc6a8a
+- [x] 1. Clean tree. nstack/drills 290cf67 synced with main 7a43bc4 (tree unchanged), clean
+- [x] 2. Project checks. typecheck 0, lint 0, jest 738, test:server 0, test:drive 0, e2e 64 passed + 4 skipped (load average 31); android: item 5
+- [x] 3. Every acceptance criterion in scope has a passing check. 1-2 content.test + check.test (pronunciation rule, minimalPairs); 3 `audio -- check --keys` u16 12/12, u17 12/12 (builder) + 0 new exceptions; 4 score.test judgeSpeech pair cases; 5 e2e premium u16 + /track/everyday screenshot. check-features 0 (drills row added)
+- [x] 4. Every new check bites. content rule red on a bad pair (T55) and on u17 price/prize (merge builder); judgeSpeech threshold 0 -> 4 failed; minimalPairs unit test red first
+- [x] 5. The real thing runs. saved e2e 64 passed at 9b7c2a9 (u16 played through as Premium, row says Luyện phát âm); Android at 9b7c2a9: build 229 s, Maestro lesson 0, review 0 (also both on the earlier APK)
+- [x] 6. Every changed screen looks right. /tmp/drills-label/track-390.png (A1: Bài 8-10, two Luyện phát âm tiles, then A2), reviewer screens at 1280/390 of the track and a u17 lesson; 1280 label wrap and intro picture in backlog
+- [x] 7. Nothing got weaker. no skips/any/disables in the diff (scan below at ship)
+- [x] 8. No new warnings or errors. none beyond the npm .npmrc warning
+- [x] 9. Access is enforced. units are premium through the existing route; check-security 0 (14 deny proofs)
+- [x] Done when: (Not verified: the drill clips were checked by Whisper, not by a listener; the needs-human listening item covers the voice) every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
+- Critique /tmp/drills-shots/track-390-light.png: A1 group reads Bài 8, 9, 10, 16, 17 then A2 Bài 11: the numbers look broken -> fix: drill units show "Luyện phát âm" instead of "Bài n" wherever a unit number is shown (track row and its label, Học tiếp card); spec change logged in plan
+## 2026-11-29 review drills
+- Read: review/SKILL.md c151f88
+- [x] 1. Dispatch. reviewer at 290cf67, diff origin/main...290cf67
+- [x] 2. n/a: content and a check only; units go through the existing premium route
+- [x] 3. Act on every finding. round 1 important fixed f075d69 (unitLabel); round 2 (9b7c2a9): pass, 2 nits to backlog (label wraps beside Premium at 1280; intro band uses the first pictured word, pre-existing)
+- [x] 4. Review the fixes. round 2 reviewer: unitLabel mutation -> 2 failed; cross-unit rule mutation -> 1 failed; grep shows every number path goes through unitLabel; API 401/403; drive screens at 1280/390
+- [x] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
+- Round 1: 1 important (same as the controller critique): A1 reads Bài 16/17 before A2 Bài 11 -> label builder dispatched ("Luyện phát âm"); reviewer also proved: cross-unit rule bites, `check --keys` 24/24, API 401/403/200 for u16/u17, premium text not in the bundle
+- Round 1 fix f075d69 merged: `unitLabel(unit)` (src/content/unit-label.ts) used by track rows and their labels, Học tiếp card, lesson intro; UnitSummary carries `kind`; Jest red then green (2 tests); premium e2e 5 passed; /tmp/drills-label/track-390.png: Bài 8-10, then two "Luyện phát âm" tiles, then A2 Bài 11 (controller read it). jest 740 merged. 95 lines -> round 2 reviewer
+## 2026-11-29 ship drills
+- Read: ship/SKILL.md b51cd2a
+- [x] 1. Commit. slice on nstack/drills; plan Done line, verify.md results, drills feature row
+- [x] 2. Sync. origin/main 7a43bc4 merged (tree unchanged), nothing newer
+- [x] 3. Push. nstack/drills
+- [x] 4. Open the PR. see the Done line
 - [ ] 5. Wait for CI
 - [ ] 6. Merge
 - [ ] 7. Confirm and clean up.

@@ -1,7 +1,7 @@
 // Rules that span all units: unique ids, listed sources, that every English word an exercise or
 // example shows was taught in its unit or an earlier one, that nothing asks for a template, and
 // that a sentence to build accepts its time or place phrase at either end, and that kids A0 asks
-// for no typing.
+// for no typing, and that a pronunciation unit's listen_choose drills a minimal pair both ways.
 // Imports by path with the extension, so Node (server, manifest script) can load it too.
 import { isTemplate, levels, type Exercise, type Unit } from './schema.ts';
 
@@ -151,9 +151,70 @@ function typingForYoungest(units: readonly Unit[]): string[] {
     .map((exercise) => `${exercise.id}: kids A0 is for children who cannot type yet; use listen_choose or speak`);
 }
 
+/** Letters to insert, delete or change to turn one spelling into the other (Levenshtein). */
+function spellingDistance(a: string, b: string): number {
+  let previous = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (const [i, letter] of [...a].entries()) {
+    const row = [i + 1];
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(previous[j] + 1, row[j - 1] + 1, previous[j - 1] + (letter === b[j - 1] ? 0 : 1));
+    }
+    previous = row;
+  }
+  return previous[b.length];
+}
+
+/**
+ * In a pronunciation unit a listen_choose plays one word of a minimal pair (cat / cap) and offers
+ * both: two spellings 1-2 letters apart, the answer is the word heard, and across the unit each
+ * pair is heard once as each of its words, so neither word can be picked by habit. A pair is
+ * drilled in one pronunciation unit only; a later unit trains other words.
+ */
+function minimalPairs(units: readonly Unit[]): string[] {
+  const drilledIn = new Map<string, string>();
+  return inTeachingOrder(units.filter((u) => u.kind === 'pronunciation'))
+    .flatMap((u) => {
+      const errors: string[] = [];
+      const answered = new Map<string, { pair: string[]; answers: Set<string> }>();
+      for (const exercise of u.exercises) {
+        if (exercise.type !== 'listen_choose') continue;
+        const { id, options, answer, audio } = exercise;
+        if (options.length !== 2) {
+          errors.push(`${id}: a pronunciation listen_choose offers exactly two options (a minimal pair), has ${options.length}`);
+          continue;
+        }
+        if (answer !== audio) errors.push(`${id}: the answer must be the text heard, "${audio}"`);
+        const [a, b] = options;
+        const distance = spellingDistance(a.toLowerCase(), b.toLowerCase());
+        if (distance < 1 || distance > 2) {
+          errors.push(`${id}: "${a}" and "${b}" are not a minimal pair (their spellings must differ by 1 or 2 letters)`);
+          continue;
+        }
+        const pair = [a, b].sort();
+        const key = pair.join('\n');
+        const seen = answered.get(key) ?? { pair, answers: new Set<string>() };
+        seen.answers.add(answer);
+        answered.set(key, seen);
+      }
+      for (const { pair, answers } of answered.values()) {
+        const missing = pair.filter((word) => !answers.has(word));
+        missing.forEach((word) =>
+          errors.push(`${u.id}: the pair "${pair[0]}" / "${pair[1]}" needs a listen_choose answered "${word}" too`)
+        );
+      }
+      const pairs = new Set([...answered.values()].map(({ pair }) => `"${pair.map((w) => w.toLowerCase()).sort().join('" / "')}"`));
+      for (const pair of pairs) {
+        const earlier = drilledIn.get(pair);
+        if (earlier) errors.push(`${u.id}: the pair ${pair} is already drilled in ${earlier}; pick another pair`);
+        else drilledIn.set(pair, u.id);
+      }
+      return errors;
+    });
+}
+
 /** Every cross-unit problem in the given units, as "<id>: <what>"; empty when all is well. */
 export function checkContent(units: readonly Unit[], sourceIds: readonly string[]): string[] {
-  return [...duplicateIds(units), ...unlistedSources(units, sourceIds), ...wordOrder(units), ...templatesAsked(units), ...unmovedPhrases(units), ...typingForYoungest(units)];
+  return [...duplicateIds(units), ...unlistedSources(units, sourceIds), ...wordOrder(units), ...templatesAsked(units), ...unmovedPhrases(units), ...typingForYoungest(units), ...minimalPairs(units)];
 }
 
 /** Units and words whose picture slug is not among `pictureSlugs` (the files in assets/pictures/). */

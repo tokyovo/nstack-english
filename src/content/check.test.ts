@@ -176,6 +176,64 @@ describe('checkContent', () => {
       expect(check(sentence('e1', ['Where', 'are', 'you', 'from']))).toEqual([]);
     });
   });
+
+  describe('listen_choose in a pronunciation unit (kind "pronunciation")', () => {
+    const pairWords = ['cat', 'cap', 'seed', 'seat', 'bed', 'peace', 'peas', 'map', 'dog'].map(
+      (en): Word => ({ id: `everyday-a1-u16-${en}`, en, vi: en, abstract: true })
+    );
+    let n = 0;
+    const hear = (audio: string, options: string[], answer = audio): Exercise => {
+      n += 1;
+      return { id: `everyday-a1-u16-e${n}`, type: 'listen_choose', audio, options, answer };
+    };
+    const drill = (...exercises: Exercise[]) =>
+      checkContent([unit('everyday-a1-u16', pairWords, exercises, { kind: 'pronunciation' })], ['original']);
+
+    it('accepts each minimal pair heard once as either word, in any option order', () => {
+      expect(drill(hear('cat', ['cat', 'cap']), hear('cap', ['cat', 'cap']), hear('peas', ['peace', 'peas']), hear('peace', ['peas', 'peace']))).toEqual([]);
+    });
+
+    it('reports a bad pair: three options, an answer that is not what is heard, spellings too far apart, a pair heard one way only', () => {
+      n = 0;
+      expect(
+        drill(
+          hear('cat', ['cat', 'cap', 'map']),
+          hear('seed', ['seed', 'seat'], 'seat'),
+          hear('bed', ['bed', 'dog']),
+          hear('dog', ['dog', 'bed']),
+          hear('dog', ['dog', 'Dog']),
+          hear('seed', ['seat', 'seed']),
+          hear('peas', ['peas', 'peace']),
+        )
+      ).toEqual([
+        'everyday-a1-u16-e1: a pronunciation listen_choose offers exactly two options (a minimal pair), has 3',
+        'everyday-a1-u16-e2: the answer must be the text heard, "seed"',
+        'everyday-a1-u16-e3: "bed" and "dog" are not a minimal pair (their spellings must differ by 1 or 2 letters)',
+        'everyday-a1-u16-e4: "dog" and "bed" are not a minimal pair (their spellings must differ by 1 or 2 letters)',
+        'everyday-a1-u16-e5: "dog" and "Dog" are not a minimal pair (their spellings must differ by 1 or 2 letters)',
+        'everyday-a1-u16: the pair "peace" / "peas" needs a listen_choose answered "peace" too',
+      ]);
+    });
+
+    it('reports a minimal pair that a later pronunciation unit drills again, in any case or order', () => {
+      const u17Words = ['price', 'prize', 'sip', 'zip'].map((en): Word => ({ id: `everyday-a1-u17-${en}`, en, vi: en, abstract: true }));
+      const u16 = unit('everyday-a1-u16', pairWords, [hear('cat', ['cat', 'cap']), hear('cap', ['cap', 'cat'])], { kind: 'pronunciation' });
+      const u17 = unit('everyday-a1-u17', u17Words, [
+        { id: 'everyday-a1-u17-e1', type: 'listen_choose', audio: 'Cap', options: ['Cap', 'cat'], answer: 'Cap' },
+        { id: 'everyday-a1-u17-e2', type: 'listen_choose', audio: 'cat', options: ['cat', 'Cap'], answer: 'cat' },
+        { id: 'everyday-a1-u17-e3', type: 'listen_choose', audio: 'sip', options: ['sip', 'zip'], answer: 'sip' },
+        { id: 'everyday-a1-u17-e4', type: 'listen_choose', audio: 'zip', options: ['sip', 'zip'], answer: 'zip' },
+      ], { kind: 'pronunciation' });
+      expect(checkContent([u16, u17], ['original'])).toEqual([
+        'everyday-a1-u17: the pair "cap" / "cat" is already drilled in everyday-a1-u16; pick another pair',
+      ]);
+    });
+
+    it('leaves listen_choose in other units alone', () => {
+      const topic = unit('everyday-a1-u16', pairWords, [hear('cat', ['cat', 'dog', 'map'])]);
+      expect(checkContent([topic], ['original'])).toEqual([]);
+    });
+  });
 });
 
 describe('picturesWithoutFile', () => {

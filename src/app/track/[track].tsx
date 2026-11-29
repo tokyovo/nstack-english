@@ -14,7 +14,7 @@ import { PremiumTag } from '@/components/premium-tag';
 import { ThemedText } from '@/components/themed-text';
 import { TrackProgress } from '@/components/track-progress';
 import { Fonts, MaxContentWidth, Radius, Space, Tracks } from '@/constants/theme';
-import { levels, tracks, unitsOf, type Track, type UnitSummary } from '@/content';
+import { levels, tracks, unitLabel, unitsOf, type Track, type UnitSummary } from '@/content';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { trackPictures } from '@/pictures/tracks';
@@ -33,14 +33,15 @@ function isTrack(value: unknown): value is Track {
 }
 
 function rowLabel(unit: UnitSummary, status: string | null, locked: boolean): string {
-  const { number, title } = unit;
-  if (locked) return t('unit.rowLabelLocked', { number, title });
+  const { title } = unit;
+  const label = unitLabel(unit);
+  if (locked) return t('unit.rowLabelLocked', { unit: label, title });
   if (unit.access === 'premium') {
     return status
-      ? t('unit.rowLabelPremium', { number, title, status })
-      : t('unit.rowLabelPremiumLoading', { number, title });
+      ? t('unit.rowLabelPremium', { unit: label, title, status })
+      : t('unit.rowLabelPremiumLoading', { unit: label, title });
   }
-  return status ? t('unit.rowLabel', { number, title, status }) : t('unit.rowLabelLoading', { number, title });
+  return status ? t('unit.rowLabel', { unit: label, title, status }) : t('unit.rowLabelLoading', { unit: label, title });
 }
 
 type UnitTileProps = {
@@ -68,7 +69,7 @@ function UnitTile({ unit, progress, plan, width }: UnitTileProps) {
       <IconTile hue={hue} picture={unit.picture} size={UNIT_TILE_SIZE} />
       <View style={styles.tileText}>
         <View style={styles.tileTop}>
-          <ThemedText type="meta">{t('unit.number', { number: unit.number })}</ThemedText>
+          <ThemedText type="meta">{unitLabel(unit)}</ThemedText>
           {unit.access === 'premium' && <PremiumTag locked={locked} />}
         </View>
         <ThemedText type="label">{unit.title}</ThemedText>

@@ -1,8 +1,8 @@
 // Free and Premium units against the drive server and its real API. The demo account is the one
 // `drive seed` creates and grants Premium (e2e/global-setup.ts seeds); free learners are signed out.
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
-import { answerRight, button, collectErrors, expectNoSeriousAxeViolations, loadUnit, withoutSpeech } from './learner';
+import { answerRight, button, collectErrors, expectNoSeriousAxeViolations, loadUnit, rightHeading, withoutSpeech } from './learner';
 
 const demo = { email: 'demo@hocenglish.test', password: 'hoc-english-demo' };
 const premiumUnit = loadUnit('everyday/a0/u4.json');
@@ -85,6 +85,46 @@ test('the Premium demo account finishes a premium lesson, then opens it again of
   await expect(page.getByRole('heading', { name: premiumUnit.title, level: 1 })).toBeVisible();
   await expect(page.getByTestId('completed')).toBeVisible();
   await context.setOffline(false);
+});
+
+test('the pronunciation unit "Âm cuối" sits in A1, locked for free learners, and the Premium demo account plays it through on minimal pairs', async ({
+  page,
+}) => {
+  const drill = loadUnit('everyday/a1/u16.json');
+  await withoutSpeech(page);
+  await page.goto('/track/everyday');
+  const locked = page.getByRole('link', { name: 'Luyện phát âm: Âm cuối. Premium, chưa mở khoá' });
+  await expect(locked.getByTestId('premium-lock')).toBeVisible();
+  // Named for what it is, not by a number out of the A1 run (Bài 10, then Bài 16).
+  await expect(locked).toContainText('Luyện phát âm');
+  await expect(locked).not.toContainText('Bài 16');
+  await expect(locked.locator('img')).toHaveAttribute('src', /speaking_head/);
+  // In the A1 group: after the A1 heading and its last topic unit, before the A2 heading.
+  const a1 = page.getByRole('heading', { level: 2, name: 'A1', exact: true });
+  const a2 = page.getByRole('heading', { level: 2, name: 'A2', exact: true });
+  const u10 = page.getByTestId('unit-everyday-a1-u10');
+  const follows = async (later: Locator, earlier: Locator) =>
+    later.evaluate((node, before) => Boolean(before.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING), await earlier.elementHandle());
+  expect(await follows(locked, a1)).toBe(true);
+  expect(await follows(locked, u10)).toBe(true);
+  expect(await follows(a2, locked)).toBe(true);
+
+  await signInAsDemo(page);
+  await page.goto('/track/everyday');
+  await page.getByRole('link', { name: /^Luyện phát âm: Âm cuối\. Premium\. / }).click();
+  await expect(page.getByRole('heading', { name: drill.title, level: 1 })).toBeVisible();
+  await button(page, 'Bắt đầu học').click();
+  for (let i = 0; i < drill.words.length; i++) await button(page, 'Tiếp tục').click();
+  for (const exercise of drill.exercises) {
+    if (exercise.type === 'listen_choose') {
+      // Both words of the pair, and nothing else, to choose from.
+      for (const option of exercise.options) await expect(button(page, option)).toBeVisible();
+    }
+    await answerRight(page, exercise);
+    await expect(page.getByText(rightHeading(exercise))).toBeVisible();
+    await button(page, 'Tiếp tục').click();
+  }
+  await expect(page.getByRole('heading', { name: 'Xong bài học!' })).toBeVisible();
 });
 
 test('while a child of the Premium account learns, premium units open but /premium is behind the parent gate', async ({

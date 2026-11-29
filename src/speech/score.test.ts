@@ -85,6 +85,22 @@ describe('judgeSpeech', () => {
     expect(judgeSpeech('Nice to meet you', ['nice tea', 'nice to meet'])).toEqual({ heard: 'nice to meet', passed: false });
   });
 
+  describe('a minimal-pair word (pronunciation drills)', () => {
+    it.each([
+      ['cat', 'Cat.', 'cap'],
+      ['seed', 'Seed.', 'seat'],
+      ['peas', 'Peas.', 'peace'],
+    ])('passes "%s" heard as "%s" and fails it heard as its partner "%s"', (word, itself, partner) => {
+      expect(judgeSpeech(word, [itself])).toEqual({ heard: itself, passed: true });
+      expect(judgeSpeech(word, [partner])).toEqual({ heard: partner, passed: false });
+    });
+
+    it('passes when any alternative is the word, even after its partner', () => {
+      expect(judgeSpeech('cat', ['cap', 'cut', 'cat'])).toEqual({ heard: 'cat', passed: true });
+      expect(judgeSpeech('cat', ['cap', 'cut'])).toEqual({ heard: 'cap', passed: false });
+    });
+  });
+
   it('fails when nothing was heard', () => {
     expect(judgeSpeech('Good morning', [])).toEqual({ heard: '', passed: false });
   });

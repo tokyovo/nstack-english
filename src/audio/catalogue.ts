@@ -90,10 +90,13 @@ const endings: Record<string, string> = {
   arm: '!',
   cheap: '…',
   cook: ',',
+  cup: ',',
   foot: '…',
   home: '',
   in: '!',
+  sheet: '!',
   the: '!',
+  treat: '!',
   went: '',
 };
 
