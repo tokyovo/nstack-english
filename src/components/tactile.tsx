@@ -1,8 +1,9 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type ReactNode, type Ref } from 'react';
 import {
   ActivityIndicator,
   Pressable,
   StyleSheet,
+  type PressableInstance,
   type PressableProps,
   type StyleProp,
   type ViewStyle,
@@ -25,6 +26,7 @@ type Props = Omit<PressableProps, 'style' | 'children'> & {
   loading?: boolean;
   style?: StyleProp<ViewStyle>;
   children: ReactNode;
+  ref?: Ref<PressableInstance>;
 };
 
 /** On web, focus from a click is not focus-visible; native focus only comes from a keyboard or reader. */

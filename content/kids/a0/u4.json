@@ -114,10 +114,10 @@
     },
     {
       "id": "kids-a0-u4-e12",
-      "type": "type_answer",
-      "prompt": "quả táo",
-      "answer": "apple",
-      "accepted": ["an apple"]
+      "type": "listen_choose",
+      "audio": "apple",
+      "options": ["watermelon", "apple", "orange"],
+      "answer": "apple"
     }
   ]
 }

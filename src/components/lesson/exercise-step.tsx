@@ -15,7 +15,7 @@ import { TypeAnswer } from '@/components/lesson/type-answer';
 import { EnglishText, ThemedText } from '@/components/themed-text';
 import { Elevation, Radius, Space, type HueName } from '@/constants/theme';
 import type { Exercise, Word } from '@/content';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { useMotionPreference, type MotionPreference } from '@/hooks/use-reduced-motion';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { rightAnswer } from '@/lesson/answers';
@@ -30,6 +30,18 @@ type Props = {
   /** Orders the choice options; Math.random unless a test passes a seeded source. */
   random?: () => number;
 };
+
+/** Who judged an answer: the app (the default), or the learner marking a speak step themselves. */
+export type AnswerSource = { by: 'machine' | 'self' };
+
+/** A committed answer and who judged it. */
+type Mark = { correct: boolean } & AnswerSource;
+
+/** The sheet's heading: a verdict when the app judged, the learner's own mark when they did. */
+function markHeading({ correct, by }: Mark): string {
+  if (by === 'self') return correct ? t('lesson.selfMarkedPass') : t('lesson.selfMarkedFail');
+  return correct ? t('lesson.correct') : t('lesson.wrong');
+}
 
 const ICON_TILE = 40;
 const ICON_SIZE = 24;
@@ -65,11 +77,16 @@ function EnglishPrompt({ text, testID }: { text: string; testID?: string }) {
 const SHEET_RISE = 24;
 const SHEET_MS = 200;
 
-/** Slides the sheet up from just below its place; with reduced motion it is simply there. */
-function useRise() {
-  const reduced = useReducedMotion();
-  const [offset] = useState(() => new Animated.Value(SHEET_RISE));
+/**
+ * Slides the sheet up from just below its place when, as it opens, motion is known to be allowed;
+ * otherwise (reduced, or not read yet) it is simply there and never moves.
+ */
+function useRise(motion: MotionPreference) {
+  const [rises] = useState(motion === 'full');
+  const [offset] = useState(() => new Animated.Value(rises ? SHEET_RISE : 0));
+  const reduced = motion === 'reduced';
   useEffect(() => {
+    if (!rises) return;
     if (reduced) {
       offset.setValue(0);
       return;
@@ -83,25 +100,29 @@ function useRise() {
     });
     rise.start();
     return () => rise.stop();
-  }, [offset, reduced]);
+  }, [offset, rises, reduced]);
   return offset;
 }
 
 /** The answer sheet: success or danger tint, an icon, the right answer to hear, and Continue. */
 function Feedback({
   exercise,
-  correct,
+  mark,
+  motion,
   onContinue,
 }: {
   exercise: Exercise;
-  correct: boolean;
+  mark: Mark;
+  /** Read by the step, so it is known by the time an answer opens the sheet. */
+  motion: MotionPreference;
   onContinue: () => void;
 }) {
   const theme = useTheme();
+  const { correct } = mark;
   const sheetHue: HueName = correct ? 'success' : 'danger';
   const hue = theme[sheetHue];
   const Icon = correct ? Check : X;
-  const offset = useRise();
+  const offset = useRise(motion);
   const answer = rightAnswer(exercise);
   const answerIsEnglish = exercise.type !== 'choose_meaning';
   const canListen = useCanListen(answerIsEnglish ? answer : undefined);
@@ -128,7 +149,7 @@ function Feedback({
             />
           </View>
           <ThemedText type="heading" style={[styles.shrink, { color: hue.text }]}>
-            {correct ? t('lesson.correct') : t('lesson.wrong')}
+            {markHeading(mark)}
           </ThemedText>
         </View>
         {correct ? null : <ThemedText>{t('lesson.rightAnswer', { answer })}</ThemedText>}
@@ -160,12 +181,13 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
   const vietnamesePicture = (option: string) =>
     words.find((word) => word.vi === option || word.vi.split(',').some((meaning) => meaning.trim() === option))
       ?.picture;
-  const [correct, setCorrect] = useState<boolean | null>(null);
-  const answered = correct !== null;
+  const motion = useMotionPreference();
+  const [mark, setMark] = useState<Mark | null>(null);
+  const answered = mark !== null;
 
-  function check(isCorrect: boolean) {
+  function check(isCorrect: boolean, { by }: AnswerSource = { by: 'machine' }) {
     if (answered) return;
-    setCorrect(isCorrect);
+    setMark({ correct: isCorrect, by });
     playSound(isCorrect ? 'correct' : 'wrong');
     onAnswer(isCorrect);
   }
@@ -254,7 +276,7 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
         {prompt}
         {control}
       </View>
-      {answered ? <Feedback exercise={exercise} correct={correct} onContinue={onContinue} /> : null}
+      {mark ? <Feedback exercise={exercise} mark={mark} motion={motion} onContinue={onContinue} /> : null}
     </View>
   );
 }

@@ -5,8 +5,8 @@ import { IconTile } from '@/components/icon-tile';
 import { ThemedText } from '@/components/themed-text';
 import { Elevation, Fonts, Radius, Space } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { useToday } from '@/hooks/use-today';
 import { t } from '@/i18n';
-import { localDay } from '@/progress';
 import { streak, weekOf } from '@/progress/streak';
 
 const TILE_SIZE = 48;
@@ -50,8 +50,8 @@ function DayDot({ weekday, practised, today }: DayProps) {
  */
 export function WeekPanel({ days }: { days: readonly string[] }) {
   const theme = useTheme();
+  const today = useToday();
   if (days.length === 0) return null;
-  const today = localDay(new Date());
   const practised = new Set(days);
   const week = weekOf(today);
   const count = week.filter((day) => practised.has(day)).length;

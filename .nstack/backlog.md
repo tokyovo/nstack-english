@@ -1,19 +1,15 @@
 # Backlog
 
-- 12 (v4 r4 c4) Sessions have a fixed 90-day life: renew on use (sliding expiry) so daily learners are not signed out without warning on day 90. Evidence: accounts-sync review round 2; research need 2 (progress/login loss, 3 sources)
-- 10 (v4 r3 c3) Replace the Expo-branded app icon and splash artwork with the app's own (looks unfinished on every launch). Evidence: T1 builder; UX pass 2026-11-28
-- 10 (v3 r3 c4) Result screens link to "/" by push, so Android back returns to the finished lesson or review; replace instead. Evidence: T12 builder
-- 10 (v2 r3 c5) Remove template dependencies nothing uses (expo-device, expo-web-browser, expo-symbols, expo-glass-effect, @expo/ui, expo-image) and the default Android READ/WRITE_EXTERNAL_STORAGE permissions (a kids app should ask for nothing it does not use). Evidence: T1, T13 builders
-- 9 (v4 r2 c3) Daily habit: home offers "Học tiếp" (the next unfinished lesson) as its primary action and a fair daily goal/streak that never punishes and survives sync. Evidence: research need 8 (3 sources); UX pass: home has no next step
-- 9 (v2 r3 c4) Rate-limit sign-up per IP and per email (it reveals taken emails and costs a scrypt each). Evidence: T16 builder; accounts-sync security review round 2
-- 9 (v2 r3 c4) expo-secure-store config plugin with faceIDPermission false and Android backup rules, so restored backups never hold undecryptable tokens. Evidence: T18 builder
-- 9 (v2 r2 c5) drive android-build: export ANDROID_HOME and build x86_64 only for the emulator (10.5 min vs 23 min). Evidence: 2026-11-28 build
 - 8 (v4 r2 c2) Pronunciation drills for sounds Vietnamese speakers miss (final consonants, th, s/z, clusters) with forgiving scoring. Evidence: research need 5 (4 sources)
 - 8 (v2 r2 c4) Web focus outline draws black over the accent and danger input borders (TextField, type-answer); TypeAnswer reuses TextField. Evidence: T18 builder
 - 8 (v2 r2 c4) Profiles: move focus into the delete confirmation; arrow keys in the picture picker. Evidence: T21 builder
 - 8 (v2 r1 c5) Self-check feedback says "Đúng rồi!" for a self-mark; use wording that fits self-assessment. Evidence: T13 builder
 - 8 (v2 r2 c4) Speech scoring: "12" heard for "One, two" reads as twelve. Evidence: review-speak fix builder
 - 8 (v3 r2 c3) Kids: fewer type_answer items for ages 4-5 (replace with listen_choose or speak). Evidence: native reader 2026-11-28
+- 8 (v2 r2 c4) The answer sheet's rise animation (useRise) can flash for one frame on reduced-motion devices; use useMotionPreference as the celebration does. Evidence: T46 builder
+- 8 (v2 r1 c5) Mid-burst, a few squares of the result celebration cross the "từ mới đã học" label at 390 px; keep the burst clear of the text lines. Evidence: controller critique 2026-11-29
+- 8 (v2 r2 c4) The week panel reads today at render only: home left open across midnight keeps showing yesterday as today. Re-read the day on focus or at midnight. Evidence: habit review 2026-11-29
+- 8 (v1 r3 c4) celebration.test.tsx burst test takes 5.5 s alone (fake timers drive ~100 JS-animated frames); it hit the 20 s timeout once under load. Make the frames cheaper before it flakes in CI. Evidence: colour verify 2026-11-29
 - 7 (v2 r2 c3) Review waits up to 10 s on a hanging network before using a valid premium copy; use the copy first and refresh in the background. Evidence: plans security review round 2
 - 7 (v2 r2 c3) Offline notice clears only on the next navigation or foreground; listen for network changes. Evidence: T19 builder
 - 7 (v2 r2 c3) UI-string checker: strings outside JSX that reach the user (Alert.alert, consts rendered later), options functions, tabBarLabel, setOptions. Evidence: review rounds
@@ -22,6 +18,7 @@
 - 7 (v1 r1 c5) Passwords over 256 characters get the "at least 8 characters" message. Evidence: accounts-sync security review round 2
 - 7 (v1 r1 c5) lang="en" on the type_answer English input. Evidence: learn-core fix builder
 - 7 (v1 r1 c5) Server HOST setting so a physical phone on the LAN can reach a dev API. Evidence: T2 builder
+- 7 (v2 r1 c4) kids-a2-u9-breakfast picture `cooking` reads as cook/fry; find a clearer breakfast picture. Evidence: native reader 2026-11-28
 - 6 (v1 r2 c3) Triage 20 moderate npm audit advisories in production dependencies. Evidence: npm audit --omit=dev 2026-11-28
 - 6 (v1 r1 c4) grant CLI: a non-SQLite --db crashes with a stack trace; a grant counts from now, not from the end of current Premium, yet prints the new end. Evidence: plans review round 2
 - 6 (v1 r1 c4) Nickname check: blank-rendering letters (Hangul filler) pass as visible. Evidence: family security review round 2
@@ -29,31 +26,20 @@
 - 6 (v2 r2 c2) Restore progress from the `.unreadable.<time>` backup after an app downgrade. Evidence: T7 builder
 - 6 (v1 r1 c4) Content test: sanity assertions per track. Evidence: T10 builder
 - 6 (v1 r1 c4) Merge the lesson ActionButton with a shared button style. Evidence: T8 builder
+- 6 (v1 r1 c4) npm warns about the `.npmrc` key `onnxruntime-node-install-cuda` on every command; move the CUDA skip to an env var where installs run if a future npm makes it an error. Evidence: T38
 - 5 (v1 r1 c3) /profiles fetches finished premium units per profile on each load; cache per session. Evidence: plans fix builder
 - 5 (v1 r1 c3) After a forced sign-out, guest answers made before a different account signs in are cleared with the previous account's copy. Evidence: accounts-sync fix builder
-- 5 (v1 r1 c3) Kids colour pictures use one consistent set once older-Android emoji support allows. Evidence: native reader 2026-11-28
-- (unscored) Natural, correct pronunciation audio for every word and phrase (no robotic or spliced TTS, steady speed and loudness). Evidence: research need 11 (6 sources), see research.md
-- (unscored) Slow replay: a second play button (or long press) plays the word or phrase slower for beginners. Evidence: research need 12 (3 sources), see research.md
-- (unscored) A drawn picture on every concrete word in one consistent open-licence style, bundled as images instead of typed emoji. Evidence: research need 13 (5 sources), see research.md
-- (unscored) Colourful redesign to the design bar: one saturated colour per track, tactile 3D buttons and cards, layered surfaces, Vietnamese-first typeface. Evidence: research need 14 (5 sources) and Design bar, see research.md
-- (unscored) Instant answer feedback (green/red sheet, short sound, small bounce) and a short skippable lesson-end celebration, calmer for adult tracks. Evidence: research need 15 (4 sources), see research.md
+- 5 (v1 r1 c3) `longestPhraseIndex` (src/review/session.ts) ranks the speak word by `en` length, not by the spoken `wordAudio` text; harmless now. Evidence: voices review 2026-11-29
+- 5 (v1 r1 c3) TRUST_PROXY setting so the sign-up limit counts the real client behind a reverse proxy. Evidence: T34 builder
 
 ## Rejected
 - Honest self-service subscription (trial terms, manage/cancel, restore purchases): needs store and card integration, a hard stop parked in needs-human.md. Reconsider if: payments are connected.
 - Progress never lost; grammar notes in Vietnamese; free plan without limits or ads; practical adult phrases; parent view of each child: built (accounts-sync, content, plans, family). Reconsider if: users report gaps.
 - Reliability (crashes, login loops, hidden controls): covered by e2e, axe and screenshot checks on every screen. Reconsider if: a crash or layout report appears.
 - Formatter config: only restyles working code. Reconsider if: style disagreements slow reviews.
-- Done items removed: answer-history growth, expired-session leak, deleted-child copy, premium copies at sign-out, /profiles premium due count, 2 speak items per unit, review template phrases, "Lan is my name", Jest timeout under load, android x86 duplicate.
-- (unscored) TRUST_PROXY setting so the sign-up limit counts the real client behind a reverse proxy. Evidence: T34 builder
-- kids-a2-u9-breakfast picture `cooking` reads as cook/fry; find a clearer breakfast picture (native reader, 2026-11-28). Score later.
-- Unit tile picture is the unit's first pictured word (food unit shows a droplet): add a unit-level `picture` to content (T42 builder, 2026-11-28).
-- Choice options mix pictured and unpictured words (e.g. "bố" without a picture beside "mẹ"): picture both or neither (controller critique, 2026-11-28).
-- Neutral Tactile has no border, so it vanishes on white surfaces; dark hover tint equals the Premium tag (T44/T42 builders).
-- Track not-found shows both "Về danh sách chủ đề" and "Về trang chủ" (T44 builder).
-- npm warns about the `.npmrc` key `onnxruntime-node-install-cuda` (unknown to npm; it still reaches the install script). Move the CUDA skip to an env var in CI/README if a future npm turns the warning into an error. (from T38, 2026-11-28)
-- The answer sheet's rise animation (useRise) can flash for one frame on reduced-motion devices; use useMotionPreference as the celebration does. (T46, 2026-11-29)
-- Mid-burst, a few squares of the result celebration cross the "từ mới đã học" label at 390 px; keep the burst clear of the text lines. (T46, 2026-11-29)
-- `longestPhraseIndex` (src/review/session.ts) ranks the speak word by `en` length, not by the spoken `wordAudio` text; harmless now. (voices review, 2026-11-29)
-- drive keeps emulator state per checkout (.drive/): an emulator started from one worktree is "not running" for another, whose android-start then launches a second instance that never boots (AVD locked). Seen 2026-11-29 (colour flows). Fix: android-start/android-test find a booted emulator through adb before starting one. (run 5)
-- src/components/celebration.test.tsx: the burst test takes 5.5 s and the sound test 3.9 s alone (fake timers drive ~100 JS-animated frames of the burst); once, under an Android build, the burst test hit the 20 s timeout. Make the frames cheaper (fewer squares re-rendered, or advance with fewer steps) before it flakes in CI. (colour verify, 2026-11-29)
-- The week panel reads today at render only: home left open across midnight keeps showing yesterday as today until something re-renders it. Re-read the day on focus or at midnight. (habit review, 2026-11-29)
+- Built and removed: sliding sessions, own icon and splash, result screens replace, template deps and storage permissions, sign-up rate limit, android x86-only build, secure-store faceID/backup config (hardening #8); natural audio, slow replay (voices #9, colour #10); pictures, colourful redesign, feedback and celebration, unit pictures, pictured options, outlined neutral Tactile, track not-found (colour #10); daily habit Học tiếp and fair streak (habit #11); drive emulator per checkout (habit #11). Reconsider if: a regression appears.
+- 5 (v1 r1 c3) Kids A0 unit files list e12 after e13 and e14; order exercises by id. Evidence: T54 builder
+- 5 (v1 r2 c2) Jest preset: AccessibilityInfo.isReduceMotionEnabled is a plain jest.fn that restoreAllMocks does not reset; a reduced-motion test leaks into later tests. Reset it in a shared setup. Evidence: T52 builder
+- 5 (v1 r1 c4) The focused picture option draws its outline in theme.text, not ink.base like Tactile. Evidence: T51 builder
+- 5 (v1 r1 c4) Content test: a listen_choose that repeats another listen_choose of the same unit is not caught. Evidence: polish fix builder
+- 6 (v2 r2 c2) TalkBack check on Android: profiles delete focus moves (sendAccessibilityEvent) and the picture picker next/previous actions were proved in Jest and web e2e only. Evidence: polish verify

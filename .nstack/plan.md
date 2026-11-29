@@ -1,6 +1,6 @@
 # Plan
 
-Later slices (from the backlog, in order): polish (score-8 items: focus outlines, profiles focus, self-check wording, "12" scoring, kids type_answer), pronunciation drills (score 8).
+Later slices (from the backlog): pronunciation drills (score 8).
 
 ## Done
 - foundation: T1-T4, PR #1
@@ -13,4 +13,5 @@ Later slices (from the backlog, in order): polish (score-8 items: focus outlines
 - hardening: T33-T37, PR #8
 - voices: T38-T39, PR #9
 - colour: T40-T47, PR #10
-- habit: T48-T50, PR #(pending)
+- habit: T48-T50, PR #11
+- polish: T51-T54, PR #(pending)

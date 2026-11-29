@@ -1118,8 +1118,77 @@
 - Read: ship/SKILL.md b51cd2a
 - [x] 1. Commit. slice on nstack/habit; plan Done line, verify.md results and rows
 - [x] 2. Sync. origin/main bc82755 merged (508d1e3 line), nothing newer
-- [ ] 3. Push
-- [ ] 4. Open the PR
+- [x] 3. Push. nstack/habit
+- [x] 4. Open the PR. #11
+- [x] 5. Wait for CI. run 46223564804: tests 4m19s, iOS 26m49s pass
+- [x] 6. Merge. squash c41cbce
+- [x] 7. Confirm and clean up. main c41cbce fast checks pass, CI success; nstack/habit (local, remote) and its worktree deleted (contained in nstack/polish)
+- [x] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
+## 2026-11-29 improve
+- Read: improve/SKILL.md c8daf07
+- [x] 1. Gather evidence
+  - [x] 1.1. Broken things. CI green on main bc82755; verify.md checks pass at 2663817; e2e under load average 22 timed out twice (verify.md notes it); celebration burst test slow (5.5 s) -> candidate
+  - [x] 1.2. Known problems. no open issues (gh issue list empty); needs-human: payments and FREE_UNITS still need a person; listening check is new; backlog rewritten: 13 built items moved to Rejected/Built, run-5 lines scored
+  - [x] 1.3. Gaps against the goal. every Done-when item has a passing check (Android flows, Vietnamese-only UI test, tracks/lessons/audio, speech fallback, SRS test, sync API + e2e, family, entitlements, sources, audio content test + Whisper check, screenshot critiques, Maestro on nstack35); none open
+  - [x] 1.4. Outside demand. research.md dated 2026-11-28 (1 day, under 7): needs 11-15 built this run; pronunciation drills (need 5) remains at 8
+  - [x] 1.5. Risk. npm audit 0 high (check-security); secure-store backup rules (9) is the top risk item
+  - [x] 1.6. User experience. drive screens of every screen at 1280/390 light/dark this run (/tmp/colour-screens, habit shots): critique findings already listed (burst crosses label, week panel at midnight)
+  - [x] 1.7. Code health. only where it slows work: celebration test speed (candidate)
+- [x] 2. Score. scripts/score: 32 candidates, 0 totals corrected; top 9 secure-store backup, then ten at 8
+- [x] 3. Decide. bar 8 met: plan slice "polish" from the score-9 and score-8 items that touch existing screens (secure-store, focus outline, profiles focus, self-check wording, "12" scoring, kids type_answer, useRise, burst vs label, week panel at midnight, celebration test speed); pronunciation drills (8, cost 2) is its own later slice
+- [x] Done when: every source checked, candidates scored, slice planned (below)
+## 2026-11-29 plan polish
+- Read: plan/SKILL.md e056824
+- [x] 1. Learn the ground truth. explorer notes on all 10 items (files, tests, current behaviour): secure-store item already done (app.json plugin + native-config test) -> removed; "12" scoring is a real failing case; kids target 4-10, A0 = youngest; TypeAnswer has its own input
+- [x] 2. Interrogate the goal yourself. questions answered from code; Decision lines in the slice: ages 4-5 = kids A0, self-check wording names the judge, burst paths bent around the text
+- [x] 3. Write the spec. 8 criteria, out of scope listed
+- [x] 4. Cut tickets. T51 focus, T52 honest feedback, T53 celebration + week, T54 kids A0 content; all independent (own files) for one parallel wave
+- [x] 5. Check the plan. 5.1 criteria 1-2 -> T51, 3-5 -> T52, 6-7 -> T53, 8 -> T54; 5.2 fresh reader: 12 questions, all answered in the slice; 5.3 slice in plan.md (nstack/polish)
+- [x] Done when: every criterion has a proof, the fresh reader's questions are answered in the plan, and the slice is in `plan.md`.
+## 2026-11-29 build T51-T54 (one wave)
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/polish from nstack/habit 37f21ff (T53 needs the week panel; ships after habit #11); builders on nstack/polish-t51..t54
+- [x] 2. Starting state. habit head: typecheck 0, lint 0, jest 696, test:server 0, e2e 61 (habit verify)
+- [x] 3. Dispatch. four builders in worktrees, Parallel: 4 (e2e --workers=2)
+- [x] 4. Read the reply. four replies below (T53 sent back once for the score line)
+- [x] 5. Prove it yourself. per ticket below; merged polish: jest 720, e2e 63
+- [x] 6. Record. lines below, backlog lines added
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- T54 done 20b499d: 8 kids A0 type_answer -> listen_choose (bare word, pictured options of the unit, ids kept), checkContent rule typingForYoungest (content test 8 errors red first; child-mode e2e red on answer-input). Native reader: problems, 3 items: u5-e11 face -> foot (fixed), u3-e11 options two/five/nine (fixed), u1-e12 repeats "dog" with new distractors (kept: criterion says same word). Merged on polish: typecheck 0, lint 0, jest 697, `audio -- generate` 0 to render. Backlog: e12 sits after e13/e14 in kids A0 files
+- T52 done c116610 (2f7b6bf scoring, d9fa04a self-check wording, 5659298 rise): merged: jest 711; bite: old score.ts -> 4 failed. Builder: e2e lesson+tracks 15 passed; sheet takes a Mark ({ correct, by }); rise only when the setting was full at open. Backlog: preset isReduceMotionEnabled is a plain jest.fn, restoreAllMocks does not reset it
+- T53 first build (bd895b0, 38ef58c) merged: celebration test 1.2 s summed (from 7.6), useToday re-reads at midnight and foreground; controller critique: lower squares cross the score and message lines -> spec tightened (all card text), sent back to the builder
+- T53 rework 083647b: measured block now holds count, label, score and message; squares fan out above and down the sides; frame test red first (score not in the block); celebration Jest 1.19 s summed; /tmp/t53-screens/lesson-result-burst-390-light.png: all text clear (controller read it)
+- T51 done 26ed728 (0f833fc input focus style shared by TextField and TypeAnswer, 8ab96cd profiles delete focus via moveFocus, 26ed728 picture picker roving + arrows + native custom actions): Jest/e2e red first; e2e profiles+a11y+lesson 40 passed; /tmp/t51-shots/profiles-delete-390-light.png: "Giữ lại" focused with ring. Decision (builder, spec change): after a confirmed delete focus goes to the nickname field, since "Thêm hồ sơ" is a disabled button a browser cannot focus
+- polish merged T51-T54: typecheck 0, lint 0, jest 720, test:server 0, test:drive 0
+## 2026-11-29 verify polish
+- Read: verify/SKILL.md adc6a8a
+- [x] 1. Clean tree. nstack/polish synced with main c41cbce (tree unchanged by the merge), clean
+- [x] 2. Project checks. typecheck 0, lint 0, jest 720, test:server 0, test:drive 0, e2e 63 passed + 4 screenshot-only skipped; android: item 5
+- [x] 3. Every acceptance criterion in scope has a passing check. 1 text-field.test focus style + a11y e2e; 2 profiles.test + picture-picker.test + e2e keyboard delete and picker arrows; 3 exercise-step.test sheet wording + e2e speak; 4 score.test new cases; 5 exercise-step rise tests (unknown, reduced); 6 celebration frame test + 1.19 s; 7 week-panel.test midnight and foreground; 8 content check typingForYoungest + child-mode e2e. check-features 0
+- [x] 4. Every new check bites. score.ts reverted -> 4 failed; T51/T53/T54 builders red first (style, focus, arrows, e2e keyboard; frame test; content 8 errors and e2e answer-input); T52 rise unknown red first
+- [x] 5. The real thing runs. saved e2e 63 passed at 512c4f2 (keyboard delete, picker arrows, self-check wording, kids A0 without input, axe); Android at 512c4f2 (score fix included): build 308 s, Maestro lesson exit 0, review exit 0 (also both passed on the pre-fix APK); 5f7c649 adds a test only
+- [x] 6. Every changed screen looks right. /tmp/t53-screens/lesson-result-burst-390-light.png (all text clear), /tmp/t51-shots/profiles-delete-390-light.png (focus on Giữ lại), builders' 9-line critiques for type-answer, profiles picker/name at 1280/390 light/dark
+- [x] 7. Nothing got weaker. no skip/any/ts-ignore/disable in origin/main...HEAD; no removed tests
+- [x] 8. No new warnings or errors. only the known npm .npmrc warning
+- [x] 9. Access is enforced. no route change; check-security 0 (13 deny proofs, audit 0 high)
+- [x] Done when: (Not verified: native screen-reader focus moves and picker actions on Android were not exercised by a screen reader; Maestro flows pass; parked as a backlog item for a TalkBack check) every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
+## 2026-11-29 review polish
+- Read: review/SKILL.md c151f88
+- [x] 1. Dispatch. reviewer at the polish head, diff origin/main...HEAD
+- [x] 2. n/a: no auth, payments, migrations, concurrency or public API
+- [x] 3. Act on every finding. round 1: important (2^n readings) fixed 2eed485, nit (u1-e12 repeat) fixed 5d4b75d; round 2 (512c4f2): pass, nit: the same-length merge line untested -> test added 5f7c649, red with `best ?? extended`, green restored
+- [x] 4. Review the fixes. round 2 reviewer read and ran both fixes (jest 721, playwright 30, screenshots, content): pass
+- [x] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
+- ship habit (entry on the habit branch, items 1-2): 3. pushed nstack/habit; 4. PR #11; 5. CI run 46223564804: tests 4m19s, iOS 26m49s pass; 6. squash c41cbce; 7. main c41cbce: npm ci 0, typecheck 0, lint 0, jest 696, test:server 0, test:drive 0, CI success; branches cleaned below
+- Review polish round 1 (25d6650): important: score.ts readings double per 2-3 digit token (2^n, spread into Math.max): 18 tokens 3.2 s then RangeError; a child counting to 30 freezes the speak step -> fix builder (debug); nit: kids-a0-u1-e12 repeats e02 exactly -> spec change: replacement may use another picturable word of the unit; same builder
+- Trap (run 5): a cleanup loop that removed every clean agent worktree also removed a just-dispatched builder's worktree (clean because it had not committed yet); the builder was stopped and re-dispatched, nothing lost. Rule kept: remove agent worktrees only after every dispatched agent has reported
+- Round 1 fix: 2eed485 (similarity is now a per-token edit distance keeping the best distance per reading length; equal to the old scores on 20,000 random pairs), 5d4b75d (u1-e12 listen_choose "cow"; clip exists): merged, jest 721; bite: old score.ts -> 30-number test fails (RangeError), restored green. 76 lines -> round 2 reviewer. Backlog: no content test catches a listen_choose repeating another in the same unit
+## 2026-11-29 ship polish
+- Read: ship/SKILL.md b51cd2a
+- [x] 1. Commit. slice on nstack/polish; plan Done line, verify.md results
+- [x] 2. Sync. origin/main c41cbce merged earlier (tree unchanged), nothing newer
+- [x] 3. Push. nstack/polish
+- [x] 4. Open the PR. see below
 - [ ] 5. Wait for CI
 - [ ] 6. Merge
 - [ ] 7. Confirm and clean up.

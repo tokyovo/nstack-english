@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { stopEnglish } from '@/audio/play';
 import { ActionButton } from '@/components/lesson/action-button';
+import type { AnswerSource } from '@/components/lesson/exercise-step';
 import { EnglishText, ThemedText } from '@/components/themed-text';
 import { Space } from '@/constants/theme';
 import type { Exercise } from '@/content';
@@ -16,7 +17,8 @@ type Props = {
   /** Whether "Nghe" is on screen, so self-check can point to it. */
   canListen: boolean;
   answered: boolean;
-  onCheck: (correct: boolean) => void;
+  /** `by: 'self'` when the learner marked themselves; the recogniser's verdict otherwise. */
+  onCheck: (correct: boolean, source?: AnswerSource) => void;
 };
 
 /** Why the learner marks themselves; "unsupported" and "declined" need no explanation. */
@@ -29,6 +31,9 @@ type Phase =
   | { kind: 'listening' }
   | { kind: 'heard'; transcript: string }
   | { kind: 'selfCheck'; reason: SelfCheckReason };
+
+/** A self-check button's answer: the learner judged it, not the recogniser. */
+const selfMarked: AnswerSource = { by: 'self' };
 
 const notices: Partial<Record<SelfCheckReason, string>> = {
   denied: t('lesson.micDenied'),
@@ -177,8 +182,8 @@ export function SpeakAnswer({ exercise, canListen, answered, onCheck }: Props) {
         <View style={styles.body}>
           {notice ? <ThemedText role="alert">{notice}</ThemedText> : null}
           <ThemedText>{canListen ? t('lesson.selfCheckListen') : t('lesson.selfCheckRead')}</ThemedText>
-          <ActionButton label={t('lesson.selfPass')} onPress={() => onCheck(true)} testID="self-pass" />
-          <ActionButton label={t('lesson.selfFail')} kind="secondary" onPress={() => onCheck(false)} testID="self-fail" />
+          <ActionButton label={t('lesson.selfPass')} onPress={() => onCheck(true, selfMarked)} testID="self-pass" />
+          <ActionButton label={t('lesson.selfFail')} kind="secondary" onPress={() => onCheck(false, selfMarked)} testID="self-fail" />
         </View>
       );
     }

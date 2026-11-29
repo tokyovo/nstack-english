@@ -97,8 +97,9 @@
     },
     {
       "id": "kids-a0-u3-e11",
-      "type": "type_answer",
-      "prompt": "hai",
+      "type": "listen_choose",
+      "audio": "two",
+      "options": ["two", "five", "nine"],
       "answer": "two"
     },
     {
@@ -115,8 +116,9 @@
     },
     {
       "id": "kids-a0-u3-e12",
-      "type": "type_answer",
-      "prompt": "một",
+      "type": "listen_choose",
+      "audio": "one",
+      "options": ["seven", "four", "one"],
       "answer": "one"
     }
   ]

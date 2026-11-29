@@ -2,7 +2,7 @@ import { forwardRef, useState } from 'react';
 import { StyleSheet, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Border, Fonts, FontSize, MinTouchTarget, Radius, Space } from '@/constants/theme';
+import { Border, Fonts, FontSize, MinTouchTarget, Radius, Space, type ThemeColors } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type Props = Omit<TextInputProps, 'style' | 'accessibilityLabel' | 'aria-label'> & {
@@ -26,7 +26,6 @@ export const TextField = forwardRef<TextInputInstance, Props>(function TextField
   const hintId = `${nativeID}-hint`;
   const errorId = `${nativeID}-error`;
   const describedBy = error ? errorId : hint ? hintId : undefined;
-  const borderColor = error ? theme.danger.text : focused ? theme.ink.text : theme.muted;
 
   return (
     <View style={styles.field}>
@@ -54,15 +53,7 @@ export const TextField = forwardRef<TextInputInstance, Props>(function TextField
           setFocused(false);
           onBlur?.(event);
         }}
-        style={[
-          styles.input,
-          {
-            color: theme.text,
-            backgroundColor: theme.surface,
-            borderColor,
-            borderWidth: focused || error ? 2 : Border,
-          },
-        ]}
+        style={inputStyle(theme, { focused, error: Boolean(error) })}
         {...rest}
       />
       {error && (
@@ -74,6 +65,22 @@ export const TextField = forwardRef<TextInputInstance, Props>(function TextField
   );
 });
 
+/**
+ * A text input drawn from the tokens. Its one focus indication is a 2 px border in Tactile's focus
+ * colour (danger while in error); the browser's own outline is off so it does not draw a second ring.
+ */
+export function inputStyle(theme: ThemeColors, { focused, error = false }: { focused: boolean; error?: boolean }) {
+  return [
+    styles.input,
+    {
+      color: theme.text,
+      backgroundColor: theme.surface,
+      borderColor: error ? theme.danger.text : focused ? theme.ink.base : theme.muted,
+      borderWidth: focused || error ? 2 : Border,
+    },
+  ];
+}
+
 const styles = StyleSheet.create({
   field: { gap: Space.sm },
   input: {
@@ -82,5 +89,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: Space.lg,
     fontFamily: Fonts.regular,
     fontSize: FontSize.large,
+    outlineWidth: 0,
   },
 });
