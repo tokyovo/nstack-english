@@ -1139,9 +1139,9 @@
 - [x] Done when: every source checked, candidates scored, slice planned (below)
 ## 2026-11-29 plan polish
 - Read: plan/SKILL.md e056824
-- [ ] 1. Learn the ground truth
-- [ ] 2. Interrogate the goal yourself
-- [ ] 3. Write the spec
-- [ ] 4. Cut tickets
-- [ ] 5. Check the plan
-- [ ] Done when: every criterion has a proof, the fresh reader's questions are answered in the plan, and the slice is in `plan.md`.
+- [x] 1. Learn the ground truth. explorer notes on all 10 items (files, tests, current behaviour): secure-store item already done (app.json plugin + native-config test) -> removed; "12" scoring is a real failing case; kids target 4-10, A0 = youngest; TypeAnswer has its own input
+- [x] 2. Interrogate the goal yourself. questions answered from code; Decision lines in the slice: ages 4-5 = kids A0, self-check wording names the judge, burst paths bent around the text
+- [x] 3. Write the spec. 8 criteria, out of scope listed
+- [x] 4. Cut tickets. T51 focus, T52 honest feedback, T53 celebration + week, T54 kids A0 content; all independent (own files) for one parallel wave
+- [x] 5. Check the plan. 5.1 criteria 1-2 -> T51, 3-5 -> T52, 6-7 -> T53, 8 -> T54; 5.2 fresh reader: 12 questions, all answered in the slice; 5.3 slice in plan.md (nstack/polish)
+- [x] Done when: every criterion has a proof, the fresh reader's questions are answered in the plan, and the slice is in `plan.md`.

@@ -1,6 +1,5 @@
 # Backlog
 
-- 9 (v2 r3 c4) expo-secure-store config plugin with faceIDPermission false and Android backup rules, so restored backups never hold undecryptable tokens. Evidence: T18 builder
 - 8 (v4 r2 c2) Pronunciation drills for sounds Vietnamese speakers miss (final consonants, th, s/z, clusters) with forgiving scoring. Evidence: research need 5 (4 sources)
 - 8 (v2 r2 c4) Web focus outline draws black over the accent and danger input borders (TextField, type-answer); TypeAnswer reuses TextField. Evidence: T18 builder
 - 8 (v2 r2 c4) Profiles: move focus into the delete confirmation; arrow keys in the picture picker. Evidence: T21 builder
@@ -38,4 +37,4 @@
 - Progress never lost; grammar notes in Vietnamese; free plan without limits or ads; practical adult phrases; parent view of each child: built (accounts-sync, content, plans, family). Reconsider if: users report gaps.
 - Reliability (crashes, login loops, hidden controls): covered by e2e, axe and screenshot checks on every screen. Reconsider if: a crash or layout report appears.
 - Formatter config: only restyles working code. Reconsider if: style disagreements slow reviews.
-- Built and removed: sliding sessions, own icon and splash, result screens replace, template deps and storage permissions, sign-up rate limit, android x86-only build (hardening #8); natural audio, slow replay (voices #9, colour #10); pictures, colourful redesign, feedback and celebration, unit pictures, pictured options, outlined neutral Tactile, track not-found (colour #10); daily habit Học tiếp and fair streak (habit #11); drive emulator per checkout (habit #11). Reconsider if: a regression appears.
+- Built and removed: sliding sessions, own icon and splash, result screens replace, template deps and storage permissions, sign-up rate limit, android x86-only build, secure-store faceID/backup config (hardening #8); natural audio, slow replay (voices #9, colour #10); pictures, colourful redesign, feedback and celebration, unit pictures, pictured options, outlined neutral Tactile, track not-found (colour #10); daily habit Học tiếp and fair streak (habit #11); drive emulator per checkout (habit #11). Reconsider if: a regression appears.
