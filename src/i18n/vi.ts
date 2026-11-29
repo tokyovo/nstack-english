@@ -157,6 +157,8 @@ export const vi = {
   'lesson.listen': 'Nghe',
   'lesson.listenHint': 'Phát âm tiếng Anh',
   'lesson.listenExampleHint': 'Phát âm câu ví dụ',
+  'lesson.listenSlow': 'Nghe chậm',
+  'lesson.listenSlowHint': 'Phát âm chậm hơn để nghe rõ từng từ',
   'lesson.chooseMeaning': 'Chọn nghĩa đúng',
   'lesson.chooseEnglish': 'Chọn câu tiếng Anh đúng',
   'lesson.listenChoose': 'Nghe và chọn câu bạn nghe được',

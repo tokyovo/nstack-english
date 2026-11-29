@@ -85,6 +85,32 @@ describe('Word card', () => {
     expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('My name is Nam.')].normal);
   });
 
+  it('plays the slow clip of the example sentence on "Nghe chậm"', async () => {
+    voices.mockResolvedValue([]);
+    await renderCard(myNameIs);
+
+    await fireEvent.press(screen.getByTestId('listen-example-slow'));
+
+    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('My name is Nam.')].slow);
+    expect(players[0].setPlaybackRate).not.toHaveBeenCalled();
+  });
+
+  it('has no "Nghe chậm" for a single word, which has no slow clip', async () => {
+    voices.mockResolvedValue([englishVoice]);
+    await renderCard({ id: 'everyday-a0-u1-hello', en: 'Hello', vi: 'Xin chào' });
+
+    expect(screen.getByRole('button', { name: 'Nghe' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Nghe chậm' })).toBeNull();
+  });
+
+  it('has no "Nghe chậm" for a text with no recording, even with an English voice', async () => {
+    voices.mockResolvedValue([englishVoice]);
+    await renderCard({ ...notInTheCourse, example: { en: 'The zebra crossing is over there.', vi: 'Vạch kẻ đường ở đằng kia.' } });
+
+    expect(screen.getAllByRole('button', { name: 'Nghe' })).toHaveLength(2);
+    expect(screen.queryByRole('button', { name: 'Nghe chậm' })).toBeNull();
+  });
+
   it('stops the recording when the card is left', async () => {
     voices.mockResolvedValue([]);
     await renderCard(myNameIs);

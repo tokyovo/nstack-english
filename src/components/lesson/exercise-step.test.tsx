@@ -202,6 +202,31 @@ describe('listen_choose', () => {
     expect(onAnswer).toHaveBeenCalledWith(true);
   });
 
+  it('plays the slow clip of the sentence on "Nghe chậm", never a rate change', async () => {
+    voices.mockResolvedValue([]);
+    await renderStep(exercise('e07'));
+
+    await press('Nghe chậm');
+
+    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('How are you?')].slow);
+    expect(players[0].setPlaybackRate).not.toHaveBeenCalled();
+    expect(Speech.speak).not.toHaveBeenCalled();
+  });
+
+  it('has no "Nghe chậm" for a single word, which has no slow clip', async () => {
+    await renderStep(exercise('e03'));
+
+    expect(screen.getByRole('button', { name: 'Nghe' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Nghe chậm' })).toBeNull();
+  });
+
+  it('has no "Nghe chậm" for a text with no recording', async () => {
+    await renderStep(withoutRecording(exercise('e07')));
+
+    expect(screen.getByRole('button', { name: 'Nghe' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Nghe chậm' })).toBeNull();
+  });
+
   it('speaks a text with no recording with the device voice', async () => {
     await renderStep(withoutRecording(exercise('e07')));
 
@@ -332,6 +357,14 @@ describe('speak', () => {
     expect(screen.getByText('Máy nghe được:')).toBeOnTheScreen();
     expect(screen.getByText('I am fine thank you')).toBeOnTheScreen();
     expect(screen.getByText('Đúng rồi!')).toBeOnTheScreen();
+  });
+
+  it('plays the slow clip of the sentence to repeat on "Nghe chậm"', async () => {
+    await renderStep(exercise('e15'));
+
+    await press('Nghe chậm');
+
+    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey("I'm fine, thank you.")].slow);
   });
 
   it('listens straight away when the microphone is already allowed', async () => {

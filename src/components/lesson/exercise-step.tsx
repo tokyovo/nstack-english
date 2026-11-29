@@ -206,7 +206,7 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
       instruction = canListen ? t('lesson.listenChoose') : t('lesson.readChoose');
       prompt = canListen ? (
         <PromptCard>
-          <ListenButton text={exercise.audio} testID="listen-exercise" />
+          <ListenButton text={exercise.audio} testID="listen-exercise" withSlow />
         </PromptCard>
       ) : (
         <EnglishPrompt text={exercise.audio} testID="listen-text" />
@@ -238,7 +238,7 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
         <PromptCard>
           <TaughtWord>{exercise.text}</TaughtWord>
           <ThemedText>{exercise.vi}</ThemedText>
-          {canListen ? <ListenButton text={exercise.text} testID="listen-exercise" /> : null}
+          {canListen ? <ListenButton text={exercise.text} testID="listen-exercise" withSlow /> : null}
         </PromptCard>
       );
       control = <SpeakAnswer exercise={exercise} canListen={canListen} answered={answered} onCheck={check} />;

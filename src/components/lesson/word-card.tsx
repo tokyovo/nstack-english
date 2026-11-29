@@ -35,7 +35,7 @@ export function WordCard({ word }: { word: Word }) {
         <ThemedText type="lead" style={styles.centred}>
           {word.vi}
         </ThemedText>
-        {canListen ? <ListenButton text={heard} testID="listen-word" style={styles.listen} /> : null}
+        {canListen ? <ListenButton text={heard} testID="listen-word" withSlow style={styles.listen} /> : null}
       </GridCard>
       {word.example ? (
         <View style={styles.example}>
@@ -43,7 +43,12 @@ export function WordCard({ word }: { word: Word }) {
           <EnglishText style={{ color: hue.text }}>{word.example.en}</EnglishText>
           <ThemedText>{word.example.vi}</ThemedText>
           {canListenToExample ? (
-            <ListenButton text={word.example.en} testID="listen-example" hint={t('lesson.listenExampleHint')} />
+            <ListenButton
+              text={word.example.en}
+              testID="listen-example"
+              hint={t('lesson.listenExampleHint')}
+              withSlow
+            />
           ) : null}
         </View>
       ) : null}
