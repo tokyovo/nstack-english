@@ -1024,3 +1024,23 @@
 - Reviewer (7f90ef6): 1 important: review speak step uses `word.en` (src/review/session.ts:52) while the catalogue renders `word.audio ?? word.en`; 3 work words have no clip for `en` -> fix builder dispatched on voices. Noted, not findings: render workers 6 vs the plan's 4 (machine is now 16 CPUs; plan updated); "fish" clip in needs-human for a listener
 - Round 1 fix: cc790fb merged a9d1e90 (`wordAudio(word)` helper used by catalogue, word card, review listen and speak; content test runs reviewSession over every word): typecheck 0, lint 0, jest 553, test:server 0, test:drive 0; bite: speak text back to word.en -> content.test 1 failed, restored 76 pass. 55 changed lines -> round 2 reviewer. Backlog: longestPhraseIndex ranks by `en` length, not the spoken text (harmless now)
 - Android at e51ead7 (before the fix): build 195 s; Maestro lesson.yaml exit 0, review.yaml exit 0 on emulator-5554
+## 2026-11-29 review voices round 2
+- reviewer dispatched at 3f20613 (whole slice incl. cc790fb); e2e 52 pass at a9d1e90; Android rebuild + both flows running at a9d1e90
+## 2026-11-29 build T48
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/habit created from nstack/colour-audio 327af52 (habit ships after colour); builder on nstack/habit-t48
+- [x] 2. Starting state. colour-audio 327af52: typecheck 0, lint 0, jest 639, e2e 58 (T45 proof)
+- [x] 3. Dispatch. builder in worktree, Parallel: 3 (T49, voices reviewer)
+- [ ] 4. Read the reply
+- [ ] 5. Prove it yourself.
+- [ ] 6. Record.
+- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+## 2026-11-29 build T49
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/habit 327af52; builder on nstack/habit-t49
+- [x] 2. Starting state. as T48
+- [x] 3. Dispatch. builder in worktree, Parallel: 3 (T48, voices reviewer)
+- [ ] 4. Read the reply
+- [ ] 5. Prove it yourself.
+- [ ] 6. Record.
+- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
