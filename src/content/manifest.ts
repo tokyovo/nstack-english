@@ -25,6 +25,7 @@ export const catalog: readonly UnitSummary[] = [
   {"id":"everyday-a1-u8","track":"everyday","level":"a1","number":8,"title":"Giờ và ngày","access":"premium","picture":"alarm_clock"},
   {"id":"everyday-a1-u9","track":"everyday","level":"a1","number":9,"title":"Đi lại và hỏi đường","access":"premium","picture":"bus"},
   {"id":"everyday-a1-u10","track":"everyday","level":"a1","number":10,"title":"Nhà cửa","access":"premium","picture":"house"},
+  {"id":"everyday-a1-u16","track":"everyday","level":"a1","number":16,"title":"Âm cuối","access":"premium","picture":"speaking_head"},
   {"id":"everyday-a2-u11","track":"everyday","level":"a2","number":11,"title":"Ở nhà hàng","access":"premium","picture":"fork_and_knife_with_plate"},
   {"id":"everyday-a2-u12","track":"everyday","level":"a2","number":12,"title":"Sức khỏe","access":"premium","picture":"face_with_thermometer"},
   {"id":"everyday-a2-u13","track":"everyday","level":"a2","number":13,"title":"Thời tiết","access":"premium","picture":"sun_behind_cloud"},

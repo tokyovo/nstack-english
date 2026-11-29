@@ -1,13 +1,13 @@
-// `npm run audio -- generate | check [--sample <fraction>] [--seed <n>] [--workers <n>]`
+// `npm run audio -- generate | check [--sample <fraction> | --keys <key,key,...>] [--seed <n>] [--workers <n>]`
 //
 // generate: renders every English text a learner hears (src/audio/catalogue.ts) with Kokoro-82M
 //   to content/audio/<key>.mp3 (and <key>-slow.mp3 for a phrase or sentence), skips texts whose
 //   files are current, removes files no text uses, and writes content/audio/manifest.json and
 //   src/audio/files.ts. A second run renders nothing.
 // check: measures every file (loudness, true peak, silence at each end, bitrate, channels), then
-//   transcribes a seeded random sample of the texts with Whisper (each file of a text; what
-//   whisper-base.en mishears is heard again by whisper-small.en) and compares the words with
-//   the text; exits 1 on a level out of range, or on a mismatch not listed in
+//   transcribes a seeded random sample of the texts, or exactly the texts of --keys, with Whisper
+//   (each file of a text; what whisper-base.en mishears is heard again by whisper-small.en) and
+//   compares the words with the text; exits 1 on a level out of range, or on a mismatch not listed in
 //   content/audio/check-exceptions.json (keyed by file name without .mp3).
 //
 // Models download once to ~/.cache/hoc-english/models (never into git). Needs ffmpeg on PATH.
@@ -250,11 +250,13 @@ async function checkLevels(files: string[], count: number): Promise<boolean> {
   return bad.length === 0;
 }
 
-async function check(fraction: number, seed: number, workers: number) {
+async function check(fraction: number, seed: number, workers: number, only?: string[]) {
   requireFfmpeg();
   const began = Date.now();
   const { manifest } = readAudioDir(audioDir);
   const keys = Object.keys(manifest).sort();
+  const unknown = only?.filter((key) => !manifest[key]) ?? [];
+  if (unknown.length > 0) fail(`--keys not in content/audio/manifest.json: ${unknown.join(', ')}`);
   const levelsPass = await checkLevels(keys.flatMap((key) => entryFiles(manifest[key])), workers);
 
   // Proper names a recogniser cannot spell ("Nam", "Da Nang"); a title before one ("Ms.") is still checked.
@@ -266,7 +268,7 @@ async function check(fraction: number, seed: number, workers: number) {
     : {};
   const random = seeded(seed);
   const shuffled = keys.map((key) => ({ key, order: random() })).sort((a, b) => a.order - b.order);
-  const sample = shuffled.slice(0, Math.ceil(keys.length * fraction)).map(({ key }) => key);
+  const sample = only ?? shuffled.slice(0, Math.ceil(keys.length * fraction)).map(({ key }) => key);
   const jobs = sample.flatMap((key) => jobsOf(key, manifest[key]));
   process.stdout.write(`Transcribing ${jobs.length} files of ${sample.length} of ${keys.length} texts (seed ${seed})\n`);
 
@@ -389,13 +391,14 @@ switch (command) {
   case 'check': {
     const fraction = Number(option(args, '--sample') ?? 0.1);
     const seed = Number(option(args, '--seed') ?? Math.floor(Math.random() * 2 ** 31));
+    const only = option(args, '--keys')?.split(',').filter(Boolean);
     if (!(fraction > 0 && fraction <= 1) || !Number.isInteger(seed)) fail('--sample takes a fraction in (0, 1], --seed a whole number');
-    await check(fraction, seed, workers);
+    await check(fraction, seed, workers, only);
     break;
   }
   case 'worker':
     await (args[0] === 'render' ? renderWorker() : transcribeWorker(args[0] === 'small' ? 'small' : 'base'));
     break;
   default:
-    fail('Usage: npm run audio -- generate | check [--sample <fraction>] [--seed <n>] [--workers <n>]');
+    fail('Usage: npm run audio -- generate | check [--sample <fraction> | --keys <key,key,...>] [--seed <n>] [--workers <n>]');
 }

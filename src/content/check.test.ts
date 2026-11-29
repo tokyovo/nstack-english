@@ -176,6 +176,50 @@ describe('checkContent', () => {
       expect(check(sentence('e1', ['Where', 'are', 'you', 'from']))).toEqual([]);
     });
   });
+
+  describe('listen_choose in a pronunciation unit (kind "pronunciation")', () => {
+    const pairWords = ['cat', 'cap', 'seed', 'seat', 'bed', 'peace', 'peas', 'map', 'dog'].map(
+      (en): Word => ({ id: `everyday-a1-u16-${en}`, en, vi: en, abstract: true })
+    );
+    let n = 0;
+    const hear = (audio: string, options: string[], answer = audio): Exercise => {
+      n += 1;
+      return { id: `everyday-a1-u16-e${n}`, type: 'listen_choose', audio, options, answer };
+    };
+    const drill = (...exercises: Exercise[]) =>
+      checkContent([unit('everyday-a1-u16', pairWords, exercises, { kind: 'pronunciation' })], ['original']);
+
+    it('accepts each minimal pair heard once as either word, in any option order', () => {
+      expect(drill(hear('cat', ['cat', 'cap']), hear('cap', ['cat', 'cap']), hear('peas', ['peace', 'peas']), hear('peace', ['peas', 'peace']))).toEqual([]);
+    });
+
+    it('reports a bad pair: three options, an answer that is not what is heard, spellings too far apart, a pair heard one way only', () => {
+      n = 0;
+      expect(
+        drill(
+          hear('cat', ['cat', 'cap', 'map']),
+          hear('seed', ['seed', 'seat'], 'seat'),
+          hear('bed', ['bed', 'dog']),
+          hear('dog', ['dog', 'bed']),
+          hear('dog', ['dog', 'Dog']),
+          hear('seed', ['seat', 'seed']),
+          hear('peas', ['peas', 'peace']),
+        )
+      ).toEqual([
+        'everyday-a1-u16-e1: a pronunciation listen_choose offers exactly two options (a minimal pair), has 3',
+        'everyday-a1-u16-e2: the answer must be the text heard, "seed"',
+        'everyday-a1-u16-e3: "bed" and "dog" are not a minimal pair (their spellings must differ by 1 or 2 letters)',
+        'everyday-a1-u16-e4: "dog" and "bed" are not a minimal pair (their spellings must differ by 1 or 2 letters)',
+        'everyday-a1-u16-e5: "dog" and "Dog" are not a minimal pair (their spellings must differ by 1 or 2 letters)',
+        'everyday-a1-u16: the pair "peace" / "peas" needs a listen_choose answered "peace" too',
+      ]);
+    });
+
+    it('leaves listen_choose in other units alone', () => {
+      const topic = unit('everyday-a1-u16', pairWords, [hear('cat', ['cat', 'dog', 'map'])]);
+      expect(checkContent([topic], ['original'])).toEqual([]);
+    });
+  });
 });
 
 describe('picturesWithoutFile', () => {

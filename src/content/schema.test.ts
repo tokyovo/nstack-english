@@ -174,4 +174,32 @@ describe('parseUnit', () => {
     expect(parseUnit(unit)).toEqual({ ok: false, errors: ['everyday-a0-u9.picture: missing or empty'] });
     expect(parseUnit({ ...unit, picture: ' ' })).toEqual({ ok: false, errors: ['everyday-a0-u9.picture: missing or empty'] });
   });
+
+  describe('a pronunciation unit (kind "pronunciation")', () => {
+    /** The valid unit with its first listen_choose offering only "Hello" and "Goodbye". */
+    function withTwoOptions(extra: Record<string, unknown>) {
+      const unit = validUnit();
+      const exercises = unit.exercises.map((e, i) => (i === 2 ? { ...e, audio: 'Hello', options: ['Hello', 'Goodbye'], answer: 'Hello' } : e));
+      return { ...unit, ...extra, exercises };
+    }
+
+    it('keeps the kind, and lets a listen_choose offer two options (a minimal pair)', () => {
+      const result = parseUnit(withTwoOptions({ kind: 'pronunciation' }));
+      expect(result.ok).toBe(true);
+      if (!result.ok) return;
+      expect(result.unit.kind).toBe('pronunciation');
+      expect(result.unit.exercises[2]).toMatchObject({ type: 'listen_choose', options: ['Hello', 'Goodbye'] });
+    });
+
+    it('still needs 3 or 4 options in a listen_choose of any other unit, and knows no other kind', () => {
+      expect(parseUnit(withTwoOptions({}))).toEqual({
+        ok: false,
+        errors: ['everyday-a0-u9-e03.options: needs 3 to 4 items, has 2'],
+      });
+      expect(parseUnit({ ...validUnit(), kind: 'grammar' })).toEqual({
+        ok: false,
+        errors: ['everyday-a0-u9.kind: must be one of pronunciation'],
+      });
+    });
+  });
 });

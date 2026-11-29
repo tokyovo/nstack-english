@@ -2181,6 +2181,40 @@
     "trim": 0.1,
     "file": "2f0bab9ac4d73d8a.mp3"
   },
+  "2f1887248c8bc0ea": {
+    "text": "price",
+    "spoken": "price.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "2f1887248c8bc0ea.mp3"
+  },
+  "2f2f93248c9eb42f": {
+    "text": "prize",
+    "spoken": "prize.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "2f2f93248c9eb42f.mp3"
+  },
   "2fc1d66b49ef0ff9": {
     "text": "We have a problem.",
     "spoken": "We have a problem.",
@@ -3550,6 +3584,40 @@
       "speed": 0.8,
       "file": "4d07c2976cbe6590-slow.mp3"
     }
+  },
+  "4d0af94928725c68": {
+    "text": "sheet",
+    "spoken": "sheet!",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "4d0af94928725c68.mp3"
+  },
+  "4d0afd4928726334": {
+    "text": "sheep",
+    "spoken": "sheep.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "4d0afd4928726334.mp3"
   },
   "4d3e3b7b4e55c31b": {
     "text": "house",
@@ -8170,6 +8238,40 @@
       "file": "b50c7c646feacd73-slow.mp3"
     }
   },
+  "b5614e90e87b455f": {
+    "text": "card",
+    "spoken": "card.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "b5614e90e87b455f.mp3"
+  },
+  "b5615e90e87b608f": {
+    "text": "cart",
+    "spoken": "cart.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "b5615e90e87b608f.mp3"
+  },
   "b5a8ec7c879aba9b": {
     "text": "Two, four, six.",
     "spoken": "Two, four, six.",
@@ -8354,6 +8456,23 @@
       "speed": 0.8,
       "file": "bed75daa0f2d4d9b-slow.mp3"
     }
+  },
+  "bf0a40b6bac87781": {
+    "text": "loose",
+    "spoken": "loose.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "bf0a40b6bac87781.mp3"
   },
   "bf30ec0dc5331c0d": {
     "text": "pink",
@@ -9063,6 +9182,23 @@
     "trim": 0.1,
     "file": "cd2fcd9bc6b008d8.mp3"
   },
+  "cd2fdc9bc6b02255": {
+    "text": "boot",
+    "spoken": "boot.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "cd2fdc9bc6b02255.mp3"
+  },
   "cd3d74a3ecb93ece": {
     "text": "It's cold in Hanoi in winter.",
     "spoken": "It's cold in Hanoi in winter.",
@@ -9142,6 +9278,23 @@
       "speed": 0.8,
       "file": "cdabddc051cfa6e3-slow.mp3"
     }
+  },
+  "ce4bd7ad7125fc58": {
+    "text": "lose",
+    "spoken": "lose.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "ce4bd7ad7125fc58.mp3"
   },
   "ce61830ba75da9f0": {
     "text": "Yesterday I worked and cooked.",
@@ -10823,6 +10976,40 @@
       "speed": 0.8,
       "file": "f55e81e828f27774-slow.mp3"
     }
+  },
+  "f5b9f7190cc182e3": {
+    "text": "cut",
+    "spoken": "cut.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "f5b9f7190cc182e3.mp3"
+  },
+  "f5b9fb190cc189af": {
+    "text": "cup",
+    "spoken": "cup,",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "f5b9fb190cc189af.mp3"
   },
   "f5e305190ce49fc1": {
     "text": "car",
