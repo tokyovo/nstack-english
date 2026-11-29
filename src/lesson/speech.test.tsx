@@ -1,7 +1,8 @@
 import { act, renderHook } from '@testing-library/react-native';
+import * as Speech from 'expo-speech';
 import { Platform } from 'react-native';
 
-import { useCanSpeak } from '@/lesson/speech';
+import { speakEnglish, stopSpeaking, useCanSpeak } from '@/lesson/speech';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -90,5 +91,25 @@ describe('useCanSpeak on web', () => {
     const { result } = await renderCanSpeak();
 
     expect(result.current).toBe(false);
+  });
+});
+
+describe('speech on web without speechSynthesis', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    Reflect.deleteProperty(window, 'speechSynthesis');
+  });
+
+  // expo-speech calls window.speechSynthesis there and throws.
+  it('leaves expo-speech alone when stopping', () => {
+    stopSpeaking();
+
+    expect(Speech.stop).not.toHaveBeenCalled();
+  });
+
+  it('leaves expo-speech alone when asked to speak', () => {
+    speakEnglish('Hello');
+
+    expect(Speech.speak).not.toHaveBeenCalled();
   });
 });

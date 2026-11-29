@@ -1,17 +1,19 @@
 import { StyleSheet, View } from 'react-native';
 
+import { useCanListen } from '@/audio/play';
 import { GridCard } from '@/components/grid-card';
 import { ListenButton } from '@/components/lesson/listen-button';
 import { EnglishText, ThemedText } from '@/components/themed-text';
 import { Space } from '@/constants/theme';
-import type { Word } from '@/content';
+import { wordAudio, type Word } from '@/content';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
-import { useCanSpeak } from '@/lesson/speech';
 
 /** A new word on the notebook grid: the English in purple ink, the Vietnamese below it. */
 export function WordCard({ word }: { word: Word }) {
-  const canSpeak = useCanSpeak();
+  const heard = wordAudio(word);
+  const canListen = useCanListen(heard);
+  const canListenToExample = useCanListen(word.example?.en);
   const theme = useTheme();
 
   return (
@@ -27,13 +29,16 @@ export function WordCard({ word }: { word: Word }) {
         ) : null}
         <EnglishText type="word">{word.en}</EnglishText>
         <ThemedText type="lead">{word.vi}</ThemedText>
-        {canSpeak ? <ListenButton text={word.audio ?? word.en} testID="listen-word" /> : null}
+        {canListen ? <ListenButton text={heard} testID="listen-word" /> : null}
       </GridCard>
       {word.example ? (
         <View style={[styles.example, { borderColor: theme.line }]}>
           <ThemedText type="meta">{t('lesson.example')}</ThemedText>
           <EnglishText style={{ color: theme.accent }}>{word.example.en}</EnglishText>
           <ThemedText>{word.example.vi}</ThemedText>
+          {canListenToExample ? (
+            <ListenButton text={word.example.en} testID="listen-example" hint={t('lesson.listenExampleHint')} />
+          ) : null}
         </View>
       ) : null}
     </View>

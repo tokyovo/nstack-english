@@ -37,8 +37,8 @@ const requested = (manifest['uses-permission'] ?? [])
   .map((p) => p.$['android:name']);
 
 describe('native config', () => {
-  it('asks Android only for the internet and the microphone the speaking practice uses', () => {
-    expect(requested.sort()).toEqual(['android.permission.INTERNET', 'android.permission.RECORD_AUDIO']);
+  it('asks Android only for the internet, the microphone the speaking practice uses, and the audio settings expo-audio needs to play words', () => {
+    expect(requested.sort()).toEqual(['android.permission.INTERNET', 'android.permission.MODIFY_AUDIO_SETTINGS', 'android.permission.RECORD_AUDIO']);
   });
 
   it('removes the storage, overlay, vibrate and biometric permissions that libraries would merge in', () => {
