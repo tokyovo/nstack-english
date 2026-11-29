@@ -317,3 +317,20 @@
 - [x] 8. No new warnings or errors. only the npm .npmrc warning, as before
 - [x] 9. n/a: no route, query or auth code touched
 - [x] Done when: every gate item ticked; Not verified: none
+## 2026-11-29 review flaky-burst
+- Read: review/SKILL.md c151f88
+- [x] 1. Dispatch. reviewer at d139f41 in a worktree, diff main...d139f41
+- [x] 2. n/a: e2e spec only; no auth, payments, migrations, concurrency or public API
+- [x] 3. Act on every finding. none: pass (5/5 repeat; 3 s stall at five points after the last answer 3/3; tap no-op mutation red; typecheck 0; lesson.spec 10 passed + 4 skipped)
+- [x] 4. n/a: no fixes, so no new round
+- [x] Done when: latest round has no important findings, verify passed at ce03c87 (later commits .nstack only), no nits
+## 2026-11-29 ship flaky-burst
+- Read: ship/SKILL.md b51cd2a
+- [x] 1. Commit. ce03c87 (test fix), d139f41 + state commit (plan Done line, verify.md e2e result, log)
+- [x] 2. Sync. origin/main 3685bc3 = branch base, nothing newer
+- [x] 3. Push. nstack/flaky-burst
+- [ ] 4. Open the PR
+- [ ] 5. Wait for CI
+- [ ] 6. Merge
+- [ ] 7. Confirm and clean up.
+- [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
