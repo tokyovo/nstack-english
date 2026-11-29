@@ -1,39 +1,5 @@
 # Plan
 
-## Slice: voices (branch nstack/voices)
-Owner request 2026-11-28: the device text-to-speech sounds terrible. Learners hear every English word, example and exercise sentence in a natural neural voice, the same on every phone and browser, offline; the device voice is used only when a file cannot play. New and changed content cannot ship without its audio.
-
-Acceptance criteria:
-1. `npm run audio -- generate` renders every distinct English audio text in content/ (word `audio` or `en`, example `en`, every exercise text a learner hears: listen_choose audio, speak text, and any other field the player passes to speech today) with Kokoro-82M (kokoro-js, Apache-2.0, model `onnx-community/Kokoro-82M-v1.0-ONNX` at a pinned revision, cached under ~/.cache/hoc-english, never in git), two voices (US female `af_heart`, US male `am_michael`) chosen deterministically per text; it skips texts whose file is current and is idempotent (second run renders nothing). **Spec change 2026-11-28 (owner: the rubberband clips sound robotic):** pace comes from Kokoro's own `speed` only, never a time-stretch afterwards (no rubberband, no atempo anywhere in the script): a single isolated word (one token, no space) at speed 1.0, a phrase or sentence at 0.9; every file is loudness-normalised (`loudnorm=I=-16:TP=-1.5`), leading and trailing silence trimmed to about 0.1 s, mono MP3 96 kbps. Phrases and sentences also get a slow clip rendered by the model at speed 0.8 (for Nghe chậm, T45; spec change: at 0.7 both recognisers heard a sound before the first word in 31 of 390 slow clips, at 0.8 in 8; a few texts carry their own pace in `paceFixes`); single words get none (Kokoro below 1 adds a vowel before them).
-2. `content/audio/manifest.json` (not bundled into the app) records per key: text, voice, speed, model revision, file name, and the slow clip's speed and file when there is one; files are `content/audio/<key>.mp3`, key = 16 hex chars of FNV-1a 64 over the NFC-normalised trimmed text (`src/audio/key.ts`, used by the script, the test and the app). The content test fails on a text with no manifest entry, an entry whose voice/speed/model differ from the current settings (stale), a missing file, a file not in the manifest (orphan), or a key collision.
-3. `npm run audio -- check [--sample 0.1]` transcribes a random sample (seeded, printed) back with Whisper (transformers.js `onnx-community/whisper-base.en`, Apache-2.0/MIT) and compares normalised words with the text (case, punctuation, number words); exits 1 on a mismatch. The whole catalogue is checked once in this slice; each mismatch is fixed by re-rendering (other voice or the word inside a carrier text is not allowed: the file must say exactly the text) or, when Whisper itself is wrong on an isolated short word, listed with the reason in `content/audio/check-exceptions.json` (each listed key re-checked by ear is impossible here, so the list stays under 5% of keys and the review reads it).
-4. The app plays the file for a text through expo-audio from a generated require map (`src/audio/files.ts`, key -> asset, covering every key, so premium units also play offline; the map holds keys only, never the English text, so `e2e/bundle.spec.ts` stays green); `playEnglish(text)` falls back to `speakEnglish` when the text has no file or playback fails; "Nghe" shows when the text has a file or the device can speak English. Jest proves file, missing-file fallback and error fallback; e2e proves pressing Nghe in a lesson loads an `.mp3` with status 200 and logs no console error.
-5. `content/SOURCES.md` lists the Kokoro model and voices and the Whisper model with licences; design.md "Sources" says generated audio, device speech as fallback.
-
-Answers for builders (plan check):
-- Decision: bundle every audio file (about 590 texts plus slow clips for phrases and sentences, at 96 kbps about 25 MB; spec change 2026-11-28) instead of streaming premium audio from the server: one mechanism on all platforms, offline for premium too, keys reveal no premium text. Reversible: serve premium keys from the server later if app size matters.
-- Decision: kokoro-js through Node (no pip on this machine; same model as kokoro-onnx). Install with `--onnxruntime-node-install-cuda=skip` (the CUDA binary download 404s); record that flag where `npm ci` runs (CI and README) or set it in `.npmrc`. kokoro-js and @huggingface/transformers are devDependencies: generation and checking run on a developer machine; CI only runs the content test against committed files.
-- Rendering about 590 texts takes over an hour single-threaded (spike: 8-18 s per phrase on q8 CPU); run several worker processes (at most 6 on the 16-CPU machine) and log the time.
-- MP3 encoding through the system ffmpeg (present at /usr/bin/ffmpeg); the script exits with a clear message when ffmpeg is missing.
-
-- Fresh reader's questions, answered:
-  1. T39 adds a small "Nghe" for the word card's example sentence too (examples are rendered and played).
-  2. Voice = lowest bit of the key: even `af_heart`, odd `am_michael`; a word and its example are chosen independently.
-  3. `npm run audio -- generate` also writes `src/audio/files.ts`; a Jest test fails when it disagrees with the manifest (like the content manifest test).
-  4. Red-first tests run on `src/content/__fixtures__` (a tiny manifest and a few tiny committed mp3s); the real catalogue is checked by the same function in the content test.
-  5. Stale = any of voice (from the rule), speed, model revision, bitrate or sample rate differs from the script's current settings, all stored per entry.
-  6. The 5% limit counts all keys; listed keys are still transcribed and reported as "excepted" but do not fail. Equal after: lower case, punctuation removed, contractions expanded on both sides, digits 0-100 = number words, "o'clock" kept as a word.
-  7. `check` uses the same limit of 4 workers; no time budget, log the time.
-  8. The no-voice text path remains for texts without a file (covered in Jest); e2e specs that assert "no Nghe without a device voice" are rewritten: Nghe now shows from the file (spec change, logged).
-  9. e2e: the mp3 response is 200, no console error, and the page's media element reports it started (`!paused` or a `playing` event); no faking.
-  10. Yes: the speak exercise's listen wording follows "has a file or the device can speak".
-  11. A second press restarts the clip; leaving the step stops it; playback stops before the recogniser starts; iOS plays in silent mode (`playsInSilentMode: true`).
-  12. expo-audio is native: T39's proof rebuilds with `drive android-build` and adds taps on `listen-word`/`listen-exercise` to `.maestro/steps/answer-step.yaml`. MP3s go in plain git (~12 MB). The CUDA skip goes in `.npmrc` (`onnxruntime-node-install-cuda=skip`).
-
-- Spec change answers (2026-11-28): a test asserts the script's ffmpeg filter chain contains no `rubberband`/`atempo` and the settings have no `stretch`; stale also covers loudness target, trim, pace and the slow clip's settings, so the whole catalogue re-renders. Measured proof: every file's integrated loudness within -16 ± 1 LUFS and true peak <= -1.5 dBTP (ffmpeg `ebur128`), leading and trailing silence <= 0.15 s (`silencedetect` at -50 dB), 96 kbps mono; the script's `check` reports these for every file (not a sample) and exits 1 on a violation. Whisper checks every normal and every slow clip once (spec change: whisper-base.en hears every file, its misses are heard again by whisper-small.en, Apache-2.0, and a file passes when either hears its text; base alone misheard about 30 files, some full sentences); `check-exceptions.json` is rebuilt from scratch (old entries were heard under the stretched pipeline) and stays under 5%. The `endings`/`sayAs` hacks stay only where the new check still needs them (remove the ones it does not). `src/audio/files.ts` maps key -> { normal, slow? }; `playEnglish(text, { slow })` plays the slow clip when asked and present.
-- [x] T38 Generated audio for every text, manifest, content test, transcription check. Proof: `npm test` (content test red first on a missing file, a stale entry and an orphan), `npm run audio -- generate` twice (second renders 0), `npm run audio -- check --sample 1` exit 0. Content: yes. Needs: none
-- [x] T39 Play generated audio with device speech as fallback. Proof: Jest (file, no file, error), `npm run e2e` (mp3 200 on Nghe), Android flow taps Nghe on the emulator without a crash. Platforms: web, Android. Needs: T38
-
 ## Slice: colour (branch nstack/colour)
 Owner request 2026-11-28: the app must be colourful and visually attractive like the most beautiful apps: a colour per track, drawn colour icons, a picture on every concrete word, depth and celebratory feedback. Every screen is redesigned to `.nstack/design.md` (direction rewritten 2026-11-28 from research.md "Design bar").
 
@@ -97,8 +63,8 @@ Answers for builders:
 - Decision: v1 documents (stored or PUT) are upgraded through MIGRATIONS[1] on both sides.
 - T49 does not need `days` and can be built in parallel with T48; T50's Android proof extends the existing .maestro lesson flow with an assertion that home shows "Chuỗi 1 ngày" after the lesson.
 
-- [ ] T48 Progress schema v2 with practised days, migration, merge and server sync. Proof: Jest (migration, merge laws, parse), `npm run test:server` (two-device PUT), e2e sync. Migration: yes. Access: owner of profile (existing route; deny proof: server/progress.test.ts "another user's profile answers 404"). Needs: none
-- [ ] T49 "Học tiếp" card on home. Proof: Jest nextLesson, e2e, drive screens + critique. Needs: none
+- [x] T48 Progress schema v2 with practised days, migration, merge and server sync. Proof: Jest (migration, merge laws, parse), `npm run test:server` (two-device PUT), e2e sync. Migration: yes. Access: owner of profile (existing route; deny proof: server/progress.test.ts "another user's profile answers 404"). Needs: none
+- [x] T49 "Học tiếp" card on home. Proof: Jest nextLesson, e2e, drive screens + critique. Needs: none
 - [ ] T50 This week and fair streak on home. Proof: Jest streak, e2e, drive screens + critique, Maestro lesson flow on Android. Platforms: web, Android. Needs: T48
 
 ## Done
@@ -110,3 +76,4 @@ Answers for builders:
 - family: T20-T22b, PR #6
 - plans: T23-T25b, PR #7
 - hardening: T33-T37, PR #8
+- voices: T38-T39, PR #(pending)

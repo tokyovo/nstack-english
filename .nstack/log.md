@@ -1007,9 +1007,9 @@
 - Read: review/SKILL.md c151f88
 - [x] 1. Dispatch. reviewer in worktree at c9c84b7 (code e51ead7), diff origin/main...HEAD
 - [x] 2. n/a: no auth, payments, migrations, concurrency or public API in the slice
-- [ ] 3. Act on every finding.
-- [ ] 4. Review the fixes
-- [ ] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
+- [x] 3. Act on every finding. round 1: 1 important (review speak text) fixed cc790fb, bite seen; round 2 (3f20613): pass, 2 nits: isTemplate doc fixed 662c787, .npmrc warning already in backlog
+- [x] 4. Review the fixes. round 2 reviewer: pass (jest 553, mutation of session.ts red, drive + Playwright word card ok)
+- [x] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
 - colour-audio 2026-11-29: merged nstack/voices (natural audio) at a04fa49: package.json conflict, both sides added an mp3 Jest transform -> kept jest/named-asset-transformer.js, removed __mocks__/mp3-transformer.js; exercise-step answer-sheet test expects `.normal` of the { normal, slow } map; typecheck 0, lint 0, jest 628, test:drive 0
 ## 2026-11-29 build T45
 - Read: build/SKILL.md db7dbe0
@@ -1031,15 +1031,24 @@
 - [x] 1. Branch. nstack/habit created from nstack/colour-audio 327af52 (habit ships after colour); builder on nstack/habit-t48
 - [x] 2. Starting state. colour-audio 327af52: typecheck 0, lint 0, jest 639, e2e 58 (T45 proof)
 - [x] 3. Dispatch. builder in worktree, Parallel: 3 (T49, voices reviewer)
-- [ ] 4. Read the reply
-- [ ] 5. Prove it yourself.
-- [ ] 6. Record.
-- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- [x] 4. Read the reply. done a91a29c (1bd7be5 schema v2/migration/merge/store, c463a63 server, a91a29c sync e2e); migrate checks by builder on a drive DB: repeatable (2nd GET/PUT byte-identical), realistic 2660 answers over ~690 days -> 400 days, expand only (v1 PUT accepted), data kept (row count 2/2); revert not clean (v1 refuses v2) accepted: no build released
+- [x] 5. Prove it yourself. merged into habit (merge commit): typecheck 0, lint 0, jest 674, test:server 0, test:drive 0; bites: mergeDays -> [...a] gives 8 failed; server without { now } gives 1 fail; restored green, tree clean
+- [x] 6. Record. Decisions (builder): future-day check only on the server (`parseProgress(..., { now })`), so a device with a wrong clock never sets its progress aside; unsorted/duplicate days normalised on parse; merge laws as example tests (no fast-check). No backlog
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
 ## 2026-11-29 build T49
 - Read: build/SKILL.md db7dbe0
 - [x] 1. Branch. nstack/habit 327af52; builder on nstack/habit-t49
 - [x] 2. Starting state. as T48
 - [x] 3. Dispatch. builder in worktree, Parallel: 3 (T48, voices reviewer)
+- [x] 4. Read the reply. done 841c3c5 (f698290 nextLesson, 2386f61 card, 841c3c5 e2e); builder: 8 nextLesson tests red then green; card tests red first; critique 9 lines pass at /tmp/t49-shots/home-continue-{1280,390}-{light,dark}.png
+- [x] 5. Prove it yourself. ff-merged into nstack/habit (worktree ~/workspace/nstack-english-habit): npm ci 0, typecheck 0, lint 0, jest 652; e2e tracks + a11y 26 passed
+- [x] 6. Record. Decision (builder): premium opens only for plan.kind premium, unknown plan = locked (as spec), rule kept inline in home since the track screen differs; no backlog
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+## 2026-11-29 build T50
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/habit (T48 + T49 merged); builder on nstack/habit-t50
+- [x] 2. Starting state. habit: typecheck 0, lint 0, jest 674, test:server 0
+- [x] 3. Dispatch. builder in worktree, Parallel: 2
 - [ ] 4. Read the reply
 - [ ] 5. Prove it yourself.
 - [ ] 6. Record.
