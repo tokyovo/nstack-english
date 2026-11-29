@@ -57,7 +57,7 @@ export function spokenWords(text: string): string[] {
 }
 
 /** Words that sound the same, so a recogniser cannot tell which was said: each to one spelling. */
-const homophones: Record<string, string> = { buy: 'by', bye: 'by', t: 'tea', i: 'eye', sun: 'son', too: 'to', two: 'to', pair: 'pear' };
+const homophones: Record<string, string> = { buy: 'by', bye: 'by', t: 'tea', i: 'eye', sun: 'son', too: 'to', two: 'to', pair: 'pear', high: 'hi' };
 
 const nameSlot = Symbol('name');
 type Slot = string | typeof nameSlot;

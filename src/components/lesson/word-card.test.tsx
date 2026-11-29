@@ -62,7 +62,7 @@ describe('Word card', () => {
 
     await fireEvent.press(screen.getByTestId('listen-word'));
 
-    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('My name is')]);
+    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('My name is')].normal);
     expect(players[0].play).toHaveBeenCalled();
     expect(Speech.speak).not.toHaveBeenCalled();
   });
@@ -73,7 +73,7 @@ describe('Word card', () => {
 
     await fireEvent.press(screen.getByTestId('listen-word'));
 
-    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('Hello')]);
+    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('Hello')].normal);
   });
 
   it('plays the recording of the example sentence on its own "Nghe"', async () => {
@@ -82,7 +82,7 @@ describe('Word card', () => {
 
     await fireEvent.press(screen.getByTestId('listen-example'));
 
-    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('My name is Nam.')]);
+    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('My name is Nam.')].normal);
   });
 
   it('stops the recording when the card is left', async () => {

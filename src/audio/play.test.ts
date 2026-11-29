@@ -16,7 +16,9 @@ const create = jest.mocked(createAudioPlayer);
 const { players } = jest.requireMock<typeof import('../../__mocks__/expo-audio')>('expo-audio');
 
 /** "Hello" is rendered in content/audio as 63f0bfacf2c00f6b.mp3. */
-const helloAsset = audioFiles['63f0bfacf2c00f6b'];
+const helloAsset = audioFiles['63f0bfacf2c00f6b'].normal;
+/** "How are you?" has a clip and a slow clip (ad232adbc983f521.mp3, ad232adbc983f521-slow.mp3). */
+const howAreYou = audioFiles['ad232adbc983f521'];
 const notInTheCourse = 'A sentence the course never says.';
 
 beforeEach(() => {
@@ -95,6 +97,25 @@ describe('playEnglish', () => {
     players[0].report({ error: 'Playback error (code 4)' });
 
     expect(Speech.speak).not.toHaveBeenCalled();
+  });
+
+  it('plays the slow clip of a sentence when asked to play it slowly', () => {
+    playEnglish('How are you?', { slow: true });
+
+    expect(create).toHaveBeenCalledWith(howAreYou.slow);
+    expect(howAreYou.slow).not.toBe(howAreYou.normal);
+  });
+
+  it('plays the normal clip of a sentence when not asked to play it slowly', () => {
+    playEnglish('How are you?');
+
+    expect(create).toHaveBeenCalledWith(howAreYou.normal);
+  });
+
+  it('plays the normal clip of a single word asked to play slowly, since a word has no slow clip', () => {
+    playEnglish('Hello', { slow: true });
+
+    expect(create).toHaveBeenCalledWith(helloAsset);
   });
 
   it('plays in silent mode on iOS', () => {

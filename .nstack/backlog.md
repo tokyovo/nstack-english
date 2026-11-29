@@ -50,3 +50,6 @@
 - Choice options mix pictured and unpictured words (e.g. "bố" without a picture beside "mẹ"): picture both or neither (controller critique, 2026-11-28).
 - Neutral Tactile has no border, so it vanishes on white surfaces; dark hover tint equals the Premium tag (T44/T42 builders).
 - Track not-found shows both "Về danh sách chủ đề" and "Về trang chủ" (T44 builder).
+- npm warns about the `.npmrc` key `onnxruntime-node-install-cuda` (unknown to npm; it still reaches the install script). Move the CUDA skip to an env var in CI/README if a future npm turns the warning into an error. (from T38, 2026-11-28)
+- The answer sheet's rise animation (useRise) can flash for one frame on reduced-motion devices; use useMotionPreference as the celebration does. (T46, 2026-11-29)
+- Mid-burst, a few squares of the result celebration cross the "từ mới đã học" label at 390 px; keep the burst clear of the text lines. (T46, 2026-11-29)
