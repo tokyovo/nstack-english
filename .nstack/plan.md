@@ -65,7 +65,7 @@ Answers for builders:
 
 - [x] T48 Progress schema v2 with practised days, migration, merge and server sync. Proof: Jest (migration, merge laws, parse), `npm run test:server` (two-device PUT), e2e sync. Migration: yes. Access: owner of profile (existing route; deny proof: server/progress.test.ts "another user's profile answers 404"). Needs: none
 - [x] T49 "Học tiếp" card on home. Proof: Jest nextLesson, e2e, drive screens + critique. Needs: none
-- [ ] T50 This week and fair streak on home. Proof: Jest streak, e2e, drive screens + critique, Maestro lesson flow on Android. Platforms: web, Android. Needs: T48
+- [x] T50 This week and fair streak on home. Proof: Jest streak, e2e, drive screens + critique, Maestro lesson flow on Android. Platforms: web, Android. Needs: T48
 
 ## Done
 - foundation: T1-T4, PR #1
@@ -76,4 +76,4 @@ Answers for builders:
 - family: T20-T22b, PR #6
 - plans: T23-T25b, PR #7
 - hardening: T33-T37, PR #8
-- voices: T38-T39, PR #(pending)
+- voices: T38-T39, PR #9

@@ -1049,16 +1049,16 @@
 - [x] 1. Branch. nstack/habit (T48 + T49 merged); builder on nstack/habit-t50
 - [x] 2. Starting state. habit: typecheck 0, lint 0, jest 674, test:server 0
 - [x] 3. Dispatch. builder in worktree, Parallel: 2
-- [ ] 4. Read the reply
-- [ ] 5. Prove it yourself.
-- [ ] 6. Record.
-- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- [x] 4. Read the reply. done 6a9f0fa (ddfd7c9, d25275d): streak/weekOf pure functions (13 tests red first), week panel on home between Học tiếp and tracks, e2e in Asia/Ho_Chi_Minh with page.clock (fails when today is the UTC date), .maestro/lesson.yaml asserts "Chuỗi 1 ngày" (guarded by maestro-flows.test)
+- [x] 5. Prove it yourself. ff-merged on habit 6a9f0fa: typecheck 0, lint 0, jest 692, test:server 0, e2e 61 passed (4 screenshot-only skipped); bite: streak `missed < 3` -> 2 failed, restored; /tmp/t50-shots/out/home-week-390-light.png critique ok. Android flow at the habit slice verify
+- [x] 6. Record. Decisions (builder): day names in vi.ts (same on Hermes and web); dots are labelled images, panel not focusable; days after today ignored. No backlog
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
 ## 2026-11-29 ship voices
 - Read: ship/SKILL.md b51cd2a
 - [x] 1. Commit. slice commits on nstack/voices; plan Done line, verify.md results, features row
-- [ ] 2. Sync.
-- [ ] 3. Push
-- [ ] 4. Open the PR
+- [x] 2. Sync. origin/main has nothing new since 8951498
+- [x] 3. Push. nstack/voices
+- [x] 4. Open the PR. #9
 - [ ] 5. Wait for CI
 - [ ] 6. Merge
 - [ ] 7. Confirm and clean up.
