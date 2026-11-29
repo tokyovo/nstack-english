@@ -6,7 +6,8 @@ import type { AnswerRecord, LessonCompletion, Progress } from './schema.ts';
  * idempotent, commutative and associative: retries and devices syncing in any order converge.
  * Lessons keep the earliest first completion, the latest last completion and the best score;
  * answers to an item are a set of (time, correct) pairs, oldest first, of which only the latest
- * KEPT_ANSWERS are kept, so the document stops growing.
+ * KEPT_ANSWERS are kept, so the document stops growing. Practised days are a set too, of which the
+ * latest KEPT_DAYS are kept.
  */
 export function mergeProgress(a: Progress, b: Progress): Progress {
   return {
@@ -14,6 +15,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     profileId: a.profileId,
     lessons: mergeRecords(a.lessons, b.lessons, mergeLesson),
     answers: mergeRecords(a.answers, b.answers, mergeAnswers),
+    days: mergeDays(a.days, b.days),
   };
 }
 
@@ -41,6 +43,14 @@ export function mergeAnswers(a: AnswerRecord[], b: AnswerRecord[]): AnswerRecord
   return [...byKey.values()]
     .sort((x, y) => compareTimes(x.at, y.at) || Number(x.correct) - Number(y.correct))
     .slice(-KEPT_ANSWERS);
+}
+
+/** Practised days kept: more than a year, so a week or a streak never misses one. */
+export const KEPT_DAYS = 400;
+
+/** The union of two lists of `YYYY-MM-DD` days, oldest first, each once, cut to the latest KEPT_DAYS. */
+export function mergeDays(a: readonly string[], b: readonly string[]): string[] {
+  return [...new Set([...a, ...b])].sort().slice(-KEPT_DAYS);
 }
 
 /**

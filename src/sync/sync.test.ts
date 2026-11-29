@@ -51,10 +51,10 @@ const completion = (at: string) => ({
  * the premium unit everyday-a0-u4 answers its tokens (server/units.ts); `online` switches the network,
  * `childFails` makes the child's progress answer 500, and GET /api/me lists `profiles`.
  */
-function fakeServer(stored: Progress = { schemaVersion: 1, profileId: 'p1', lessons: {}, answers: {} }) {
+function fakeServer(stored: Progress = { schemaVersion: 2, profileId: 'p1', lessons: {}, answers: {}, days: [] }) {
   const server = {
     stored,
-    child: { schemaVersion: 1, profileId: 'c1', lessons: {}, answers: {} } as Progress,
+    child: { schemaVersion: 2, profileId: 'c1', lessons: {}, answers: {}, days: [] } as Progress,
     online: true,
     childFails: false,
     puts: [] as unknown[],
@@ -121,10 +121,11 @@ describe('progress sync', () => {
 
   it('adds the device progress to the account on sign-in and brings back what the account had', async () => {
     const server = fakeServer({
-      schemaVersion: 1,
+      schemaVersion: 2,
       profileId: 'p1',
       lessons: { 'everyday-a0-u2': completion('2026-11-20T08:00:00.000Z') },
       answers: {},
+      days: [],
     });
     await store.completeLesson(LOCAL_PROFILE_ID, { unitId: 'everyday-a0-u1', correct: 8, total: 10 });
     stopSync = startSync();
@@ -244,10 +245,11 @@ describe('signing out of this device', () => {
 
     expect(Object.keys(server.stored.lessons)).toEqual(['everyday-a0-u1']);
     expect(await store.load(LOCAL_PROFILE_ID)).toEqual({
-      schemaVersion: 1,
+      schemaVersion: 2,
       profileId: LOCAL_PROFILE_ID,
       lessons: {},
       answers: {},
+      days: [],
     });
     expect(await syncSession()).toBeUndefined();
   });
@@ -311,10 +313,11 @@ describe('signing out of this device', () => {
 
     // The next person's account has only everyday A0 u2.
     server.stored = {
-      schemaVersion: 1,
+      schemaVersion: 2,
       profileId: 'p1',
       lessons: { 'everyday-a0-u2': completion('2026-11-20T08:00:00.000Z') },
       answers: {},
+      days: [],
     };
     await signIn(demo.email, demo.password);
 
