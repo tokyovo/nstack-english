@@ -13,4 +13,4 @@
 - colour: T40-T47, PR #10
 - habit: T48-T50, PR #11
 - polish: T51-T54, PR #12
-- drills: T55-T56, PR #(pending)
+- drills: T55-T56, PR #13
