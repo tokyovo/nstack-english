@@ -63,6 +63,14 @@ describe('nextLesson', () => {
     expect(nextLesson(progress, units, freeOnly)?.id).toBe('work-a0-u2');
   });
 
+  it('breaks a tie towards the earlier track in tracks, whatever order the units are listed in', () => {
+    const at = '2026-11-27T08:00:00.000Z';
+    const progress = completed({ 'kids-a0-u1': at, 'work-a0-u1': at });
+    const kidsListedFirst = [...units.filter((u) => u.track === 'kids'), ...units.filter((u) => u.track !== 'kids')];
+
+    expect(nextLesson(progress, kidsListedFirst, freeOnly)?.id).toBe('work-a0-u2');
+  });
+
   it('skips a premium unit the learner may not open, and is none when nothing open is left', () => {
     const progress = completed({
       'everyday-a0-u1': '2026-11-27T08:00:00.000Z',
