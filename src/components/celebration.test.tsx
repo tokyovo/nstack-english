@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { createAudioPlayer } from 'expo-audio';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 
-import { Celebration } from '@/components/celebration';
+import { burstSquare, Celebration } from '@/components/celebration';
+import { GridCell } from '@/constants/theme';
 
 // The stand-in in __mocks__/expo-audio.ts.
 jest.mock('expo-audio');
@@ -10,10 +11,32 @@ jest.mock('expo-audio');
 const { players } = jest.requireMock<typeof import('../../__mocks__/expo-audio')>('expo-audio');
 const celebrateSound = { testUri: 'assets/sounds/celebrate.mp3' };
 
+/** The count and its label as laid out on a 390 px phone: one block, 150 x 92. */
+const TEXT_BLOCK = { x: 104, y: 32, width: 150, height: 92 };
+
 async function renderCelebration() {
   await render(<Celebration hue="lotus" burst={['lotus']} count={8} label="từ mới đã học" />);
   // The reduced-motion setting is read asynchronously.
   await act(() => Promise.resolve());
+  await fireEvent(screen.getByTestId('celebration-text'), 'layout', { nativeEvent: { layout: TEXT_BLOCK } });
+}
+
+type Rect = { left: number; top: number; right: number; bottom: number };
+
+/** Each square as drawn, in the text block's coordinates: its centre plus half its scaled size. */
+function drawnSquares(): Rect[] {
+  return screen.getAllByTestId('burst-square', { includeHiddenElements: true }).map((square) => {
+    const transform = StyleSheet.flatten(square.props.style).transform as Record<string, number | string>[];
+    const value = (key: string) => Number(transform.find((part) => key in part)?.[key] ?? 0);
+    const centreX = value('translateX') + GridCell / 2;
+    const centreY = value('translateY') + GridCell / 2;
+    const half = (GridCell * value('scale')) / 2;
+    return { left: centreX - half, top: centreY - half, right: centreX + half, bottom: centreY + half };
+  });
+}
+
+function overlapsTextBlock(square: Rect): boolean {
+  return square.right > 0 && square.left < TEXT_BLOCK.width && square.bottom > 0 && square.top < TEXT_BLOCK.height;
 }
 
 /** The number shown for the words learned. */
@@ -27,6 +50,11 @@ async function wait(ms: number) {
 
 beforeEach(() => {
   jest.useFakeTimers();
+  // A screen's 60 frames a second; the preset's stand-in runs one every millisecond of fake time,
+  // which redraws the 16 squares 1600 times a burst instead of about 100.
+  jest
+    .spyOn(globalThis, 'requestAnimationFrame')
+    .mockImplementation((callback) => setTimeout(() => callback(Date.now()), 1000 / 60) as unknown as number);
   jest.clearAllMocks();
   players.length = 0;
 });
@@ -65,6 +93,31 @@ describe('Celebration', () => {
     expect(screen.queryByTestId('burst', { includeHiddenElements: true })).toBeNull();
     expect(shownCount()).toBe('8');
     expect(screen.getByText('từ mới đã học')).toBeOnTheScreen();
+  });
+
+  it('keeps every square clear of the count and its label at every frame of the burst', async () => {
+    await renderCelebration();
+
+    // 1.6 s in steps of 0.05 of the burst.
+    for (let step = 1; step < 20; step++) {
+      await wait(80);
+      const squares = drawnSquares();
+      expect(squares).toHaveLength(16);
+      expect(squares.filter(overlapsTextBlock)).toEqual([]);
+    }
+  });
+
+  it('plans every square clear of a narrow or a wide text block at each step of 0.05 to the end', () => {
+    for (const box of [{ width: 40, height: 92 }, TEXT_BLOCK, { width: 320, height: 120 }]) {
+      for (let step = 1; step <= 20; step++) {
+        for (let index = 0; index < 16; index++) {
+          const { x, y, scale } = burstSquare(index, step / 20, box);
+          const half = (GridCell * scale) / 2;
+          const inside = x + half > 0 && x - half < box.width && y + half > 0 && y - half < box.height;
+          expect({ box, step, index, inside }).toEqual({ box, step, index, inside: false });
+        }
+      }
+    }
   });
 
   it('a tap cuts the burst and the count-up, not the sound', async () => {
