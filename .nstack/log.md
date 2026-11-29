@@ -1207,3 +1207,12 @@
 - [x] 4. Cut tickets. T55 (unit + rule + judgeSpeech test), T56 (unit), independent
 - [x] 5. Check the plan. 5.1 criteria 1-3,5 -> T55/T56, 4 -> T55; 5.2 fresh reader 10 questions answered in the slice; 5.3 in plan.md
 - [x] Done when: every criterion has a proof, questions answered, slice in plan.md
+## 2026-11-29 build T55-T56 (one wave)
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/drills from nstack/polish c304bf7 (ships after polish #12); builders on nstack/drills-t55, -t56
+- [x] 2. Starting state. polish head: typecheck 0, lint 0, jest 722, e2e 63
+- [x] 3. Dispatch. two builders in worktrees, Parallel: 2 (T55 owns the shared rule, schema field, check --keys)
+- [ ] 4. Read the reply
+- [ ] 5. Prove it yourself.
+- [ ] 6. Record.
+- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
