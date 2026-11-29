@@ -1154,3 +1154,6 @@
 - [ ] 5. Prove it yourself.
 - [ ] 6. Record.
 - [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- T54 done 20b499d: 8 kids A0 type_answer -> listen_choose (bare word, pictured options of the unit, ids kept), checkContent rule typingForYoungest (content test 8 errors red first; child-mode e2e red on answer-input). Native reader: problems, 3 items: u5-e11 face -> foot (fixed), u3-e11 options two/five/nine (fixed), u1-e12 repeats "dog" with new distractors (kept: criterion says same word). Merged on polish: typecheck 0, lint 0, jest 697, `audio -- generate` 0 to render. Backlog: e12 sits after e13/e14 in kids A0 files
+- T52 done c116610 (2f7b6bf scoring, d9fa04a self-check wording, 5659298 rise): merged: jest 711; bite: old score.ts -> 4 failed. Builder: e2e lesson+tracks 15 passed; sheet takes a Mark ({ correct, by }); rise only when the setting was full at open. Backlog: preset isReduceMotionEnabled is a plain jest.fn, restoreAllMocks does not reset it
+- T53 first build (bd895b0, 38ef58c) merged: celebration test 1.2 s summed (from 7.6), useToday re-reads at midnight and foreground; controller critique: lower squares cross the score and message lines -> spec tightened (all card text), sent back to the builder
