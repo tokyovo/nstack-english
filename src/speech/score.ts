@@ -57,41 +57,50 @@ export function spokenWords(text: string): string[] {
 }
 
 /**
- * Every way a recogniser's transcript may have been said: a 2-3 digit number ("12") is the
- * number ("twelve") or its digits read one by one ("one two").
+ * The ways a token of a recogniser's transcript may have been said: a 2-3 digit number ("12") is
+ * the number ("twelve") or its digits read one by one ("one two").
  */
-function heardReadings(text: string): string[][] {
-  let readings: string[][] = [[]];
-  for (const token of tokens(text)) {
-    const ways = [said(token)];
-    if (/^\d{2,3}$/.test(token)) ways.push(token.split('').map((digit) => numbers[Number(digit)]));
-    readings = readings.flatMap((reading) => ways.map((way) => [...reading, ...way]));
-  }
-  return readings;
+function heardWays(token: string): string[][] {
+  const ways = [said(token)];
+  if (/^\d{2,3}$/.test(token)) ways.push(token.split('').map((digit) => numbers[Number(digit)]));
+  return ways;
 }
 
-/** Word-level edit distance (insertions, deletions, substitutions). */
-function editDistance(a: string[], b: string[]): number {
-  let previous = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    const row = [i];
-    for (let j = 1; j <= b.length; j++) {
-      row[j] = Math.min(previous[j] + 1, row[j - 1] + 1, previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    }
-    previous = row;
+/** The next row of a word-level edit distance (insertions, deletions, substitutions) after one more heard word. */
+function nextRow(want: string[], previous: number[], word: string): number[] {
+  const row = [previous[0] + 1];
+  for (let j = 1; j <= want.length; j++) {
+    row[j] = Math.min(previous[j] + 1, row[j - 1] + 1, previous[j - 1] + (want[j - 1] === word ? 0 : 1));
   }
-  return previous[b.length];
+  return row;
 }
 
-/** 1 when the spoken words are the same, 0 when none line up; the best reading of what was heard counts. */
+/**
+ * 1 when the spoken words are the same, 0 when none line up; the best reading of what was heard counts.
+ * Readings double with every 2-3 digit number, so they are never listed: the edit distance runs
+ * token by token, keeping for each length a reading may have so far only the best row among the
+ * readings of that length (a later row depends only on the row before it, so the best stays best).
+ */
 export function similarity(expected: string, heard: string): number {
   const want = spokenWords(expected);
-  return Math.max(
-    ...heardReadings(heard).map((got) => {
-      const longest = Math.max(want.length, got.length);
-      return longest === 0 ? 0 : 1 - editDistance(want, got) / longest;
-    })
-  );
+  let rows = new Map<number, number[]>([[0, Array.from({ length: want.length + 1 }, (_, j) => j)]]);
+  for (const token of tokens(heard)) {
+    const next = new Map<number, number[]>();
+    for (const [length, row] of rows) {
+      for (const way of heardWays(token)) {
+        const extended = way.reduce((current, word) => nextRow(want, current, word), row);
+        const best = next.get(length + way.length);
+        next.set(length + way.length, best ? best.map((distance, j) => Math.min(distance, extended[j])) : extended);
+      }
+    }
+    rows = next;
+  }
+  let score = 0;
+  for (const [length, row] of rows) {
+    const longest = Math.max(want.length, length);
+    if (longest > 0) score = Math.max(score, 1 - row[want.length] / longest);
+  }
+  return score;
 }
 
 /**

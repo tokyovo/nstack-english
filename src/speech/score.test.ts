@@ -30,6 +30,13 @@ describe('similarity', () => {
     expect(similarity('hello', 'hello')).toBe(1);
     expect(similarity('hello', '')).toBe(0);
   });
+
+  it('scores a long count with many two-digit numbers quickly and without throwing', () => {
+    const heard = Array.from({ length: 30 }, (_, i) => String(i + 1)).join(' ');
+    const started = performance.now();
+    expect(similarity('One, two, three.', heard)).toBeCloseTo(3 / 30);
+    expect(performance.now() - started).toBeLessThan(50);
+  });
 });
 
 describe('judgeSpeech', () => {
