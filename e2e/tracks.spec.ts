@@ -2,7 +2,15 @@
 // screen in a11y.spec.ts.
 import { expect, test } from '@playwright/test';
 
-import { answerRight, button, collectErrors, expectNoSeriousAxeViolations, loadUnit, withoutSpeech } from './learner.ts';
+import {
+  answerRight,
+  button,
+  collectErrors,
+  expectNoSeriousAxeViolations,
+  loadUnit,
+  rightHeading,
+  withoutSpeech,
+} from './learner.ts';
 
 const PROGRESS_KEY = 'hocenglish.progress.local';
 
@@ -79,7 +87,7 @@ test('after everyday A0 u1, "Học tiếp" on home opens u2', async ({ page }) =
   for (let i = 0; i < unit.words.length; i++) await button(page, 'Tiếp tục').click();
   for (const exercise of unit.exercises) {
     await answerRight(page, exercise);
-    await expect(page.getByText('Đúng rồi!')).toBeVisible();
+    await expect(page.getByText(rightHeading(exercise))).toBeVisible();
     await button(page, 'Tiếp tục').click();
   }
   await expect(page.getByRole('heading', { name: 'Xong bài học!' })).toBeVisible();

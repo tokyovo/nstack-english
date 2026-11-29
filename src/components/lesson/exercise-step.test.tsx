@@ -401,7 +401,19 @@ describe('speak', () => {
 
     expect(onAnswer).toHaveBeenCalledWith(false);
     expect(screen.getByText('good morning')).toBeOnTheScreen();
+    expect(screen.getByText('Chưa đúng.')).toBeOnTheScreen();
     expect(screen.getByText("Đáp án đúng: I'm fine, thank you.")).toBeOnTheScreen();
+  });
+
+  it('says "Đúng rồi!" when the recogniser heard the phrase', async () => {
+    fakeDevice.permission = 'granted';
+    await renderStep(exercise('e15'));
+    await startSpeaking();
+
+    await heard('I am fine thank you');
+
+    expect(onAnswer).toHaveBeenCalledWith(true);
+    expect(screen.getByText('Đúng rồi!')).toBeOnTheScreen();
   });
 
   it('stops listening on "Nói xong" and judges what was heard', async () => {
@@ -455,6 +467,12 @@ describe('speak', () => {
 
     expect(onAnswer).toHaveBeenCalledWith(true);
     expect(screen.queryByRole('button', { name: 'Tôi nói được rồi' })).toBeNull();
+    // The learner judged it, so the sheet says so instead of praising.
+    expect(screen.getByText('Bạn tự chấm: nói được')).toBeOnTheScreen();
+    expect(screen.queryByText('Đúng rồi!')).toBeNull();
+    expect(screen.getByTestId('feedback')).toHaveStyle({ backgroundColor: Colors.light.success.tint });
+    expect(screen.getByTestId('feedback-icon-correct', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(jest.mocked(createAudioPlayer).mock.calls).toContainEqual([{ testUri: 'assets/sounds/correct.mp3' }]);
   });
 
   it('goes to self-check, without asking, when the microphone was refused before', async () => {
@@ -499,6 +517,10 @@ describe('speak', () => {
     await press('Tôi chưa nói được');
 
     expect(onAnswer).toHaveBeenCalledWith(false);
+    expect(screen.getByText('Bạn tự chấm: chưa được')).toBeOnTheScreen();
+    expect(screen.queryByText('Chưa đúng.')).toBeNull();
+    expect(screen.getByTestId('feedback')).toHaveStyle({ backgroundColor: Colors.light.danger.tint });
+    expect(jest.mocked(createAudioPlayer).mock.calls).toContainEqual([{ testUri: 'assets/sounds/wrong.mp3' }]);
     expect(screen.getByText("Đáp án đúng: I'm fine, thank you.")).toBeOnTheScreen();
     expect(screen.queryByText('Bấm “Nghe” để nghe câu mẫu, nói to theo, rồi tự chấm.')).toBeNull();
   });

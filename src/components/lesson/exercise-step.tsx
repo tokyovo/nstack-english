@@ -31,6 +31,18 @@ type Props = {
   random?: () => number;
 };
 
+/** Who judged an answer: the app (the default), or the learner marking a speak step themselves. */
+export type AnswerSource = { by: 'machine' | 'self' };
+
+/** A committed answer and who judged it. */
+type Mark = { correct: boolean } & AnswerSource;
+
+/** The sheet's heading: a verdict when the app judged, the learner's own mark when they did. */
+function markHeading({ correct, by }: Mark): string {
+  if (by === 'self') return correct ? t('lesson.selfMarkedPass') : t('lesson.selfMarkedFail');
+  return correct ? t('lesson.correct') : t('lesson.wrong');
+}
+
 const ICON_TILE = 40;
 const ICON_SIZE = 24;
 
@@ -88,16 +100,9 @@ function useRise() {
 }
 
 /** The answer sheet: success or danger tint, an icon, the right answer to hear, and Continue. */
-function Feedback({
-  exercise,
-  correct,
-  onContinue,
-}: {
-  exercise: Exercise;
-  correct: boolean;
-  onContinue: () => void;
-}) {
+function Feedback({ exercise, mark, onContinue }: { exercise: Exercise; mark: Mark; onContinue: () => void }) {
   const theme = useTheme();
+  const { correct } = mark;
   const sheetHue: HueName = correct ? 'success' : 'danger';
   const hue = theme[sheetHue];
   const Icon = correct ? Check : X;
@@ -128,7 +133,7 @@ function Feedback({
             />
           </View>
           <ThemedText type="heading" style={[styles.shrink, { color: hue.text }]}>
-            {correct ? t('lesson.correct') : t('lesson.wrong')}
+            {markHeading(mark)}
           </ThemedText>
         </View>
         {correct ? null : <ThemedText>{t('lesson.rightAnswer', { answer })}</ThemedText>}
@@ -160,12 +165,12 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
   const vietnamesePicture = (option: string) =>
     words.find((word) => word.vi === option || word.vi.split(',').some((meaning) => meaning.trim() === option))
       ?.picture;
-  const [correct, setCorrect] = useState<boolean | null>(null);
-  const answered = correct !== null;
+  const [mark, setMark] = useState<Mark | null>(null);
+  const answered = mark !== null;
 
-  function check(isCorrect: boolean) {
+  function check(isCorrect: boolean, { by }: AnswerSource = { by: 'machine' }) {
     if (answered) return;
-    setCorrect(isCorrect);
+    setMark({ correct: isCorrect, by });
     playSound(isCorrect ? 'correct' : 'wrong');
     onAnswer(isCorrect);
   }
@@ -254,7 +259,7 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
         {prompt}
         {control}
       </View>
-      {answered ? <Feedback exercise={exercise} correct={correct} onContinue={onContinue} /> : null}
+      {mark ? <Feedback exercise={exercise} mark={mark} onContinue={onContinue} /> : null}
     </View>
   );
 }

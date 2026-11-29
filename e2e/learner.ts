@@ -17,6 +17,11 @@ export function button(page: Page, name: string) {
   return page.getByRole('button', { name, exact: true });
 }
 
+/** The sheet's heading after `answerRight`: a speak step is self-marked, so it names the learner's own mark. */
+export function rightHeading(exercise: Exercise): string {
+  return exercise.type === 'speak' ? 'Bạn tự chấm: nói được' : 'Đúng rồi!';
+}
+
 /** Answers a lesson exercise right; a speak exercise by self-check, so pair it with withoutSpeech. */
 export async function answerRight(page: Page, exercise: Exercise) {
   switch (exercise.type) {
