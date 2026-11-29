@@ -41,6 +41,13 @@ describe('judgeSpeech', () => {
     ["I don't know.", 'I do not know'],
     ['One, two, three.', '123'],
     ['Eight, nine, ten.', '8910'],
+    // A number written as digits may be its digits read one by one.
+    ['One, two.', '12'],
+    ['Twelve.', '12'],
+    ['Two, one.', '21'],
+    ['One, zero.', '10'],
+    ['Ten.', '10'],
+    ['My number is one, two, three, four.', 'my number is 12 34'],
     // One word in five misheard is still 0.8.
     ["I'm fine, thank you.", "I'm fine thank too"],
   ])('passes "%s" said as "%s"', (expected, heard) => {
