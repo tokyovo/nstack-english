@@ -42,3 +42,4 @@
 - 5 (v1 r2 c2) Jest preset: AccessibilityInfo.isReduceMotionEnabled is a plain jest.fn that restoreAllMocks does not reset; a reduced-motion test leaks into later tests. Reset it in a shared setup. Evidence: T52 builder
 - 5 (v1 r1 c4) The focused picture option draws its outline in theme.text, not ink.base like Tactile. Evidence: T51 builder
 - 5 (v1 r1 c4) Content test: a listen_choose that repeats another listen_choose of the same unit is not caught. Evidence: polish fix builder
+- 6 (v2 r2 c2) TalkBack check on Android: profiles delete focus moves (sendAccessibilityEvent) and the picture picker next/previous actions were proved in Jest and web e2e only. Evidence: polish verify

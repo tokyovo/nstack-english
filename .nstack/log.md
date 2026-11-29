@@ -1166,12 +1166,12 @@
 - [x] 2. Project checks. typecheck 0, lint 0, jest 720, test:server 0, test:drive 0, e2e 63 passed + 4 screenshot-only skipped; android: item 5
 - [x] 3. Every acceptance criterion in scope has a passing check. 1 text-field.test focus style + a11y e2e; 2 profiles.test + picture-picker.test + e2e keyboard delete and picker arrows; 3 exercise-step.test sheet wording + e2e speak; 4 score.test new cases; 5 exercise-step rise tests (unknown, reduced); 6 celebration frame test + 1.19 s; 7 week-panel.test midnight and foreground; 8 content check typingForYoungest + child-mode e2e. check-features 0
 - [x] 4. Every new check bites. score.ts reverted -> 4 failed; T51/T53/T54 builders red first (style, focus, arrows, e2e keyboard; frame test; content 8 errors and e2e answer-input); T52 rise unknown red first
-- [ ] 5. The real thing runs.
+- [x] 5. The real thing runs. saved e2e 63 passed at 512c4f2 (keyboard delete, picker arrows, self-check wording, kids A0 without input, axe); Android at 512c4f2 (score fix included): build 308 s, Maestro lesson exit 0, review exit 0 (also both passed on the pre-fix APK); 5f7c649 adds a test only
 - [x] 6. Every changed screen looks right. /tmp/t53-screens/lesson-result-burst-390-light.png (all text clear), /tmp/t51-shots/profiles-delete-390-light.png (focus on Giữ lại), builders' 9-line critiques for type-answer, profiles picker/name at 1280/390 light/dark
 - [x] 7. Nothing got weaker. no skip/any/ts-ignore/disable in origin/main...HEAD; no removed tests
 - [x] 8. No new warnings or errors. only the known npm .npmrc warning
 - [x] 9. Access is enforced. no route change; check-security 0 (13 deny proofs, audit 0 high)
-- [ ] Done when: every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
+- [x] Done when: (Not verified: native screen-reader focus moves and picker actions on Android were not exercised by a screen reader; Maestro flows pass; parked as a backlog item for a TalkBack check) every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
 ## 2026-11-29 review polish
 - Read: review/SKILL.md c151f88
 - [x] 1. Dispatch. reviewer at the polish head, diff origin/main...HEAD
@@ -1183,3 +1183,13 @@
 - Review polish round 1 (25d6650): important: score.ts readings double per 2-3 digit token (2^n, spread into Math.max): 18 tokens 3.2 s then RangeError; a child counting to 30 freezes the speak step -> fix builder (debug); nit: kids-a0-u1-e12 repeats e02 exactly -> spec change: replacement may use another picturable word of the unit; same builder
 - Trap (run 5): a cleanup loop that removed every clean agent worktree also removed a just-dispatched builder's worktree (clean because it had not committed yet); the builder was stopped and re-dispatched, nothing lost. Rule kept: remove agent worktrees only after every dispatched agent has reported
 - Round 1 fix: 2eed485 (similarity is now a per-token edit distance keeping the best distance per reading length; equal to the old scores on 20,000 random pairs), 5d4b75d (u1-e12 listen_choose "cow"; clip exists): merged, jest 721; bite: old score.ts -> 30-number test fails (RangeError), restored green. 76 lines -> round 2 reviewer. Backlog: no content test catches a listen_choose repeating another in the same unit
+## 2026-11-29 ship polish
+- Read: ship/SKILL.md b51cd2a
+- [x] 1. Commit. slice on nstack/polish; plan Done line, verify.md results
+- [x] 2. Sync. origin/main c41cbce merged earlier (tree unchanged), nothing newer
+- [x] 3. Push. nstack/polish
+- [x] 4. Open the PR. see below
+- [ ] 5. Wait for CI
+- [ ] 6. Merge
+- [ ] 7. Confirm and clean up.
+- [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
