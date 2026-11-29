@@ -215,6 +215,20 @@ describe('checkContent', () => {
       ]);
     });
 
+    it('reports a minimal pair that a later pronunciation unit drills again, in any case or order', () => {
+      const u17Words = ['price', 'prize', 'sip', 'zip'].map((en): Word => ({ id: `everyday-a1-u17-${en}`, en, vi: en, abstract: true }));
+      const u16 = unit('everyday-a1-u16', pairWords, [hear('cat', ['cat', 'cap']), hear('cap', ['cap', 'cat'])], { kind: 'pronunciation' });
+      const u17 = unit('everyday-a1-u17', u17Words, [
+        { id: 'everyday-a1-u17-e1', type: 'listen_choose', audio: 'Cap', options: ['Cap', 'cat'], answer: 'Cap' },
+        { id: 'everyday-a1-u17-e2', type: 'listen_choose', audio: 'cat', options: ['cat', 'Cap'], answer: 'cat' },
+        { id: 'everyday-a1-u17-e3', type: 'listen_choose', audio: 'sip', options: ['sip', 'zip'], answer: 'sip' },
+        { id: 'everyday-a1-u17-e4', type: 'listen_choose', audio: 'zip', options: ['sip', 'zip'], answer: 'zip' },
+      ], { kind: 'pronunciation' });
+      expect(checkContent([u16, u17], ['original'])).toEqual([
+        'everyday-a1-u17: the pair "cap" / "cat" is already drilled in everyday-a1-u16; pick another pair',
+      ]);
+    });
+
     it('leaves listen_choose in other units alone', () => {
       const topic = unit('everyday-a1-u16', pairWords, [hear('cat', ['cat', 'dog', 'map'])]);
       expect(checkContent([topic], ['original'])).toEqual([]);

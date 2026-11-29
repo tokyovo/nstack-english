@@ -167,11 +167,12 @@ function spellingDistance(a: string, b: string): number {
 /**
  * In a pronunciation unit a listen_choose plays one word of a minimal pair (cat / cap) and offers
  * both: two spellings 1-2 letters apart, the answer is the word heard, and across the unit each
- * pair is heard once as each of its words, so neither word can be picked by habit.
+ * pair is heard once as each of its words, so neither word can be picked by habit. A pair is
+ * drilled in one pronunciation unit only; a later unit trains other words.
  */
 function minimalPairs(units: readonly Unit[]): string[] {
-  return units
-    .filter((u) => u.kind === 'pronunciation')
+  const drilledIn = new Map<string, string>();
+  return inTeachingOrder(units.filter((u) => u.kind === 'pronunciation'))
     .flatMap((u) => {
       const errors: string[] = [];
       const answered = new Map<string, { pair: string[]; answers: Set<string> }>();
@@ -200,6 +201,12 @@ function minimalPairs(units: readonly Unit[]): string[] {
         missing.forEach((word) =>
           errors.push(`${u.id}: the pair "${pair[0]}" / "${pair[1]}" needs a listen_choose answered "${word}" too`)
         );
+      }
+      const pairs = new Set([...answered.values()].map(({ pair }) => `"${pair.map((w) => w.toLowerCase()).sort().join('" / "')}"`));
+      for (const pair of pairs) {
+        const earlier = drilledIn.get(pair);
+        if (earlier) errors.push(`${u.id}: the pair ${pair} is already drilled in ${earlier}; pick another pair`);
+        else drilledIn.set(pair, u.id);
       }
       return errors;
     });

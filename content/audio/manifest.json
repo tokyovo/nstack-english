@@ -9301,23 +9301,6 @@
     "trim": 0.1,
     "file": "cd2fcd9bc6b008d8.mp3"
   },
-  "cd2fdc9bc6b02255": {
-    "text": "boot",
-    "spoken": "boot.",
-    "voice": "am_michael",
-    "speed": 1,
-    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
-    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
-    "dtype": "fp32",
-    "bitrate": 96,
-    "sampleRate": 24000,
-    "loudness": -16,
-    "truePeak": -1.5,
-    "limiter": -2.5,
-    "silence": -50,
-    "trim": 0.1,
-    "file": "cd2fdc9bc6b02255.mp3"
-  },
   "cd3d74a3ecb93ece": {
     "text": "It's cold in Hanoi in winter.",
     "spoken": "It's cold in Hanoi in winter.",
@@ -10147,6 +10130,40 @@
     "silence": -50,
     "trim": 0.1,
     "file": "debc409bd0b09fdc.mp3"
+  },
+  "ded4499bd0c54108": {
+    "text": "bike",
+    "spoken": "bike.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "ded4499bd0c54108.mp3"
+  },
+  "ded7399bd0c75baf": {
+    "text": "bite",
+    "spoken": "bite.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "ded7399bd0c75baf.mp3"
   },
   "dee795a6c5087209": {
     "text": "train",
@@ -11593,6 +11610,23 @@
       "speed": 0.8,
       "file": "ff14afbac279c754-slow.mp3"
     }
+  },
+  "ff8cda9be2c1944c": {
+    "text": "buzz",
+    "spoken": "buzz.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "ff8cda9be2c1944c.mp3"
   },
   "ffbf2fa6d71f8527": {
     "text": "treat",

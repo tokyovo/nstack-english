@@ -7,7 +7,7 @@
   "kind": "pronunciation",
   "picture": "speaking_head",
   "goals": [
-    "Có thể nghe ra âm cuối t, p hay k: “cup” hay “cut”, “sheep” hay “sheet”, “book” hay “boot”",
+    "Có thể nghe ra âm cuối t, p hay k: “cup” hay “cut”, “sheep” hay “sheet”, “bike” hay “bite”",
     "Có thể nghe ra âm cuối d hay t: “card” hay “cart”",
     "Có thể nghe ra âm cuối s hay z: “loose” hay “lose”, “price” hay “prize”",
     "Có thể nói rõ âm cuối để người nghe không nhầm sang từ khác"
@@ -15,10 +15,10 @@
   "note_vi": "Trong tiếng Anh, âm cuối làm đổi nghĩa của từ: “cup” là cái cốc, còn “cut” là cắt. Người Việt hay nuốt hoặc bỏ âm cuối, nên hai từ này nghe gần như nhau. Hãy nói rõ âm cuối. Âm t: đầu lưỡi chạm vào lợi (nướu) ngay sau răng cửa trên rồi buông ra. Âm p: hai môi khép lại rồi mở ra. Âm k: phần sau của lưỡi chạm vào vòm miệng phía trong rồi buông ra. Âm d đặt lưỡi giống âm t nhưng cổ họng rung, và nguyên âm đứng trước được kéo dài hơn: “card” dài hơn “cart”. Âm s và z: đầu lưỡi đặt gần lợi trên để hơi thoát ra qua một khe hẹp. Âm s chỉ có tiếng gió “xì” (price); âm z có thêm tiếng rung như ong bay, đặt tay lên cổ sẽ thấy rung (prize). Lỗi hay gặp là đọc z thành s, nên “lose” (làm mất, thua) nghe thành “loose” (lỏng).",
   "source": "original",
   "words": [
-    { "id": "everyday-a1-u16-cup", "en": "cup", "vi": "cái cốc", "picture": "cup_with_straw" },
+    { "id": "everyday-a1-u16-cup", "en": "cup", "vi": "cái cốc (cái ly)", "picture": "hot_beverage" },
     { "id": "everyday-a1-u16-cut", "en": "cut", "vi": "cắt", "picture": "scissors" },
-    { "id": "everyday-a1-u16-book", "en": "book", "vi": "quyển sách", "picture": "closed_book" },
-    { "id": "everyday-a1-u16-boot", "en": "boot", "vi": "chiếc giày bốt (giày cao cổ)", "picture": "hiking_boot" },
+    { "id": "everyday-a1-u16-bike", "en": "bike", "vi": "xe đạp", "abstract": true },
+    { "id": "everyday-a1-u16-bite", "en": "bite", "vi": "cắn", "abstract": true },
     { "id": "everyday-a1-u16-sheep", "en": "sheep", "vi": "con cừu", "picture": "ewe" },
     { "id": "everyday-a1-u16-sheet", "en": "sheet", "vi": "tờ giấy", "picture": "page_facing_up" },
     { "id": "everyday-a1-u16-card", "en": "card", "vi": "tấm thẻ", "picture": "credit_card" },
@@ -56,17 +56,17 @@
     {
       "id": "everyday-a1-u16-e04",
       "type": "listen_choose",
-      "audio": "book",
-      "options": ["boot", "book"],
-      "answer": "book",
-      "hint_vi": "“book” kết thúc bằng k: phần sau của lưỡi chạm vòm miệng phía trong. “boot” kết thúc bằng t: đầu lưỡi chạm lợi (nướu) sau răng trên."
+      "audio": "bike",
+      "options": ["bite", "bike"],
+      "answer": "bike",
+      "hint_vi": "“bike” kết thúc bằng k: phần sau của lưỡi chạm vòm miệng phía trong. “bite” kết thúc bằng t: đầu lưỡi chạm lợi (nướu) sau răng trên."
     },
     {
       "id": "everyday-a1-u16-e05",
       "type": "speak",
       "text": "cup",
-      "vi": "cái cốc",
-      "hint_vi": "Kết thúc bằng âm p: khép hai môi lại; không khép môi sẽ nghe thành “cut”."
+      "vi": "cái cốc (cái ly)",
+      "hint_vi": "Kết thúc bằng âm p: khép hai môi lại; nếu đầu lưỡi chạm lợi (nướu) thay vì khép môi sẽ thành “cut”."
     },
     {
       "id": "everyday-a1-u16-e06",
@@ -110,10 +110,10 @@
     {
       "id": "everyday-a1-u16-e11",
       "type": "listen_choose",
-      "audio": "boot",
-      "options": ["book", "boot"],
-      "answer": "boot",
-      "hint_vi": "“boot” kết thúc bằng t: đầu lưỡi chạm lợi (nướu) sau răng trên. “book” kết thúc bằng k: phần sau của lưỡi chạm vòm miệng phía trong."
+      "audio": "bite",
+      "options": ["bike", "bite"],
+      "answer": "bite",
+      "hint_vi": "“bite” kết thúc bằng t: đầu lưỡi chạm lợi (nướu) sau răng trên. “bike” kết thúc bằng k: phần sau của lưỡi chạm vòm miệng phía trong."
     },
     {
       "id": "everyday-a1-u16-e12",
@@ -141,9 +141,9 @@
     {
       "id": "everyday-a1-u16-e15",
       "type": "speak",
-      "text": "boot",
-      "vi": "chiếc giày bốt (giày cao cổ)",
-      "hint_vi": "Kết thúc bằng âm t: đầu lưỡi chạm lợi (nướu) sau răng trên; nếu lưỡi lùi vào trong sẽ thành “book”."
+      "text": "bite",
+      "vi": "cắn",
+      "hint_vi": "Kết thúc bằng âm t: đầu lưỡi chạm lợi (nướu) sau răng trên; nếu lưỡi lùi vào trong sẽ thành “bike”."
     },
     {
       "id": "everyday-a1-u16-e16",
