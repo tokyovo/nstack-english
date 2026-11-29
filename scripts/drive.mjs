@@ -386,8 +386,9 @@ async function commandAndroidStart(args) {
   const viaGroup = !direct && existsSync(kvm) && inGroup('kvm');
   if (!direct && !viaGroup) throw new UsageError('KVM not available: see .nstack/needs-human.md', 2);
 
-  const existing = readJson(ANDROID_STATE_FILE);
-  if (existing && bootCompleted(existing.serial)) {
+  const existing = runningEmulator();
+  if (existing) {
+    writeJson(ANDROID_STATE_FILE, existing);
     if (args.includes('--json')) print(JSON.stringify(existing));
     else print(`Already running: ${existing.serial}`);
     return;
@@ -418,8 +419,8 @@ async function commandAndroidStart(args) {
 
 /** @param {string[]} args */
 async function commandAndroidTest(args) {
-  const state = readJson(ANDROID_STATE_FILE);
-  if (!state || !bootCompleted(state.serial)) {
+  const state = runningEmulator();
+  if (!state) {
     throw new UsageError('No emulator is running: run `npm run drive -- android-start` first.');
   }
   if (!existsSync(APK)) throw new UsageError('No release APK: run `npm run drive -- android-build` first.');
@@ -435,6 +436,22 @@ async function commandAndroidStop() {
   spawnSync(ADB, ['-s', state.serial, 'emu', 'kill'], { stdio: 'ignore' });
   rmSync(ANDROID_STATE_FILE, { force: true });
   print(`Stopped ${state.serial}`);
+}
+
+/**
+ * The booted emulator of AVD to use: the one this checkout started, else one another checkout
+ * (or worktree) started, found through adb, since a second instance of the AVD cannot boot.
+ * @returns {{ serial: string, pid?: number } | undefined}
+ */
+function runningEmulator() {
+  const own = readJson(ANDROID_STATE_FILE);
+  if (own && bootCompleted(own.serial)) return own;
+  const devices = spawnSync(ADB, ['devices'], { encoding: 'utf8' }).stdout ?? '';
+  for (const [, serial] of devices.matchAll(/^(emulator-\d+)\s+device$/gm)) {
+    const name = spawnSync(ADB, ['-s', serial, 'emu', 'avd', 'name'], { encoding: 'utf8' }).stdout ?? '';
+    if (name.split(/\r?\n/)[0].trim() === AVD && bootCompleted(serial)) return { serial };
+  }
+  return undefined;
 }
 
 /** @param {string} serial */
