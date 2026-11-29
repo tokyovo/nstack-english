@@ -772,6 +772,23 @@
     "trim": 0.1,
     "file": "0d6a8a92ed62461c.mp3"
   },
+  "0e975472722ea31b": {
+    "text": "think",
+    "spoken": "think.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "0e975472722ea31b.mp3"
+  },
   "0edcf90ee52cb250": {
     "text": "Good morning",
     "spoken": "Good morning.",
@@ -1735,6 +1752,23 @@
       "file": "2531a4e74601255b-slow.mp3"
     }
   },
+  "2579c7ef323d0d96": {
+    "text": "then",
+    "spoken": "then.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "2579c7ef323d0d96.mp3"
+  },
   "26e7f344d64fabc3": {
     "text": "last night",
     "spoken": "last night.",
@@ -2180,6 +2214,40 @@
     "silence": -50,
     "trim": 0.1,
     "file": "2f0bab9ac4d73d8a.mp3"
+  },
+  "2f1887248c8bc0ea": {
+    "text": "price",
+    "spoken": "price.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "2f1887248c8bc0ea.mp3"
+  },
+  "2f2f93248c9eb42f": {
+    "text": "prize",
+    "spoken": "prize.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "2f2f93248c9eb42f.mp3"
   },
   "2fc1d66b49ef0ff9": {
     "text": "We have a problem.",
@@ -3606,6 +3674,23 @@
     "trim": 0.1,
     "file": "4e1fdb461dfe692b.mp3"
   },
+  "4e2e8418e6525c72": {
+    "text": "sink",
+    "spoken": "sink.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "4e2e8418e6525c72.mp3"
+  },
   "4f420c5e72f80f29": {
     "text": "works",
     "spoken": "works.",
@@ -3643,6 +3728,23 @@
       "speed": 0.8,
       "file": "4f4ccc800439fec2-slow.mp3"
     }
+  },
+  "4f5c4dd8e884633e": {
+    "text": "street",
+    "spoken": "street.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "4f5c4dd8e884633e.mp3"
   },
   "4f5e10ec45903b9c": {
     "text": "I finish work",
@@ -4148,6 +4250,23 @@
     "silence": -50,
     "trim": 0.1,
     "file": "5a73f1720ca645a3.mp3"
+  },
+  "5b25b8ef511eb395": {
+    "text": "tree",
+    "spoken": "tree.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "5b25b8ef511eb395.mp3"
   },
   "5b6db08674d33393": {
     "text": "This is my father.",
@@ -6989,6 +7108,23 @@
     "trim": 0.1,
     "file": "9e3369b7b4b760dd.mp3"
   },
+  "9e8c579513934bbd": {
+    "text": "clock",
+    "spoken": "clock.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "9e8c579513934bbd.mp3"
+  },
   "9f63725ad40f5127": {
     "text": "Turn left at the station.",
     "spoken": "Turn left at the station.",
@@ -8890,6 +9026,23 @@
       "file": "ca905627ce75400d-slow.mp3"
     }
   },
+  "ca9a2218f461f264": {
+    "text": "den",
+    "spoken": "den.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "ca9a2218f461f264.mp3"
+  },
   "caa82c18f46e40be": {
     "text": "did",
     "spoken": "did.",
@@ -9142,6 +9295,23 @@
       "speed": 0.8,
       "file": "cdabddc051cfa6e3-slow.mp3"
     }
+  },
+  "ce14f5ad70f6ece2": {
+    "text": "lock",
+    "spoken": "lock.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "ce14f5ad70f6ece2.mp3"
   },
   "ce61830ba75da9f0": {
     "text": "Yesterday I worked and cooked.",
@@ -11270,6 +11440,23 @@
       "speed": 0.8,
       "file": "ff14afbac279c754-slow.mp3"
     }
+  },
+  "ffbf2fa6d71f8527": {
+    "text": "treat",
+    "spoken": "treat!",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "ffbf2fa6d71f8527.mp3"
   },
   "ffcb1c6f2afe2f3f": {
     "text": "Yes, I agree.",
