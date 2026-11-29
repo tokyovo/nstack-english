@@ -41,3 +41,17 @@
 - 5 (v1 r1 c3) Kids A0 unit files list e12 after e13 and e14; order exercises by id. Evidence: T54 builder
 - 5 (v1 r2 c2) Jest preset: AccessibilityInfo.isReduceMotionEnabled is a plain jest.fn that restoreAllMocks does not reset; a reduced-motion test leaks into later tests. Reset it in a shared setup. Evidence: T52 builder
 - 5 (v1 r1 c4) The focused picture option draws its outline in theme.text, not ink.base like Tactile. Evidence: T51 builder
+- Done items removed: answer-history growth, expired-session leak, deleted-child copy, premium copies at sign-out, /profiles premium due count, 2 speak items per unit, review template phrases, "Lan is my name", Jest timeout under load, android x86 duplicate.
+- (unscored) TRUST_PROXY setting so the sign-up limit counts the real client behind a reverse proxy. Evidence: T34 builder
+- kids-a2-u9-breakfast picture `cooking` reads as cook/fry; find a clearer breakfast picture (native reader, 2026-11-28). Score later.
+- Unit tile picture is the unit's first pictured word (food unit shows a droplet): add a unit-level `picture` to content (T42 builder, 2026-11-28).
+- Choice options mix pictured and unpictured words (e.g. "bố" without a picture beside "mẹ"): picture both or neither (controller critique, 2026-11-28).
+- Neutral Tactile has no border, so it vanishes on white surfaces; dark hover tint equals the Premium tag (T44/T42 builders).
+- Track not-found shows both "Về danh sách chủ đề" and "Về trang chủ" (T44 builder).
+- npm warns about the `.npmrc` key `onnxruntime-node-install-cuda` (unknown to npm; it still reaches the install script). Move the CUDA skip to an env var in CI/README if a future npm turns the warning into an error. (from T38, 2026-11-28)
+- The answer sheet's rise animation (useRise) can flash for one frame on reduced-motion devices; use useMotionPreference as the celebration does. (T46, 2026-11-29)
+- Mid-burst, a few squares of the result celebration cross the "từ mới đã học" label at 390 px; keep the burst clear of the text lines. (T46, 2026-11-29)
+- `longestPhraseIndex` (src/review/session.ts) ranks the speak word by `en` length, not by the spoken `wordAudio` text; harmless now. (voices review, 2026-11-29)
+- drive keeps emulator state per checkout (.drive/): an emulator started from one worktree is "not running" for another, whose android-start then launches a second instance that never boots (AVD locked). Seen 2026-11-29 (colour flows). Fix: android-start/android-test find a booted emulator through adb before starting one. (run 5)
+- src/components/celebration.test.tsx: the burst test takes 5.5 s and the sound test 3.9 s alone (fake timers drive ~100 JS-animated frames of the burst); once, under an Android build, the burst test hit the 20 s timeout. Make the frames cheaper (fewer squares re-rendered, or advance with fewer steps) before it flakes in CI. (colour verify, 2026-11-29)
+- The week panel reads today at render only: home left open across midnight keeps showing yesterday as today until something re-renders it. Re-read the day on focus or at midnight. (habit review, 2026-11-29)
