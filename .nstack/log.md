@@ -279,11 +279,11 @@
 - [x] 1. Commit. slice on nstack/drills; plan Done line, verify.md results, drills feature row
 - [x] 2. Sync. origin/main 7a43bc4 merged (tree unchanged), nothing newer
 - [x] 3. Push. nstack/drills
-- [x] 4. Open the PR. see the Done line
-- [ ] 5. Wait for CI
-- [ ] 6. Merge
-- [ ] 7. Confirm and clean up.
-- [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
+- [x] 4. Open the PR. #13
+- [x] 5. Wait for CI. run 46243268934: tests 4m30s, iOS 30m26s pass
+- [x] 6. Merge. squash 1de61b6
+- [x] 7. Confirm and clean up. main 1de61b6: npm ci 0, typecheck 0, lint 0, jest 740, test:server 0, test:drive 0; CI success; nstack/drills (local, remote) and all slice/agent branches and worktrees deleted
+- [x] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
 ## 2026-11-29 improve (after drills)
 - Read: improve/SKILL.md c8daf07
 - [x] 1. Gather evidence. 1.1 checks pass (verify.md at 9b7c2a9), main CI green; 1.2 no issues; backlog cleaned of items built in polish and drills; 1.3 every Done-when item has a passing check; 1.4 research.md 1 day old, need 5 built (drills); 1.5 audit 0 high; 1.6 screens read this run (track, lesson, result, profiles); 1.7 nothing slowing work
