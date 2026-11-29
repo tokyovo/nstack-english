@@ -1145,3 +1145,12 @@
 - [x] 4. Cut tickets. T51 focus, T52 honest feedback, T53 celebration + week, T54 kids A0 content; all independent (own files) for one parallel wave
 - [x] 5. Check the plan. 5.1 criteria 1-2 -> T51, 3-5 -> T52, 6-7 -> T53, 8 -> T54; 5.2 fresh reader: 12 questions, all answered in the slice; 5.3 slice in plan.md (nstack/polish)
 - [x] Done when: every criterion has a proof, the fresh reader's questions are answered in the plan, and the slice is in `plan.md`.
+## 2026-11-29 build T51-T54 (one wave)
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/polish from nstack/habit 37f21ff (T53 needs the week panel; ships after habit #11); builders on nstack/polish-t51..t54
+- [x] 2. Starting state. habit head: typecheck 0, lint 0, jest 696, test:server 0, e2e 61 (habit verify)
+- [x] 3. Dispatch. four builders in worktrees, Parallel: 4 (e2e --workers=2)
+- [ ] 4. Read the reply
+- [ ] 5. Prove it yourself.
+- [ ] 6. Record.
+- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
