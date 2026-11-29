@@ -4,6 +4,7 @@
   "level": "a2",
   "number": 15,
   "title": "Kế hoạch",
+  "picture": "beach_with_umbrella",
   "goals": [
     "Có thể nói kế hoạch của mình: “I'm going to visit my mother.”",
     "Có thể hỏi người khác định làm gì: “What are you going to do this weekend?”",
@@ -17,60 +18,70 @@
       "id": "everyday-a2-u15-going-to",
       "en": "going to",
       "vi": "sẽ, định (nói kế hoạch)",
+      "abstract": true,
       "example": { "en": "I'm going to rest today.", "vi": "Hôm nay tôi định nghỉ ngơi." }
     },
     {
       "id": "everyday-a2-u15-what-are-you-going-to-do",
       "en": "What are you going to do?",
       "vi": "Bạn định làm gì?",
+      "abstract": true,
       "example": { "en": "What are you going to do tomorrow?", "vi": "Ngày mai bạn định làm gì?" }
     },
     {
       "id": "everyday-a2-u15-tomorrow",
       "en": "tomorrow",
       "vi": "ngày mai",
+      "abstract": true,
       "example": { "en": "I'm going to visit Lan tomorrow.", "vi": "Ngày mai tôi định đi thăm Lan." }
     },
     {
       "id": "everyday-a2-u15-weekend",
       "en": "this weekend",
       "vi": "cuối tuần này",
+      "abstract": true,
       "example": { "en": "What are you going to do this weekend?", "vi": "Cuối tuần này bạn định làm gì?" }
     },
     {
       "id": "everyday-a2-u15-next-week",
       "en": "next week",
       "vi": "tuần sau",
+      "abstract": true,
       "example": { "en": "Nam is going to go to Da Nang next week.", "vi": "Tuần sau Nam sẽ đi Đà Nẵng." }
     },
     {
       "id": "everyday-a2-u15-visit",
       "en": "visit",
       "vi": "thăm, đến thăm",
+      "abstract": true,
       "example": { "en": "I'm going to visit my mother.", "vi": "Tôi định đi thăm mẹ." }
     },
     {
       "id": "everyday-a2-u15-we",
       "en": "we",
       "vi": "chúng tôi, chúng ta",
+      "abstract": true,
       "example": { "en": "We are going to go by bus.", "vi": "Chúng tôi sẽ đi bằng xe buýt." }
     },
     {
       "id": "everyday-a2-u15-friends",
       "en": "friends",
       "vi": "bạn bè",
+      "abstract": true,
       "example": { "en": "We are going to visit friends.", "vi": "Chúng tôi sẽ đi thăm bạn bè." }
     },
     {
       "id": "everyday-a2-u15-stay",
       "en": "stay",
       "vi": "ở lại, ở (nhà)",
+      "abstract": true,
       "example": { "en": "I'm going to stay home.", "vi": "Tôi sẽ ở nhà." }
     },
     {
       "id": "everyday-a2-u15-beach",
       "en": "beach",
       "vi": "bãi biển",
+      "picture": "beach_with_umbrella",
       "example": { "en": "The beach in Da Nang is very nice.", "vi": "Bãi biển ở Đà Nẵng rất đẹp." }
     }
   ],

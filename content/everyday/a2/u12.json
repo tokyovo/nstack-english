@@ -4,6 +4,7 @@
   "level": "a2",
   "number": 12,
   "title": "Sức khỏe",
+  "picture": "face_with_thermometer",
   "goals": [
     "Có thể hỏi ai đó bị làm sao: “What's the matter?”",
     "Có thể nói mình bị đau đầu, bị sốt, bị ho: “I have a fever.”",
@@ -17,60 +18,70 @@
       "id": "everyday-a2-u12-whats-the-matter",
       "en": "What's the matter?",
       "vi": "Bạn bị làm sao vậy?",
+      "abstract": true,
       "example": { "en": "Lan, what's the matter?", "vi": "Lan ơi, bạn bị làm sao vậy?" }
     },
     {
       "id": "everyday-a2-u12-headache",
       "en": "headache",
       "vi": "đau đầu",
+      "picture": "face_with_head-bandage",
       "example": { "en": "I have a headache.", "vi": "Tôi bị đau đầu." }
     },
     {
       "id": "everyday-a2-u12-fever",
       "en": "fever",
       "vi": "sốt",
+      "picture": "face_with_thermometer",
       "example": { "en": "I have a fever.", "vi": "Tôi bị sốt." }
     },
     {
       "id": "everyday-a2-u12-cough",
       "en": "cough",
       "vi": "ho, cơn ho",
+      "abstract": true,
       "example": { "en": "I have a cough.", "vi": "Tôi bị ho." }
     },
     {
       "id": "everyday-a2-u12-has",
       "en": "has",
       "vi": "có (dùng sau he, she, it hoặc tên một người)",
+      "abstract": true,
       "example": { "en": "She has a headache.", "vi": "Cô ấy bị đau đầu." }
     },
     {
       "id": "everyday-a2-u12-tired",
       "en": "tired",
       "vi": "mệt",
+      "picture": "tired_face",
       "example": { "en": "I'm tired today.", "vi": "Hôm nay tôi mệt." }
     },
     {
       "id": "everyday-a2-u12-doctor",
       "en": "doctor",
       "vi": "bác sĩ",
+      "picture": "health_worker",
       "example": { "en": "My sister is a doctor.", "vi": "Chị gái tôi là bác sĩ." }
     },
     {
       "id": "everyday-a2-u12-should",
       "en": "should",
       "vi": "nên",
+      "abstract": true,
       "example": { "en": "You should go to the doctor.", "vi": "Bạn nên đi khám bác sĩ." }
     },
     {
       "id": "everyday-a2-u12-rest",
       "en": "rest",
       "vi": "nghỉ ngơi",
+      "picture": "couch_and_lamp",
       "example": { "en": "You should rest today.", "vi": "Hôm nay bạn nên nghỉ ngơi." }
     },
     {
       "id": "everyday-a2-u12-take-medicine",
       "en": "take medicine",
       "vi": "uống thuốc",
+      "picture": "pill",
       "example": { "en": "You should take medicine.", "vi": "Bạn nên uống thuốc." }
     }
   ],

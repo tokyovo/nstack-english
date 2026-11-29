@@ -30,8 +30,10 @@ export type Word = {
   /** English text to speak; the app falls back to `en`. */
   audio?: string;
   example?: { en: string; vi: string };
-  /** Emoji picture of the word (kids track). */
+  /** Slug of the word's Fluent Emoji 3D picture in assets/pictures/ (`npm run pictures`). */
   picture?: string;
+  /** Set when nothing can picture the word (greetings, function words); then it has no picture. */
+  abstract?: true;
   /** Overrides the unit's source for this item. */
   source?: string;
 };
@@ -76,6 +78,8 @@ export type Unit = {
   level: Level;
   number: number;
   title: string;
+  /** Slug of the Fluent Emoji 3D picture that shows the unit in lists (assets/pictures/). */
+  picture: string;
   goals: string[];
   /** Short usage or grammar note in Vietnamese; required from A1 up. */
   note_vi?: string;
@@ -90,8 +94,8 @@ export type ParseResult = { ok: true; unit: Unit } | { ok: false; errors: string
 
 type Fields = Record<string, unknown>;
 
-const unitKeys = ['id', 'track', 'level', 'number', 'title', 'goals', 'note_vi', 'source', 'names', 'words', 'exercises'];
-const wordKeys = ['id', 'en', 'vi', 'audio', 'example', 'picture', 'source'];
+const unitKeys = ['id', 'track', 'level', 'number', 'title', 'picture', 'goals', 'note_vi', 'source', 'names', 'words', 'exercises'];
+const wordKeys = ['id', 'en', 'vi', 'audio', 'example', 'picture', 'abstract', 'source'];
 const exerciseKeys: Record<ExerciseType, string[]> = {
   choose_meaning: ['prompt', 'options', 'answer'],
   choose_english: ['prompt', 'options', 'answer'],
@@ -171,7 +175,7 @@ function itemId(r: Reader, fields: Fields, at: string, unitId: string): string {
   return id || at;
 }
 
-function parseWord(r: Reader, value: unknown, at: string, unitId: string, track: Track): Word {
+function parseWord(r: Reader, value: unknown, at: string, unitId: string): Word {
   const fields = r.fields(value, at, wordKeys);
   const id = itemId(r, fields, at, unitId);
   const word: Word = { id, en: r.text(fields, 'en', id), vi: r.text(fields, 'vi', id) };
@@ -181,8 +185,16 @@ function parseWord(r: Reader, value: unknown, at: string, unitId: string, track:
     const example = r.fields(fields.example, `${id}.example`, ['en', 'vi']);
     word.example = { en: r.text(example, 'en', `${id}.example`), vi: r.text(example, 'vi', `${id}.example`) };
   }
-  const picture = track === 'kids' ? r.text(fields, 'picture', id) : r.optionalText(fields, 'picture', id);
+  const picture = r.optionalText(fields, 'picture', id);
   if (picture) word.picture = picture;
+  if (fields.abstract !== undefined && fields.abstract !== true) {
+    r.fail(`${id}.abstract`, 'must be true, or leave it out and give a picture');
+  } else if (fields.abstract === true) {
+    if (fields.picture !== undefined) r.fail(id, 'has a picture, so it is not abstract');
+    word.abstract = true;
+  } else if (fields.picture === undefined) {
+    r.fail(id, 'needs a picture, or "abstract": true when nothing can picture it');
+  }
   const source = r.optionalText(fields, 'source', id);
   if (source) word.source = source;
   return word;
@@ -310,9 +322,10 @@ export function parseUnit(data: unknown): ParseResult {
     level,
     number: typeof number === 'number' ? number : 0,
     title: r.text(fields, 'title', at),
+    picture: r.text(fields, 'picture', at),
     goals: r.texts(fields, 'goals', at),
     source: r.text(fields, 'source', at),
-    words: r.list(fields, 'words', at).map((w, i) => parseWord(r, w, `${at}.words.${i}`, id, track)),
+    words: r.list(fields, 'words', at).map((w, i) => parseWord(r, w, `${at}.words.${i}`, id)),
     exercises: [],
   };
   const exercises = r.list(fields, 'exercises', at);

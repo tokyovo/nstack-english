@@ -2,6 +2,7 @@
 import { BeVietnamPro_400Regular } from '@expo-google-fonts/be-vietnam-pro/400Regular';
 import { BeVietnamPro_600SemiBold } from '@expo-google-fonts/be-vietnam-pro/600SemiBold';
 import { BeVietnamPro_700Bold } from '@expo-google-fonts/be-vietnam-pro/700Bold';
+import { BeVietnamPro_800ExtraBold } from '@expo-google-fonts/be-vietnam-pro/800ExtraBold';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
@@ -28,7 +29,7 @@ export default function RootLayout() {
       card: colors.surface,
       text: colors.text,
       border: colors.line,
-      primary: colors.accent,
+      primary: colors.ink.text,
     },
   };
 
@@ -37,6 +38,7 @@ export default function RootLayout() {
     BeVietnamPro_400Regular,
     BeVietnamPro_600SemiBold,
     BeVietnamPro_700Bold,
+    BeVietnamPro_800ExtraBold,
   });
   const ready = fontsLoaded || fontError !== null;
   useProgressSync();

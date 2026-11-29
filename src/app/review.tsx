@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
   column: {
     flexGrow: 1,
     width: '100%',
-    maxWidth: MaxContentWidth,
+    maxWidth: MaxContentWidth.narrow,
     paddingHorizontal: Space.xl,
     paddingTop: Space.md,
     paddingBottom: Space.xxl,

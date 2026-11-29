@@ -4,6 +4,7 @@
   "level": "a0",
   "number": 1,
   "title": "Chào hỏi",
+  "picture": "waving_hand",
   "goals": [
     "Có thể chào hỏi và chào tạm biệt",
     "Có thể nói tên mình",
@@ -17,36 +18,42 @@
       "id": "everyday-a0-u1-hello",
       "en": "Hello",
       "vi": "Xin chào",
+      "abstract": true,
       "example": { "en": "Hello, Nam!", "vi": "Chào Nam!" }
     },
     {
       "id": "everyday-a0-u1-hi",
       "en": "Hi",
       "vi": "Chào (thân mật)",
+      "abstract": true,
       "example": { "en": "Hi, Lan!", "vi": "Chào Lan!" }
     },
     {
       "id": "everyday-a0-u1-good-morning",
       "en": "Good morning",
       "vi": "Chào buổi sáng",
+      "abstract": true,
       "example": { "en": "Good morning, Lan.", "vi": "Lan, chào buổi sáng!" }
     },
     {
       "id": "everyday-a0-u1-goodbye",
       "en": "Goodbye",
       "vi": "Tạm biệt",
+      "abstract": true,
       "example": { "en": "Goodbye, Nam.", "vi": "Tạm biệt Nam." }
     },
     {
       "id": "everyday-a0-u1-thank-you",
       "en": "Thank you",
       "vi": "Cảm ơn",
+      "abstract": true,
       "example": { "en": "Thank you, Lan.", "vi": "Cảm ơn Lan." }
     },
     {
       "id": "everyday-a0-u1-my-name-is",
       "en": "My name is ...",
       "vi": "Tên tôi là ...",
+      "abstract": true,
       "audio": "My name is",
       "example": { "en": "My name is Nam.", "vi": "Tên tôi là Nam." }
     },
@@ -54,18 +61,21 @@
       "id": "everyday-a0-u1-how-are-you",
       "en": "How are you?",
       "vi": "Bạn khỏe không?",
+      "abstract": true,
       "example": { "en": "Hello, Lan! How are you?", "vi": "Chào Lan! Lan khỏe không?" }
     },
     {
       "id": "everyday-a0-u1-im-fine",
       "en": "I'm fine",
       "vi": "Tôi khỏe",
+      "abstract": true,
       "example": { "en": "I'm fine, thank you.", "vi": "Tôi khỏe, cảm ơn bạn." }
     },
     {
       "id": "everyday-a0-u1-nice-to-meet-you",
       "en": "Nice to meet you",
       "vi": "Rất vui được gặp bạn",
+      "abstract": true,
       "example": { "en": "Hi, Nam. Nice to meet you.", "vi": "Chào Nam. Rất vui được gặp bạn." }
     }
   ],

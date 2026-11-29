@@ -4,6 +4,7 @@
   "level": "a2",
   "number": 8,
   "title": "Phỏng vấn xin việc",
+  "picture": "briefcase",
   "goals": [
     "Có thể kể công việc mình đã làm và làm trong bao lâu",
     "Có thể nói mình biết làm gì và muốn làm gì",
@@ -16,30 +17,35 @@
       "id": "work-a2-u8-job-interview",
       "en": "job interview",
       "vi": "buổi phỏng vấn xin việc",
+      "picture": "briefcase",
       "example": { "en": "I have a job interview on Monday.", "vi": "Tôi có buổi phỏng vấn xin việc vào thứ Hai." }
     },
     {
       "id": "work-a2-u8-tell-me-about-yourself",
       "en": "Tell me about yourself",
       "vi": "Hãy giới thiệu về bản thân anh/chị",
+      "abstract": true,
       "example": { "en": "Good morning, Lan. Tell me about yourself.", "vi": "Chào buổi sáng, Lan. Chị hãy giới thiệu về bản thân." }
     },
     {
       "id": "work-a2-u8-i-worked-as",
       "en": "I worked as a ...",
       "vi": "Tôi đã làm ...",
+      "abstract": true,
       "example": { "en": "I worked as a driver.", "vi": "Tôi đã làm tài xế." }
     },
     {
       "id": "work-a2-u8-i-was",
       "en": "I was a ...",
       "vi": "Tôi từng là ...",
+      "abstract": true,
       "example": { "en": "I was a cook.", "vi": "Tôi từng là đầu bếp." }
     },
     {
       "id": "work-a2-u8-for-3-years",
       "en": "for 3 years",
       "vi": "trong 3 năm",
+      "abstract": true,
       "audio": "for three years",
       "example": { "en": "I worked as a nurse for 3 years.", "vi": "Trước đây tôi làm y tá 3 năm." }
     },
@@ -47,30 +53,35 @@
       "id": "work-a2-u8-experience",
       "en": "experience",
       "vi": "kinh nghiệm",
+      "abstract": true,
       "example": { "en": "I have 5 years of experience.", "vi": "Tôi có 5 năm kinh nghiệm." }
     },
     {
       "id": "work-a2-u8-i-can-use",
       "en": "I can use ...",
       "vi": "Tôi biết dùng ...",
+      "abstract": true,
       "example": { "en": "I can use a computer.", "vi": "Tôi biết dùng máy tính." }
     },
     {
       "id": "work-a2-u8-i-want-to",
       "en": "I want to ...",
       "vi": "Tôi muốn ...",
+      "abstract": true,
       "example": { "en": "I want to work here.", "vi": "Tôi muốn làm việc ở đây." }
     },
     {
       "id": "work-a2-u8-why-do-you-want-this-job",
       "en": "Why do you want this job?",
       "vi": "Vì sao anh/chị muốn làm công việc này?",
+      "abstract": true,
       "example": { "en": "Thank you, Tom. Why do you want this job?", "vi": "Cảm ơn anh Tom. Vì sao anh muốn làm công việc này?" }
     },
     {
       "id": "work-a2-u8-when-can-you-start",
       "en": "When can you start?",
       "vi": "Khi nào anh/chị có thể bắt đầu đi làm?",
+      "abstract": true,
       "example": { "en": "When can you start? On Monday?", "vi": "Khi nào anh/chị có thể bắt đầu đi làm? Thứ Hai được không?" }
     }
   ],

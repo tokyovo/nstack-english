@@ -1,53 +1,43 @@
-import { Pressable, StyleSheet, Text, type PressableProps } from 'react-native';
+import type { ComponentProps } from 'react';
+import { StyleSheet, Text } from 'react-native';
 
-import { Border, Fonts, FontSize, MinTouchTarget, Radius, Space } from '@/constants/theme';
+import { useLessonHue } from '@/components/lesson/lesson-hue';
+import { Tactile, toneColors, type Tone } from '@/components/tactile';
+import { Fonts, FontSize, MinTouchTarget, Radius, Space, type HueName } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
-type Props = Omit<PressableProps, 'children'> & {
+type Props = Omit<ComponentProps<typeof Tactile>, 'children' | 'tone'> & {
   label: string;
   /** One primary action per screen; the others are secondary. `danger` confirms a deletion. */
   kind?: 'primary' | 'secondary' | 'danger';
+  /** The fill of a primary button: the lesson's colour unless given (the answer sheet's Continue). */
+  hue?: HueName;
 };
 
 /**
- * A full-width button with its pressed, focus and disabled states drawn from the tokens.
+ * A full-width button on a lip, with its pressed, focus, disabled and loading states.
  * Inside `<Link asChild>` it receives role "link" and an href, so it navigates like a link.
  */
-export function ActionButton({ label, kind = 'primary', disabled, style, role = 'button', ...rest }: Props) {
+export function ActionButton({ label, kind = 'primary', hue, style, ...rest }: Props) {
   const theme = useTheme();
-  const filled = kind === 'secondary' ? null : kind === 'danger' ? theme.danger : theme.accent;
+  const lessonHue = useLessonHue();
+  const tone: Tone = kind === 'primary' ? (hue ?? lessonHue) : kind === 'secondary' ? 'neutral' : 'danger';
 
   return (
-    <Pressable
-      role={role}
-      accessibilityRole={role === 'link' ? 'link' : 'button'}
-      aria-disabled={disabled ?? undefined}
-      accessibilityState={{ disabled: disabled ?? false }}
-      disabled={disabled}
-      style={(state) => [
-        styles.button,
-        {
-          backgroundColor: filled ?? theme.surface,
-          borderColor: filled ?? theme.line,
-          opacity: disabled ? 0.45 : state.pressed ? 0.85 : 1,
-        },
-        // react-native-web passes `focused` for keyboard focus; native ignores it.
-        'focused' in state && state.focused ? { outlineColor: theme.text, outlineWidth: 2, outlineOffset: 2 } : null,
-        typeof style === 'function' ? style(state) : style,
-      ]}
-      {...rest}>
-      <Text style={[styles.label, { color: filled ? theme.surface : theme.text }]}>{label}</Text>
-    </Pressable>
+    <Tactile tone={tone} style={[styles.button, style]} {...rest}>
+      <Text style={[styles.label, { color: toneColors(theme, tone).content }]}>{label}</Text>
+    </Tactile>
   );
 }
 
 const styles = StyleSheet.create({
   button: {
     minHeight: MinTouchTarget,
-    borderWidth: Border,
     borderRadius: Radius.control,
     paddingHorizontal: Space.lg,
     paddingVertical: Space.md,
+    flexDirection: 'row',
+    gap: Space.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },

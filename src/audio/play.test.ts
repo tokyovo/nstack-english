@@ -2,7 +2,7 @@ import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import * as Speech from 'expo-speech';
 
 import { audioFiles } from '@/audio/files';
-import { hasAudioFile, playEnglish, stopEnglish } from '@/audio/play';
+import { hasAudioFile, hasSlowAudioFile, playEnglish, stopEnglish } from '@/audio/play';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -118,6 +118,28 @@ describe('playEnglish', () => {
     expect(create).toHaveBeenCalledWith(helloAsset);
   });
 
+  it('never changes the playback rate of the slow clip: the voice rendered it slower', () => {
+    playEnglish('How are you?', { slow: true });
+
+    expect(players[0].setPlaybackRate).not.toHaveBeenCalled();
+    expect(players[0].playbackRate).toBe(1);
+  });
+
+  it('speaks with the device voice at rate 0.6 when the slow clip fails to play', () => {
+    playEnglish('How are you?', { slow: true });
+    players[0].report({ error: 'Playback error (code 4)' });
+
+    expect(Speech.speak).toHaveBeenCalledWith('How are you?', expect.objectContaining({ language: 'en-US', rate: 0.6 }));
+  });
+
+  it('speaks a text with no file slowly at rate 0.6, and at 0.9 otherwise', () => {
+    playEnglish(notInTheCourse, { slow: true });
+    playEnglish(notInTheCourse);
+
+    expect(Speech.speak).toHaveBeenNthCalledWith(1, notInTheCourse, expect.objectContaining({ rate: 0.6 }));
+    expect(Speech.speak).toHaveBeenNthCalledWith(2, notInTheCourse, expect.objectContaining({ rate: 0.9 }));
+  });
+
   it('plays in silent mode on iOS', () => {
     playEnglish('Hello');
 
@@ -139,5 +161,13 @@ describe('hasAudioFile', () => {
   it('is true for a text of the course and false for any other', () => {
     expect(hasAudioFile('Hello')).toBe(true);
     expect(hasAudioFile(notInTheCourse)).toBe(false);
+  });
+});
+
+describe('hasSlowAudioFile', () => {
+  it('is true for a sentence with a slow clip, false for a single word and a text outside the course', () => {
+    expect(hasSlowAudioFile('How are you?')).toBe(true);
+    expect(hasSlowAudioFile('Hello')).toBe(false);
+    expect(hasSlowAudioFile(notInTheCourse)).toBe(false);
   });
 });

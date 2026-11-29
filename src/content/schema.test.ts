@@ -1,7 +1,8 @@
 import broken from './__fixtures__/broken-unit.json';
 import { parseUnit } from './schema';
 
-const word = (id: string, en: string, vi: string) => ({ id: `everyday-a0-u9-${id}`, en, vi });
+/** Greetings and phrases have no fitting picture, so the test words are abstract. */
+const word = (id: string, en: string, vi: string) => ({ id: `everyday-a0-u9-${id}`, en, vi, abstract: true });
 
 /** A small unit that satisfies every rule; tests break one thing at a time. */
 function validUnit() {
@@ -11,6 +12,7 @@ function validUnit() {
     level: 'a0',
     number: 9,
     title: 'Thử',
+    picture: 'waving_hand',
     goals: ['Có thể chào hỏi'],
     source: 'original',
     names: ['Lan'],
@@ -49,6 +51,7 @@ describe('parseUnit', () => {
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.unit.id).toBe('everyday-a0-u9');
+    expect(result.unit.picture).toBe('waving_hand');
     expect(result.unit.words[4].audio).toBe('My name is');
     expect(result.unit.exercises[3]).toMatchObject({ type: 'build_sentence', answer: ['My', 'name', 'is', 'Lan'] });
   });
@@ -64,6 +67,7 @@ describe('parseUnit', () => {
         'everyday-a0-u1: needs at least 10 exercises, has 7',
         'everyday-a0-u1: needs at least 2 speak items, has 0',
         'everyday-a0-u1.title: missing or empty',
+        'everyday-a0-u1.picture: missing or empty',
         'everyday-a0-u1.colour: unknown field',
         'everyday-a0-u1-hello.vi: missing or empty',
         'everyday-a0-u1-bye.example.vi: missing or empty',
@@ -136,17 +140,38 @@ describe('parseUnit', () => {
     expect(result.ok ? [] : result.errors).toContain('everyday-a1-u9.note_vi: missing or empty');
   });
 
-  it('requires a picture on every word in the kids track', () => {
+  it('keeps the picture of a word, and that a word is abstract', () => {
     const unit = validUnit();
-    const kids = {
-      ...unit,
-      id: 'kids-a0-u9',
-      track: 'kids',
-      words: unit.words.map((w) => ({ ...w, id: w.id.replace('everyday', 'kids'), picture: '🐱' })),
-      exercises: unit.exercises.map((e) => ({ ...e, id: e.id.replace('everyday', 'kids') })),
-    };
-    kids.words[0] = { ...kids.words[0], picture: '' };
-    const result = parseUnit(kids);
-    expect(result.ok ? [] : result.errors).toEqual(['kids-a0-u9-hello.picture: missing or empty']);
+    const { abstract: _, ...hello } = unit.words[0];
+    const result = parseUnit({ ...unit, words: [{ ...hello, picture: 'waving_hand' }, ...unit.words.slice(1)] });
+    expect(result.ok ? result.unit.words.slice(0, 2) : result.errors).toMatchObject([
+      { id: 'everyday-a0-u9-hello', picture: 'waving_hand' },
+      { id: 'everyday-a0-u9-goodbye', abstract: true },
+    ]);
+  });
+
+  it('requires every word, in every track, to have a picture or say it is abstract', () => {
+    const unit = validUnit();
+    const { abstract: _, ...hello } = unit.words[0];
+    const words = [
+      hello,
+      { ...unit.words[1], abstract: false },
+      { ...unit.words[2], picture: 'folded_hands' },
+      { ...unit.words[3], picture: ' ', abstract: undefined },
+      ...unit.words.slice(4),
+    ];
+    const result = parseUnit({ ...unit, words });
+    expect(result.ok ? [] : [...result.errors].sort()).toEqual([
+      'everyday-a0-u9-fine.picture: missing or empty',
+      'everyday-a0-u9-goodbye.abstract: must be true, or leave it out and give a picture',
+      'everyday-a0-u9-hello: needs a picture, or "abstract": true when nothing can picture it',
+      'everyday-a0-u9-thanks: has a picture, so it is not abstract',
+    ]);
+  });
+
+  it('requires a picture of the unit itself, which shows it in lists even when every word is abstract', () => {
+    const { picture: _, ...unit } = validUnit();
+    expect(parseUnit(unit)).toEqual({ ok: false, errors: ['everyday-a0-u9.picture: missing or empty'] });
+    expect(parseUnit({ ...unit, picture: ' ' })).toEqual({ ok: false, errors: ['everyday-a0-u9.picture: missing or empty'] });
   });
 });

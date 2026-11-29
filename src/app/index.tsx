@@ -1,31 +1,32 @@
 import { Link } from 'expo-router';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { RotateCcw, UserRound } from 'lucide-react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { type AccountState, type Profile } from '@/account';
 import { useAccount } from '@/account/use-account';
 import { useLearner } from '@/account/use-learner';
+import { IconTile } from '@/components/icon-tile';
 import { ActionButton } from '@/components/lesson/action-button';
 import { ListRow } from '@/components/list-row';
+import { Picture } from '@/components/picture';
+import { AVATAR_SIZE } from '@/components/picture-picker';
 import { nothingDueHint } from '@/components/review/review-session';
+import { Tactile } from '@/components/tactile';
 import { ThemedText } from '@/components/themed-text';
-import { Border, FontSize, MaxContentWidth, Radius, Space } from '@/constants/theme';
-import { tracks, unitsOf, type Track } from '@/content';
+import { progressLine, TrackProgress } from '@/components/track-progress';
+import { Elevation, MaxContentWidth, Radius, Space, Tracks } from '@/constants/theme';
+import { tracks, type Track } from '@/content';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
+import { avatars } from '@/pictures/avatars';
+import { trackPictures } from '@/pictures/tracks';
 import { useReviewUnits } from '@/premium/use-premium';
-import { isLessonCompleted } from '@/progress';
 import { useProgress, type ProgressState } from '@/progress/use-progress';
 import { dueWords, whyNothingDue } from '@/review/schedule';
 
-/** "Đã học xong 1/5 bài" once progress is read; nothing while it loads or when it cannot be read. */
-function progressLine(track: Track, state: ProgressState): string | null {
-  const units = unitsOf(track);
-  if (units.length === 0) return t('track.comingSoon');
-  if (state.status !== 'ready') return null;
-  const done = units.filter((unit) => isLessonCompleted(state.progress, unit.id)).length;
-  return t('track.progress', { done, total: units.length });
-}
+const TRACK_PICTURE_SIZE = 96;
+const TILE_SIZE = 48;
 
 /** "Đã đăng nhập: lan@example.com", an invitation when signed out, nothing while it loads. */
 function accountLine(account: AccountState): string | null {
@@ -48,10 +49,47 @@ function AccountRow({ child }: { child: Profile | null }) {
     <ListRow
       href="/account"
       testID="home-account"
+      style={styles.iconRow}
       accessibilityLabel={line ? t('home.accountLabel', { title, state: line }) : title}>
-      <ThemedText type="label">{title}</ThemedText>
-      {line && <ThemedText type="meta">{line}</ThemedText>}
+      <IconTile hue="ink" icon={UserRound} size={TILE_SIZE} />
+      <View style={styles.rowText}>
+        <ThemedText type="label">{title}</ThemedText>
+        {line && <ThemedText type="meta">{line}</ThemedText>}
+      </View>
     </ListRow>
+  );
+}
+
+/** A tall card in the track's own colour: its picture, name, description and how far the learner is. */
+function TrackCard({ track, progress }: { track: Track; progress: ProgressState }) {
+  const theme = useTheme();
+  const name = t(`track.${track}.name`);
+  const description = t(`track.${track}.description`);
+  const line = progressLine(track, progress);
+  const onFill = { color: theme.onFill };
+
+  return (
+    <Link href={`/track/${track}`} asChild>
+      <Tactile
+        tone={Tracks[track]}
+        role="link"
+        testID={`track-${track}`}
+        accessibilityLabel={
+          line
+            ? t('track.rowLabel', { name, description, progress: line })
+            : t('track.rowLabelLoading', { name, description })
+        }
+        style={styles.trackCard}>
+        <View style={styles.trackText}>
+          <ThemedText type="heading" style={onFill}>
+            {name}
+          </ThemedText>
+          <ThemedText style={onFill}>{description}</ThemedText>
+          <TrackProgress track={track} state={progress} />
+        </View>
+        <Picture slug={trackPictures[track]} size={TRACK_PICTURE_SIZE} />
+      </Tactile>
+    </Link>
   );
 }
 
@@ -61,26 +99,31 @@ function ReviewPanel({ state }: { state: ProgressState }) {
   const units = useReviewUnits(state.status === 'ready' ? state.progress : undefined);
   if (state.status !== 'ready' || !units) return null;
   const due = dueWords(state.progress, units, new Date()).length;
+  const shadow = `${Elevation.offset.width}px ${Elevation.offset.height}px ${Elevation.radius}px ${theme.shadow}`;
 
   return (
-    <View style={[styles.panel, { backgroundColor: theme.surface, borderColor: theme.line }]} testID="review-panel">
-      <ThemedText type="heading" role="heading" aria-level={2}>
-        {t('review.title')}
-      </ThemedText>
-      {due > 0 ? (
-        <>
-          <ThemedText type="label" testID="due-count" style={styles.count}>
-            {t('review.dueCount', { count: due })}
+    <View style={[styles.panel, { backgroundColor: theme.raised, boxShadow: shadow }]} testID="review-panel">
+      <View style={styles.iconRow}>
+        <IconTile hue="ink" icon={RotateCcw} size={TILE_SIZE} />
+        <View style={styles.rowText}>
+          <ThemedText type="heading" role="heading" aria-level={2}>
+            {t('review.title')}
           </ThemedText>
-          <Link href="/review" asChild>
-            <ActionButton label={t('review.start')} testID="review-start" />
-          </Link>
-        </>
+          {due > 0 ? (
+            <ThemedText type="label" testID="due-count" style={styles.count}>
+              {t('review.dueCount', { count: due })}
+            </ThemedText>
+          ) : (
+            <ThemedText type="label">{t('review.none')}</ThemedText>
+          )}
+        </View>
+      </View>
+      {due > 0 ? (
+        <Link href="/review" asChild>
+          <ActionButton label={t('review.start')} testID="review-start" />
+        </Link>
       ) : (
-        <>
-          <ThemedText type="label">{t('review.none')}</ThemedText>
-          <ThemedText>{t(nothingDueHint[whyNothingDue(state.progress, units)])}</ThemedText>
-        </>
+        <ThemedText>{t(nothingDueHint[whyNothingDue(state.progress, units)])}</ThemedText>
       )}
     </View>
   );
@@ -103,43 +146,22 @@ export default function HomeScreen() {
             <ThemedText type="lead">{t('home.tagline')}</ThemedText>
             {child && (
               <View style={styles.greeting}>
-                {child.picture && (
-                  <Text style={styles.picture} aria-hidden>
-                    {child.picture}
-                  </Text>
-                )}
+                {child.picture && <Picture slug={avatars[child.picture].slug} size={AVATAR_SIZE} />}
                 <ThemedText type="heading">{t('home.greeting', { name: child.name })}</ThemedText>
               </View>
             )}
           </View>
 
-          <ReviewPanel state={progress} />
-
           <View style={styles.list}>
             <ThemedText type="heading" role="heading" aria-level={2}>
               {t('home.chooseTrack')}
             </ThemedText>
-            {tracksFor(child).map((track) => {
-              const name = t(`track.${track}.name`);
-              const description = t(`track.${track}.description`);
-              const line = progressLine(track, progress);
-              return (
-                <ListRow
-                  key={track}
-                  href={`/track/${track}`}
-                  testID={`track-${track}`}
-                  accessibilityLabel={
-                    line
-                      ? t('track.rowLabel', { name, description, progress: line })
-                      : t('track.rowLabelLoading', { name, description })
-                  }>
-                  <ThemedText type="label">{name}</ThemedText>
-                  <ThemedText>{description}</ThemedText>
-                  {line && <ThemedText type="meta">{line}</ThemedText>}
-                </ListRow>
-              );
-            })}
+            {tracksFor(child).map((track) => (
+              <TrackCard key={track} track={track} progress={progress} />
+            ))}
           </View>
+
+          <ReviewPanel state={progress} />
 
           <AccountRow child={child} />
         </View>
@@ -158,7 +180,7 @@ const styles = StyleSheet.create({
   },
   column: {
     width: '100%',
-    maxWidth: MaxContentWidth,
+    maxWidth: MaxContentWidth.wide,
     paddingHorizontal: Space.xl,
     paddingVertical: Space.xxxl,
     gap: Space.xxl,
@@ -171,21 +193,37 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Space.md,
   },
-  picture: {
-    fontSize: FontSize.title,
-    lineHeight: 44,
-  },
   list: {
-    gap: Space.md,
+    gap: Space.lg,
+  },
+  trackCard: {
+    borderRadius: Radius.card,
+    padding: Space.xl,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.lg,
+  },
+  trackText: {
+    flex: 1,
+    minWidth: 0,
+    gap: Space.sm,
+  },
+  iconRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.lg,
+  },
+  rowText: {
+    flex: 1,
+    minWidth: 0,
+    gap: Space.xs,
   },
   panel: {
-    borderWidth: Border,
     borderRadius: Radius.card,
-    padding: Space.lg,
-    gap: Space.sm,
+    padding: Space.xl,
+    gap: Space.lg,
   },
   count: {
     fontVariant: ['tabular-nums'],
-    marginBottom: Space.sm,
   },
 });

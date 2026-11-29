@@ -6,6 +6,7 @@ import { Text } from 'react-native';
 
 import HomeScreen from '@/app/index';
 import TrackScreen from '@/app/track/[track]';
+import { Colors } from '@/constants/theme';
 import { createProgressStore, LOCAL_PROFILE_ID } from '@/progress';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -65,6 +66,21 @@ describe('Track picker (/)', () => {
     expect(await within(everyday).findByText(/^Đã học xong 1\/\d+ bài$/)).toBeOnTheScreen();
   });
 
+  it('draws each track card in its own colour (lotus, ocean, mango) with its picture', async () => {
+    await renderApp('/');
+
+    const cards = [
+      { name: /^Đời sống/, colour: Colors.light.lotus.fill, picture: 'picture-steaming_bowl' },
+      { name: /^Công việc/, colour: Colors.light.ocean.fill, picture: 'picture-briefcase' },
+      { name: /^Trẻ em/, colour: Colors.light.mango.fill, picture: 'picture-balloon' },
+    ];
+    for (const { name, colour, picture } of cards) {
+      const card = screen.getByRole('link', { name });
+      expect(card).toHaveStyle({ backgroundColor: colour });
+      expect(within(card).getByTestId(picture, { includeHiddenElements: true })).toBeOnTheScreen();
+    }
+  });
+
   it('opens the track screen when a track is chosen', async () => {
     await renderApp('/');
 
@@ -82,6 +98,26 @@ describe('Track screen (/track/<track>)', () => {
     expect(screen.getByRole('heading', { name: 'Đời sống' })).toBeOnTheScreen();
     expect(screen.getByRole('heading', { name: 'Bắt đầu' })).toBeOnTheScreen();
     expect(await screen.findByRole('link', { name: 'Bài 1: Chào hỏi. Chưa học' })).toBeOnTheScreen();
+  });
+
+  it('heads the track with a band in its colour, its picture and how far the learner is', async () => {
+    await completeEverydayUnit1();
+    await renderApp('/track/everyday');
+
+    const band = screen.getByTestId('track-band');
+    expect(band).toHaveStyle({ backgroundColor: Colors.light.lotus.fill });
+    expect(within(band).getByRole('heading', { name: 'Đời sống' })).toBeOnTheScreen();
+    expect(within(band).getByTestId('picture-steaming_bowl', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(await within(band).findByText(/^Đã học xong 1\/\d+ bài$/)).toBeOnTheScreen();
+  });
+
+  it('shows each unit with its own picture, also a unit of greetings with no pictured word', async () => {
+    await renderApp('/track/everyday');
+
+    const greetings = await screen.findByRole('link', { name: /^Bài 1: Chào hỏi/ });
+    expect(within(greetings).getByTestId('picture-waving_hand', { includeHiddenElements: true })).toBeOnTheScreen();
+    const food = screen.getByRole('link', { name: /^Bài 4: Đồ ăn và đồ uống/ });
+    expect(within(food).getByTestId('picture-steaming_bowl', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 
   it('marks a completed unit as completed', async () => {
@@ -120,11 +156,12 @@ describe('Track screen (/track/<track>)', () => {
     expect(screen.getByRole('link', { name: 'Bài 1: Chào hỏi' })).toBeOnTheScreen();
   });
 
-  it('says so for a track that does not exist, with a way back', async () => {
+  it('says so for a track that does not exist, with one way back', async () => {
     await renderApp('/track/nope');
 
     expect(screen.getByRole('heading', { name: 'Không tìm thấy chủ đề này' })).toBeOnTheScreen();
-    await userEvent.press(screen.getByRole('link', { name: 'Về danh sách chủ đề' }));
+    expect(screen.queryByRole('link', { name: 'Về danh sách chủ đề' })).toBeNull();
+    await userEvent.press(screen.getByRole('link', { name: 'Về trang chủ' }));
     expect(screen).toHavePathname('/');
   });
 });

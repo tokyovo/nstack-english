@@ -41,12 +41,12 @@ function Tile({ text, placed, disabled, onPress, testID }: TileProps) {
         styles.tile,
         {
           backgroundColor: theme.surface,
-          borderColor: placed ? theme.accent : theme.line,
+          borderColor: placed ? theme.ink.text : theme.line,
           opacity: state.pressed ? 0.85 : 1,
         },
-        'focused' in state && state.focused ? { outlineColor: theme.accent, outlineWidth: 2, outlineOffset: 2 } : null,
+        'focused' in state && state.focused ? { outlineColor: theme.ink.text, outlineWidth: 2, outlineOffset: 2 } : null,
       ]}>
-      <EnglishText type="lead" style={{ color: theme.accent }}>
+      <EnglishText type="lead" style={{ color: theme.ink.text }}>
         {text}
       </EnglishText>
     </Pressable>

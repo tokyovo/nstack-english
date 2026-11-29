@@ -24,7 +24,7 @@ const signedInBody = {
   user: { id: 'u1', email: 'demo@hocenglish.test' },
   profiles: [{ id: 'p1', kind: 'owner', name: '', picture: null }],
 };
-const child = { id: 'c1', kind: 'child', name: 'Bé Na', picture: '🐱' };
+const child = { id: 'c1', kind: 'child', name: 'Bé Na', picture: '\u{1F431}' };
 
 type Reply = { status: number; body?: unknown } | 'offline';
 
@@ -70,11 +70,11 @@ describe('adding a child profile', () => {
   it('sends the nickname and picture with the parent token', async () => {
     const fetchMock = await signedInThen({ status: 201, body: { profile: child } });
 
-    expect(await addChild({ name: 'Bé Na', picture: '🐱' })).toEqual({ ok: true });
+    expect(await addChild({ name: 'Bé Na', picture: '\u{1F431}' })).toEqual({ ok: true });
     expect(sent(fetchMock)).toEqual({
       url: '/api/profiles',
       method: 'POST',
-      body: { name: 'Bé Na', picture: '🐱' },
+      body: { name: 'Bé Na', picture: '\u{1F431}' },
       authorization: 'Bearer tok-1',
     });
   });
@@ -84,7 +84,7 @@ describe('adding a child profile', () => {
     async (name) => {
       const fetchMock = await signedInThen();
 
-      expect(await addChild({ name, picture: '🐱' })).toEqual({
+      expect(await addChild({ name, picture: '\u{1F431}' })).toEqual({
         ok: false,
         error: { code: 'invalid_name', field: 'name' },
       });
@@ -102,13 +102,13 @@ describe('adding a child profile', () => {
   ] as const)('turns the answer %j into the error %j', async (reply, error) => {
     await signedInThen(reply);
 
-    expect(await addChild({ name: 'Bé Na', picture: '🐱' })).toEqual({ ok: false, error });
+    expect(await addChild({ name: 'Bé Na', picture: '\u{1F431}' })).toEqual({ ok: false, error });
   });
 
   it('is refused on the device when signed out', async () => {
     const fetchMock = serverReplies();
 
-    expect(await addChild({ name: 'Bé Na', picture: '🐱' })).toEqual({ ok: false, error: { code: 'signed_out' } });
+    expect(await addChild({ name: 'Bé Na', picture: '\u{1F431}' })).toEqual({ ok: false, error: { code: 'signed_out' } });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });
@@ -117,11 +117,11 @@ describe('changing and deleting a child profile', () => {
   it('sends the new nickname and picture for that profile', async () => {
     const fetchMock = await signedInThen({ status: 200, body: { profile: { ...child, name: 'Na' } } });
 
-    expect(await updateChild('c1', { name: 'Na', picture: '🐼' })).toEqual({ ok: true });
+    expect(await updateChild('c1', { name: 'Na', picture: '\u{1F43C}' })).toEqual({ ok: true });
     expect(sent(fetchMock)).toEqual({
       url: '/api/profiles/c1',
       method: 'PATCH',
-      body: { name: 'Na', picture: '🐼' },
+      body: { name: 'Na', picture: '\u{1F43C}' },
       authorization: 'Bearer tok-1',
     });
   });

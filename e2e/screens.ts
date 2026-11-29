@@ -15,4 +15,5 @@ export const screens: Screen[] = [
   { name: 'profiles', path: '/profiles' },
   { name: 'review', path: '/review' },
   { name: 'premium', path: '/premium' },
+  { name: 'not-found', path: '/nowhere' },
 ];

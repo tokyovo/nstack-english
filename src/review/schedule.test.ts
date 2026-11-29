@@ -14,6 +14,7 @@ function unit(id: string, wordIds: string[]): Unit {
     level: 'a0',
     number: Number(id.slice(id.lastIndexOf('u') + 1)),
     title: id,
+    picture: 'open_book',
     goals: [],
     source: 'original',
     words: wordIds.map((word) => ({ id: `${id}-${word}`, en: word, vi: word })),

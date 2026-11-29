@@ -1,23 +1,13 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
+import { Picture } from '@/components/picture';
 import { ThemedText } from '@/components/themed-text';
-import { Border, FontSize, MinTouchTarget, Radius, Space } from '@/constants/theme';
+import { Border, MinTouchTarget, Radius, Space } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { t, type MessageKey } from '@/i18n';
+import { t } from '@/i18n';
+import { avatars } from '@/pictures/avatars';
 import { PROFILE_PICTURES, type ProfilePicture } from '@/profiles/child-profile';
-
-/** The Vietnamese name of each picture, read out in its place. */
-export const pictureName: Record<ProfilePicture, MessageKey> = {
-  '🐱': 'picture.cat',
-  '🐶': 'picture.dog',
-  '🐰': 'picture.rabbit',
-  '🐻': 'picture.bear',
-  '🐼': 'picture.panda',
-  '🦊': 'picture.fox',
-  '🐯': 'picture.tiger',
-  '🐨': 'picture.koala',
-};
 
 type Props = {
   label: string;
@@ -55,7 +45,7 @@ function PictureOption({
 }) {
   const theme = useTheme();
   const [focused, setFocused] = useState(false);
-  const name = t(pictureName[picture]);
+  const name = t(avatars[picture].name);
   return (
     <Pressable
       role="radio"
@@ -70,17 +60,18 @@ function PictureOption({
         styles.option,
         {
           backgroundColor: theme.surface,
-          borderColor: selected ? theme.accent : state.pressed ? theme.muted : theme.line,
+          borderColor: selected ? theme.ink.text : state.pressed ? theme.muted : theme.line,
           borderWidth: selected ? 3 : Border,
         },
         focused && { outlineColor: theme.text, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 },
       ]}>
-      <Text style={styles.picture} aria-hidden>
-        {picture}
-      </Text>
+      <Picture slug={avatars[picture].slug} size={AVATAR_SIZE} />
     </Pressable>
   );
 }
+
+/** An avatar in the picker and beside a profile's name. */
+export const AVATAR_SIZE = 40;
 
 const styles = StyleSheet.create({
   field: { gap: Space.sm },
@@ -92,5 +83,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  picture: { fontSize: FontSize.title, lineHeight: 40 },
 });

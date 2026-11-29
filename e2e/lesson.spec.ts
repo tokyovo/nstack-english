@@ -8,9 +8,11 @@ import {
   button,
   collectErrors,
   expectNoSeriousAxeViolations,
+  expectSound,
   listen,
   loadUnit,
   watchPlayback,
+  withoutSpeech,
   withoutSpeechRecognition,
 } from './learner.ts';
 
@@ -187,6 +189,46 @@ test('"Nghe" plays the recordings of a word, its example and a listening item, n
   expect(errors).toEqual([]);
 });
 
+test('"Nghe chậm" plays the slow clips of an example and a listening sentence, and a single word has none', async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  await watchPlayback(page);
+  await fakeVoices(page, ['vi-VN', 'en-US']);
+  await page.goto(`/lesson/${unit.id}`);
+  await button(page, 'Bắt đầu học').click();
+
+  const word = unit.words.find((w) => w.example);
+  if (!word?.example) throw new Error('expected a word with an example in u1');
+  for (const shown of unit.words.slice(0, unit.words.indexOf(word))) {
+    await expect(page.getByTestId('word-card')).toContainText(shown.en);
+    await button(page, 'Tiếp tục').click();
+  }
+  expect(await listen(page, page.getByTestId('listen-example-slow'))).toBe(`${audioKey(word.example.en)}-slow`);
+  for (let i = unit.words.indexOf(word); i < unit.words.length; i++) await button(page, 'Tiếp tục').click();
+
+  // "Hi" is a single word, with no slow clip; "How are you?" is a sentence, with one.
+  const single = unit.exercises.findIndex((e) => e.type === 'listen_choose' && !e.audio.includes(' '));
+  const sentence = unit.exercises.findIndex((e) => e.type === 'listen_choose' && e.audio.includes(' '));
+  const listening = unit.exercises[sentence];
+  if (single < 0 || single > sentence || listening.type !== 'listen_choose') {
+    throw new Error('expected a single-word listen_choose before a sentence one in u1');
+  }
+  for (const [i, exercise] of unit.exercises.slice(0, sentence).entries()) {
+    if (i === single) {
+      await expect(page.getByTestId('listen-exercise')).toBeVisible();
+      await expect(button(page, 'Nghe chậm')).toHaveCount(0);
+    }
+    await answerRight(page, exercise);
+    await button(page, 'Tiếp tục').click();
+  }
+  expect(await listen(page, page.getByTestId('listen-exercise-slow'))).toBe(`${audioKey(listening.audio)}-slow`);
+
+  // The slow clips were played, not the device voice at a lower rate.
+  expect(await spoken(page)).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
 test('a learner leaves mid-lesson for the track list and keeps the answers given', async ({ page }) => {
   await page.goto(`/lesson/${unit.id}`);
   const leave = page.getByRole('link', { name: 'Rời bài học, quay lại chủ đề Đời sống' });
@@ -247,3 +289,128 @@ test('an unknown lesson says so and links home', async ({ page }) => {
   await expect(page.getByText('Không tìm thấy bài học này.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Về trang chủ' })).toHaveAttribute('href', '/');
 });
+
+test('the answer sheet is tinted for right and wrong, and its Continue is the same colour', async ({ page }) => {
+  await withoutSpeech(page);
+  await page.goto(`/lesson/${unit.id}`);
+  await button(page, 'Bắt đầu học').click();
+  for (let i = 0; i < unit.words.length; i++) await button(page, 'Tiếp tục').click();
+  const [first, second] = unit.exercises;
+  if (first.type !== 'choose_meaning') throw new Error('expected u1 to open with choose_meaning');
+
+  await expect(page.getByTestId('feedback')).toHaveCount(0);
+  await button(page, first.options.find((o) => o !== first.answer) ?? '').click();
+  // danger-tint and danger-deep from design.md
+  await expect(page.getByTestId('feedback')).toHaveCSS('background-color', 'rgb(253, 230, 230)');
+  await expect(button(page, 'Tiếp tục')).toHaveCSS('background-color', 'rgb(168, 36, 36)');
+  await button(page, 'Tiếp tục').click();
+
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(unit.words.length + 1));
+  await answerRight(page, second);
+  // The bar grows as soon as the answer is right.
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(unit.words.length + 2));
+  // success-tint and success-deep
+  await expect(page.getByTestId('feedback')).toHaveCSS('background-color', 'rgb(226, 246, 234)');
+  await expect(button(page, 'Tiếp tục')).toHaveCSS('background-color', 'rgb(21, 119, 63)');
+  await expectNoSeriousAxeViolations(page);
+});
+
+test('a wrong and a right answer play their sounds; the result bursts, counts up the words and plays the rising sound', async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  await withoutSpeech(page);
+  await watchPlayback(page);
+  await page.goto(`/lesson/${unit.id}`);
+  await button(page, 'Bắt đầu học').click();
+  for (let i = 0; i < unit.words.length; i++) await button(page, 'Tiếp tục').click();
+  const [first, ...rest] = unit.exercises;
+  if (first.type !== 'choose_meaning') throw new Error('expected u1 to open with choose_meaning');
+
+  await expectSound(page, 'wrong', () => button(page, first.options.find((o) => o !== first.answer) ?? '').click());
+  await button(page, 'Tiếp tục').click();
+  const [second, ...others] = rest;
+  await expectSound(page, 'correct', () => answerRight(page, second));
+  for (const exercise of others) {
+    await button(page, 'Tiếp tục').click();
+    await answerRight(page, exercise);
+  }
+
+  await expectSound(page, 'celebrate', () => button(page, 'Tiếp tục').click());
+  await expect(page.getByRole('heading', { name: 'Xong bài học!' })).toBeVisible();
+  await expect(page.getByText('từ mới đã học')).toBeVisible();
+  // The burst lasts 1.6 s and the count-up ends at the unit's new words.
+  await expect(page.getByTestId('burst')).toHaveCount(0, { timeout: 5000 });
+  await expect(page.getByTestId('words-count')).toHaveText(String(unit.words.length));
+  await expectNoSeriousAxeViolations(page);
+  expect(errors).toEqual([]);
+});
+
+test('a tap on the result cuts the burst and the count-up', async ({ page }) => {
+  await withoutSpeech(page);
+  await page.clock.install();
+  await page.goto(`/lesson/${unit.id}`);
+  await button(page, 'Bắt đầu học').click();
+  for (let i = 0; i < unit.words.length; i++) await button(page, 'Tiếp tục').click();
+  for (const exercise of unit.exercises) {
+    await answerRight(page, exercise);
+    await button(page, 'Tiếp tục').click();
+  }
+  // Time stands still, so the burst stays on screen until the tap.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 200));
+  await expect(page.getByRole('heading', { name: 'Xong bài học!' })).toBeVisible();
+  await expect(page.getByTestId('burst')).toHaveCount(1);
+
+  await page.getByTestId('celebration').click();
+
+  // At once: with time stopped, nothing but the tap ends them.
+  await expect(page.getByTestId('burst')).toHaveCount(0, { timeout: 500 });
+  await expect(page.getByTestId('words-count')).toHaveText(String(unit.words.length), { timeout: 500 });
+});
+
+// Evidence for the design critique: every lesson state at both widths in light and dark.
+// Runs only when SCREENS_DIR names a folder for the screenshots.
+const screensDir = process.env.SCREENS_DIR;
+for (const width of [1280, 390]) {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`lesson states at ${width} px, ${colorScheme}, for the critique`, async ({ page }) => {
+      test.skip(!screensDir, 'set SCREENS_DIR to save the lesson screenshots');
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+      await page.emulateMedia({ colorScheme });
+      await withoutSpeechRecognition(page);
+      await fakeVoices(page, ['en-US']);
+      await page.clock.install();
+      const snap = (name: string) =>
+        page.screenshot({ path: `${screensDir}/lesson-${name}-${width}-${colorScheme}.png`, fullPage: true });
+
+      await page.goto(`/lesson/${unit.id}`);
+      await expect(page.getByRole('heading', { name: unit.title, level: 1 })).toBeVisible();
+      await snap('intro');
+      await button(page, 'Bắt đầu học').click();
+      await snap('word');
+      for (let i = 0; i < unit.words.length; i++) await button(page, 'Tiếp tục').click();
+
+      const [first, ...rest] = unit.exercises;
+      if (first.type !== 'choose_meaning') throw new Error('expected u1 to open with choose_meaning');
+      await snap('choices');
+      await button(page, first.options.find((o) => o !== first.answer) ?? '').click();
+      await expect(page.getByTestId('feedback')).toBeVisible();
+      await snap('sheet-wrong');
+      await button(page, 'Tiếp tục').click();
+      for (const [i, exercise] of rest.entries()) {
+        await answerRight(page, exercise);
+        await expect(page.getByText('Đúng rồi!')).toBeVisible();
+        if (i === 0) await snap('sheet-right');
+        // Time stands still from the last answer, so the burst is caught 600 ms in.
+        if (i === rest.length - 1) await page.clock.pauseAt(await page.evaluate(() => Date.now() + 500));
+        await button(page, 'Tiếp tục').click();
+      }
+      await expect(page.getByRole('heading', { name: 'Xong bài học!' })).toBeVisible();
+      await page.clock.runFor(600);
+      await snap('result-burst');
+      await page.clock.resume();
+      await expect(page.getByTestId('burst')).toHaveCount(0, { timeout: 5000 });
+      await snap('result');
+    });
+  }
+}

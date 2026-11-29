@@ -17,6 +17,11 @@ export function hasAudioFile(text: string): boolean {
   return fileFor(text) !== undefined;
 }
 
+/** Whether "Nghe chậm" can play the text: phrases and sentences have a slow clip, single words none. */
+export function hasSlowAudioFile(text: string): boolean {
+  return audioFiles[audioKey(text)]?.slow !== undefined;
+}
+
 /** Stops the clip and the device voice, so nothing plays over the next step or the microphone. */
 export function stopEnglish() {
   current?.remove();
@@ -26,13 +31,15 @@ export function stopEnglish() {
 
 /**
  * Plays the text from the start, replacing whatever was playing. `slow` plays its slow clip
- * (phrases and sentences have one, rendered slower by the voice); a single word plays as usual.
+ * (phrases and sentences have one, rendered slower by the voice, never a rate change); a single
+ * word plays as usual. The device voice stands in, slower for `slow`, when no file can play.
  */
 export function playEnglish(text: string, { slow = false }: { slow?: boolean } = {}) {
   stopEnglish();
   const file = fileFor(text, slow);
+  const speak = () => speakEnglish(text, { slow });
   if (file === undefined) {
-    speakEnglish(text);
+    speak();
     return;
   }
 
@@ -42,14 +49,14 @@ export function playEnglish(text: string, { slow = false }: { slow?: boolean } =
   try {
     player = createAudioPlayer(file);
   } catch {
-    speakEnglish(text);
+    speak();
     return;
   }
   current = player;
   player.addListener('playbackStatusUpdate', (status) => {
     if (!status.error || current !== player) return;
     stopEnglish();
-    speakEnglish(text);
+    speak();
   });
   player.play();
 }

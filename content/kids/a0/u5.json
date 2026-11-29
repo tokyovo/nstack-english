@@ -4,6 +4,7 @@
   "level": "a0",
   "number": 5,
   "title": "Cơ thể",
+  "picture": "raised_hand",
   "goals": [
     "Con gọi được tên tám bộ phận cơ thể",
     "Con làm theo được câu “Touch your nose!”"
@@ -11,20 +12,20 @@
   "note_vi": "Chơi trò “Touch your ...!” (Con chạm vào ... nào!): bố mẹ nói “Touch your nose!”, con chạm vào mũi. Sau đó đổi vai cho con nói (khi con nói thì là “Bố/Mẹ chạm vào ... nào!”).",
   "source": "original",
   "words": [
-    { "id": "kids-a0-u5-eye", "en": "eye", "vi": "mắt", "picture": "👀" },
-    { "id": "kids-a0-u5-ear", "en": "ear", "vi": "tai", "picture": "👂" },
-    { "id": "kids-a0-u5-nose", "en": "nose", "vi": "mũi", "picture": "👃" },
-    { "id": "kids-a0-u5-mouth", "en": "mouth", "vi": "miệng", "picture": "👄" },
-    { "id": "kids-a0-u5-face", "en": "face", "vi": "khuôn mặt", "picture": "🙂" },
-    { "id": "kids-a0-u5-hand", "en": "hand", "vi": "bàn tay", "picture": "✋" },
-    { "id": "kids-a0-u5-arm", "en": "arm", "vi": "cánh tay", "picture": "💪" },
-    { "id": "kids-a0-u5-foot", "en": "foot", "vi": "bàn chân", "picture": "👣" },
+    { "id": "kids-a0-u5-eye", "en": "eye", "vi": "mắt", "picture": "eye" },
+    { "id": "kids-a0-u5-ear", "en": "ear", "vi": "tai", "picture": "ear" },
+    { "id": "kids-a0-u5-nose", "en": "nose", "vi": "mũi", "picture": "nose" },
+    { "id": "kids-a0-u5-mouth", "en": "mouth", "vi": "miệng", "picture": "mouth" },
+    { "id": "kids-a0-u5-face", "en": "face", "vi": "khuôn mặt", "picture": "neutral_face" },
+    { "id": "kids-a0-u5-hand", "en": "hand", "vi": "bàn tay", "picture": "raised_hand" },
+    { "id": "kids-a0-u5-arm", "en": "arm", "vi": "cánh tay", "picture": "flexed_biceps" },
+    { "id": "kids-a0-u5-foot", "en": "foot", "vi": "bàn chân", "picture": "foot" },
     {
       "id": "kids-a0-u5-touch-your",
       "en": "Touch your ...!",
       "vi": "Con chạm vào ... nào!",
+      "abstract": true,
       "audio": "Touch your",
-      "picture": "👆",
       "example": { "en": "Touch your nose!", "vi": "Con chạm vào mũi nào!" }
     }
   ],

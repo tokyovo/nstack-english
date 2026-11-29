@@ -122,6 +122,7 @@ describe('audioTexts', () => {
     level: 'a0',
     number: 1,
     title: 'Con vật',
+    picture: 'cat_face',
     goals: [],
     source: 'original',
     words: [

@@ -4,6 +4,7 @@
   "level": "a2",
   "number": 11,
   "title": "Ở nhà hàng",
+  "picture": "fork_and_knife_with_plate",
   "goals": [
     "Có thể gọi món một cách lịch sự: “I'd like the fish, please.”",
     "Có thể hiểu câu hỏi của người phục vụ: “What would you like?”",
@@ -17,60 +18,70 @@
       "id": "everyday-a2-u11-restaurant",
       "en": "restaurant",
       "vi": "nhà hàng",
+      "picture": "fork_and_knife_with_plate",
       "example": { "en": "This restaurant is nice.", "vi": "Nhà hàng này đẹp." }
     },
     {
       "id": "everyday-a2-u11-menu",
       "en": "menu",
       "vi": "thực đơn",
+      "abstract": true,
       "example": { "en": "Can I have the menu, please?", "vi": "Cho tôi xem thực đơn được không?" }
     },
     {
       "id": "everyday-a2-u11-what-would-you-like",
       "en": "What would you like?",
       "vi": "Anh/chị dùng gì ạ?",
+      "abstract": true,
       "example": { "en": "Hello! What would you like?", "vi": "Xin chào! Anh/chị dùng gì ạ?" }
     },
     {
       "id": "everyday-a2-u11-id-like",
       "en": "I'd like ...",
       "vi": "Tôi muốn ... (nói lịch sự)",
+      "abstract": true,
       "example": { "en": "I'd like a coffee, please.", "vi": "Cho tôi một ly cà phê." }
     },
     {
       "id": "everyday-a2-u11-want",
       "en": "want",
       "vi": "muốn",
+      "abstract": true,
       "example": { "en": "I want water.", "vi": "Tôi muốn uống nước." }
     },
     {
       "id": "everyday-a2-u11-can-i-have",
       "en": "Can I have ...?",
       "vi": "Cho tôi ... được không?",
+      "abstract": true,
       "example": { "en": "Can I have the bill, please?", "vi": "Cho tôi tính tiền được không?" }
     },
     {
       "id": "everyday-a2-u11-bill",
       "en": "bill",
       "vi": "hóa đơn (tính tiền)",
+      "picture": "receipt",
       "example": { "en": "The bill, please.", "vi": "Cho tôi tính tiền." }
     },
     {
       "id": "everyday-a2-u11-fish",
       "en": "fish",
       "vi": "cá",
+      "picture": "fish",
       "example": { "en": "I'd like the fish, please.", "vi": "Cho tôi món cá." }
     },
     {
       "id": "everyday-a2-u11-noodles",
       "en": "noodles",
       "vi": "mì, bún, phở (món sợi)",
+      "picture": "steaming_bowl",
       "example": { "en": "I like noodles.", "vi": "Tôi thích ăn mì." }
     },
     {
       "id": "everyday-a2-u11-delicious",
       "en": "delicious",
       "vi": "ngon",
+      "picture": "face_savoring_food",
       "example": { "en": "The fish is delicious.", "vi": "Món cá ngon quá." }
     }
   ],

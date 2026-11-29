@@ -1049,14 +1049,43 @@
 - [x] 1. Branch. nstack/habit (T48 + T49 merged); builder on nstack/habit-t50
 - [x] 2. Starting state. habit: typecheck 0, lint 0, jest 674, test:server 0
 - [x] 3. Dispatch. builder in worktree, Parallel: 2
-- [ ] 4. Read the reply
-- [ ] 5. Prove it yourself.
-- [ ] 6. Record.
-- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- [x] 4. Read the reply. done 6a9f0fa (ddfd7c9, d25275d): streak/weekOf pure functions (13 tests red first), week panel on home between Học tiếp and tracks, e2e in Asia/Ho_Chi_Minh with page.clock (fails when today is the UTC date), .maestro/lesson.yaml asserts "Chuỗi 1 ngày" (guarded by maestro-flows.test)
+- [x] 5. Prove it yourself. ff-merged on habit 6a9f0fa: typecheck 0, lint 0, jest 692, test:server 0, e2e 61 passed (4 screenshot-only skipped); bite: streak `missed < 3` -> 2 failed, restored; /tmp/t50-shots/out/home-week-390-light.png critique ok. Android flow at the habit slice verify
+- [x] 6. Record. Decisions (builder): day names in vi.ts (same on Hermes and web); dots are labelled images, panel not focusable; days after today ignored. No backlog
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
 ## 2026-11-29 ship voices
 - Read: ship/SKILL.md b51cd2a
 - [x] 1. Commit. slice commits on nstack/voices; plan Done line, verify.md results, features row
-- [ ] 2. Sync.
+- [x] 2. Sync. origin/main has nothing new since 8951498
+- [x] 3. Push. nstack/voices
+- [x] 4. Open the PR. #9
+- [x] 5. Wait for CI. run 46209885432: lint/typecheck/tests/e2e pass 3m57s, iOS simulator build pass 19m32s
+- [x] 6. Merge. squash 3006083 (merge: auto, review round 2 pass)
+- [x] 7. Confirm and clean up. main 3006083: npm ci 0, typecheck 0, lint 0, jest 553, test:server 0, test:drive 0; CI on 3006083 pass (gh run watch exit 0). Deleted nstack/voices (local, remote), remote nstack/t38-rework, nstack/colour-t45/t46, habit-t48/49/50 (each contained in colour-audio/habit), all agent worktrees and worktree-agent-* branches. State commits after the push carried on nstack/colour-audio (merged voices + main; main merge resolved to this branch's side, tree unchanged)
+- [x] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
+## 2026-11-29 verify colour
+- Read: verify/SKILL.md adc6a8a
+- [x] 1. Clean tree. nstack/colour-audio 9ac0936 (colour T40-T47 + voices + main), git status clean
+- [x] 2. Project checks. typecheck 0, lint 0, jest 640, test:server 0, test:drive 0, e2e 58 passed + 4 skipped (screenshot-only without SCREENS_DIR), drive check pass (at a04fa49 code + T45; rerun below), android: see item 5
+- [x] 3. Every acceptance criterion in scope has a passing check. 1 theme.test contrast pairs + hex scan; 2 Tactile/primitive state tests; 3 content.test pictures/abstract + emoji scan; 4 tracks.test + e2e tracks/premium; 5 word-card/exercise-step tests + e2e lesson incl. Nghe chậm slow mp3; 6 celebration.test (reduced motion) + e2e results (sounds 200 and play); 7 account/profiles/premium/review tests + e2e; 8 a11y e2e 22 + critique logs per ticket. check-features 0
+- [x] 4. Every new check bites. per ticket in build entries (T40-T44, T47 run 4; T45 hasSlowAudioFile -> 5 failed; T46 builder red-first, reduced-motion test); restored green
+- [x] 5. The real thing runs. saved e2e (CI): lesson/review/tracks/premium/account/profiles/child-mode/a11y, 58 passed at bcc26b7; Android at bcc26b7: android-build in 295 s, Maestro lesson.yaml exit 0 and review.yaml exit 0 on the emulator (also at 9ac0936's APK)
+- [x] 6. Every changed screen looks right. drive screens /tmp/colour-screens (44 files, every screen 1280/390 light/dark): home-1280-light, track-kids-390-dark, profiles-390-light read: track colours, drawn pictures, lips, illustrated empty state, no overflow; lesson states /tmp/t46-screens, /tmp/t45-shots; per-screen nine-line critiques logged in T42-T47
+- [x] 7. Nothing got weaker. no any/ts-ignore/eslint-disable/only in origin/main...HEAD; one test.skip is the SCREENS_DIR guard (T43, screenshot-only); removed tests renamed under spec changes: tracks.test 159 (one way back, T47), manifest.test 39 (+picture), check.test 169 (pictures every track, T41), access.test 45
+- [x] 8. No new warnings or errors. only the known npm .npmrc warning (voices, backlog); e2e and jest output have no new warnings
+- [x] 9. Access is enforced. no route/auth change; check-security against a drive copy exit 0 (12 deny proofs, no secrets, headers, audit 0 high)
+- [x] Done when: (Not verified: none) every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
+## 2026-11-29 review colour
+- Read: review/SKILL.md c151f88
+- [x] 1. Dispatch. reviewer in worktree at the colour-audio head, diff origin/main...HEAD
+- [x] 2. n/a: no auth, payments, migrations, concurrency or public API
+- [x] 3. Act on every finding. reviewer at 9db7d76: pass, 1 nit (result count showed its end for a frame before the motion setting was read) fixed bcc26b7: new test red (Expected 0, Received 8) with the setting held unresolved, then green
+- [x] 4. Review the fixes. small-fix exception (1 line of product code + test, seen red then green): jest 641, e2e 58 passed at bcc26b7
+- [x] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
+## 2026-11-29 ship colour
+- Read: ship/SKILL.md b51cd2a
+- [x] 1. Commit. slice on nstack/colour-audio (pushed as nstack/colour, a fast-forward of the old remote branch); plan Done line, verify.md results
+- [x] 2. Sync. origin/main 3006083 already merged (9ac0936); nothing newer
 - [ ] 3. Push
 - [ ] 4. Open the PR
 - [ ] 5. Wait for CI

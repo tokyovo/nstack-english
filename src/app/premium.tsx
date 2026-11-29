@@ -1,22 +1,27 @@
 import { Link, Stack } from 'expo-router';
+import { BadgeCheck, BookOpen, Crown, Download, Info, Sparkles, Users, type LucideIcon } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useAccount } from '@/account/use-account';
 import { useLearner } from '@/account/use-learner';
 import { BackLink } from '@/components/back-link';
+import { IconHeading } from '@/components/icon-heading';
+import { IconTile } from '@/components/icon-tile';
+import { ActionButton } from '@/components/lesson/action-button';
+import { Notice } from '@/components/notice';
 import { ParentGate } from '@/components/parent-gate';
 import { ThemedText } from '@/components/themed-text';
-import { Fonts, FontSize, MaxContentWidth, MinTouchTarget, Space } from '@/constants/theme';
+import { MaxContentWidth, Radius, Space } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { t, type MessageKey } from '@/i18n';
 import { usePlan } from '@/premium/use-premium';
 
-const includes: MessageKey[] = [
-  'premium.includes.units',
-  'premium.includes.new',
-  'premium.includes.family',
-  'premium.includes.offline',
+const includes: { key: MessageKey; icon: LucideIcon }[] = [
+  { key: 'premium.includes.units', icon: BookOpen },
+  { key: 'premium.includes.new', icon: Sparkles },
+  { key: 'premium.includes.family', icon: Users },
+  { key: 'premium.includes.offline', icon: Download },
 ];
 
 const dateFormat = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -29,33 +34,33 @@ function About() {
 
   return (
     <>
-      <View style={styles.section}>
+      <View style={[styles.card, { backgroundColor: theme.surface }]}>
         <ThemedText type="heading" role="heading" aria-level={2}>
           {t('premium.includesHeading')}
         </ThemedText>
         <View role="list" style={styles.list}>
-          {includes.map((key) => (
+          {includes.map(({ key, icon }) => (
             <View key={key} role="listitem" style={styles.item}>
-              <View style={[styles.bullet, { backgroundColor: theme.accent }]} />
+              <IconTile icon={icon} hue="ink" size={40} />
               <ThemedText style={styles.itemText}>{t(key)}</ThemedText>
             </View>
           ))}
         </View>
         <ThemedText type="label">{t('premium.price')}</ThemedText>
-        <ThemedText>{t('premium.paymentNotYet')}</ThemedText>
+        <Notice icon={Info} hue="ink" message={t('premium.paymentNotYet')} />
       </View>
-      <View style={styles.section}>
+      <View style={[styles.card, { backgroundColor: theme.surface }]}>
         <ThemedText type="heading" role="heading" aria-level={2}>
           {t('premium.howHeading')}
         </ThemedText>
         {plan.kind === 'premium' ? (
-          <ThemedText type="label">{t('premium.active', { date: dateFormat.format(plan.until) })}</ThemedText>
+          <Notice icon={BadgeCheck} hue="success" message={t('premium.active', { date: dateFormat.format(plan.until) })} />
         ) : (
           <ThemedText>{t('premium.how')}</ThemedText>
         )}
         {account.status === 'signedOut' && (
-          <Link href="/account" style={[styles.link, { color: theme.accent }]}>
-            {t('premium.signIn')}
+          <Link href="/account" asChild>
+            <ActionButton label={t('premium.signIn')} />
           </Link>
         )}
       </View>
@@ -74,9 +79,7 @@ export default function PremiumScreen() {
         <View style={styles.column}>
           <BackLink href="/" label={t('premium.back')} />
           <View style={styles.section}>
-            <ThemedText type="title" role="heading" aria-level={1}>
-              {t('premium.title')}
-            </ThemedText>
+            <IconHeading icon={Crown} title={t('premium.title')} level={1} />
             <ThemedText>{t('premium.intro')}</ThemedText>
           </View>
           {/* Plans and payment are for the parent; a child sees the gate. */}
@@ -92,21 +95,14 @@ const styles = StyleSheet.create({
   scroll: { flexGrow: 1, alignItems: 'center' },
   column: {
     width: '100%',
-    maxWidth: MaxContentWidth,
+    maxWidth: MaxContentWidth.narrow,
     paddingHorizontal: Space.xl,
     paddingVertical: Space.xxxl,
     gap: Space.xxl,
   },
   section: { gap: Space.lg },
+  card: { gap: Space.lg, borderRadius: Radius.card, padding: Space.lg },
   list: { gap: Space.md },
-  item: { flexDirection: 'row', alignItems: 'flex-start', gap: Space.md },
-  bullet: { width: Space.sm, height: Space.sm, marginTop: Space.sm, borderRadius: 2 },
+  item: { flexDirection: 'row', alignItems: 'center', gap: Space.md },
   itemText: { flex: 1, minWidth: 0 },
-  link: {
-    alignSelf: 'flex-start',
-    minHeight: MinTouchTarget,
-    paddingVertical: Space.md,
-    fontFamily: Fonts.semiBold,
-    fontSize: FontSize.body,
-  },
 });

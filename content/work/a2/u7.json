@@ -4,6 +4,7 @@
   "level": "a2",
   "number": 7,
   "title": "Họp và nêu ý kiến",
+  "picture": "light_bulb",
   "goals": [
     "Có thể nêu ý kiến của mình trong cuộc họp bằng “I think ...”",
     "Có thể nói mình đồng ý hay không đồng ý và hỏi ý kiến người khác",
@@ -16,54 +17,63 @@
       "id": "work-a2-u7-i-think",
       "en": "I think ...",
       "vi": "Tôi nghĩ ...",
+      "picture": "thinking_face",
       "example": { "en": "I think it's a good idea.", "vi": "Tôi nghĩ đó là một ý hay." }
     },
     {
       "id": "work-a2-u7-a-good-idea",
       "en": "a good idea",
       "vi": "một ý hay",
+      "picture": "light_bulb",
       "example": { "en": "It's a good idea.", "vi": "Đó là một ý hay." }
     },
     {
       "id": "work-a2-u7-i-agree",
       "en": "I agree",
       "vi": "Tôi đồng ý",
+      "picture": "thumbs_up",
       "example": { "en": "Yes, I agree.", "vi": "Vâng, tôi đồng ý." }
     },
     {
       "id": "work-a2-u7-i-dont-agree",
       "en": "I don't agree",
       "vi": "Tôi không đồng ý",
+      "picture": "thumbs_down",
       "example": { "en": "Sorry, I don't agree.", "vi": "Xin lỗi, tôi không đồng ý." }
     },
     {
       "id": "work-a2-u7-what-do-you-think",
       "en": "What do you think?",
       "vi": "Anh/chị nghĩ sao?",
+      "abstract": true,
       "example": { "en": "Nam, what do you think?", "vi": "Nam, anh nghĩ sao?" }
     },
     {
       "id": "work-a2-u7-we-should",
       "en": "We should ...",
       "vi": "Chúng ta nên ...",
+      "abstract": true,
       "example": { "en": "We should start at 9 o'clock.", "vi": "Chúng ta nên bắt đầu lúc 9 giờ." }
     },
     {
       "id": "work-a2-u7-lets-start",
       "en": "Let's start",
       "vi": "Chúng ta bắt đầu nhé",
+      "abstract": true,
       "example": { "en": "Good morning. Let's start the meeting.", "vi": "Chào buổi sáng. Chúng ta bắt đầu cuộc họp nhé." }
     },
     {
       "id": "work-a2-u7-problem",
       "en": "problem",
       "vi": "vấn đề",
+      "abstract": true,
       "example": { "en": "We have a problem.", "vi": "Chúng ta có một vấn đề." }
     },
     {
       "id": "work-a2-u7-any-questions",
       "en": "Any questions?",
       "vi": "Mọi người có câu hỏi gì không?",
+      "picture": "red_question_mark",
       "example": { "en": "Thank you. Any questions?", "vi": "Cảm ơn. Mọi người có câu hỏi gì không?" }
     }
   ],

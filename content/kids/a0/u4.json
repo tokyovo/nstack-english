@@ -4,6 +4,7 @@
   "level": "a0",
   "number": 4,
   "title": "Hoa quả",
+  "picture": "red_apple",
   "goals": [
     "Con gọi được tên tám loại quả",
     "Con nói được màu của một loại quả: “It's a yellow banana.”"
@@ -11,14 +12,14 @@
   "note_vi": "Khi đi chợ hay ăn hoa quả, bố mẹ hỏi con “Apple?”, “Banana?” để con nói tên quả bằng tiếng Anh. Ở miền Nam, bố mẹ cứ nói “trái” thay cho “quả” (trái táo, trái cây), và quả dứa là “trái thơm”.",
   "source": "original",
   "words": [
-    { "id": "kids-a0-u4-apple", "en": "apple", "vi": "quả táo", "picture": "🍎" },
-    { "id": "kids-a0-u4-banana", "en": "banana", "vi": "quả chuối", "picture": "🍌" },
-    { "id": "kids-a0-u4-orange", "en": "orange", "vi": "quả cam", "picture": "🍊" },
-    { "id": "kids-a0-u4-pear", "en": "pear", "vi": "quả lê", "picture": "🍐" },
-    { "id": "kids-a0-u4-grapes", "en": "grapes", "vi": "quả nho", "picture": "🍇" },
-    { "id": "kids-a0-u4-watermelon", "en": "watermelon", "vi": "quả dưa hấu", "picture": "🍉" },
-    { "id": "kids-a0-u4-strawberry", "en": "strawberry", "vi": "quả dâu tây", "picture": "🍓" },
-    { "id": "kids-a0-u4-pineapple", "en": "pineapple", "vi": "quả dứa", "picture": "🍍" }
+    { "id": "kids-a0-u4-apple", "en": "apple", "vi": "quả táo", "picture": "red_apple" },
+    { "id": "kids-a0-u4-banana", "en": "banana", "vi": "quả chuối", "picture": "banana" },
+    { "id": "kids-a0-u4-orange", "en": "orange", "vi": "quả cam", "picture": "tangerine" },
+    { "id": "kids-a0-u4-pear", "en": "pear", "vi": "quả lê", "picture": "pear" },
+    { "id": "kids-a0-u4-grapes", "en": "grapes", "vi": "quả nho", "picture": "grapes" },
+    { "id": "kids-a0-u4-watermelon", "en": "watermelon", "vi": "quả dưa hấu", "picture": "watermelon" },
+    { "id": "kids-a0-u4-strawberry", "en": "strawberry", "vi": "quả dâu tây", "picture": "strawberry" },
+    { "id": "kids-a0-u4-pineapple", "en": "pineapple", "vi": "quả dứa", "picture": "pineapple" }
   ],
   "exercises": [
     {

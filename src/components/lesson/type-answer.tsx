@@ -51,7 +51,7 @@ export function TypeAnswer({ exercise, answered, onCheck }: Props) {
           {
             color: theme.text,
             backgroundColor: theme.surface,
-            borderColor: focused ? theme.accent : theme.line,
+            borderColor: focused ? theme.ink.text : theme.muted,
             borderWidth: focused ? 2 : Border,
           },
         ]}

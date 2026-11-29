@@ -4,6 +4,7 @@
   "level": "a1",
   "number": 4,
   "title": "Lịch và giờ làm",
+  "picture": "spiral_calendar",
   "goals": [
     "Có thể nói mình bắt đầu và tan làm lúc mấy giờ",
     "Có thể nói mình làm việc những ngày nào",
@@ -16,60 +17,70 @@
       "id": "work-a1-u4-monday",
       "en": "Monday",
       "vi": "thứ Hai",
+      "abstract": true,
       "example": { "en": "I have a meeting on Monday.", "vi": "Tôi có cuộc họp vào thứ Hai." }
     },
     {
       "id": "work-a1-u4-friday",
       "en": "Friday",
       "vi": "thứ Sáu",
+      "abstract": true,
       "example": { "en": "See you on Friday.", "vi": "Hẹn gặp lại vào thứ Sáu." }
     },
     {
       "id": "work-a1-u4-from-monday-to-friday",
       "en": "from Monday to Friday",
       "vi": "từ thứ Hai đến thứ Sáu",
+      "abstract": true,
       "example": { "en": "I work from Monday to Friday.", "vi": "Tôi làm việc từ thứ Hai đến thứ Sáu." }
     },
     {
       "id": "work-a1-u4-oclock",
       "en": "o'clock",
       "vi": "giờ (giờ đúng)",
+      "picture": "mantelpiece_clock",
       "example": { "en": "It's 9 o'clock.", "vi": "Bây giờ là 9 giờ." }
     },
     {
       "id": "work-a1-u4-at-8-oclock",
       "en": "at 8 o'clock",
       "vi": "lúc 8 giờ",
+      "picture": "eight_oclock",
       "example": { "en": "I start work at 8 o'clock.", "vi": "Tôi bắt đầu làm việc lúc 8 giờ." }
     },
     {
       "id": "work-a1-u4-on-monday",
       "en": "on Monday",
       "vi": "vào thứ Hai",
+      "abstract": true,
       "example": { "en": "See you on Monday.", "vi": "Hẹn gặp lại vào thứ Hai." }
     },
     {
       "id": "work-a1-u4-i-start-work",
       "en": "I start work",
       "vi": "Tôi bắt đầu làm việc",
+      "abstract": true,
       "example": { "en": "I start work at 9 o'clock.", "vi": "Tôi bắt đầu làm việc lúc 9 giờ." }
     },
     {
       "id": "work-a1-u4-i-finish-work",
       "en": "I finish work",
       "vi": "Tôi tan làm",
+      "abstract": true,
       "example": { "en": "I finish work at 5 o'clock.", "vi": "Tôi tan làm lúc 5 giờ." }
     },
     {
       "id": "work-a1-u4-what-time-do-you-start-work",
       "en": "What time do you start work?",
       "vi": "Mấy giờ anh/chị bắt đầu làm việc?",
+      "abstract": true,
       "example": { "en": "What time do you start work, Tom?", "vi": "Anh Tom, mấy giờ anh bắt đầu làm việc?" }
     },
     {
       "id": "work-a1-u4-i-have-a-meeting",
       "en": "I have a meeting",
       "vi": "Tôi có cuộc họp",
+      "abstract": true,
       "example": { "en": "I have a meeting at 10 o'clock.", "vi": "Tôi có cuộc họp lúc 10 giờ." }
     }
   ],

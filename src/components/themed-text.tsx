@@ -9,7 +9,7 @@ export type ThemedTextProps = TextProps & {
 
 /** Every type is in the text colour except the English being taught (accent) and metadata (muted). */
 function colorOf(type: NonNullable<ThemedTextProps['type']>, theme: ThemeColors): string {
-  if (type === 'word') return theme.accent;
+  if (type === 'word') return theme.ink.text;
   if (type === 'meta') return theme.muted;
   return theme.text;
 }

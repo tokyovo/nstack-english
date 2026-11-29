@@ -91,8 +91,8 @@ export async function watchPlayback(page: Page) {
 
 /**
  * Presses a "Nghe", waits for its recording to load and start playing (watchPlayback), and returns
- * the recording's key (src/audio/key.ts). The browser asks for a byte range, answered 206; the same
- * file fetched whole answers 200 as audio/mpeg.
+ * the recording's key (src/audio/key.ts), with `-slow` after it for a slow clip ("Nghe chậm"). The
+ * browser asks for a byte range, answered 206; the same file fetched whole answers 200 as audio/mpeg.
  */
 export async function listen(page: Page, nghe: Locator): Promise<string> {
   const loading = page.waitForResponse((response) => /\.mp3(\?|$)/.test(response.url()));
@@ -102,10 +102,28 @@ export async function listen(page: Page, nghe: Locator): Promise<string> {
   const whole = await page.request.get(loaded.url());
   expect(whole.status()).toBe(200);
   expect(whole.headers()['content-type']).toBe('audio/mpeg');
-  const key = /\/([0-9a-f]{16})[^/]*\.mp3/.exec(loaded.url())?.[1];
+  const key = /\/([0-9a-f]{16}(?:-slow)?)[^/]*\.mp3/.exec(loaded.url())?.[1];
   if (!key) throw new Error(`no audio key in ${loaded.url()}`);
   await expect
     .poll(() => page.evaluate(() => (window as unknown as { startedAudio: string[] }).startedAudio))
     .toContainEqual(expect.stringContaining(key));
   return key;
+}
+
+/**
+ * Does what makes a feedback sound play (assets/sounds, `npm run sounds`), then checks that its file
+ * answered (200 whole, or 206 for the range the browser asks for) and started playing (watchPlayback).
+ */
+export async function expectSound(page: Page, name: 'correct' | 'wrong' | 'celebrate', action: () => Promise<void>) {
+  const file = new RegExp(`/sounds/${name}\\.[^/]*mp3(\\?|$)`);
+  const loading = page.waitForResponse((response) => file.test(response.url()));
+  await action();
+  const loaded = await loading;
+  expect([200, 206]).toContain(loaded.status());
+  const whole = await page.request.get(loaded.url());
+  expect(whole.status()).toBe(200);
+  expect(whole.headers()['content-type']).toBe('audio/mpeg');
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { startedAudio: string[] }).startedAudio))
+    .toContainEqual(expect.stringMatching(file));
 }

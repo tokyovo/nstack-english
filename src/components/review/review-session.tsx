@@ -1,15 +1,19 @@
 import { Link } from 'expo-router';
+import { CircleAlert } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { Celebration } from '@/components/celebration';
+import { EmptyState } from '@/components/empty-state';
 import { ActionButton } from '@/components/lesson/action-button';
 import { ExerciseStep } from '@/components/lesson/exercise-step';
+import { Notice } from '@/components/notice';
 import { StepBar } from '@/components/step-bar';
 import { ThemedText } from '@/components/themed-text';
-import { Space } from '@/constants/theme';
+import { Space, Tracks } from '@/constants/theme';
 import type { Word } from '@/content';
-import { useTheme } from '@/hooks/use-theme';
 import { t, type MessageKey } from '@/i18n';
+import { illustrations } from '@/pictures/illustrations';
 import { reviewUnits } from '@/premium';
 import { type createProgressStore } from '@/progress';
 import { useAnswerSaver } from '@/progress/use-answer-saver';
@@ -54,15 +58,16 @@ export const nothingDueHint: Record<NothingDue, MessageKey> = {
   allReviewed: 'review.allDone',
 };
 
+const nothingDuePicture: Record<NothingDue, string> = {
+  notLearned: illustrations.nothingLearned,
+  firstReviewSoon: illustrations.reviewSoon,
+  allReviewed: illustrations.allReviewed,
+};
+
 function Nothing({ why }: { why: NothingDue }) {
   return (
     <View style={styles.fill}>
-      <View style={styles.section}>
-        <ThemedText type="title" role="heading" aria-level={1}>
-          {t('review.none')}
-        </ThemedText>
-        <ThemedText>{t(nothingDueHint[why])}</ThemedText>
-      </View>
+      <EmptyState picture={nothingDuePicture[why]} title={t('review.none')} level={1} hint={t(nothingDueHint[why])} />
       <View style={styles.footer}>
         <HomeButton />
       </View>
@@ -70,18 +75,21 @@ function Nothing({ why }: { why: NothingDue }) {
   );
 }
 
+/** A review mixes tracks, so its burst takes every track's colour. */
+const trackHues = Object.values(Tracks);
+
 function Result({ correct, total }: { correct: number; total: number }) {
   return (
     <View style={styles.fill}>
-      <View style={styles.section}>
-        <ThemedText type="title" role="heading" aria-level={1}>
-          {t('review.resultTitle')}
-        </ThemedText>
-        <ThemedText type="lead" testID="score">
+      <ThemedText type="title" role="heading" aria-level={1}>
+        {t('review.resultTitle')}
+      </ThemedText>
+      <Celebration hue="ink" burst={trackHues} count={total} label={t('review.resultWords')}>
+        <ThemedText type="label" testID="score">
           {t('review.resultScore', { correct, total })}
         </ThemedText>
-        <ThemedText>{t('review.resultNext')}</ThemedText>
-      </View>
+        <ThemedText style={styles.centred}>{t('review.resultNext')}</ThemedText>
+      </Celebration>
       <View style={styles.footer}>
         <HomeButton />
       </View>
@@ -91,7 +99,6 @@ function Result({ correct, total }: { correct: number; total: number }) {
 
 /** A review of the words due now, from the first exercise to the result. Answers go under each word id. */
 export function ReviewSession({ store, profileId, now = systemClock, random = Math.random }: Props) {
-  const theme = useTheme();
   const saver = useAnswerSaver(store, profileId);
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
   const [correct, setCorrect] = useState(0);
@@ -140,9 +147,7 @@ export function ReviewSession({ store, profileId, now = systemClock, random = Ma
     case 'loadFailed':
       return (
         <View style={styles.fill}>
-          <ThemedText role="alert" style={{ color: theme.danger }}>
-            {t('review.loadError')}
-          </ThemedText>
+          <Notice icon={CircleAlert} hue="danger" role="alert" message={t('review.loadError')} />
           <View style={styles.footer}>
             <HomeButton />
           </View>
@@ -177,9 +182,7 @@ export function ReviewSession({ store, profileId, now = systemClock, random = Ma
     case 'saveFailed':
       return (
         <View style={styles.fill}>
-          <ThemedText role="alert" style={{ color: theme.danger }}>
-            {t('lesson.saveError')}
-          </ThemedText>
+          <Notice icon={CircleAlert} hue="danger" role="alert" message={t('lesson.saveError')} />
           <View style={styles.footer}>
             <ActionButton label={t('lesson.retrySave')} onPress={() => finish(phase.total)} testID="retry-save" />
           </View>
@@ -192,6 +195,6 @@ export function ReviewSession({ store, profileId, now = systemClock, random = Ma
 
 const styles = StyleSheet.create({
   fill: { flexGrow: 1, gap: Space.xl },
-  section: { gap: Space.sm },
   footer: { marginTop: 'auto', gap: Space.md, paddingTop: Space.lg },
+  centred: { textAlign: 'center' },
 });

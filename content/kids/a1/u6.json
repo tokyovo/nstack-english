@@ -4,6 +4,7 @@
   "level": "a1",
   "number": 6,
   "title": "Gia đình",
+  "picture": "people_hugging",
   "goals": [
     "Con gọi được tên những người trong gia đình",
     "Con giới thiệu được người thân: “This is my mom.”"
@@ -15,35 +16,35 @@
       "id": "kids-a1-u6-mom",
       "en": "mom",
       "vi": "mẹ",
-      "picture": "👩",
+      "picture": "woman",
       "example": { "en": "This is my mom.", "vi": "Đây là mẹ của con." }
     },
     {
       "id": "kids-a1-u6-dad",
       "en": "dad",
       "vi": "bố (ba)",
-      "picture": "👨",
+      "picture": "man",
       "example": { "en": "This is my dad.", "vi": "Đây là bố của con." }
     },
-    { "id": "kids-a1-u6-brother", "en": "brother", "vi": "anh trai, em trai", "picture": "👦" },
-    { "id": "kids-a1-u6-sister", "en": "sister", "vi": "chị gái, em gái", "picture": "👧" },
-    { "id": "kids-a1-u6-baby", "en": "baby", "vi": "em bé", "picture": "👶" },
-    { "id": "kids-a1-u6-grandma", "en": "grandma", "vi": "bà", "picture": "👵" },
-    { "id": "kids-a1-u6-grandpa", "en": "grandpa", "vi": "ông", "picture": "👴" },
-    { "id": "kids-a1-u6-family", "en": "family", "vi": "gia đình", "picture": "👪" },
+    { "id": "kids-a1-u6-brother", "en": "brother", "vi": "anh trai, em trai", "picture": "boy" },
+    { "id": "kids-a1-u6-sister", "en": "sister", "vi": "chị gái, em gái", "picture": "girl" },
+    { "id": "kids-a1-u6-baby", "en": "baby", "vi": "em bé", "picture": "baby" },
+    { "id": "kids-a1-u6-grandma", "en": "grandma", "vi": "bà", "picture": "old_woman" },
+    { "id": "kids-a1-u6-grandpa", "en": "grandpa", "vi": "ông", "picture": "old_man" },
+    { "id": "kids-a1-u6-family", "en": "family", "vi": "gia đình", "picture": "people_hugging" },
     {
       "id": "kids-a1-u6-this-is-my",
       "en": "This is my ...",
       "vi": "Đây là ... của con",
+      "abstract": true,
       "audio": "This is my",
-      "picture": "👉",
       "example": { "en": "This is my sister.", "vi": "Đây là chị/em gái của con." }
     },
     {
       "id": "kids-a1-u6-i-love-you",
       "en": "I love you.",
       "vi": "Con yêu bố/mẹ.",
-      "picture": "💕"
+      "picture": "two_hearts"
     }
   ],
   "exercises": [

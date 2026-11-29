@@ -18,6 +18,7 @@ function unit(id: string, words: WordSpec[]): Unit {
     level: 'a0',
     number: Number(id.slice(id.lastIndexOf('u') + 1)),
     title: id,
+    picture: 'open_book',
     goals: [],
     source: 'original',
     words: words.map(([en, vi]) => ({ id: `${id}-${en.toLowerCase().replace(/ /g, '-')}`, en, vi })),

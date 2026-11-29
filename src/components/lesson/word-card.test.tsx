@@ -4,7 +4,9 @@ import * as Speech from 'expo-speech';
 
 import { audioFiles } from '@/audio/files';
 import { audioKey } from '@/audio/key';
+import { LessonHue } from '@/components/lesson/lesson-hue';
 import { WordCard } from '@/components/lesson/word-card';
+import { Colors } from '@/constants/theme';
 import type { Word } from '@/content';
 
 jest.mock('expo-speech', () => ({
@@ -83,6 +85,32 @@ describe('Word card', () => {
     expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('My name is Nam.')].normal);
   });
 
+  it('plays the slow clip of the example sentence on "Nghe chậm"', async () => {
+    voices.mockResolvedValue([]);
+    await renderCard(myNameIs);
+
+    await fireEvent.press(screen.getByTestId('listen-example-slow'));
+
+    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('My name is Nam.')].slow);
+    expect(players[0].setPlaybackRate).not.toHaveBeenCalled();
+  });
+
+  it('has no "Nghe chậm" for a single word, which has no slow clip', async () => {
+    voices.mockResolvedValue([englishVoice]);
+    await renderCard({ id: 'everyday-a0-u1-hello', en: 'Hello', vi: 'Xin chào' });
+
+    expect(screen.getByRole('button', { name: 'Nghe' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Nghe chậm' })).toBeNull();
+  });
+
+  it('has no "Nghe chậm" for a text with no recording, even with an English voice', async () => {
+    voices.mockResolvedValue([englishVoice]);
+    await renderCard({ ...notInTheCourse, example: { en: 'The zebra crossing is over there.', vi: 'Vạch kẻ đường ở đằng kia.' } });
+
+    expect(screen.getAllByRole('button', { name: 'Nghe' })).toHaveLength(2);
+    expect(screen.queryByRole('button', { name: 'Nghe chậm' })).toBeNull();
+  });
+
   it('stops the recording when the card is left', async () => {
     voices.mockResolvedValue([]);
     await renderCard(myNameIs);
@@ -118,11 +146,24 @@ describe('Word card', () => {
     expect(screen.getByText('zebra crossing')).toBeOnTheScreen();
   });
 
-  it('shows the picture of a kids word', async () => {
+  it('sits on the tint of the lesson colour, the English in its deep colour', async () => {
     voices.mockResolvedValue([]);
-    await renderCard({ id: 'kids-a0-u1-cat', en: 'cat', vi: 'con mèo', picture: '🐱' });
+    await render(
+      <LessonHue.Provider value="ocean">
+        <WordCard word={myNameIs} />
+      </LessonHue.Provider>
+    );
+    await act(() => Promise.resolve());
+
+    expect(screen.getByTestId('word-card')).toHaveStyle({ backgroundColor: Colors.light.ocean.tint });
+    expect(screen.getByText('My name is ...')).toHaveStyle({ color: Colors.light.ocean.text });
+  });
+
+  it('shows the picture of a word that has one', async () => {
+    voices.mockResolvedValue([]);
+    await renderCard({ id: 'everyday-a0-u4-tea', en: 'tea', vi: 'trà', picture: 'teacup_without_handle' });
 
     // Hidden from screen readers: the word itself is read out.
-    expect(screen.getByText('🐱', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByTestId('picture-teacup_without_handle', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 });

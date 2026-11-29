@@ -4,6 +4,7 @@
   "level": "a0",
   "number": 1,
   "title": "Chào hỏi nơi làm việc",
+  "picture": "handshake",
   "goals": [
     "Có thể chào đồng nghiệp vào buổi sáng và buổi chiều",
     "Có thể tự giới thiệu và giới thiệu một đồng nghiệp",
@@ -17,24 +18,28 @@
       "id": "work-a0-u1-hello",
       "en": "Hello",
       "vi": "Xin chào",
+      "abstract": true,
       "example": { "en": "Hello, Anna.", "vi": "Chào Anna." }
     },
     {
       "id": "work-a0-u1-good-morning",
       "en": "Good morning",
       "vi": "Chào buổi sáng",
+      "abstract": true,
       "example": { "en": "Good morning, Mr. Brown.", "vi": "Chào ông Brown ạ." }
     },
     {
       "id": "work-a0-u1-good-afternoon",
       "en": "Good afternoon",
       "vi": "Chào buổi chiều",
+      "abstract": true,
       "example": { "en": "Good afternoon, Ms. Hoa.", "vi": "Chào chị Hoa ạ." }
     },
     {
       "id": "work-a0-u1-im",
       "en": "I'm ...",
       "vi": "Tôi là ...",
+      "abstract": true,
       "audio": "I'm",
       "example": { "en": "Hello, I'm Lan.", "vi": "Xin chào, tôi là Lan." }
     },
@@ -42,6 +47,7 @@
       "id": "work-a0-u1-this-is",
       "en": "This is ...",
       "vi": "Đây là ...",
+      "abstract": true,
       "audio": "This is",
       "example": { "en": "This is Tom.", "vi": "Đây là Tom." }
     },
@@ -49,24 +55,28 @@
       "id": "work-a0-u1-my-colleague",
       "en": "my colleague",
       "vi": "đồng nghiệp của tôi",
+      "picture": "office_worker",
       "example": { "en": "This is my colleague, Nam.", "vi": "Đây là đồng nghiệp của tôi, anh Nam." }
     },
     {
       "id": "work-a0-u1-nice-to-meet-you",
       "en": "Nice to meet you",
       "vi": "Rất vui được gặp anh/chị",
+      "picture": "handshake",
       "example": { "en": "Hello, Anna. Nice to meet you.", "vi": "Chào Anna. Rất vui được gặp chị." }
     },
     {
       "id": "work-a0-u1-see-you-tomorrow",
       "en": "See you tomorrow",
       "vi": "Hẹn mai gặp lại",
+      "abstract": true,
       "example": { "en": "Goodbye, Tom. See you tomorrow.", "vi": "Tạm biệt Tom. Mai gặp lại nhé." }
     },
     {
       "id": "work-a0-u1-goodbye",
       "en": "Goodbye",
       "vi": "Tạm biệt",
+      "abstract": true,
       "example": { "en": "Goodbye, Ms. Hoa.", "vi": "Tạm biệt chị Hoa." }
     }
   ],

@@ -4,6 +4,7 @@
   "level": "a0",
   "number": 5,
   "title": "Màu sắc và đồ vật",
+  "picture": "artist_palette",
   "goals": [
     "Có thể gọi tên sáu màu cơ bản",
     "Có thể gọi tên một số đồ vật mang theo hằng ngày",
@@ -17,60 +18,70 @@
       "id": "everyday-a0-u5-red",
       "en": "red",
       "vi": "màu đỏ",
+      "picture": "red_circle",
       "example": { "en": "My bag is red.", "vi": "Túi của tôi màu đỏ." }
     },
     {
       "id": "everyday-a0-u5-blue",
       "en": "blue",
       "vi": "màu xanh dương",
+      "picture": "blue_circle",
       "example": { "en": "My phone is blue.", "vi": "Điện thoại của tôi màu xanh dương." }
     },
     {
       "id": "everyday-a0-u5-green",
       "en": "green",
       "vi": "màu xanh lá",
+      "picture": "green_circle",
       "example": { "en": "This is my green book.", "vi": "Đây là quyển sách màu xanh lá của tôi." }
     },
     {
       "id": "everyday-a0-u5-yellow",
       "en": "yellow",
       "vi": "màu vàng",
+      "picture": "yellow_circle",
       "example": { "en": "My pen is yellow.", "vi": "Bút của tôi màu vàng." }
     },
     {
       "id": "everyday-a0-u5-black",
       "en": "black",
       "vi": "màu đen",
+      "picture": "black_circle",
       "example": { "en": "My phone is black.", "vi": "Điện thoại của tôi màu đen." }
     },
     {
       "id": "everyday-a0-u5-white",
       "en": "white",
       "vi": "màu trắng",
+      "picture": "white_circle",
       "example": { "en": "This is my white bag.", "vi": "Đây là cái túi màu trắng của tôi." }
     },
     {
       "id": "everyday-a0-u5-book",
       "en": "book",
       "vi": "quyển sách, cuốn sách",
+      "picture": "orange_book",
       "example": { "en": "This is my book.", "vi": "Đây là sách của tôi." }
     },
     {
       "id": "everyday-a0-u5-bag",
       "en": "bag",
       "vi": "cái túi",
+      "picture": "handbag",
       "example": { "en": "This is my bag.", "vi": "Đây là túi của tôi." }
     },
     {
       "id": "everyday-a0-u5-phone",
       "en": "phone",
       "vi": "điện thoại",
+      "picture": "mobile_phone",
       "example": { "en": "This is my phone.", "vi": "Đây là điện thoại của tôi." }
     },
     {
       "id": "everyday-a0-u5-pen",
       "en": "pen",
       "vi": "cái bút, cây viết",
+      "picture": "pen",
       "example": { "en": "This is my red pen.", "vi": "Đây là cái bút màu đỏ của tôi." }
     }
   ],

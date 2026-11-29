@@ -4,6 +4,7 @@
   "level": "a0",
   "number": 3,
   "title": "Gia đình",
+  "picture": "people_hugging",
   "goals": [
     "Có thể gọi tên người trong gia đình",
     "Có thể giới thiệu người thân: “This is my mother.”",
@@ -17,60 +18,70 @@
       "id": "everyday-a0-u3-family",
       "en": "family",
       "vi": "gia đình",
+      "picture": "people_hugging",
       "example": { "en": "This is my family.", "vi": "Đây là gia đình tôi." }
     },
     {
       "id": "everyday-a0-u3-mother",
       "en": "mother",
       "vi": "mẹ",
+      "picture": "woman",
       "example": { "en": "This is my mother.", "vi": "Đây là mẹ tôi." }
     },
     {
       "id": "everyday-a0-u3-father",
       "en": "father",
       "vi": "bố, ba",
+      "picture": "man",
       "example": { "en": "This is my father.", "vi": "Đây là bố tôi." }
     },
     {
       "id": "everyday-a0-u3-husband",
       "en": "husband",
       "vi": "chồng",
+      "picture": "man_in_tuxedo",
       "example": { "en": "This is my husband, Nam.", "vi": "Đây là Nam, chồng tôi." }
     },
     {
       "id": "everyday-a0-u3-wife",
       "en": "wife",
       "vi": "vợ",
+      "picture": "woman_with_veil",
       "example": { "en": "This is my wife, Lan.", "vi": "Đây là Lan, vợ tôi." }
     },
     {
       "id": "everyday-a0-u3-brother",
       "en": "brother",
       "vi": "anh trai, em trai",
+      "abstract": true,
       "example": { "en": "My brother is ten.", "vi": "Em trai tôi mười tuổi." }
     },
     {
       "id": "everyday-a0-u3-sister",
       "en": "sister",
       "vi": "chị gái, em gái",
+      "abstract": true,
       "example": { "en": "My sister is nine.", "vi": "Em gái tôi chín tuổi." }
     },
     {
       "id": "everyday-a0-u3-son",
       "en": "son",
       "vi": "con trai",
+      "picture": "boy",
       "example": { "en": "My son is five.", "vi": "Con trai tôi năm tuổi." }
     },
     {
       "id": "everyday-a0-u3-daughter",
       "en": "daughter",
       "vi": "con gái",
+      "picture": "girl",
       "example": { "en": "My daughter is three.", "vi": "Con gái tôi ba tuổi." }
     },
     {
       "id": "everyday-a0-u3-this-is",
       "en": "This is ...",
       "vi": "Đây là ...",
+      "abstract": true,
       "audio": "This is",
       "example": { "en": "This is Lan.", "vi": "Đây là Lan." }
     }

@@ -4,6 +4,7 @@
   "level": "a2",
   "number": 9,
   "title": "Báo cáo sự cố",
+  "picture": "wrench",
   "goals": [
     "Có thể báo máy móc ở nơi làm việc bị hỏng hoặc không chạy",
     "Có thể gọi điện báo sự cố và nhờ người sửa",
@@ -16,12 +17,14 @@
       "id": "work-a2-u9-what-happened",
       "en": "What happened?",
       "vi": "Có chuyện gì vậy?",
+      "abstract": true,
       "example": { "en": "Tom, what happened?", "vi": "Tom, có chuyện gì vậy?" }
     },
     {
       "id": "work-a2-u9-isnt-working",
       "en": "is not working / isn't working",
       "vi": "không chạy, không hoạt động",
+      "abstract": true,
       "audio": "is not working, isn't working",
       "example": { "en": "The printer isn't working.", "vi": "Máy in không chạy." }
     },
@@ -29,48 +32,56 @@
       "id": "work-a2-u9-broken",
       "en": "broken",
       "vi": "bị hỏng",
+      "abstract": true,
       "example": { "en": "My phone is broken.", "vi": "Điện thoại của tôi bị hỏng." }
     },
     {
       "id": "work-a2-u9-i-cant",
       "en": "I can't ...",
       "vi": "Tôi không ... được",
+      "abstract": true,
       "example": { "en": "I can't send an email.", "vi": "Tôi không gửi email được." }
     },
     {
       "id": "work-a2-u9-the-internet",
       "en": "the internet",
       "vi": "mạng internet",
+      "picture": "globe_with_meridians",
       "example": { "en": "The internet isn't working.", "vi": "Mạng internet không vào được." }
     },
     {
       "id": "work-a2-u9-im-calling-about",
       "en": "I'm calling about ...",
       "vi": "Tôi gọi điện về chuyện ...",
+      "abstract": true,
       "example": { "en": "Hello. I'm calling about the printer.", "vi": "Xin chào. Tôi gọi điện về chuyện máy in." }
     },
     {
       "id": "work-a2-u9-can-you-fix-it",
       "en": "Can you fix it?",
       "vi": "Anh/chị sửa giúp được không?",
+      "picture": "wrench",
       "example": { "en": "My computer is broken. Can you fix it?", "vi": "Máy tính của tôi bị hỏng. Anh/chị sửa giúp được không?" }
     },
     {
       "id": "work-a2-u9-today",
       "en": "today",
       "vi": "hôm nay",
+      "abstract": true,
       "example": { "en": "Can you fix it today?", "vi": "Hôm nay anh/chị sửa giúp được không?" }
     },
     {
       "id": "work-a2-u9-right-now",
       "en": "right now",
       "vi": "ngay bây giờ",
+      "abstract": true,
       "example": { "en": "I can fix it right now.", "vi": "Tôi sửa được ngay bây giờ." }
     },
     {
       "id": "work-a2-u9-dont-worry",
       "en": "Don't worry",
       "vi": "Đừng lo",
+      "abstract": true,
       "example": { "en": "Don't worry. I can fix it.", "vi": "Đừng lo. Tôi sửa được." }
     }
   ],

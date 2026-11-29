@@ -1,12 +1,14 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { createAudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 
 import { ExpoSpeechRecognitionModule } from 'expo-speech-recognition';
 
 import { audioFiles } from '@/audio/files';
 import { audioKey } from '@/audio/key';
 import { ExerciseStep } from '@/components/lesson/exercise-step';
+import { Colors } from '@/constants/theme';
 import { getUnit, type Exercise } from '@/content';
 import { seeded } from '@/lesson/__fixtures__/seeded';
 import { fakeDevice } from '@/speech/__fixtures__/fake-recognition';
@@ -98,6 +100,73 @@ describe('choose_meaning', () => {
   });
 });
 
+describe('answer sheet', () => {
+  const light = Colors.light;
+
+  it('is not shown before an answer, so it never covers the options', async () => {
+    await renderStep(exercise('e01'));
+
+    expect(screen.queryByTestId('feedback')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Tiếp tục' })).toBeNull();
+  });
+
+  it('slides up in the success tint with a tick and a success Continue after a right answer', async () => {
+    await renderStep(exercise('e01'));
+
+    await press('Xin chào');
+
+    expect(screen.getByTestId('feedback')).toHaveStyle({ backgroundColor: light.success.tint });
+    expect(screen.getByTestId('feedback-icon-correct', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Tiếp tục' })).toHaveStyle({ backgroundColor: light.success.fill });
+  });
+
+  it('slides up in the danger tint with a cross and a danger Continue after a wrong answer', async () => {
+    await renderStep(exercise('e01'));
+
+    await press('Tạm biệt');
+
+    expect(screen.getByTestId('feedback')).toHaveStyle({ backgroundColor: light.danger.tint });
+    expect(screen.getByTestId('feedback-icon-wrong', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Tiếp tục' })).toHaveStyle({ backgroundColor: light.danger.fill });
+  });
+
+  it('plays the right-answer sound once with the sheet after a right answer', async () => {
+    await renderStep(exercise('e01'));
+    expect(createAudioPlayer).not.toHaveBeenCalled();
+
+    await press('Xin chào');
+
+    expect(jest.mocked(createAudioPlayer).mock.calls).toEqual([[{ testUri: 'assets/sounds/correct.mp3' }]]);
+    expect(players[0].play).toHaveBeenCalledTimes(1);
+  });
+
+  it('plays the wrong-answer sound with the sheet after a wrong answer', async () => {
+    await renderStep(exercise('e01'));
+
+    await press('Tạm biệt');
+
+    expect(jest.mocked(createAudioPlayer).mock.calls).toEqual([[{ testUri: 'assets/sounds/wrong.mp3' }]]);
+    expect(players[0].play).toHaveBeenCalledTimes(1);
+  });
+
+  it('plays the recording of the right English answer from the sheet after a wrong one', async () => {
+    await renderStep(exercise('e04'));
+
+    await press('Goodbye');
+    await fireEvent.press(within(screen.getByTestId('feedback')).getByRole('button', { name: 'Nghe' }));
+
+    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('Good morning')].normal);
+  });
+
+  it('offers no play button when the right answer is Vietnamese', async () => {
+    await renderStep(exercise('e01'));
+
+    await press('Tạm biệt');
+
+    expect(within(screen.getByTestId('feedback')).queryByRole('button', { name: 'Nghe' })).toBeNull();
+  });
+});
+
 describe('choose_english', () => {
   it('shows the Vietnamese prompt and accepts the English answer', async () => {
     await renderStep(exercise('e04'));
@@ -131,6 +200,31 @@ describe('listen_choose', () => {
 
     await press('How are you?');
     expect(onAnswer).toHaveBeenCalledWith(true);
+  });
+
+  it('plays the slow clip of the sentence on "Nghe chậm", never a rate change', async () => {
+    voices.mockResolvedValue([]);
+    await renderStep(exercise('e07'));
+
+    await press('Nghe chậm');
+
+    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey('How are you?')].slow);
+    expect(players[0].setPlaybackRate).not.toHaveBeenCalled();
+    expect(Speech.speak).not.toHaveBeenCalled();
+  });
+
+  it('has no "Nghe chậm" for a single word, which has no slow clip', async () => {
+    await renderStep(exercise('e03'));
+
+    expect(screen.getByRole('button', { name: 'Nghe' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Nghe chậm' })).toBeNull();
+  });
+
+  it('has no "Nghe chậm" for a text with no recording', async () => {
+    await renderStep(withoutRecording(exercise('e07')));
+
+    expect(screen.getByRole('button', { name: 'Nghe' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Nghe chậm' })).toBeNull();
   });
 
   it('speaks a text with no recording with the device voice', async () => {
@@ -263,6 +357,14 @@ describe('speak', () => {
     expect(screen.getByText('Máy nghe được:')).toBeOnTheScreen();
     expect(screen.getByText('I am fine thank you')).toBeOnTheScreen();
     expect(screen.getByText('Đúng rồi!')).toBeOnTheScreen();
+  });
+
+  it('plays the slow clip of the sentence to repeat on "Nghe chậm"', async () => {
+    await renderStep(exercise('e15'));
+
+    await press('Nghe chậm');
+
+    expect(createAudioPlayer).toHaveBeenCalledWith(audioFiles[audioKey("I'm fine, thank you.")].slow);
   });
 
   it('listens straight away when the microphone is already allowed', async () => {
@@ -429,6 +531,109 @@ describe('speak', () => {
 
     expect(screen.queryByRole('button', { name: 'Nghe' })).toBeNull();
     expect(screen.getByText('Bạn hãy đọc to câu ở trên, rồi tự chấm.')).toBeOnTheScreen();
+  });
+});
+
+describe('choices', () => {
+  const light = Colors.light;
+  /** An exercise of a free everyday A0 unit, shown with that unit's words. */
+  async function renderFrom(unitNumber: number, id: string) {
+    const unit = getUnit(`everyday-a0-u${unitNumber}`);
+    const item = unit?.exercises.find((e) => e.id === `everyday-a0-u${unitNumber}-${id}`);
+    if (!unit || !item) throw new Error(`no exercise ${id} in everyday A0 u${unitNumber}`);
+    await render(<ExerciseStep exercise={item} words={unit.words} onAnswer={onAnswer} onContinue={onContinue} />);
+    await act(() => Promise.resolve());
+  }
+
+  /** The option button whose text is `text`. */
+  function option(text: string) {
+    return screen.getByRole('button', { name: text });
+  }
+
+  it('shows the picture of each English option whose word has one', async () => {
+    await renderFrom(2, 'e02');
+
+    for (const slug of ['keycap_2', 'keycap_3', 'keycap_10']) {
+      expect(screen.getByTestId(`picture-${slug}`, { includeHiddenElements: true })).toBeOnTheScreen();
+    }
+  });
+
+  it('shows the picture beside a Vietnamese meaning whose word has one', async () => {
+    await renderFrom(2, 'e01');
+
+    expect(within(option('hai')).getByTestId('picture-keycap_2', { includeHiddenElements: true })).toBeOnTheScreen();
+  });
+
+  it('pictures a Vietnamese option that is one of its word’s meanings ("bố" of "bố, ba")', async () => {
+    await renderFrom(3, 'e01');
+
+    expect(within(option('bố')).getByTestId('picture-man', { includeHiddenElements: true })).toBeOnTheScreen();
+  });
+
+  it('keeps every option the same height and its text in line when only some have pictures', async () => {
+    await renderFrom(3, 'e01');
+
+    for (const text of ['mẹ', 'bố', 'vợ']) expect(option(text)).toHaveStyle({ minHeight: 64 });
+  });
+
+  it('shows no picture for options that are not words of the unit', async () => {
+    await renderFrom(3, 'e12');
+
+    expect(screen.queryAllByTestId(/^picture-/, { includeHiddenElements: true })).toHaveLength(0);
+  });
+
+  it('marks the right option in success and a wrong choice in danger once answered', async () => {
+    await renderFrom(2, 'e02');
+
+    await fireEvent.press(option('two'));
+
+    expect(option('three')).toHaveStyle({ backgroundColor: light.success.tint, borderBottomColor: light.success.base });
+    expect(option('two')).toHaveStyle({ backgroundColor: light.danger.tint, borderBottomColor: light.danger.base });
+    expect(option('ten')).toHaveStyle({ backgroundColor: light.surface });
+  });
+
+  describe('bounce', () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => {
+      jest.useRealTimers();
+      jest.restoreAllMocks();
+    });
+
+    function scaleOf(text: string): number {
+      const transform = StyleSheet.flatten(screen.getByTestId(`bounce-${text}`).props.style)?.transform ?? [];
+      const entry = transform.find((t: object) => 'scale' in t) as { scale: number } | undefined;
+      return entry?.scale ?? 1;
+    }
+
+    it('bounces a right choice once: up to 1.06, back to 1 in 180 ms', async () => {
+      await renderFrom(2, 'e02');
+
+      await fireEvent.press(option('three'));
+      await act(() => jest.advanceTimersByTime(90));
+      expect(scaleOf('three')).toBeCloseTo(1.06, 2);
+      await act(() => jest.advanceTimersByTime(120));
+      expect(scaleOf('three')).toBe(1);
+    });
+
+    it('does not bounce a wrong choice', async () => {
+      await renderFrom(2, 'e02');
+
+      await fireEvent.press(option('two'));
+      await act(() => jest.advanceTimersByTime(90));
+
+      expect(scaleOf('two')).toBe(1);
+      expect(scaleOf('three')).toBe(1);
+    });
+
+    it('does not bounce when the system asks for reduced motion', async () => {
+      jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
+      await renderFrom(2, 'e02');
+
+      await fireEvent.press(option('three'));
+      await act(() => jest.advanceTimersByTime(90));
+
+      expect(scaleOf('three')).toBe(1);
+    });
   });
 });
 
