@@ -7,7 +7,7 @@ import { ListenButton } from '@/components/lesson/listen-button';
 import { Picture } from '@/components/picture';
 import { EnglishText, ThemedText } from '@/components/themed-text';
 import { Space } from '@/constants/theme';
-import type { Word } from '@/content';
+import { wordAudio, type Word } from '@/content';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 
@@ -15,7 +15,7 @@ const WORD_PICTURE_SIZE = 144;
 
 /** A new word on the lesson-tinted notebook grid: picture, the English in the deep colour, the Vietnamese. */
 export function WordCard({ word }: { word: Word }) {
-  const heard = word.audio ?? word.en;
+  const heard = wordAudio(word);
   const canListen = useCanListen(heard);
   const canListenToExample = useCanListen(word.example?.en);
   const theme = useTheme();

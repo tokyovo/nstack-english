@@ -1,7 +1,7 @@
 // A review session: the due words, each asked once as an exercise the lesson player already knows.
 // Options are drawn only from words the learner has met in the same track. Where the device can
 // hear speech, one word per session is said aloud instead.
-import { isTemplate, type Exercise, type Unit, type Word } from '@/content';
+import { isTemplate, wordAudio, type Exercise, type Unit, type Word } from '@/content';
 import type { Progress } from '@/progress';
 
 import { dueWords, learnedWords, type ScheduledWord } from './schedule';
@@ -33,7 +33,6 @@ function optionsFor(answer: string, pool: readonly string[], random: () => numbe
 }
 
 function exerciseFor(word: Word, kind: Kind, sameTrack: readonly Word[], random: () => number): Exercise {
-  const audio = word.audio ?? word.en;
   // A template cannot be typed as written, so it is recognised by its meaning instead.
   const asked = kind === 'type_answer' && isTemplate(word.en) ? 'choose_meaning' : kind;
   if (asked === 'choose_meaning') {
@@ -42,14 +41,14 @@ function exerciseFor(word: Word, kind: Kind, sameTrack: readonly Word[], random:
   }
   if (asked === 'listen_choose') {
     const options = optionsFor(word.en, sameTrack.map((w) => w.en), random);
-    if (options.length > 1) return { id: word.id, type: asked, audio, options, answer: word.en };
+    if (options.length > 1) return { id: word.id, type: asked, audio: wordAudio(word), options, answer: word.en };
   }
   // Too few learned words to offer a choice: the learner spells it instead.
   return { id: word.id, type: 'type_answer', prompt: word.vi, answer: word.en };
 }
 
 function speakExercise(word: Word): Exercise {
-  return { id: word.id, type: 'speak', text: word.en, vi: word.vi };
+  return { id: word.id, type: 'speak', text: wordAudio(word), vi: word.vi };
 }
 
 /**

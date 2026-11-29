@@ -127,7 +127,8 @@ export function Celebration({ hue, burst, count, label, children }: Props) {
           <Burst progress={progress} colours={burst.flatMap((name) => [theme[name].base, theme[name].deep])} />
         ) : null}
         <ThemedText testID="words-count" style={[styles.count, { color: colour }]}>
-          {animate ? counted : count}
+          {/* 0 until the motion setting is read, so the count never shows its end and then restarts. */}
+          {motion === 'unknown' && !skipped ? 0 : animate ? counted : count}
         </ThemedText>
         <ThemedText type="label" style={{ color: colour }}>
           {label}
