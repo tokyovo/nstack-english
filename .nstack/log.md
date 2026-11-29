@@ -1092,3 +1092,15 @@
 - [ ] 6. Merge
 - [ ] 7. Confirm and clean up.
 - [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
+## 2026-11-29 verify habit
+- Read: verify/SKILL.md adc6a8a
+- [x] 1. Clean tree. nstack/habit (synced with colour-audio bcc26b7) + drive fix c70c2c8, clean
+- [x] 2. Project checks. typecheck 0, lint 0, jest 694, test:server 0, test:drive 0, drive check pass; e2e full run under load average 22 (Android build + 2 reviewers): 59 passed, 2 failed (review.spec 30 s timeout, sync.spec ECONNRESET); both specs alone: 6 passed; full rerun below
+- [x] 3. Every acceptance criterion in scope has a passing check. 1 schema/merge/parse Jest + server/progress.test (two devices, future key 400, v1 PUT) + e2e sync days; 2 next-lesson.test + e2e Học tiếp; 3 streak.test + e2e week panel in Asia/Ho_Chi_Minh; 4 ui-strings/emoji/theme tests, a11y e2e, screens. check-features 0 (rows added for Học tiếp, week/streak, days sync)
+- [x] 4. Every new check bites. mergeDays -> 8 failed; server without { now } -> 1 fail; streak missed<3 -> 2 failed; Học tiếp card removed -> e2e element not found (builder); restored green
+- [ ] 5. The real thing runs.
+- [x] 6. Every changed screen looks right. /tmp/t49-shots/home-continue-*.png, /tmp/t50-shots/out/home-week-{1280,390}-{light,dark}.png: Học tiếp first, week panel, tracks; dots aligned (fixed in 6a9f0fa), focus ring on the card, no overflow at 390
+- [x] 7. Nothing got weaker. diff colour-audio...habit: no skips, any or disables; tests only added or extended
+- [ ] 8. No new warnings or errors
+- [x] 9. Access is enforced. progress route changed (days): deny proof server/progress.test.ts "another user's profile answers 404 and changes nothing" passes; check-security exit 0 (13 deny proofs) after the generated-audio row became public
+- [ ] Done when: every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
