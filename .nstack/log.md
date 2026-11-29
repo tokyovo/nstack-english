@@ -1193,3 +1193,17 @@
 - [ ] 6. Merge
 - [ ] 7. Confirm and clean up.
 - [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
+## 2026-11-29 improve (after polish)
+- Read: improve/SKILL.md c8daf07
+- [x] 1. Gather evidence. sources as in the improve entry above (same day): no broken checks, no issues, goal items covered, research 1 day old; polish fixed the score-8 UX items
+- [x] 2. Score. remaining at the bar: pronunciation drills 8 (v4 r2 c2); next: 7s (offline premium wait, offline notice, UI-string checker)
+- [x] 3. Decide. plan slice "drills" (T55-T56)
+- [x] Done when: slice planned
+## 2026-11-29 plan drills
+- Read: plan/SKILL.md e056824
+- [x] 1. Learn the ground truth. unit format (number unique per track across levels, note_vi, source), listen_choose + speak exist, FREE_UNITS_PER_TRACK 3, research need 5
+- [x] 2. Interrogate the goal yourself. Decisions in the slice: unit kind field, numbers 16/17, drills Premium under the current split
+- [x] 3. Write the spec. 5 criteria, out of scope listed
+- [x] 4. Cut tickets. T55 (unit + rule + judgeSpeech test), T56 (unit), independent
+- [x] 5. Check the plan. 5.1 criteria 1-3,5 -> T55/T56, 4 -> T55; 5.2 fresh reader 10 questions answered in the slice; 5.3 in plan.md
+- [x] Done when: every criterion has a proof, questions answered, slice in plan.md
