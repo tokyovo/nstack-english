@@ -1,14 +1,14 @@
 # Verify
 | Check | Speed | Command | Last result |
 |---|---|---|---|
-| typecheck | fast | npm run typecheck | pass (2026-11-29, bcc26b7) |
-| lint | fast | npm run lint | pass (2026-11-29, bcc26b7) |
-| unit | fast | npm test | pass, 641 tests (2026-11-29, bcc26b7) |
-| server | fast | npm run test:server | pass (2026-11-29, bcc26b7) |
-| drive | fast | npm run test:drive | pass (2026-11-29, bcc26b7) |
-| e2e | full | npm run e2e | pass, 58 tests + 4 screenshot-only skipped (2026-11-29, bcc26b7) |
-| drive check | full | npm run drive -- check | pass (2026-11-29, 327af52) |
-| android | full | npm run drive -- android-build && npm run drive -- android-start && npm run drive -- android-test | build 295 s (x86_64); Maestro lesson + review pass (2026-11-29, bcc26b7); review waits 10+ real minutes, run it alone with a long timeout; start the emulator from the same checkout that runs the flows |
+| typecheck | fast | npm run typecheck | pass (2026-11-29, 2663817) |
+| lint | fast | npm run lint | pass (2026-11-29, 2663817) |
+| unit | fast | npm test | pass, 696 tests (2026-11-29, 2663817) |
+| server | fast | npm run test:server | pass (2026-11-29, 2663817) |
+| drive | fast | npm run test:drive | pass (2026-11-29, 2663817) |
+| e2e | full | npm run e2e | pass, 61 tests + 4 screenshot-only skipped (2026-11-29, 2663817); under load average > 16 two specs time out, run with the machine otherwise idle |
+| drive check | full | npm run drive -- check | pass (2026-11-29, c70c2c8) |
+| android | full | npm run drive -- android-build && npm run drive -- android-start && npm run drive -- android-test | build 233 s (x86_64); Maestro lesson + review pass (2026-11-29, 2663817); review waits 10+ real minutes, run it alone with a long timeout; start the emulator from the same checkout that runs the flows |
 
 ## Drive
 How an agent runs and uses the app on its own, without touching anyone's data.
@@ -50,4 +50,7 @@ How an agent runs and uses the app on its own, without touching anyone's data.
 | Plan for any session (child follows parent) | GET /api/plan | signed-in | `server/entitlements.test.ts` "a child's token reads its parent's plan: free, then premium" | `server/entitlements.test.ts` "signed out answers 401" |
 | Grant Premium (operator CLI, no HTTP route) | npm run grant -- --db <path> <email> <days> | operator | `server/entitlements.test.ts` "grants Premium to an account by email, and a rerun changes nothing" | `server/entitlements.test.ts` "refuses to run without an explicit --db, and touches no default database" |
 | API health | GET /api/health | public | `server/server.test.ts` "GET /api/health answers" | - |
-| Generated audio for every text (normal + slow), checked | npm run audio -- generate / check | operator | `src/content/content.test.ts` "has a file for every text a review can play, so Nghe never falls back to the device voice"; `npm run audio -- check --sample 1` | - |
+| Generated audio for every text (normal + slow), checked | content/audio, played by Nghe and Nghe chậm in lessons and review | public | `src/content/content.test.ts` "has a file for every text a review can play, so Nghe never falls back to the device voice"; `npm run audio -- check --sample 1` | - |
+| Học tiếp: the next lesson on home | /, Học tiếp | public | `e2e/tracks.spec.ts` "on home opens u2"; `src/progress/next-lesson.test.ts` | - |
+| This week and fair streak | /, week panel | public | `e2e/tracks.spec.ts` "an answer today fills today on the week panel and starts a streak of one day, in local time"; `src/progress/streak.test.ts` | - |
+| Practised days synced across devices | GET/PUT /api/profiles/:id/progress (days) | owner of profile | `e2e/sync.spec.ts` "the day a learner practised, in their own time zone, reaches the account and their other device" | `server/progress.test.ts` "another user's profile answers 404 and changes nothing" |

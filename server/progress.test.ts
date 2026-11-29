@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { after, before, describe, test } from 'node:test';
 
 import { startServer, type RunningServer } from './server.ts';
@@ -13,10 +14,28 @@ describe('profile progress', () => {
   let server: RunningServer;
   let emailCounter = 0;
 
+  let dbPath: string;
+  // 20:00 UTC on 29 November: already 30 November east of UTC+4, so a learner there may send that day.
+  const now = new Date('2026-11-29T20:00:00.000Z');
+
   before(async () => {
     dir = mkdtempSync(join(tmpdir(), 'progress-test-'));
-    server = await startServer({ port: 0, dbPath: join(dir, 'app.sqlite'), signupsPerAddress: 1000 });
+    dbPath = join(dir, 'app.sqlite');
+    server = await startServer({ port: 0, dbPath, now: () => now, signupsPerAddress: 1000 });
   });
+
+  /** Writes a stored document as an earlier release of the server left it. */
+  function storeRaw(profileId: string, saved: unknown) {
+    const db = new DatabaseSync(dbPath);
+    try {
+      db.prepare(
+        `INSERT INTO progress (profile_id, document, updated_at) VALUES (?, ?, 0)
+         ON CONFLICT (profile_id) DO UPDATE SET document = excluded.document`,
+      ).run(profileId, JSON.stringify(saved));
+    } finally {
+      db.close();
+    }
+  }
 
   after(async () => {
     await server.close();
@@ -50,7 +69,7 @@ describe('profile progress', () => {
 
   function document(profileId: string, unitId = 'everyday-a0-u1', bestCorrect = 8) {
     return {
-      schemaVersion: 1,
+      schemaVersion: 2,
       profileId,
       lessons: {
         [unitId]: {
@@ -62,7 +81,14 @@ describe('profile progress', () => {
         },
       },
       answers: { [`${unitId}-e01`]: [{ at: '2026-11-27T07:59:00.000Z', correct: true }] },
+      days: ['2026-11-27'],
     };
+  }
+
+  /** What the first release of the app sends and stores: no practised days. */
+  function version1Document(profileId: string) {
+    const { days: _days, ...rest } = document(profileId);
+    return { ...rest, schemaVersion: 1 };
   }
 
   describe('GET /api/profiles/:id/progress', () => {
@@ -72,7 +98,7 @@ describe('profile progress', () => {
       const response = await getProgress(profileId, token);
 
       assert.equal(response.status, 200);
-      assert.deepEqual(await response.json(), { schemaVersion: 1, profileId, lessons: {}, answers: {} });
+      assert.deepEqual(await response.json(), { schemaVersion: 2, profileId, lessons: {}, answers: {}, days: [] });
     });
 
     test('answers what was saved with PUT', async () => {
@@ -83,6 +109,35 @@ describe('profile progress', () => {
 
       assert.equal(response.status, 200);
       assert.deepEqual(await response.json(), document(profileId));
+    });
+
+    test('upgrades progress stored by the first release, keeping its lessons and answers, the same on every read', async () => {
+      const { token, profileId } = await signUp();
+      storeRaw(profileId, version1Document(profileId));
+
+      const first = await (await getProgress(profileId, token)).json();
+      const second = await (await getProgress(profileId, token)).json();
+
+      assert.deepEqual(first, document(profileId));
+      assert.deepEqual(second, first);
+    });
+
+    test('a PUT to progress stored by the first release keeps the stored lessons, answers and their days', async () => {
+      const { token, profileId } = await signUp();
+      storeRaw(profileId, version1Document(profileId));
+      const sent = document(profileId, 'work-a0-u1');
+      sent.answers['work-a0-u1-e01'] = [{ at: '2026-11-28T09:00:00.000Z', correct: false }];
+      sent.days = ['2026-11-28'];
+
+      const response = await putProgress(profileId, sent, token);
+
+      const stored = (await response.json()) as { lessons: object; answers: object; days: string[] };
+      assert.deepEqual(Object.keys(stored.lessons).sort(), ['everyday-a0-u1', 'work-a0-u1']);
+      assert.deepEqual(stored.answers, {
+        'everyday-a0-u1-e01': [{ at: '2026-11-27T07:59:00.000Z', correct: true }],
+        'work-a0-u1-e01': [{ at: '2026-11-28T09:00:00.000Z', correct: false }],
+      });
+      assert.deepEqual(stored.days, ['2026-11-27', '2026-11-28']);
     });
 
     test('signed out answers 401', async () => {
@@ -126,7 +181,7 @@ describe('profile progress', () => {
 
       assert.equal(response.status, 200);
       const merged = {
-        schemaVersion: 1,
+        schemaVersion: 2,
         profileId,
         lessons: {
           'everyday-a0-u1': {
@@ -143,6 +198,7 @@ describe('profile progress', () => {
             { at: '2026-11-28T07:59:00.000Z', correct: false },
           ],
         },
+        days: ['2026-11-27'],
       };
       assert.deepEqual(await response.json(), merged);
       assert.deepEqual(await (await getProgress(profileId, token)).json(), merged);
@@ -182,11 +238,81 @@ describe('profile progress', () => {
         document(owner.profileId, 'everyday-a0-u1'),
       );
       assert.deepEqual(await (await getProgress(other.profileId, other.token)).json(), {
-        schemaVersion: 1,
+        schemaVersion: 2,
         profileId: other.profileId,
         lessons: {},
         answers: {},
+        days: [],
       });
+    });
+
+    test('practised days sent from two devices are kept together, and GET answers them', async () => {
+      const { token, profileId } = await signUp();
+      const phone = { ...document(profileId), days: ['2026-11-25', '2026-11-27'] };
+      const laptop = { ...document(profileId), days: ['2026-11-26', '2026-11-27', '2026-11-29'] };
+
+      await putProgress(profileId, phone, token);
+      const response = await putProgress(profileId, laptop, token);
+
+      const union = ['2026-11-25', '2026-11-26', '2026-11-27', '2026-11-29'];
+      assert.equal(response.status, 200);
+      assert.deepEqual(((await response.json()) as { days: string[] }).days, union);
+      const stored = (await (await getProgress(profileId, token)).json()) as { days: string[] };
+      assert.deepEqual(stored.days, union);
+    });
+
+    test('accepts tomorrow (UTC) as a practised day, since east of UTC it is already that day', async () => {
+      const { token, profileId } = await signUp();
+
+      const response = await putProgress(profileId, { ...document(profileId), days: ['2026-11-30'] }, token);
+
+      assert.equal(response.status, 200);
+      assert.deepEqual(((await response.json()) as { days: string[] }).days, ['2026-11-30']);
+    });
+
+    test('a practised day later than tomorrow (UTC) is dropped, and the rest of the document is saved', async () => {
+      const { token, profileId } = await signUp();
+      const wrongClock = { ...document(profileId), days: ['2026-11-27', '2026-12-01', '2027-11-27'] };
+
+      const response = await putProgress(profileId, wrongClock, token);
+
+      assert.equal(response.status, 200);
+      assert.deepEqual(await response.json(), document(profileId));
+      assert.deepEqual(await (await getProgress(profileId, token)).json(), document(profileId));
+    });
+
+    test('a version 1 document with an answer dated later than tomorrow (UTC) saves without that day', async () => {
+      const { token, profileId } = await signUp();
+      const v1 = version1Document(profileId);
+      const lateAnswer = { at: '2027-01-01T00:00:00.000Z', correct: true };
+      const body = { ...v1, answers: { ...v1.answers, 'everyday-a0-u1-e02': [lateAnswer] } };
+
+      const response = await putProgress(profileId, body, token);
+
+      assert.equal(response.status, 200);
+      const saved = { ...document(profileId), answers: { ...v1.answers, 'everyday-a0-u1-e02': [lateAnswer] } };
+      assert.deepEqual(await response.json(), saved);
+    });
+
+    test('a practised day that is not a calendar date answers 400 and changes nothing', async () => {
+      const { token, profileId } = await signUp();
+      await putProgress(profileId, document(profileId), token);
+
+      for (const days of [['2026-02-30'], ['27/11/2026'], '2026-11-27', [1]]) {
+        const response = await putProgress(profileId, { ...document(profileId), days }, token);
+        assert.equal(response.status, 400, JSON.stringify(days));
+        assert.deepEqual(await response.json(), { error: 'invalid_progress' });
+      }
+      assert.deepEqual(await (await getProgress(profileId, token)).json(), document(profileId));
+    });
+
+    test('a version 1 document is accepted, its days built from the dates of its answers', async () => {
+      const { token, profileId } = await signUp();
+
+      const response = await putProgress(profileId, version1Document(profileId), token);
+
+      assert.equal(response.status, 200);
+      assert.deepEqual(await response.json(), document(profileId));
     });
 
     test('a document that is not valid progress answers 400 and changes nothing', async () => {

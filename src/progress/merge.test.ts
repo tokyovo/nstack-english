@@ -1,10 +1,19 @@
-import { mergeProgress } from './merge';
+import { KEPT_DAYS, mergeProgress } from './merge';
 import type { Progress } from './schema';
 
 const PROFILE = 'p1';
 
-function progress(lessons: Progress['lessons'], answers: Progress['answers'] = {}): Progress {
-  return { schemaVersion: 1, profileId: PROFILE, lessons, answers };
+function progress(lessons: Progress['lessons'], answers: Progress['answers'] = {}, days: string[] = []): Progress {
+  return { schemaVersion: 2, profileId: PROFILE, lessons, answers, days };
+}
+
+/** The `n`th day after 1 January 2025. */
+function day(n: number): string {
+  return new Date(Date.UTC(2025, 0, 1) + n * 86_400_000).toISOString().slice(0, 10);
+}
+
+function span(from: number, count: number): string[] {
+  return Array.from({ length: count }, (_, n) => day(from + n));
 }
 
 const phone = progress(
@@ -29,7 +38,8 @@ const phone = progress(
       { at: '2026-11-20T08:01:00.000Z', correct: false },
       { at: '2026-11-25T08:01:00.000Z', correct: true },
     ],
-  }
+  },
+  ['2026-11-20', '2026-11-25', '2026-11-26']
 );
 
 const web = progress(
@@ -55,7 +65,8 @@ const web = progress(
       { at: '2026-11-25T08:01:00.000Z', correct: true },
     ],
     'work-a0-u1-2': [{ at: '2026-11-27T09:01:00.000Z', correct: false }],
-  }
+  },
+  ['2026-11-22', '2026-11-25', '2026-11-27']
 );
 
 describe('mergeProgress', () => {
@@ -131,6 +142,40 @@ describe('mergeProgress', () => {
     expect(mergeProgress(abc, b)).toEqual(abc);
   });
 
+  it('unions the practised days, oldest first, keeping a day both sides have once', () => {
+    expect(mergeProgress(phone, web).days).toEqual([
+      '2026-11-20',
+      '2026-11-22',
+      '2026-11-25',
+      '2026-11-26',
+      '2026-11-27',
+    ]);
+  });
+
+  it('keeps only the latest 400 practised days, so the list stops growing', () => {
+    const evenDays = Array.from({ length: 300 }, (_, n) => day(2 * n));
+    const oddDays = Array.from({ length: 300 }, (_, n) => day(2 * n + 1));
+
+    const days = mergeProgress(progress({}, {}, evenDays), progress({}, {}, oddDays)).days;
+
+    expect(KEPT_DAYS).toBe(400);
+    expect(days).toHaveLength(400);
+    expect(days[0]).toBe('2025-07-20');
+    expect(days[399]).toBe('2026-08-23');
+  });
+
+  it('still converges in any order when the practised days are cut to the latest 400', () => {
+    const a = progress({}, {}, span(0, 250));
+    const b = progress({}, {}, span(150, 250));
+    const c = progress({}, {}, span(300, 250));
+
+    const abc = mergeProgress(mergeProgress(a, b), c);
+    expect(abc.days).toEqual(span(150, 400));
+    expect(mergeProgress(a, mergeProgress(b, c))).toEqual(abc);
+    expect(mergeProgress(mergeProgress(c, a), b)).toEqual(abc);
+    expect(mergeProgress(abc, b)).toEqual(abc);
+  });
+
   it('is idempotent: merging a document with itself, or merging the same one twice, changes nothing', () => {
     expect(mergeProgress(phone, phone)).toEqual(phone);
 
@@ -153,7 +198,8 @@ describe('mergeProgress', () => {
           timesCompleted: 3,
         },
       },
-      { 'everyday-a0-u1-1': [{ at: '2026-11-19T08:01:00.000Z', correct: false }] }
+      { 'everyday-a0-u1-1': [{ at: '2026-11-19T08:01:00.000Z', correct: false }] },
+      ['2026-11-19', '2026-11-26']
     );
 
     expect(mergeProgress(mergeProgress(phone, web), tablet)).toEqual(
@@ -167,7 +213,7 @@ describe('mergeProgress', () => {
 
   it('keeps a unit or item whose id is __proto__ as an ordinary entry', () => {
     const saved = JSON.parse(
-      '{"schemaVersion":1,"profileId":"p1","lessons":{},"answers":{"__proto__":[{"at":"2026-11-20T08:00:00.000Z","correct":true}]}}'
+      '{"schemaVersion":2,"profileId":"p1","lessons":{},"days":[],"answers":{"__proto__":[{"at":"2026-11-20T08:00:00.000Z","correct":true}]}}'
     ) as Progress;
 
     const merged = mergeProgress(progress({}), saved);

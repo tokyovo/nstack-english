@@ -3,7 +3,9 @@
  * add a step to MIGRATIONS that turns the previous version into the new one, so saved progress
  * is upgraded, never lost.
  */
-export const PROGRESS_SCHEMA_VERSION = 1;
+import { mergeDays } from './merge.ts';
+
+export const PROGRESS_SCHEMA_VERSION = 2;
 
 /**
  * The device copy of whoever learns without a child profile: a signed-out learner or the parent.
@@ -29,6 +31,8 @@ export type Progress = {
   lessons: Record<string, LessonCompletion>;
   /** Keyed by item id, e.g. `everyday-a0-u1-3`; each list is oldest first. */
   answers: Record<string, AnswerRecord[]>;
+  /** The days with at least one answer, `YYYY-MM-DD` in the learner's time zone, oldest first, each once. */
+  days: string[];
 };
 
 type SavedDocument = Record<string, unknown>;
@@ -36,10 +40,34 @@ type SavedDocument = Record<string, unknown>;
 /** Keyed by the version a step upgrades from. */
 export type Migrations = Record<number, (saved: SavedDocument) => SavedDocument>;
 
-export const MIGRATIONS: Migrations = {};
+export const MIGRATIONS: Migrations = {
+  /**
+   * Version 2 adds the practised days. Their time zone was not saved, so they are rebuilt from the
+   * UTC dates of the kept answers, the same on the device and the server; a few may be a day off.
+   */
+  1: (saved) => ({ ...saved, days: utcDaysOfAnswers(saved.answers) }),
+};
 
 export function emptyProgress(profileId: string): Progress {
-  return { schemaVersion: PROGRESS_SCHEMA_VERSION, profileId, lessons: {}, answers: {} };
+  return { schemaVersion: PROGRESS_SCHEMA_VERSION, profileId, lessons: {}, answers: {}, days: [] };
+}
+
+/** The date of `time` in the device's time zone, `YYYY-MM-DD`. */
+export function localDay(time: Date): string {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${time.getFullYear()}-${pad(time.getMonth() + 1)}-${pad(time.getDate())}`;
+}
+
+function utcDay(time: Date): string {
+  return time.toISOString().slice(0, 10);
+}
+
+/** Left for the validation to refuse when the answers are not a record of lists. */
+function utcDaysOfAnswers(answers: unknown): string[] {
+  if (!isRecord(answers)) return [];
+  const times = Object.values(answers).flatMap((history) => (Array.isArray(history) ? history : []));
+  const days = times.flatMap((answer) => (isRecord(answer) && isTime(answer.at) ? [utcDay(new Date(answer.at))] : []));
+  return mergeDays(days, []);
 }
 
 function isRecord(value: unknown): value is SavedDocument {
@@ -91,25 +119,56 @@ function isAnswerHistory(value: unknown): value is AnswerRecord[] {
   );
 }
 
+/** A real calendar date written `YYYY-MM-DD`. */
+function isDay(value: unknown): value is string {
+  return (
+    typeof value === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    !Number.isNaN(Date.parse(value)) &&
+    utcDay(new Date(value)) === value
+  );
+}
+
+function isDays(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every(isDay);
+}
+
+/** The latest day a learner anywhere can be in at `now`: the UTC date plus one, as east of UTC it is already tomorrow. */
+function latestDayAt(now: Date): string {
+  return utcDay(new Date(now.getTime() + 24 * 60 * 60 * 1000));
+}
+
 function isRecordOf<T>(value: unknown, isEntry: (entry: unknown) => entry is T): value is Record<string, T> {
   return isRecord(value) && Object.values(value).every(isEntry);
 }
 
+type ParseOptions = {
+  /**
+   * When given, practised days later than the UTC date of `now` plus one day are dropped, so a
+   * wrong device clock neither fills the future nor stops the rest of the document from saving.
+   */
+  now?: Date;
+};
+
 /** Reads progress saved by any earlier version of the app, or null when it is unreadable. */
-export function parseProgress(saved: unknown, profileId: string): Progress | null {
+export function parseProgress(saved: unknown, profileId: string, { now }: ParseOptions = {}): Progress | null {
   const document = upgradeProgress(saved, MIGRATIONS, PROGRESS_SCHEMA_VERSION);
   if (
     !document ||
     document.profileId !== profileId ||
     !isRecordOf(document.lessons, isLessonCompletion) ||
-    !isRecordOf(document.answers, isAnswerHistory)
+    !isRecordOf(document.answers, isAnswerHistory) ||
+    !isDays(document.days)
   ) {
     return null;
   }
+  const latest = now && latestDayAt(now);
+  const days = latest === undefined ? document.days : document.days.filter((day) => day <= latest);
   return {
     schemaVersion: PROGRESS_SCHEMA_VERSION,
     profileId,
     lessons: document.lessons,
     answers: document.answers,
+    days: mergeDays(days, []),
   };
 }

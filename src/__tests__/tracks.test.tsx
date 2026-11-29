@@ -91,6 +91,101 @@ describe('Track picker (/)', () => {
   });
 });
 
+describe('Học tiếp card (/)', () => {
+  const completeEveryday = (unitId: string) =>
+    createProgressStore().completeLesson(LOCAL_PROFILE_ID, { unitId, correct: 10, total: 12 });
+
+  it('is not shown before any lesson is completed: choosing a track comes first', async () => {
+    await renderApp('/');
+
+    const everyday = screen.getByRole('link', { name: /^Đời sống/ });
+    expect(await within(everyday).findByText(/^Đã học xong 0\/\d+ bài$/)).toBeOnTheScreen();
+    expect(screen.queryByRole('heading', { name: 'Học tiếp' })).toBeNull();
+    expect(screen.queryByTestId('continue-lesson')).toBeNull();
+  });
+
+  it('names the next lesson above the track cards, in its track colour with its own picture', async () => {
+    await completeEverydayUnit1();
+    await renderApp('/');
+
+    expect(await screen.findByRole('heading', { name: 'Học tiếp' })).toBeOnTheScreen();
+    const card = screen.getByRole('link', { name: 'Học tiếp: Bài 2: Số 1-10. Đời sống' });
+    expect(within(card).getByText('Số 1-10')).toBeOnTheScreen();
+    expect(card).toHaveStyle({ backgroundColor: Colors.light.lotus.fill });
+    expect(within(card).getByTestId('picture-input_numbers', { includeHiddenElements: true })).toBeOnTheScreen();
+    const links = screen.getAllByRole('link').map((link) => String(link.props.testID));
+    expect(links.indexOf('continue-lesson')).toBeLessThan(links.indexOf('track-everyday'));
+    expect(links[0]).toBe('continue-lesson');
+  });
+
+  it('opens the next lesson', async () => {
+    await completeEverydayUnit1();
+    await renderApp('/');
+
+    await userEvent.press(await screen.findByRole('link', { name: /^Học tiếp: Bài 2/ }));
+
+    expect(screen).toHavePathname('/lesson/everyday-a0-u2');
+  });
+
+  it('is not shown to a free learner who finished every free lesson of the track', async () => {
+    for (const n of [1, 2, 3]) await completeEveryday(`everyday-a0-u${n}`);
+    await renderApp('/');
+
+    const everyday = screen.getByRole('link', { name: /^Đời sống/ });
+    expect(await within(everyday).findByText(/^Đã học xong 3\/\d+ bài$/)).toBeOnTheScreen();
+    expect(screen.queryByTestId('continue-lesson')).toBeNull();
+  });
+});
+
+describe('This week panel (/)', () => {
+  const answer = () => createProgressStore().recordAnswer(LOCAL_PROFILE_ID, { itemId: 'everyday-a0-u1-e1', correct: true });
+
+  it('is not shown before any answer', async () => {
+    await renderApp('/');
+
+    expect(await within(screen.getByRole('link', { name: /^Đời sống/ })).findByText(/^Đã học xong 0/)).toBeOnTheScreen();
+    expect(screen.queryByTestId('week-panel')).toBeNull();
+  });
+
+  it('after an answer today, shows one day this week, today filled, and a streak of one day', async () => {
+    await answer();
+    await renderApp('/');
+
+    const panel = await screen.findByTestId('week-panel');
+    expect(within(panel).getByRole('heading', { name: 'Tuần này: 1 ngày' })).toBeOnTheScreen();
+    expect(within(panel).getByText('Chuỗi 1 ngày')).toBeOnTheScreen();
+    const days = within(panel).getAllByRole('img');
+    expect(days).toHaveLength(7);
+    expect(days.filter((day) => /: đã học$/.test(String(day.props.accessibilityLabel)))).toHaveLength(1);
+    expect(within(panel).getByRole('img', { name: /^Hôm nay, (Thứ (Hai|Ba|Tư|Năm|Sáu|Bảy)|Chủ nhật): đã học$/ })).toBeOnTheScreen();
+  });
+
+  it('sits between the Học tiếp card and the track cards', async () => {
+    await answer();
+    await completeEverydayUnit1();
+    await renderApp('/');
+
+    await screen.findByTestId('week-panel');
+    const order = screen
+      .getAllByTestId(/^(continue-lesson|week-panel|track-everyday)$/)
+      .map((element) => String(element.props.testID));
+    expect(order).toEqual(['continue-lesson', 'week-panel', 'track-everyday']);
+  });
+
+  it('hides the streak line when the last practised day is three days ago', async () => {
+    const threeDaysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000);
+    await createProgressStore({ now: () => threeDaysAgo }).recordAnswer(LOCAL_PROFILE_ID, {
+      itemId: 'everyday-a0-u1-e1',
+      correct: true,
+    });
+    await renderApp('/');
+
+    const panel = await screen.findByTestId('week-panel');
+    expect(within(panel).getByRole('heading', { name: /^Tuần này: [01] ngày$/ })).toBeOnTheScreen();
+    expect(within(panel).queryByText(/^Chuỗi/)).toBeNull();
+  });
+});
+
 describe('Track screen (/track/<track>)', () => {
   it('lists the units of each level, not yet started', async () => {
     await renderApp('/track/everyday');

@@ -1086,6 +1086,38 @@
 - Read: ship/SKILL.md b51cd2a
 - [x] 1. Commit. slice on nstack/colour-audio (pushed as nstack/colour, a fast-forward of the old remote branch); plan Done line, verify.md results
 - [x] 2. Sync. origin/main 3006083 already merged (9ac0936); nothing newer
+- [x] 3. Push. nstack/colour-audio pushed as nstack/colour (fast-forward)
+- [x] 4. Open the PR. #10
+- [x] 5. Wait for CI. run 46217280792: lint/typecheck/tests/e2e pass 4m16s, iOS simulator build pass 24m22s (the first watch ran before checks were registered: 'no checks reported', re-armed)
+- [x] 6. Merge. squash bc82755 (merge: auto, review pass)
+- [x] 7. Confirm and clean up. main bc82755: npm ci 0, typecheck 0, lint 0, jest 641, test:server 0, test:drive 0; CI on bc82755 success. Deleted nstack/colour (local, remote), nstack/colour-audio, nstack/habit-fix (all contained in nstack/habit), worktrees nstack-english-colour and -colour-audio, reviewer worktrees
+- [x] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
+## 2026-11-29 verify habit
+- Read: verify/SKILL.md adc6a8a
+- [x] 1. Clean tree. nstack/habit (synced with colour-audio bcc26b7) + drive fix c70c2c8, clean
+- [x] 2. Project checks. typecheck 0, lint 0, jest 694, test:server 0, test:drive 0, drive check pass; e2e full run under load average 22 (Android build + 2 reviewers): 59 passed, 2 failed (review.spec 30 s timeout, sync.spec ECONNRESET); both specs alone: 6 passed; full rerun below
+- [x] 3. Every acceptance criterion in scope has a passing check. 1 schema/merge/parse Jest + server/progress.test (two devices, future key 400, v1 PUT) + e2e sync days; 2 next-lesson.test + e2e Học tiếp; 3 streak.test + e2e week panel in Asia/Ho_Chi_Minh; 4 ui-strings/emoji/theme tests, a11y e2e, screens. check-features 0 (rows added for Học tiếp, week/streak, days sync)
+- [x] 4. Every new check bites. mergeDays -> 8 failed; server without { now } -> 1 fail; streak missed<3 -> 2 failed; Học tiếp card removed -> e2e element not found (builder); restored green
+- [x] 5. The real thing runs. saved e2e (CI) at 2663817 under normal load: 61 passed, 4 skipped (screenshot-only): Học tiếp opens u2, week panel in Asia/Ho_Chi_Minh, days synced across devices; Android at 2663817: android-build in 233 s, Maestro lesson.yaml (asserts "Chuỗi 1 ngày" on home after the lesson) exit 0, review.yaml exit 0
+- [x] 6. Every changed screen looks right. /tmp/t49-shots/home-continue-*.png, /tmp/t50-shots/out/home-week-{1280,390}-{light,dark}.png: Học tiếp first, week panel, tracks; dots aligned (fixed in 6a9f0fa), focus ring on the card, no overflow at 390
+- [x] 7. Nothing got weaker. diff colour-audio...habit: no skips, any or disables; tests only added or extended
+- [x] 8. No new warnings or errors. only the known npm .npmrc warning; the 2 e2e failures under load average 22 did not recur at normal load (61 passed)
+- [x] 9. Access is enforced. progress route changed (days): deny proof server/progress.test.ts "another user's profile answers 404 and changes nothing" passes; check-security exit 0 (13 deny proofs) after the generated-audio row became public
+- [x] Done when: (Not verified: none) every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
+## 2026-11-29 review habit
+- Read: review/SKILL.md c151f88
+- [x] 1. Dispatch. reviewer at c70c2c8, diff nstack/colour-audio...c70c2c8
+- [x] 2. Second reviewer. focus security and failure modes (server progress format changed), same commit
+- [x] 3. Act on every finding. round 1: important (future day 400 stops sync) fixed 41ab0ff with a spec change; nits fixed (v1 future answers, tie-break test f36aedc). round 2 (508d1e3): security reviewer pass + nit (week panel not refreshed at midnight -> backlog); main reviewer 1 important: drive android-start recorded an adopted emulator, so android-stop in another checkout would kill it -> fixed 2663817
+- [x] 4. Review the fixes. round 2 reviewed round 1's fixes (both pass on them). Round 2's drive fix uses the small-fix exception (1 line): before, .drive/android.json held the adopted emulator-5554 (seen); after, android-start prints Already running and writes no file, android-stop says nothing was started, the emulator stays up (1 qemu); lint 0, test:drive 0
+- [x] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
+- Round 1: both reviewers, important: one day later than UTC tomorrow makes the PUT 400 and the device keeps sending it, so the profile stops syncing until that date passes -> spec change in plan (server drops future days); nits: v1 body with future answers now 400 (resolved by the same change), next-lesson tie-break `earlierTrack` never exercised -> fix builder dispatched
+- Round 1 fix: 41ab0ff (parseProgress with { now } drops days later than UTC tomorrow; v1 bodies too), f36aedc (tie-break test with units out of tracks order, red without the branch); merged ff: typecheck 0, lint 0, jest 696, test:server 0; bite: old schema.ts -> server 2 fail, schema.test 2 failed. 72 changed lines -> round 2 with both reviewers
+- habit synced with main bc82755 (colour #10): conflicts kept this branch's side; auto-merged vi.ts got duplicate keys -> restored (tree equal to pre-merge). Lesson (second time after colour-audio): after merging main into a branch that already holds main's squashed slice, `git diff <pre-merge> HEAD` must be empty before going on
+## 2026-11-29 ship habit
+- Read: ship/SKILL.md b51cd2a
+- [x] 1. Commit. slice on nstack/habit; plan Done line, verify.md results and rows
+- [x] 2. Sync. origin/main bc82755 merged (508d1e3 line), nothing newer
 - [ ] 3. Push
 - [ ] 4. Open the PR
 - [ ] 5. Wait for CI
