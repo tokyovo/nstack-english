@@ -31,6 +31,10 @@ describe('similarity', () => {
     expect(similarity('hello', '')).toBe(0);
   });
 
+  it('keeps the best reading when two numbers each read two ways give readings of the same length', () => {
+    expect(similarity('One, two, twelve.', '12 12')).toBe(1);
+  });
+
   it('scores a long count with many two-digit numbers quickly and without throwing', () => {
     const heard = Array.from({ length: 30 }, (_, i) => String(i + 1)).join(' ');
     const started = performance.now();
