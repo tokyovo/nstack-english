@@ -1022,3 +1022,5 @@
 - [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
 ## 2026-11-29 review voices round 1 findings
 - Reviewer (7f90ef6): 1 important: review speak step uses `word.en` (src/review/session.ts:52) while the catalogue renders `word.audio ?? word.en`; 3 work words have no clip for `en` -> fix builder dispatched on voices. Noted, not findings: render workers 6 vs the plan's 4 (machine is now 16 CPUs; plan updated); "fish" clip in needs-human for a listener
+- Round 1 fix: cc790fb merged a9d1e90 (`wordAudio(word)` helper used by catalogue, word card, review listen and speak; content test runs reviewSession over every word): typecheck 0, lint 0, jest 553, test:server 0, test:drive 0; bite: speak text back to word.en -> content.test 1 failed, restored 76 pass. 55 changed lines -> round 2 reviewer. Backlog: longestPhraseIndex ranks by `en` length, not the spoken text (harmless now)
+- Android at e51ead7 (before the fix): build 195 s; Maestro lesson.yaml exit 0, review.yaml exit 0 on emulator-5554
