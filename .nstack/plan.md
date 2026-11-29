@@ -27,7 +27,7 @@ Answers for builders:
   4. `onCheck` gains a source: `onCheck(correct, { by: 'self' })` (machine is the default); a self-marked fail still counts as a mistake in progress and review (unchanged).
   5. "12": try both readings (the number word and its digits read one by one) against the expected words and keep the better score; only for 2-3 digit tokens under 1000; "21" and "10" follow the same rule; it applies inside longer sentences too.
   6. Rise: while the setting is unknown the sheet sits at 0 (no offset, no motion); it never animates after the setting resolves (only a sheet opened once the setting is known as full rises). Jest holds the setting with `jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockReturnValueOnce(new Promise(() => {}))` (as celebration.test does).
-  7. T54: each type_answer becomes listen_choose when its word is picturable (audio = the bare word, options = that word and two other words of the same unit, all pictured or none), else speak with the word's text; ids are kept so stored progress stays valid.
+  7. T54: each type_answer becomes listen_choose when its word is picturable (spec change after review: another picturable word of the unit when the same word is already asked by a listen_choose; audio = the bare word, options = that word and two other words of the same unit, all pictured or none), else speak with the word's text; ids are kept so stored progress stays valid.
   8. T54 audio: generate the new texts' clips in the ticket (`npm run audio -- generate`, then `npm run audio -- check` on them); the catalogue/content tests stay green. e2e: the existing kids lesson path (child profile or guest on /track/kids -> kids A0 u1) asserts no `answer-input` in any step. Native reader: a fresh subagent briefed with content/SKILL.md section 3 rule 4; verdict logged in the T54 log entry.
   9. Picker: Left/Up = previous option, Right/Down = next, wrapping; web keydown and native accessibilityActions both; roving tabIndex by hand.
   10. Delete focus goes to "Giữ lại" (the safe action), not the destructive one; "Giữ lại" returns focus to the row's delete button; after a confirmed delete focus goes to the "Thêm hồ sơ" control. Keep vi.ts spelling ("Xóa").
@@ -53,4 +53,4 @@ Later slices (from the backlog): pronunciation drills (score 8).
 - hardening: T33-T37, PR #8
 - voices: T38-T39, PR #9
 - colour: T40-T47, PR #10
-- habit: T48-T50, PR #(pending)
+- habit: T48-T50, PR #11

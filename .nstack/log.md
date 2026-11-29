@@ -1118,12 +1118,12 @@
 - Read: ship/SKILL.md b51cd2a
 - [x] 1. Commit. slice on nstack/habit; plan Done line, verify.md results and rows
 - [x] 2. Sync. origin/main bc82755 merged (508d1e3 line), nothing newer
-- [ ] 3. Push
-- [ ] 4. Open the PR
-- [ ] 5. Wait for CI
-- [ ] 6. Merge
-- [ ] 7. Confirm and clean up.
-- [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
+- [x] 3. Push. nstack/habit
+- [x] 4. Open the PR. #11
+- [x] 5. Wait for CI. run 46223564804: tests 4m19s, iOS 26m49s pass
+- [x] 6. Merge. squash c41cbce
+- [x] 7. Confirm and clean up. main c41cbce fast checks pass, CI success; nstack/habit (local, remote) and its worktree deleted (contained in nstack/polish)
+- [x] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
 ## 2026-11-29 improve
 - Read: improve/SKILL.md c8daf07
 - [x] 1. Gather evidence
@@ -1179,3 +1179,5 @@
 - [ ] 3. Act on every finding.
 - [ ] 4. Review the fixes
 - [ ] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
+- ship habit (entry on the habit branch, items 1-2): 3. pushed nstack/habit; 4. PR #11; 5. CI run 46223564804: tests 4m19s, iOS 26m49s pass; 6. squash c41cbce; 7. main c41cbce: npm ci 0, typecheck 0, lint 0, jest 696, test:server 0, test:drive 0, CI success; branches cleaned below
+- Review polish round 1 (25d6650): important: score.ts readings double per 2-3 digit token (2^n, spread into Math.max): 18 tokens 3.2 s then RangeError; a child counting to 30 freezes the speak step -> fix builder (debug); nit: kids-a0-u1-e12 repeats e02 exactly -> spec change: replacement may use another picturable word of the unit; same builder
