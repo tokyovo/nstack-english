@@ -120,6 +120,8 @@ test('a parent hands the device to a child, the child learns, and the gate retur
   for (let i = 0; i < kidsUnit.words.length; i++) await button(page, 'Tiếp tục').click();
   for (const exercise of kidsUnit.exercises) {
     await answerRight(page, exercise);
+    // Kids A0 is for children who cannot type yet (ages 4-5): no step asks for typing.
+    await expect(page.getByTestId('answer-input')).toHaveCount(0);
     await button(page, 'Tiếp tục').click();
   }
   await expect(page.getByRole('heading', { name: 'Xong bài học!' })).toBeVisible();

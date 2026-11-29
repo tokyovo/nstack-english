@@ -95,8 +95,9 @@
     },
     {
       "id": "kids-a0-u2-e11",
-      "type": "type_answer",
-      "prompt": "màu đỏ",
+      "type": "listen_choose",
+      "audio": "red",
+      "options": ["green", "red", "white"],
       "answer": "red"
     },
     {

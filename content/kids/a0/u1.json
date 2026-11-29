@@ -95,10 +95,10 @@
     },
     {
       "id": "kids-a0-u1-e10",
-      "type": "type_answer",
-      "prompt": "con mèo",
-      "answer": "cat",
-      "accepted": ["a cat"]
+      "type": "listen_choose",
+      "audio": "cat",
+      "options": ["bird", "cat", "chicken"],
+      "answer": "cat"
     },
     {
       "id": "kids-a0-u1-e11",
@@ -121,10 +121,10 @@
     },
     {
       "id": "kids-a0-u1-e12",
-      "type": "type_answer",
-      "prompt": "con chó",
-      "answer": "dog",
-      "accepted": ["a dog"]
+      "type": "listen_choose",
+      "audio": "dog",
+      "options": ["chicken", "fish", "dog"],
+      "answer": "dog"
     }
   ]
 }

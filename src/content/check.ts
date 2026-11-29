@@ -1,6 +1,7 @@
 // Rules that span all units: unique ids, listed sources, that every English word an exercise or
 // example shows was taught in its unit or an earlier one, that nothing asks for a template, and
-// that a sentence to build accepts its time or place phrase at either end.
+// that a sentence to build accepts its time or place phrase at either end, and that kids A0 asks
+// for no typing.
 // Imports by path with the extension, so Node (server, manifest script) can load it too.
 import { isTemplate, levels, type Exercise, type Unit } from './schema.ts';
 
@@ -142,9 +143,17 @@ function unmovedPhrases(units: readonly Unit[]): string[] {
   );
 }
 
+/** Decision (polish): ages 4-5 learn kids A0, too young to type; kids A1 and A2 may ask for typing. */
+function typingForYoungest(units: readonly Unit[]): string[] {
+  return units
+    .filter((u) => u.track === 'kids' && u.level === 'a0')
+    .flatMap((u) => u.exercises.filter((exercise) => exercise.type === 'type_answer'))
+    .map((exercise) => `${exercise.id}: kids A0 is for children who cannot type yet; use listen_choose or speak`);
+}
+
 /** Every cross-unit problem in the given units, as "<id>: <what>"; empty when all is well. */
 export function checkContent(units: readonly Unit[], sourceIds: readonly string[]): string[] {
-  return [...duplicateIds(units), ...unlistedSources(units, sourceIds), ...wordOrder(units), ...templatesAsked(units), ...unmovedPhrases(units)];
+  return [...duplicateIds(units), ...unlistedSources(units, sourceIds), ...wordOrder(units), ...templatesAsked(units), ...unmovedPhrases(units), ...typingForYoungest(units)];
 }
 
 /** Units and words whose picture slug is not among `pictureSlugs` (the files in assets/pictures/). */
