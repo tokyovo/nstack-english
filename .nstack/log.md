@@ -1150,13 +1150,32 @@
 - [x] 1. Branch. nstack/polish from nstack/habit 37f21ff (T53 needs the week panel; ships after habit #11); builders on nstack/polish-t51..t54
 - [x] 2. Starting state. habit head: typecheck 0, lint 0, jest 696, test:server 0, e2e 61 (habit verify)
 - [x] 3. Dispatch. four builders in worktrees, Parallel: 4 (e2e --workers=2)
-- [ ] 4. Read the reply
-- [ ] 5. Prove it yourself.
-- [ ] 6. Record.
-- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- [x] 4. Read the reply. four replies below (T53 sent back once for the score line)
+- [x] 5. Prove it yourself. per ticket below; merged polish: jest 720, e2e 63
+- [x] 6. Record. lines below, backlog lines added
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
 - T54 done 20b499d: 8 kids A0 type_answer -> listen_choose (bare word, pictured options of the unit, ids kept), checkContent rule typingForYoungest (content test 8 errors red first; child-mode e2e red on answer-input). Native reader: problems, 3 items: u5-e11 face -> foot (fixed), u3-e11 options two/five/nine (fixed), u1-e12 repeats "dog" with new distractors (kept: criterion says same word). Merged on polish: typecheck 0, lint 0, jest 697, `audio -- generate` 0 to render. Backlog: e12 sits after e13/e14 in kids A0 files
 - T52 done c116610 (2f7b6bf scoring, d9fa04a self-check wording, 5659298 rise): merged: jest 711; bite: old score.ts -> 4 failed. Builder: e2e lesson+tracks 15 passed; sheet takes a Mark ({ correct, by }); rise only when the setting was full at open. Backlog: preset isReduceMotionEnabled is a plain jest.fn, restoreAllMocks does not reset it
 - T53 first build (bd895b0, 38ef58c) merged: celebration test 1.2 s summed (from 7.6), useToday re-reads at midnight and foreground; controller critique: lower squares cross the score and message lines -> spec tightened (all card text), sent back to the builder
 - T53 rework 083647b: measured block now holds count, label, score and message; squares fan out above and down the sides; frame test red first (score not in the block); celebration Jest 1.19 s summed; /tmp/t53-screens/lesson-result-burst-390-light.png: all text clear (controller read it)
 - T51 done 26ed728 (0f833fc input focus style shared by TextField and TypeAnswer, 8ab96cd profiles delete focus via moveFocus, 26ed728 picture picker roving + arrows + native custom actions): Jest/e2e red first; e2e profiles+a11y+lesson 40 passed; /tmp/t51-shots/profiles-delete-390-light.png: "Giữ lại" focused with ring. Decision (builder, spec change): after a confirmed delete focus goes to the nickname field, since "Thêm hồ sơ" is a disabled button a browser cannot focus
 - polish merged T51-T54: typecheck 0, lint 0, jest 720, test:server 0, test:drive 0
+## 2026-11-29 verify polish
+- Read: verify/SKILL.md adc6a8a
+- [x] 1. Clean tree. nstack/polish synced with main c41cbce (tree unchanged by the merge), clean
+- [x] 2. Project checks. typecheck 0, lint 0, jest 720, test:server 0, test:drive 0, e2e 63 passed + 4 screenshot-only skipped; android: item 5
+- [x] 3. Every acceptance criterion in scope has a passing check. 1 text-field.test focus style + a11y e2e; 2 profiles.test + picture-picker.test + e2e keyboard delete and picker arrows; 3 exercise-step.test sheet wording + e2e speak; 4 score.test new cases; 5 exercise-step rise tests (unknown, reduced); 6 celebration frame test + 1.19 s; 7 week-panel.test midnight and foreground; 8 content check typingForYoungest + child-mode e2e. check-features 0
+- [x] 4. Every new check bites. score.ts reverted -> 4 failed; T51/T53/T54 builders red first (style, focus, arrows, e2e keyboard; frame test; content 8 errors and e2e answer-input); T52 rise unknown red first
+- [ ] 5. The real thing runs.
+- [x] 6. Every changed screen looks right. /tmp/t53-screens/lesson-result-burst-390-light.png (all text clear), /tmp/t51-shots/profiles-delete-390-light.png (focus on Giữ lại), builders' 9-line critiques for type-answer, profiles picker/name at 1280/390 light/dark
+- [x] 7. Nothing got weaker. no skip/any/ts-ignore/disable in origin/main...HEAD; no removed tests
+- [x] 8. No new warnings or errors. only the known npm .npmrc warning
+- [x] 9. Access is enforced. no route change; check-security 0 (13 deny proofs, audit 0 high)
+- [ ] Done when: every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
+## 2026-11-29 review polish
+- Read: review/SKILL.md c151f88
+- [x] 1. Dispatch. reviewer at the polish head, diff origin/main...HEAD
+- [x] 2. n/a: no auth, payments, migrations, concurrency or public API
+- [ ] 3. Act on every finding.
+- [ ] 4. Review the fixes
+- [ ] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
