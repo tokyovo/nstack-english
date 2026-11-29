@@ -189,6 +189,46 @@ test('"Nghe" plays the recordings of a word, its example and a listening item, n
   expect(errors).toEqual([]);
 });
 
+test('"Nghe chậm" plays the slow clips of an example and a listening sentence, and a single word has none', async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  await watchPlayback(page);
+  await fakeVoices(page, ['vi-VN', 'en-US']);
+  await page.goto(`/lesson/${unit.id}`);
+  await button(page, 'Bắt đầu học').click();
+
+  const word = unit.words.find((w) => w.example);
+  if (!word?.example) throw new Error('expected a word with an example in u1');
+  for (const shown of unit.words.slice(0, unit.words.indexOf(word))) {
+    await expect(page.getByTestId('word-card')).toContainText(shown.en);
+    await button(page, 'Tiếp tục').click();
+  }
+  expect(await listen(page, page.getByTestId('listen-example-slow'))).toBe(`${audioKey(word.example.en)}-slow`);
+  for (let i = unit.words.indexOf(word); i < unit.words.length; i++) await button(page, 'Tiếp tục').click();
+
+  // "Hi" is a single word, with no slow clip; "How are you?" is a sentence, with one.
+  const single = unit.exercises.findIndex((e) => e.type === 'listen_choose' && !e.audio.includes(' '));
+  const sentence = unit.exercises.findIndex((e) => e.type === 'listen_choose' && e.audio.includes(' '));
+  const listening = unit.exercises[sentence];
+  if (single < 0 || single > sentence || listening.type !== 'listen_choose') {
+    throw new Error('expected a single-word listen_choose before a sentence one in u1');
+  }
+  for (const [i, exercise] of unit.exercises.slice(0, sentence).entries()) {
+    if (i === single) {
+      await expect(page.getByTestId('listen-exercise')).toBeVisible();
+      await expect(button(page, 'Nghe chậm')).toHaveCount(0);
+    }
+    await answerRight(page, exercise);
+    await button(page, 'Tiếp tục').click();
+  }
+  expect(await listen(page, page.getByTestId('listen-exercise-slow'))).toBe(`${audioKey(listening.audio)}-slow`);
+
+  // The slow clips were played, not the device voice at a lower rate.
+  expect(await spoken(page)).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
 test('a learner leaves mid-lesson for the track list and keeps the answers given', async ({ page }) => {
   await page.goto(`/lesson/${unit.id}`);
   const leave = page.getByRole('link', { name: 'Rời bài học, quay lại chủ đề Đời sống' });
