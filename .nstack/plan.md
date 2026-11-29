@@ -13,7 +13,7 @@ Acceptance criteria:
 Answers for builders (plan check):
 - Decision: bundle every audio file (about 590 texts plus slow clips for phrases and sentences, at 96 kbps about 25 MB; spec change 2026-11-28) instead of streaming premium audio from the server: one mechanism on all platforms, offline for premium too, keys reveal no premium text. Reversible: serve premium keys from the server later if app size matters.
 - Decision: kokoro-js through Node (no pip on this machine; same model as kokoro-onnx). Install with `--onnxruntime-node-install-cuda=skip` (the CUDA binary download 404s); record that flag where `npm ci` runs (CI and README) or set it in `.npmrc`. kokoro-js and @huggingface/transformers are devDependencies: generation and checking run on a developer machine; CI only runs the content test against committed files.
-- Rendering about 590 texts takes over an hour single-threaded (spike: 8-18 s per phrase on q8 CPU); run several worker processes (at most 4) and log the time.
+- Rendering about 590 texts takes over an hour single-threaded (spike: 8-18 s per phrase on q8 CPU); run several worker processes (at most 6 on the 16-CPU machine) and log the time.
 - MP3 encoding through the system ffmpeg (present at /usr/bin/ffmpeg); the script exits with a clear message when ffmpeg is missing.
 
 - Fresh reader's questions, answered:
@@ -75,7 +75,7 @@ Answers for builders:
 - [x] T44 Review session, account, profiles, premium, not-found, gate, offline notice and empty states redesigned. Proof: Jest, e2e account/profiles/child-mode/review, drive screens + critique, axe e2e. Needs: T40, T41
 - [x] T47 Critique fixes: a unit-level `picture` in content for unit tiles (content test: every unit has one), options of one exercise are all pictured or none, neutral Tactile visible on white surfaces (border or tint), track not-found shows one way back. Proof: content test red first, Jest on choice-list and Tactile, drive screens of track, a choice step and not-found. Content: yes. Needs: T42, T43, T44
 - T45 note (from T38): add a helper such as `hasSlowAudioFile(text)` from `src/audio/files.ts` to decide whether Nghe chậm shows.
-- [ ] T45 Nghe chậm (slow replay) on word cards and listen exercises. Proof: Jest (slow clip chosen, no rate change, hidden without a slow clip), e2e (the slow mp3 answers 200 and plays). Needs: T43, voices merged
+- [x] T45 Nghe chậm (slow replay) on word cards and listen exercises. Proof: Jest (slow clip chosen, no rate change, hidden without a slow clip), e2e (the slow mp3 answers 200 and plays). Needs: T43, voices merged
 - [x] T46 Celebration and sounds: result bursts, count-up, answer sounds, `npm run sounds`. Proof: Jest (reduced motion skips the burst), e2e results, Maestro flows, screenshots of the result mid-burst. Platforms: web, Android. Needs: T43, voices merged
 
 Later slices (from the backlog, in order): polish (score-8 items: focus outlines, profiles focus, self-check wording, "12" scoring, kids type_answer), pronunciation drills (score 8).

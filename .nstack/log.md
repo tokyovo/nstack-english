@@ -1016,7 +1016,9 @@
 - [x] 1. Branch. nstack/colour-audio at a04fa49; builder on nstack/colour-t45
 - [x] 2. Starting state. typecheck 0, lint 0, jest 628 at a04fa49
 - [x] 3. Dispatch. builder in worktree, Parallel: 2 (with the voices reviewer)
-- [ ] 4. Read the reply
-- [ ] 5. Prove it yourself.
-- [ ] 6. Record.
-- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+- [x] 4. Read the reply. done 327af52 (1a902de, 3672565): hasSlowAudioFile in play.ts, ListenButton `withSlow` on word card (word and example) and listen_choose/speak prompts, testID `<id>-slow`, device fallback rate 0.6; a phrase-word with a slow clip shows Nghe chậm too
+- [x] 5. Prove it yourself. ff-merged on colour-audio 327af52: typecheck 0, lint 0, jest 639, e2e 58 passed (4 screenshot-only skipped); no setPlaybackRate in src; bite: hasSlowAudioFile -> true gives 5 failed, restored 147 pass; /tmp/t45-shots/word-card-390-light.png critique ok (word Nghe only, example Nghe + Nghe chậm, focus ring). Android with the colour slice verify
+- [x] 6. Record. builder decisions above; no backlog
+- [x] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+## 2026-11-29 review voices round 1 findings
+- Reviewer (7f90ef6): 1 important: review speak step uses `word.en` (src/review/session.ts:52) while the catalogue renders `word.audio ?? word.en`; 3 work words have no clip for `en` -> fix builder dispatched on voices. Noted, not findings: render workers 6 vs the plan's 4 (machine is now 16 CPUs; plan updated); "fish" clip in needs-human for a listener
