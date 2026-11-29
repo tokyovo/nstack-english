@@ -5,13 +5,13 @@ import { GridCard } from '@/components/grid-card';
 import { ListenButton } from '@/components/lesson/listen-button';
 import { EnglishText, ThemedText } from '@/components/themed-text';
 import { Space } from '@/constants/theme';
-import type { Word } from '@/content';
+import { wordAudio, type Word } from '@/content';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 
 /** A new word on the notebook grid: the English in purple ink, the Vietnamese below it. */
 export function WordCard({ word }: { word: Word }) {
-  const heard = word.audio ?? word.en;
+  const heard = wordAudio(word);
   const canListen = useCanListen(heard);
   const canListenToExample = useCanListen(word.example?.en);
   const theme = useTheme();
