@@ -174,4 +174,18 @@ describe('parseUnit', () => {
     expect(parseUnit(unit)).toEqual({ ok: false, errors: ['everyday-a0-u9.picture: missing or empty'] });
     expect(parseUnit({ ...unit, picture: ' ' })).toEqual({ ok: false, errors: ['everyday-a0-u9.picture: missing or empty'] });
   });
+
+  it('lets a pronunciation unit play one word of a minimal pair with just the two words as options', () => {
+    const unit = validUnit();
+    const pair = { id: 'everyday-a0-u9-e11', type: 'listen_choose', audio: 'Hello', options: ['Hello', 'Goodbye'], answer: 'Hello' };
+    const drill = { ...unit, exercises: [...unit.exercises, pair] };
+
+    const result = parseUnit({ ...drill, kind: 'pronunciation' });
+    expect(result.ok && result.unit).toMatchObject({ kind: 'pronunciation', exercises: expect.arrayContaining([pair]) });
+    expect(parseUnit(drill)).toEqual({ ok: false, errors: ['everyday-a0-u9-e11.options: needs 3 to 4 items, has 2'] });
+    expect(parseUnit({ ...drill, kind: 'grammar' })).toEqual({
+      ok: false,
+      errors: ['everyday-a0-u9.kind: must be one of pronunciation', 'everyday-a0-u9-e11.options: needs 3 to 4 items, has 2'],
+    });
+  });
 });
