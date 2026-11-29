@@ -93,8 +93,11 @@ test('the pronunciation unit "Âm cuối" sits in A1, locked for free learners, 
   const drill = loadUnit('everyday/a1/u16.json');
   await withoutSpeech(page);
   await page.goto('/track/everyday');
-  const locked = page.getByRole('link', { name: 'Bài 16: Âm cuối. Premium, chưa mở khoá' });
+  const locked = page.getByRole('link', { name: 'Luyện phát âm: Âm cuối. Premium, chưa mở khoá' });
   await expect(locked.getByTestId('premium-lock')).toBeVisible();
+  // Named for what it is, not by a number out of the A1 run (Bài 10, then Bài 16).
+  await expect(locked).toContainText('Luyện phát âm');
+  await expect(locked).not.toContainText('Bài 16');
   await expect(locked.locator('img')).toHaveAttribute('src', /speaking_head/);
   // In the A1 group: after the A1 heading and its last topic unit, before the A2 heading.
   const a1 = page.getByRole('heading', { level: 2, name: 'A1', exact: true });
@@ -108,7 +111,7 @@ test('the pronunciation unit "Âm cuối" sits in A1, locked for free learners, 
 
   await signInAsDemo(page);
   await page.goto('/track/everyday');
-  await page.getByRole('link', { name: /^Bài 16: Âm cuối\. Premium\. / }).click();
+  await page.getByRole('link', { name: /^Luyện phát âm: Âm cuối\. Premium\. / }).click();
   await expect(page.getByRole('heading', { name: drill.title, level: 1 })).toBeVisible();
   await button(page, 'Bắt đầu học').click();
   for (let i = 0; i < drill.words.length; i++) await button(page, 'Tiếp tục').click();
