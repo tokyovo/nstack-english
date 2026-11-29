@@ -1,5 +1,5 @@
 import { Link } from 'expo-router';
-import { RotateCcw, UserRound } from 'lucide-react-native';
+import { Play, RotateCcw, UserRound } from 'lucide-react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -16,17 +16,20 @@ import { Tactile } from '@/components/tactile';
 import { ThemedText } from '@/components/themed-text';
 import { progressLine, TrackProgress } from '@/components/track-progress';
 import { Elevation, MaxContentWidth, Radius, Space, Tracks } from '@/constants/theme';
-import { tracks, type Track } from '@/content';
+import { tracks, unitsOf, type Track, type UnitSummary } from '@/content';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
 import { avatars } from '@/pictures/avatars';
 import { trackPictures } from '@/pictures/tracks';
-import { useReviewUnits } from '@/premium/use-premium';
+import type { Plan } from '@/premium';
+import { usePlan, useReviewUnits } from '@/premium/use-premium';
+import { nextLesson } from '@/progress/next-lesson';
 import { useProgress, type ProgressState } from '@/progress/use-progress';
 import { dueWords, whyNothingDue } from '@/review/schedule';
 
 const TRACK_PICTURE_SIZE = 96;
 const TILE_SIZE = 48;
+const NEXT_PICTURE_SIZE = 64;
 
 /** "Đã đăng nhập: lan@example.com", an invitation when signed out, nothing while it loads. */
 function accountLine(account: AccountState): string | null {
@@ -93,6 +96,49 @@ function TrackCard({ track, progress }: { track: Track; progress: ProgressState 
   );
 }
 
+/** Every unit in content order, each track as `unitsOf` lists it. */
+const allUnits: readonly UnitSummary[] = tracks.flatMap(unitsOf);
+
+/** A premium unit is open only with the entitlement; while the plan is unknown it counts as locked. */
+function opensFor(plan: Plan) {
+  return (unit: UnitSummary) => unit.access === 'free' || plan.kind === 'premium';
+}
+
+/** The one obvious next step once a lesson is done: the next unit of the latest track, in its colour. */
+function ContinueCard({ state }: { state: ProgressState }) {
+  const theme = useTheme();
+  const plan = usePlan();
+  const next = state.status === 'ready' ? nextLesson(state.progress, allUnits, opensFor(plan)) : undefined;
+  if (!next) return null;
+  const track = t(`track.${next.track}.name`);
+  const onFill = { color: theme.onFill };
+
+  return (
+    <View style={styles.list}>
+      <ThemedText type="heading" role="heading" aria-level={2}>
+        {t('home.continue')}
+      </ThemedText>
+      <Link href={`/lesson/${next.id}`} asChild>
+        <Tactile
+          tone={Tracks[next.track]}
+          role="link"
+          testID="continue-lesson"
+          accessibilityLabel={t('home.continueLabel', { number: next.number, title: next.title, track })}
+          style={styles.continueCard}>
+          <IconTile hue={Tracks[next.track]} picture={next.picture} size={NEXT_PICTURE_SIZE} />
+          <View style={styles.trackText}>
+            <ThemedText style={onFill}>{t('home.continueWhere', { track, number: next.number })}</ThemedText>
+            <ThemedText type="heading" style={onFill}>
+              {next.title}
+            </ThemedText>
+          </View>
+          <Play color={theme.onFill} size={28} strokeWidth={2.5} fill={theme.onFill} aria-hidden />
+        </Tactile>
+      </Link>
+    </View>
+  );
+}
+
 /** How many words are due now, or why there are none; nothing until progress and its units are read. */
 function ReviewPanel({ state }: { state: ProgressState }) {
   const theme = useTheme();
@@ -152,6 +198,8 @@ export default function HomeScreen() {
             )}
           </View>
 
+          <ContinueCard state={progress} />
+
           <View style={styles.list}>
             <ThemedText type="heading" role="heading" aria-level={2}>
               {t('home.chooseTrack')}
@@ -199,6 +247,13 @@ const styles = StyleSheet.create({
   trackCard: {
     borderRadius: Radius.card,
     padding: Space.xl,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.lg,
+  },
+  continueCard: {
+    borderRadius: Radius.card,
+    padding: Space.lg,
     flexDirection: 'row',
     alignItems: 'center',
     gap: Space.lg,

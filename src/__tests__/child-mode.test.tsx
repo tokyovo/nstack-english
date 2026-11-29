@@ -118,6 +118,17 @@ describe('child mode', () => {
     expect(within(everyday).getByText(/^Đã học xong 0\/\d+ bài$/)).toBeOnTheScreen();
   });
 
+  it("offers the child's own next lesson first on home, not the parent's", async () => {
+    fakeServer();
+    const store = createProgressStore();
+    await store.completeLesson(LOCAL_PROFILE_ID, { unitId: 'everyday-a0-u1', correct: 10, total: 12 });
+    await store.completeLesson('c1', { unitId: 'kids-a0-u1', correct: 10, total: 12 });
+    await switchToNa();
+
+    expect(await screen.findByRole('link', { name: 'Học tiếp: Bài 2: Màu sắc. Trẻ em' })).toBeOnTheScreen();
+    expect(screen.getAllByRole('link')[0].props.testID).toBe('continue-lesson');
+  });
+
   it("opens a lesson with the child's progress", async () => {
     fakeServer();
     await createProgressStore().completeLesson('c1', { unitId: 'kids-a0-u1', correct: 10, total: 12 });

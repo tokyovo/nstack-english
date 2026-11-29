@@ -11,6 +11,9 @@ export const vi = {
   'home.greeting': 'Chào {name}!',
   'home.parentArea': 'Dành cho bố mẹ',
   'home.parentAreaHint': 'Đổi người học hoặc mở tài khoản.',
+  'home.continue': 'Học tiếp',
+  'home.continueWhere': '{track} · Bài {number}',
+  'home.continueLabel': 'Học tiếp: Bài {number}: {title}. {track}',
 
   'notFound.title': 'Không tìm thấy trang này',
   'notFound.hint': 'Có thể địa chỉ đã cũ hoặc bị gõ nhầm. Về trang chủ để chọn bài học.',
