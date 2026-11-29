@@ -1,0 +1,164 @@
+{
+  "id": "everyday-a1-u17",
+  "track": "everyday",
+  "level": "a1",
+  "number": 17,
+  "kind": "pronunciation",
+  "title": "Âm th, s và z, cụm phụ âm",
+  "picture": "tongue",
+  "goals": [
+    "Có thể nghe ra âm th trong “think”, “three”, “then” và không nhầm với s, t hay d",
+    "Có thể nghe và nói khác nhau âm s và âm z ở cuối từ: “bus” và “buzz”",
+    "Có thể nói đủ các phụ âm đứng liền nhau ở đầu từ: “street”, “clock”"
+  ],
+  "note_vi": "Âm th trong “think” và “three”: đặt đầu lưỡi nhẹ giữa hai hàm răng rồi thổi hơi ra qua khe đó, cổ họng không rung. Người Việt hay đọc âm này như “th” tiếng Việt, tức là chạm đầu lưỡi vào sau răng, nên nghe thành “t”, hoặc đọc thành “s”; vì vậy “three” nghe như “tree” (cái cây), “think” nghe như “sink” (bồn rửa). Âm th trong “then” cũng để lưỡi giữa hai hàm răng nhưng cổ họng rung lên; nếu chạm lưỡi sau răng thì sẽ thành “den” (hang của thú). Âm s và âm z để lưỡi cùng một chỗ, ngay sau răng trên: s chỉ có tiếng gió “xì”, còn z thì cổ họng rung như tiếng ong bay “zzz”. Đặt tay lên cổ để thử: nói z thấy rung, nói s thì không. Người Việt hay đọc z thành s, nhất là ở cuối từ, nên “buzz” (tiếng vo ve của ong) nghe như “bus” (xe buýt). Cụm phụ âm: tiếng Anh có hai, ba phụ âm đứng liền nhau, như “str” trong “street” hay “cl” trong “clock”. Hãy nói liền mạch đủ từng âm, không chêm âm “ơ” vào giữa và không bỏ âm nào: bỏ s thì “street” thành “treat”, bỏ c thì “clock” thành “lock”.",
+  "source": "original",
+  "words": [
+    { "id": "everyday-a1-u17-think", "en": "think", "vi": "nghĩ", "abstract": true },
+    { "id": "everyday-a1-u17-sink", "en": "sink", "vi": "bồn rửa", "abstract": true },
+    { "id": "everyday-a1-u17-three", "en": "three", "vi": "số ba", "picture": "keycap_3" },
+    { "id": "everyday-a1-u17-tree", "en": "tree", "vi": "cái cây", "picture": "deciduous_tree" },
+    { "id": "everyday-a1-u17-then", "en": "then", "vi": "sau đó, rồi", "abstract": true },
+    { "id": "everyday-a1-u17-den", "en": "den", "vi": "hang (của thú)", "abstract": true },
+    { "id": "everyday-a1-u17-bus", "en": "bus", "vi": "xe buýt", "abstract": true },
+    { "id": "everyday-a1-u17-buzz", "en": "buzz", "vi": "tiếng vo ve (của ong)", "abstract": true },
+    { "id": "everyday-a1-u17-street", "en": "street", "vi": "đường phố", "abstract": true },
+    { "id": "everyday-a1-u17-treat", "en": "treat", "vi": "món quà nhỏ, sự chiêu đãi", "abstract": true },
+    { "id": "everyday-a1-u17-clock", "en": "clock", "vi": "đồng hồ", "picture": "mantelpiece_clock" },
+    { "id": "everyday-a1-u17-lock", "en": "lock", "vi": "ổ khóa", "picture": "locked" }
+  ],
+  "exercises": [
+    {
+      "id": "everyday-a1-u17-e01",
+      "type": "listen_choose",
+      "audio": "think",
+      "options": ["think", "sink"],
+      "answer": "think",
+      "hint_vi": "Âm th: đầu lưỡi giữa hai hàm răng, thổi hơi ra."
+    },
+    {
+      "id": "everyday-a1-u17-e02",
+      "type": "listen_choose",
+      "audio": "tree",
+      "options": ["three", "tree"],
+      "answer": "tree",
+      "hint_vi": "“tree” bắt đầu bằng t, lưỡi chạm sau răng; “three” có lưỡi giữa hai hàm răng."
+    },
+    {
+      "id": "everyday-a1-u17-e03",
+      "type": "listen_choose",
+      "audio": "then",
+      "options": ["den", "then"],
+      "answer": "then",
+      "hint_vi": "“then”: lưỡi giữa hai hàm răng và cổ họng rung; “den”: lưỡi chạm sau răng."
+    },
+    {
+      "id": "everyday-a1-u17-e04",
+      "type": "listen_choose",
+      "audio": "buzz",
+      "options": ["bus", "buzz"],
+      "answer": "buzz",
+      "hint_vi": "Âm z rung cổ họng như tiếng ong “zzz”; âm s chỉ có tiếng gió."
+    },
+    {
+      "id": "everyday-a1-u17-e05",
+      "type": "listen_choose",
+      "audio": "street",
+      "options": ["street", "treat"],
+      "answer": "street",
+      "hint_vi": "“street” có âm s ở đầu, ngay trước “tr”."
+    },
+    {
+      "id": "everyday-a1-u17-e06",
+      "type": "listen_choose",
+      "audio": "lock",
+      "options": ["clock", "lock"],
+      "answer": "lock",
+      "hint_vi": "“clock” có âm c (k) trước l; “lock” bắt đầu ngay bằng l."
+    },
+    {
+      "id": "everyday-a1-u17-e07",
+      "type": "speak",
+      "text": "think",
+      "vi": "nghĩ"
+    },
+    {
+      "id": "everyday-a1-u17-e08",
+      "type": "listen_choose",
+      "audio": "sink",
+      "options": ["sink", "think"],
+      "answer": "sink",
+      "hint_vi": "Âm s: lưỡi sau răng trên, không đưa ra giữa răng."
+    },
+    {
+      "id": "everyday-a1-u17-e09",
+      "type": "listen_choose",
+      "audio": "three",
+      "options": ["tree", "three"],
+      "answer": "three",
+      "hint_vi": "“three”: đặt lưỡi giữa hai hàm răng và thổi hơi ra, rồi mới đến âm r."
+    },
+    {
+      "id": "everyday-a1-u17-e10",
+      "type": "speak",
+      "text": "three",
+      "vi": "số ba"
+    },
+    {
+      "id": "everyday-a1-u17-e11",
+      "type": "listen_choose",
+      "audio": "den",
+      "options": ["then", "den"],
+      "answer": "den",
+      "hint_vi": "“den” bắt đầu bằng d, lưỡi chạm sau răng trên."
+    },
+    {
+      "id": "everyday-a1-u17-e12",
+      "type": "listen_choose",
+      "audio": "bus",
+      "options": ["buzz", "bus"],
+      "answer": "bus",
+      "hint_vi": "Âm s không rung cổ họng, chỉ có tiếng gió “xì”."
+    },
+    {
+      "id": "everyday-a1-u17-e13",
+      "type": "speak",
+      "text": "buzz",
+      "vi": "tiếng vo ve (của ong)"
+    },
+    {
+      "id": "everyday-a1-u17-e14",
+      "type": "listen_choose",
+      "audio": "treat",
+      "options": ["treat", "street"],
+      "answer": "treat",
+      "hint_vi": "“treat” bắt đầu ngay bằng “tr”, không có âm s phía trước."
+    },
+    {
+      "id": "everyday-a1-u17-e15",
+      "type": "listen_choose",
+      "audio": "clock",
+      "options": ["lock", "clock"],
+      "answer": "clock",
+      "hint_vi": "“clock” có âm c (k) ngay trước l."
+    },
+    {
+      "id": "everyday-a1-u17-e16",
+      "type": "speak",
+      "text": "then",
+      "vi": "sau đó, rồi"
+    },
+    {
+      "id": "everyday-a1-u17-e17",
+      "type": "speak",
+      "text": "street",
+      "vi": "đường phố"
+    },
+    {
+      "id": "everyday-a1-u17-e18",
+      "type": "speak",
+      "text": "clock",
+      "vi": "đồng hồ"
+    }
+  ]
+}
