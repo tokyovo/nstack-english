@@ -1221,3 +1221,16 @@
 - Native reader u16 (controller-run fresh subagent): problems: book/boot not a minimal pair (vowel differs) -> true k/t pair; e15 tip follows; e05 tip wrong (lips not closed does not give "cut") -> e09 wording; cup meaning "cái cốc (cái ly)". Other pairs and tips correct. All sent to the merge builder
 - drills-merge a32268b merged: T56 combined (T55's schema kept), generated files rebuilt by their scripts, rule `minimalPairs` (red first, then u17 price/prize failed) -> u17 bus/buzz (sip/zip: "sip" heard as zip with every ending); u16 reader fixes: book/boot -> bike/bite, e05/e15 tips, cup meaning, hot_beverage picture. Merged: typecheck 0, lint 0, jest 738, `audio -- generate` 0 to render; builder: `check --keys` u16 12/12, u17 12/12, sample 0.05 50/50, e2e premium/tracks/a11y 32 passed
 - Native reader on changed items (fresh subagent): problems, 2 minor: u16-e15 tip vague -> names the back of the tongue; u17 goal 2 wording -> fixed (text replacements, jest content 119 pass). Everything else pass
+## 2026-11-29 verify drills
+- Read: verify/SKILL.md adc6a8a
+- [x] 1. Clean tree. nstack/drills 290cf67 synced with main 7a43bc4 (tree unchanged), clean
+- [x] 2. Project checks. typecheck 0, lint 0, jest 738, test:server 0, test:drive 0, e2e 64 passed + 4 skipped (load average 31); android: item 5
+- [x] 3. Every acceptance criterion in scope has a passing check. 1-2 content.test + check.test (pronunciation rule, minimalPairs); 3 `audio -- check --keys` u16 12/12, u17 12/12 (builder) + 0 new exceptions; 4 score.test judgeSpeech pair cases; 5 e2e premium u16 + /track/everyday screenshot. check-features 0 (drills row added)
+- [x] 4. Every new check bites. content rule red on a bad pair (T55) and on u17 price/prize (merge builder); judgeSpeech threshold 0 -> 4 failed; minimalPairs unit test red first
+- [ ] 5. The real thing runs.
+- [ ] 6. Every changed screen looks right.
+- [x] 7. Nothing got weaker. no skips/any/disables in the diff (scan below at ship)
+- [x] 8. No new warnings or errors. none beyond the npm .npmrc warning
+- [x] 9. Access is enforced. units are premium through the existing route; check-security 0 (14 deny proofs)
+- [ ] Done when: every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
+- Critique /tmp/drills-shots/track-390-light.png: A1 group reads Bài 8, 9, 10, 16, 17 then A2 Bài 11: the numbers look broken -> fix: drill units show "Luyện phát âm" instead of "Bài n" wherever a unit number is shown (track row and its label, Học tiếp card); spec change logged in plan
