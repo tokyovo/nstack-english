@@ -32,6 +32,9 @@ type Phase =
   | { kind: 'heard'; transcript: string }
   | { kind: 'selfCheck'; reason: SelfCheckReason };
 
+/** A self-check button's answer: the learner judged it, not the recogniser. */
+const selfMarked: AnswerSource = { by: 'self' };
+
 const notices: Partial<Record<SelfCheckReason, string>> = {
   denied: t('lesson.micDenied'),
   failed: t('lesson.recognitionFailed'),
@@ -179,8 +182,8 @@ export function SpeakAnswer({ exercise, canListen, answered, onCheck }: Props) {
         <View style={styles.body}>
           {notice ? <ThemedText role="alert">{notice}</ThemedText> : null}
           <ThemedText>{canListen ? t('lesson.selfCheckListen') : t('lesson.selfCheckRead')}</ThemedText>
-          <ActionButton label={t('lesson.selfPass')} onPress={() => onCheck(true, { by: 'self' })} testID="self-pass" />
-          <ActionButton label={t('lesson.selfFail')} kind="secondary" onPress={() => onCheck(false, { by: 'self' })} testID="self-fail" />
+          <ActionButton label={t('lesson.selfPass')} onPress={() => onCheck(true, selfMarked)} testID="self-pass" />
+          <ActionButton label={t('lesson.selfFail')} kind="secondary" onPress={() => onCheck(false, selfMarked)} testID="self-fail" />
         </View>
       );
     }
