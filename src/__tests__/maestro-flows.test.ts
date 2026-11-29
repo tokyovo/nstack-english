@@ -63,6 +63,11 @@ describe('Maestro flows', () => {
     }
   });
 
+  it('sees the streak of one day on home after the lesson, once the app is opened again', () => {
+    const text = readFileSync(join(MAESTRO, 'lesson.yaml'), 'utf8');
+    expect(text).toMatch(/- stopApp\n- launchApp:[\s\S]*?visible: "Chọn chủ đề"[\s\S]*?\n- assertVisible: "Chuỗi 1 ngày"\n/);
+  });
+
   it('presses Android back after leaving the lesson result, and checks the result does not come back', () => {
     const text = readFileSync(join(MAESTRO, 'lesson.yaml'), 'utf8');
     expect(text).toMatch(

@@ -1,5 +1,6 @@
 # Completes everyday A0 u1 on Android, leaves the result for the track list, presses back without
-# reopening the finished lesson, restarts the app, and sees the lesson completed.
+# reopening the finished lesson, restarts the app, sees a streak of one day on home and the lesson
+# completed.
 # Run: MAESTRO_CLI_NO_ANALYTICS=1 npm run drive -- android-test .maestro/lesson.yaml
 # Each word card and exercise is answered by steps/answer-step.yaml, whatever its kind and place,
 # so the flow does not change when the unit's content does.
@@ -47,6 +48,8 @@ appId: app.hocenglish
 - extendedWaitUntil:
     visible: "Chọn chủ đề"
     timeout: 60000
+# The lesson's answers were today's practice: home's week panel starts a streak of one day.
+- assertVisible: "Chuỗi 1 ngày"
 - openLink: hocenglish://lesson/everyday-a0-u1
 - assertVisible: "Bạn đã học xong bài này."
 - assertVisible: "Học lại"

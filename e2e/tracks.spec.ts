@@ -98,3 +98,36 @@ test('after everyday A0 u1, "Học tiếp" on home opens u2', async ({ page }) =
   await expect(page.getByRole('heading', { level: 1, name: next.title })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('an answer today fills today on the week panel and starts a streak of one day, in local time', async ({
+  browser,
+}) => {
+  // 23:30 UTC on Wednesday 25 November is 06:30 on Thursday 26 November in Hà Nội.
+  const context = await browser.newContext({ timezoneId: 'Asia/Ho_Chi_Minh' });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await withoutSpeech(page);
+  await page.clock.install({ time: new Date('2026-11-25T23:30:00.000Z') });
+  const unit = loadUnit('everyday/a0/u1.json');
+
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: /^Đời sống/ })).toContainText(/Đã học xong 0\/\d+ bài/);
+  await expect(page.getByTestId('week-panel')).toHaveCount(0);
+
+  await page.goto(`/lesson/${unit.id}`);
+  await button(page, 'Bắt đầu học').click();
+  for (let i = 0; i < unit.words.length; i++) await button(page, 'Tiếp tục').click();
+  await answerRight(page, unit.exercises[0]);
+  await expect(page.getByText('Đúng rồi!')).toBeVisible();
+
+  await page.goto('/');
+  const panel = page.getByTestId('week-panel');
+  await expect(panel.getByRole('heading', { level: 2, name: 'Tuần này: 1 ngày' })).toBeVisible();
+  await expect(panel.getByText('Chuỗi 1 ngày', { exact: true })).toBeVisible();
+  await expect(panel.getByRole('img', { name: 'Hôm nay, Thứ Năm: đã học' })).toBeVisible();
+  await expect(panel.getByRole('img', { name: 'Thứ Tư: chưa học' })).toBeVisible();
+  await expect(panel.getByRole('img', { name: /: đã học$/ })).toHaveCount(1);
+  await expectNoSeriousAxeViolations(page);
+  expect(errors).toEqual([]);
+  await context.close();
+});

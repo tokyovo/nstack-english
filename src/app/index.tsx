@@ -14,6 +14,7 @@ import { AVATAR_SIZE } from '@/components/picture-picker';
 import { nothingDueHint } from '@/components/review/review-session';
 import { Tactile } from '@/components/tactile';
 import { ThemedText } from '@/components/themed-text';
+import { WeekPanel } from '@/components/week-panel';
 import { progressLine, TrackProgress } from '@/components/track-progress';
 import { Elevation, MaxContentWidth, Radius, Space, Tracks } from '@/constants/theme';
 import { tracks, unitsOf, type Track, type UnitSummary } from '@/content';
@@ -199,6 +200,8 @@ export default function HomeScreen() {
           </View>
 
           <ContinueCard state={progress} />
+
+          {progress.status === 'ready' && <WeekPanel days={progress.progress.days} />}
 
           <View style={styles.list}>
             <ThemedText type="heading" role="heading" aria-level={2}>

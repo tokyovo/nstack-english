@@ -137,6 +137,55 @@ describe('Học tiếp card (/)', () => {
   });
 });
 
+describe('This week panel (/)', () => {
+  const answer = () => createProgressStore().recordAnswer(LOCAL_PROFILE_ID, { itemId: 'everyday-a0-u1-e1', correct: true });
+
+  it('is not shown before any answer', async () => {
+    await renderApp('/');
+
+    expect(await within(screen.getByRole('link', { name: /^Đời sống/ })).findByText(/^Đã học xong 0/)).toBeOnTheScreen();
+    expect(screen.queryByTestId('week-panel')).toBeNull();
+  });
+
+  it('after an answer today, shows one day this week, today filled, and a streak of one day', async () => {
+    await answer();
+    await renderApp('/');
+
+    const panel = await screen.findByTestId('week-panel');
+    expect(within(panel).getByRole('heading', { name: 'Tuần này: 1 ngày' })).toBeOnTheScreen();
+    expect(within(panel).getByText('Chuỗi 1 ngày')).toBeOnTheScreen();
+    const days = within(panel).getAllByRole('img');
+    expect(days).toHaveLength(7);
+    expect(days.filter((day) => /: đã học$/.test(String(day.props.accessibilityLabel)))).toHaveLength(1);
+    expect(within(panel).getByRole('img', { name: /^Hôm nay, (Thứ (Hai|Ba|Tư|Năm|Sáu|Bảy)|Chủ nhật): đã học$/ })).toBeOnTheScreen();
+  });
+
+  it('sits between the Học tiếp card and the track cards', async () => {
+    await answer();
+    await completeEverydayUnit1();
+    await renderApp('/');
+
+    await screen.findByTestId('week-panel');
+    const order = screen
+      .getAllByTestId(/^(continue-lesson|week-panel|track-everyday)$/)
+      .map((element) => String(element.props.testID));
+    expect(order).toEqual(['continue-lesson', 'week-panel', 'track-everyday']);
+  });
+
+  it('hides the streak line when the last practised day is three days ago', async () => {
+    const threeDaysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000);
+    await createProgressStore({ now: () => threeDaysAgo }).recordAnswer(LOCAL_PROFILE_ID, {
+      itemId: 'everyday-a0-u1-e1',
+      correct: true,
+    });
+    await renderApp('/');
+
+    const panel = await screen.findByTestId('week-panel');
+    expect(within(panel).getByRole('heading', { name: /^Tuần này: [01] ngày$/ })).toBeOnTheScreen();
+    expect(within(panel).queryByText(/^Chuỗi/)).toBeNull();
+  });
+});
+
 describe('Track screen (/track/<track>)', () => {
   it('lists the units of each level, not yet started', async () => {
     await renderApp('/track/everyday');
