@@ -123,6 +123,31 @@ test('a parent deletes a child with the keyboard only, and focus never gets lost
   expect(errors).toEqual([]);
 });
 
+test('the picture picker is one Tab stop and the arrow keys choose within it', async ({ page, request }) => {
+  const session = await signUp(request);
+  await openSignedIn(page, session, '/profiles');
+
+  const name = page.getByLabel('Tên gọi của bé', { exact: true });
+  await name.focus();
+  await page.keyboard.press('Tab');
+  const cat = page.getByRole('radio', { name: 'Mèo' });
+  await expect(cat).toBeFocused();
+
+  await page.keyboard.press('ArrowRight');
+  const dog = page.getByRole('radio', { name: 'Chó' });
+  await expect(dog).toBeFocused();
+  await expect(dog).toBeChecked();
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowUp');
+  await expect(page.getByRole('radio', { name: 'Gấu túi' })).toBeChecked();
+
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByRole('radio', { name: 'Gấu túi' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(name).toBeFocused();
+});
+
 test('a nickname with only spaces is refused next to the field, and what was typed stays', async ({ page, request }) => {
   const session = await signUp(request);
   await openSignedIn(page, session, '/profiles');
