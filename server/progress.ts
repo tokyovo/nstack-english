@@ -18,7 +18,8 @@ const invalidProgress = { error: 'invalid_progress' };
  * profile, or a child's token for that child only; any other profile answers 404, so ids
  * reveal nothing. PUT merges the client's copy into the stored one and returns the result. Units
  * and items that are not in the content are dropped, and the merge keeps a few answers per item,
- * so a stored document stays small.
+ * so a stored document stays small. Practised days are kept; one later than tomorrow (UTC) makes
+ * the document invalid, so a wrong device clock cannot fill the future.
  */
 export function progressRoutes(db: DatabaseSync, now: () => Date, units: readonly Unit[]) {
   const app = new Hono<AuthEnv>();
@@ -37,7 +38,7 @@ export function progressRoutes(db: DatabaseSync, now: () => Date, units: readonl
     async (c) => {
       const profileId = c.req.param('id');
       if (!mayReach(db, c.get('user'), c.get('scope'), profileId)) return c.json(notFound, 404);
-      const incoming = parseProgress(await readJson(c), profileId);
+      const incoming = parseProgress(await readJson(c), profileId, { now: now() });
       if (!incoming) return c.json(invalidProgress, 400);
       // No await between this read and the write, so concurrent PUTs cannot lose each other's answers.
       const merged = mergeProgress(storedProgress(db, profileId), onlyKnown(incoming, known));
