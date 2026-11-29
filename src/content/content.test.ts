@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 import { audioTexts, checkAudio, entryFiles, filesSource, readAudioDir } from '@/audio/catalogue';
+import { emptyProgress } from '@/progress/schema';
+import { reviewSession } from '@/review/session';
 
 import { checkContent } from './check';
 import { unitFiles } from './files';
@@ -62,11 +64,42 @@ describe('content files', () => {
   });
 });
 
+/**
+ * Every English text a review of these units can hand the player: each word as the listen step
+ * (second in its unit, where the rotation listens) and as the one spoken word (alone in its unit).
+ */
+function reviewHeardTexts(units: readonly Unit[]): string[] {
+  const finished = '2026-11-27T08:00:00.000Z';
+  const aDayLater = new Date(Date.parse(finished) + 24 * 60 * 60 * 1000);
+  return units.flatMap((unit) => {
+    const progress = emptyProgress('local');
+    progress.lessons[unit.id] = { firstCompletedAt: finished, lastCompletedAt: finished, bestCorrect: 1, total: 1, timesCompleted: 1 };
+    return unit.words.flatMap((word, index) => {
+      const others = unit.words.filter((_, i) => i !== index);
+      const listenedTo = { ...unit, words: [...others.slice(0, 1), word, ...others.slice(1)] };
+      const spoken = { ...unit, words: [word] };
+      return [
+        ...reviewSession(progress, [listenedTo], aDayLater, () => 0),
+        ...reviewSession(progress, [spoken], aDayLater, () => 0, { speak: true }),
+      ].flatMap(({ exercise }) => {
+        if (exercise.type === 'listen_choose') return [exercise.audio];
+        if (exercise.type === 'speak') return [exercise.text];
+        return [];
+      });
+    });
+  });
+}
+
 describe('generated audio (content/audio)', () => {
   const stored = readAudioDir(audioDir);
 
   it('has a current file for every text a learner hears, and nothing else', () => {
     expect(checkAudio(audioTexts(valid), stored)).toEqual([]);
+  });
+
+  it('has a file for every text a review can play, so Nghe never falls back to the device voice', () => {
+    const lessonTexts = audioTexts(valid);
+    expect(checkAudio([...new Set([...lessonTexts, ...reviewHeardTexts(valid)])], stored)).toEqual([]);
   });
 
   it('matches src/audio/files.ts (run `npm run audio -- generate` after changing content)', () => {
