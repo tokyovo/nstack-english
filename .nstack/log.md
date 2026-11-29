@@ -1176,9 +1176,9 @@
 - Read: review/SKILL.md c151f88
 - [x] 1. Dispatch. reviewer at the polish head, diff origin/main...HEAD
 - [x] 2. n/a: no auth, payments, migrations, concurrency or public API
-- [ ] 3. Act on every finding.
-- [ ] 4. Review the fixes
-- [ ] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
+- [x] 3. Act on every finding. round 1: important (2^n readings) fixed 2eed485, nit (u1-e12 repeat) fixed 5d4b75d; round 2 (512c4f2): pass, nit: the same-length merge line untested -> test added 5f7c649, red with `best ?? extended`, green restored
+- [x] 4. Review the fixes. round 2 reviewer read and ran both fixes (jest 721, playwright 30, screenshots, content): pass
+- [x] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
 - ship habit (entry on the habit branch, items 1-2): 3. pushed nstack/habit; 4. PR #11; 5. CI run 46223564804: tests 4m19s, iOS 26m49s pass; 6. squash c41cbce; 7. main c41cbce: npm ci 0, typecheck 0, lint 0, jest 696, test:server 0, test:drive 0, CI success; branches cleaned below
 - Review polish round 1 (25d6650): important: score.ts readings double per 2-3 digit token (2^n, spread into Math.max): 18 tokens 3.2 s then RangeError; a child counting to 30 freezes the speak step -> fix builder (debug); nit: kids-a0-u1-e12 repeats e02 exactly -> spec change: replacement may use another picturable word of the unit; same builder
 - Trap (run 5): a cleanup loop that removed every clean agent worktree also removed a just-dispatched builder's worktree (clean because it had not committed yet); the builder was stopped and re-dispatched, nothing lost. Rule kept: remove agent worktrees only after every dispatched agent has reported
