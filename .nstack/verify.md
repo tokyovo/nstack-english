@@ -1,14 +1,14 @@
 # Verify
 | Check | Speed | Command | Last result |
 |---|---|---|---|
-| typecheck | fast | npm run typecheck | pass (2026-11-29, bcc26b7) |
-| lint | fast | npm run lint | pass (2026-11-29, bcc26b7) |
-| unit | fast | npm test | pass, 641 tests (2026-11-29, bcc26b7) |
-| server | fast | npm run test:server | pass (2026-11-29, bcc26b7) |
-| drive | fast | npm run test:drive | pass (2026-11-29, bcc26b7) |
-| e2e | full | npm run e2e | pass, 58 tests + 4 screenshot-only skipped (2026-11-29, bcc26b7) |
-| drive check | full | npm run drive -- check | pass (2026-11-29, 327af52) |
-| android | full | npm run drive -- android-build && npm run drive -- android-start && npm run drive -- android-test | build 295 s (x86_64); Maestro lesson + review pass (2026-11-29, bcc26b7); review waits 10+ real minutes, run it alone with a long timeout; start the emulator from the same checkout that runs the flows |
+| typecheck | fast | npm run typecheck | pass (2026-11-29, 2663817) |
+| lint | fast | npm run lint | pass (2026-11-29, 2663817) |
+| unit | fast | npm test | pass, 696 tests (2026-11-29, 2663817) |
+| server | fast | npm run test:server | pass (2026-11-29, 2663817) |
+| drive | fast | npm run test:drive | pass (2026-11-29, 2663817) |
+| e2e | full | npm run e2e | pass, 61 tests + 4 screenshot-only skipped (2026-11-29, 2663817); under load average > 16 two specs time out, run with the machine otherwise idle |
+| drive check | full | npm run drive -- check | pass (2026-11-29, c70c2c8) |
+| android | full | npm run drive -- android-build && npm run drive -- android-start && npm run drive -- android-test | build 233 s (x86_64); Maestro lesson + review pass (2026-11-29, 2663817); review waits 10+ real minutes, run it alone with a long timeout; start the emulator from the same checkout that runs the flows |
 
 ## Drive
 How an agent runs and uses the app on its own, without touching anyone's data.

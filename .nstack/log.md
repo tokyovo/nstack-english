@@ -1098,12 +1098,12 @@
 - [x] 2. Project checks. typecheck 0, lint 0, jest 694, test:server 0, test:drive 0, drive check pass; e2e full run under load average 22 (Android build + 2 reviewers): 59 passed, 2 failed (review.spec 30 s timeout, sync.spec ECONNRESET); both specs alone: 6 passed; full rerun below
 - [x] 3. Every acceptance criterion in scope has a passing check. 1 schema/merge/parse Jest + server/progress.test (two devices, future key 400, v1 PUT) + e2e sync days; 2 next-lesson.test + e2e Học tiếp; 3 streak.test + e2e week panel in Asia/Ho_Chi_Minh; 4 ui-strings/emoji/theme tests, a11y e2e, screens. check-features 0 (rows added for Học tiếp, week/streak, days sync)
 - [x] 4. Every new check bites. mergeDays -> 8 failed; server without { now } -> 1 fail; streak missed<3 -> 2 failed; Học tiếp card removed -> e2e element not found (builder); restored green
-- [ ] 5. The real thing runs.
+- [x] 5. The real thing runs. saved e2e (CI) at 2663817 under normal load: 61 passed, 4 skipped (screenshot-only): Học tiếp opens u2, week panel in Asia/Ho_Chi_Minh, days synced across devices; Android at 2663817: android-build in 233 s, Maestro lesson.yaml (asserts "Chuỗi 1 ngày" on home after the lesson) exit 0, review.yaml exit 0
 - [x] 6. Every changed screen looks right. /tmp/t49-shots/home-continue-*.png, /tmp/t50-shots/out/home-week-{1280,390}-{light,dark}.png: Học tiếp first, week panel, tracks; dots aligned (fixed in 6a9f0fa), focus ring on the card, no overflow at 390
 - [x] 7. Nothing got weaker. diff colour-audio...habit: no skips, any or disables; tests only added or extended
-- [ ] 8. No new warnings or errors
+- [x] 8. No new warnings or errors. only the known npm .npmrc warning; the 2 e2e failures under load average 22 did not recur at normal load (61 passed)
 - [x] 9. Access is enforced. progress route changed (days): deny proof server/progress.test.ts "another user's profile answers 404 and changes nothing" passes; check-security exit 0 (13 deny proofs) after the generated-audio row became public
-- [ ] Done when: every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
+- [x] Done when: (Not verified: none) every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
 ## 2026-11-29 review habit
 - Read: review/SKILL.md c151f88
 - [x] 1. Dispatch. reviewer at c70c2c8, diff nstack/colour-audio...c70c2c8
@@ -1114,3 +1114,13 @@
 - Round 1: both reviewers, important: one day later than UTC tomorrow makes the PUT 400 and the device keeps sending it, so the profile stops syncing until that date passes -> spec change in plan (server drops future days); nits: v1 body with future answers now 400 (resolved by the same change), next-lesson tie-break `earlierTrack` never exercised -> fix builder dispatched
 - Round 1 fix: 41ab0ff (parseProgress with { now } drops days later than UTC tomorrow; v1 bodies too), f36aedc (tie-break test with units out of tracks order, red without the branch); merged ff: typecheck 0, lint 0, jest 696, test:server 0; bite: old schema.ts -> server 2 fail, schema.test 2 failed. 72 changed lines -> round 2 with both reviewers
 - habit synced with main bc82755 (colour #10): conflicts kept this branch's side; auto-merged vi.ts got duplicate keys -> restored (tree equal to pre-merge). Lesson (second time after colour-audio): after merging main into a branch that already holds main's squashed slice, `git diff <pre-merge> HEAD` must be empty before going on
+## 2026-11-29 ship habit
+- Read: ship/SKILL.md b51cd2a
+- [x] 1. Commit. slice on nstack/habit; plan Done line, verify.md results and rows
+- [x] 2. Sync. origin/main bc82755 merged (508d1e3 line), nothing newer
+- [ ] 3. Push
+- [ ] 4. Open the PR
+- [ ] 5. Wait for CI
+- [ ] 6. Merge
+- [ ] 7. Confirm and clean up.
+- [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
