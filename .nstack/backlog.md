@@ -45,3 +45,5 @@
 - 6 (v2 r2 c2) TalkBack check on Android: profiles delete focus moves (sendAccessibilityEvent) and the picture picker next/previous actions were proved in Jest and web e2e only. Evidence: polish verify
 - 7 (v1 r3 c3) CI warns that actions/checkout@v4 and actions/setup-node@v4 target the deprecated Node.js 20 (forced onto Node 24); move to versions built for Node 24 before GitHub drops 20. Evidence: main CI 2026-11-29
 - 6 (v2 r2 c3) A pronunciation listen_choose falls back to showing its audio text when no clip can play and the device has no English voice, which gives the answer away; hide the item or say so instead. Evidence: T56 builder
+- 6 (v2 r1 c3) At 1280 px a drill tile's "Luyện phát âm" label shares its row with the Premium tag and wraps to two lines, so drill tiles are taller than their neighbours; put the tag on its own line or shorten. Evidence: drills review round 2
+- 6 (v2 r1 c3) The lesson intro band shows the unit's first pictured word, not `unit.picture` (u17 shows a keycap 3, u16 a hot drink); use the unit picture. Evidence: drills review round 2
