@@ -1010,3 +1010,13 @@
 - [ ] 3. Act on every finding.
 - [ ] 4. Review the fixes
 - [ ] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
+- colour-audio 2026-11-29: merged nstack/voices (natural audio) at a04fa49: package.json conflict, both sides added an mp3 Jest transform -> kept jest/named-asset-transformer.js, removed __mocks__/mp3-transformer.js; exercise-step answer-sheet test expects `.normal` of the { normal, slow } map; typecheck 0, lint 0, jest 628, test:drive 0
+## 2026-11-29 build T45
+- Read: build/SKILL.md db7dbe0
+- [x] 1. Branch. nstack/colour-audio at a04fa49; builder on nstack/colour-t45
+- [x] 2. Starting state. typecheck 0, lint 0, jest 628 at a04fa49
+- [x] 3. Dispatch. builder in worktree, Parallel: 2 (with the voices reviewer)
+- [ ] 4. Read the reply
+- [ ] 5. Prove it yourself.
+- [ ] 6. Record.
+- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
