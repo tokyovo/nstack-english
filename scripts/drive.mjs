@@ -388,7 +388,6 @@ async function commandAndroidStart(args) {
 
   const existing = runningEmulator();
   if (existing) {
-    writeJson(ANDROID_STATE_FILE, existing);
     if (args.includes('--json')) print(JSON.stringify(existing));
     else print(`Already running: ${existing.serial}`);
     return;
