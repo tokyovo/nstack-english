@@ -305,3 +305,15 @@
 - [x] 7. Look for siblings. clock use in e2e: lesson.spec.ts:414 screenshot test already pauses before the click and runs 600 ms; review/tracks/sync install with a fixed time only, no burst-before-pause race
 - [x] Done when: the reproduction passes, fails again with the fix reverted, is kept as a test (the test itself, :351), and no `[DEBUG-` lines remain (grep 0)
 - Cause: the clock was paused after the result mounted, so a stall over 1.6 s on a slow runner let the burst end first. Fix: pause before the click, step 1 ms until onLayout's timer has measured the text and the burst mounts.
+## 2026-11-29 verify flaky-burst
+- Read: verify/SKILL.md adc6a8a
+- [x] 1. Clean tree. ce03c87 on nstack/flaky-burst, clean
+- [x] 2. Project checks. typecheck 0, lint 0, jest 740, test:server 0, test:drive 0, e2e 64 passed + 4 skipped (load 3.6), drive check 0; android n/a: test-only change to a web e2e spec, no app code
+- [x] 3. Every acceptance criterion in scope has a passing check. ticket = the test is stable on a slow runner: stall 0/1.8/5 s 3/3 each, 30/30 at --workers 6; check-features 0
+- [x] 4. Every new check bites. old test + 1.8 s stall: 3/3 red; new test + tap made a no-op in celebration.tsx: red (burst expected 0, received 1), restored, tree clean
+- [x] 5. The real thing runs. the saved e2e drives the exported app in Chromium (full suite above)
+- [x] 6. n/a: no screen changed (e2e spec only)
+- [x] 7. Nothing got weaker. diff: one expect moved into toPass with the same count 1; no skip/only/any/disable
+- [x] 8. No new warnings or errors. only the npm .npmrc warning, as before
+- [x] 9. n/a: no route, query or auth code touched
+- [x] Done when: every gate item ticked; Not verified: none
