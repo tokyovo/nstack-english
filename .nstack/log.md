@@ -997,12 +997,12 @@
 - [x] 2. Project checks. typecheck 0, lint 0, jest 552, test:server 0, test:drive 0, e2e 52 passed (0 skipped), drive check pass (40 screenshots); android: see item 5
 - [x] 3. Every acceptance criterion in scope has a passing check. 1: catalogue.test pace/filters + `audio -- generate` (0 rendered on rerun); 2: content.test (missing, stale, orphan, collision); 3: `audio -- check --sample 1` exit 0 (959 match, 6 excepted = 1.0%, 0 mismatch); 4: play.test (file, slow, fallback) + e2e "Nghe plays the recordings..."; 5: SOURCES.md lists Kokoro, whisper-base.en, whisper-small.en. check-features 0
 - [x] 4. Every new check bites. injected atempo in renderFilters -> catalogue.test 1 failed; word pace 0.9 -> catalogue 11 failed, content 1 failed; slow clip ignored in play.ts -> play.test 1 failed; bitrate 64 -> content.test 1 failed (stale); restored: 55 + 75 pass, tree clean
-- [ ] 5. The real thing runs.
+- [x] 5. The real thing runs. e2e (saved, runs in CI) "Nghe plays the recordings ... not the device voice" passes at a9d1e90 (52 passed); Android at a9d1e90: android-build 249 s, Maestro lesson.yaml (taps listen-word/listen-exercise) exit 0, review.yaml exit 0 on emulator-5554
 - [x] 6. Every changed screen looks right. word card + example Nghe at /tmp/voices-shots/word-{1280-light,390-light,390-dark}.png: hierarchy word > gloss > Nghe, no overflow, controls readable in dark, 0 console errors (colour slice restyles this screen)
 - [x] 7. Nothing got weaker. no any/ts-ignore/eslint-disable/skip in origin/main...HEAD; removed tests are the "device voice speaks" ones rewritten under T39's logged spec change (Nghe from the file), each with its replacement (word-card.test 105/113, exercise-step.test 425, native-config.test 40, e2e lesson 156)
 - [x] 8. No new warnings or errors. jest/e2e/check output: one npm warning (Unknown project config "onnxruntime-node-install-cuda") on every npm command, from the slice's .npmrc. Decision: kept; onnxruntime-node reads the skip only from that config or an env var, and without it a plain `npm ci` tries the CUDA download that fails; backlog line covers a future npm. No other warnings; verify.md counts updated after Android
 - [x] 9. Access is enforced. no route/auth change; check-security against a drive copy exit 0 (12 deny proofs, no secrets in bundle, headers ok, npm audit 0 high)
-- [ ] Done when: every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
+- [x] Done when: (Not verified: none; the 6 excepted words wait for a person's ear, parked non-blocking in needs-human.md) every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
 ## 2026-11-29 review voices
 - Read: review/SKILL.md c151f88
 - [x] 1. Dispatch. reviewer in worktree at c9c84b7 (code e51ead7), diff origin/main...HEAD
@@ -1053,3 +1053,13 @@
 - [ ] 5. Prove it yourself.
 - [ ] 6. Record.
 - [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+## 2026-11-29 ship voices
+- Read: ship/SKILL.md b51cd2a
+- [x] 1. Commit. slice commits on nstack/voices; plan Done line, verify.md results, features row
+- [ ] 2. Sync.
+- [ ] 3. Push
+- [ ] 4. Open the PR
+- [ ] 5. Wait for CI
+- [ ] 6. Merge
+- [ ] 7. Confirm and clean up.
+- [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
