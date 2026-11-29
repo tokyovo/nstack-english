@@ -1069,16 +1069,26 @@
 - [x] 2. Project checks. typecheck 0, lint 0, jest 640, test:server 0, test:drive 0, e2e 58 passed + 4 skipped (screenshot-only without SCREENS_DIR), drive check pass (at a04fa49 code + T45; rerun below), android: see item 5
 - [x] 3. Every acceptance criterion in scope has a passing check. 1 theme.test contrast pairs + hex scan; 2 Tactile/primitive state tests; 3 content.test pictures/abstract + emoji scan; 4 tracks.test + e2e tracks/premium; 5 word-card/exercise-step tests + e2e lesson incl. Nghe chậm slow mp3; 6 celebration.test (reduced motion) + e2e results (sounds 200 and play); 7 account/profiles/premium/review tests + e2e; 8 a11y e2e 22 + critique logs per ticket. check-features 0
 - [x] 4. Every new check bites. per ticket in build entries (T40-T44, T47 run 4; T45 hasSlowAudioFile -> 5 failed; T46 builder red-first, reduced-motion test); restored green
-- [ ] 5. The real thing runs.
+- [x] 5. The real thing runs. saved e2e (CI): lesson/review/tracks/premium/account/profiles/child-mode/a11y, 58 passed at bcc26b7; Android at bcc26b7: android-build in 295 s, Maestro lesson.yaml exit 0 and review.yaml exit 0 on the emulator (also at 9ac0936's APK)
 - [x] 6. Every changed screen looks right. drive screens /tmp/colour-screens (44 files, every screen 1280/390 light/dark): home-1280-light, track-kids-390-dark, profiles-390-light read: track colours, drawn pictures, lips, illustrated empty state, no overflow; lesson states /tmp/t46-screens, /tmp/t45-shots; per-screen nine-line critiques logged in T42-T47
 - [x] 7. Nothing got weaker. no any/ts-ignore/eslint-disable/only in origin/main...HEAD; one test.skip is the SCREENS_DIR guard (T43, screenshot-only); removed tests renamed under spec changes: tracks.test 159 (one way back, T47), manifest.test 39 (+picture), check.test 169 (pictures every track, T41), access.test 45
 - [x] 8. No new warnings or errors. only the known npm .npmrc warning (voices, backlog); e2e and jest output have no new warnings
 - [x] 9. Access is enforced. no route/auth change; check-security against a drive copy exit 0 (12 deny proofs, no secrets, headers, audit 0 high)
-- [ ] Done when: every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
+- [x] Done when: (Not verified: none) every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
 ## 2026-11-29 review colour
 - Read: review/SKILL.md c151f88
 - [x] 1. Dispatch. reviewer in worktree at the colour-audio head, diff origin/main...HEAD
 - [x] 2. n/a: no auth, payments, migrations, concurrency or public API
-- [ ] 3. Act on every finding.
-- [ ] 4. Review the fixes
-- [ ] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
+- [x] 3. Act on every finding. reviewer at 9db7d76: pass, 1 nit (result count showed its end for a frame before the motion setting was read) fixed bcc26b7: new test red (Expected 0, Received 8) with the setting held unresolved, then green
+- [x] 4. Review the fixes. small-fix exception (1 line of product code + test, seen red then green): jest 641, e2e 58 passed at bcc26b7
+- [x] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
+## 2026-11-29 ship colour
+- Read: ship/SKILL.md b51cd2a
+- [x] 1. Commit. slice on nstack/colour-audio (pushed as nstack/colour, a fast-forward of the old remote branch); plan Done line, verify.md results
+- [x] 2. Sync. origin/main 3006083 already merged (9ac0936); nothing newer
+- [ ] 3. Push
+- [ ] 4. Open the PR
+- [ ] 5. Wait for CI
+- [ ] 6. Merge
+- [ ] 7. Confirm and clean up.
+- [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
