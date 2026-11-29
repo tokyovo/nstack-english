@@ -1,7 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { userEvent } from '@testing-library/react-native';
 import { Stack } from 'expo-router';
-import { renderRouter, screen, within } from 'expo-router/testing-library';
+import { renderRouter, screen, waitFor, within } from 'expo-router/testing-library';
+import { AccessibilityInfo } from 'react-native';
 
 import { signIn } from '@/account';
 import AccountScreen from '@/app/account';
@@ -80,6 +81,15 @@ function StackLayout() {
 
 function renderApp(initialUrl: string) {
   return renderRouter({ _layout: StackLayout, account: AccountScreen, profiles: ProfilesScreen }, { initialUrl });
+}
+
+/** Where focus was last sent, by testID: a screen reader's focus on native (the web moves DOM focus, see e2e). */
+function watchFocus() {
+  const send = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
+  return () => {
+    const [target, event] = send.mock.lastCall ?? [];
+    return event === 'focus' ? (target as unknown as { props: { testID?: string } }).props.testID : undefined;
+  };
 }
 
 async function signedIn() {
@@ -216,6 +226,24 @@ describe('Profiles screen (/profiles)', () => {
 
     expect(await screen.findByText('Đã xóa hồ sơ của Bé Na.')).toBeOnTheScreen();
     expect(screen.queryByTestId('profile-c1')).not.toBeOnTheScreen();
+  });
+
+  it('keeps focus on the safe choice while deleting: Giữ lại, back to Xóa, then adding a profile', async () => {
+    fakeServer();
+    await signedIn();
+    const focused = watchFocus();
+    const press = userEvent.setup();
+
+    await press.press(await screen.findByRole('button', { name: 'Xóa hồ sơ Bé Na' }));
+    expect(focused()).toBe('profile-c1-keep');
+
+    await press.press(screen.getByRole('button', { name: 'Giữ lại' }));
+    expect(focused()).toBe('profile-c1-delete');
+
+    await press.press(screen.getByRole('button', { name: 'Xóa hồ sơ Bé Na' }));
+    await press.press(screen.getByRole('button', { name: 'Xóa hồ sơ' }));
+    await waitFor(() => expect(screen.queryByTestId('profile-c1')).not.toBeOnTheScreen());
+    await waitFor(() => expect(focused()).toBe('profile-new-name'));
   });
 
   it('is reached from the account screen', async () => {

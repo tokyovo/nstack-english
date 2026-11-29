@@ -92,6 +92,37 @@ test('a parent adds, renames and deletes a child profile', async ({ page, reques
   expect(errors).toEqual([]);
 });
 
+test('a parent deletes a child with the keyboard only, and focus never gets lost', async ({ page, request }) => {
+  const errors = collectErrors(page);
+  const session = await signUp(request);
+  await addChild(request, session, 'Bé Na');
+  await openSignedIn(page, session, '/profiles');
+
+  const remove = button(page, 'Xóa hồ sơ Bé Na');
+  await expect(remove).toBeVisible();
+  for (let tabs = 0; tabs < 20 && !(await remove.evaluate((element) => element === document.activeElement)); tabs++) {
+    await page.keyboard.press('Tab');
+  }
+  await expect(remove).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  const keep = button(page, 'Giữ lại');
+  await expect(keep).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(remove).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await expect(keep).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(button(page, 'Xóa hồ sơ')).toBeFocused();
+  await page.keyboard.press('Enter');
+
+  await expect(page.getByText('Đã xóa hồ sơ của Bé Na.')).toBeVisible();
+  // The add form's first control: its "Thêm hồ sơ" button is disabled until a nickname is typed.
+  await expect(page.getByLabel('Tên gọi của bé', { exact: true })).toBeFocused();
+  expect(errors).toEqual([]);
+});
+
 test('a nickname with only spaces is refused next to the field, and what was typed stays', async ({ page, request }) => {
   const session = await signUp(request);
   await openSignedIn(page, session, '/profiles');
