@@ -122,9 +122,9 @@
     {
       "id": "kids-a0-u1-e12",
       "type": "listen_choose",
-      "audio": "dog",
-      "options": ["chicken", "fish", "dog"],
-      "answer": "dog"
+      "audio": "cow",
+      "options": ["chicken", "cow", "duck"],
+      "answer": "cow"
     }
   ]
 }
