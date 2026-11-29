@@ -2,6 +2,8 @@
 // screen in a11y.spec.ts.
 import { expect, test } from '@playwright/test';
 
+import { answerRight, button, collectErrors, expectNoSeriousAxeViolations, loadUnit, withoutSpeech } from './learner.ts';
+
 const PROGRESS_KEY = 'hocenglish.progress.local';
 
 /** Saved progress in the store's version 1 shape, as the lesson player leaves it. */
@@ -60,4 +62,39 @@ test('the track picker can be used with the keyboard', async ({ page }) => {
   await page.keyboard.press('Enter');
 
   await expect(page).toHaveURL(/\/track\/everyday$/);
+});
+
+test('after everyday A0 u1, "Học tiếp" on home opens u2', async ({ page }) => {
+  const errors = collectErrors(page);
+  await withoutSpeech(page);
+  const unit = loadUnit('everyday/a0/u1.json');
+  const next = loadUnit('everyday/a0/u2.json');
+
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: /^Đời sống/ })).toContainText(/Đã học xong 0\/\d+ bài/);
+  await expect(page.getByRole('heading', { name: 'Học tiếp' })).toHaveCount(0);
+
+  await page.goto(`/lesson/${unit.id}`);
+  await button(page, 'Bắt đầu học').click();
+  for (let i = 0; i < unit.words.length; i++) await button(page, 'Tiếp tục').click();
+  for (const exercise of unit.exercises) {
+    await answerRight(page, exercise);
+    await expect(page.getByText('Đúng rồi!')).toBeVisible();
+    await button(page, 'Tiếp tục').click();
+  }
+  await expect(page.getByRole('heading', { name: 'Xong bài học!' })).toBeVisible();
+
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 2, name: 'Học tiếp' })).toBeVisible();
+  const card = page.getByRole('link', { name: `Học tiếp: Bài 2: ${next.title}. Đời sống` });
+  await expect(card).toBeVisible();
+  await expectNoSeriousAxeViolations(page);
+  // First on home: the card comes before the track cards.
+  await page.keyboard.press('Tab');
+  await expect(card).toBeFocused();
+  await card.click();
+
+  await expect(page).toHaveURL(new RegExp(`/lesson/${next.id}$`));
+  await expect(page.getByRole('heading', { level: 1, name: next.title })).toBeVisible();
+  expect(errors).toEqual([]);
 });
