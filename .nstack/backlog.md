@@ -9,6 +9,7 @@
 - 7 (v1 r1 c5) lang="en" on the type_answer English input. Evidence: learn-core fix builder
 - 7 (v1 r1 c5) Server HOST setting so a physical phone on the LAN can reach a dev API. Evidence: T2 builder
 - 7 (v2 r1 c4) kids-a2-u9-breakfast picture `cooking` reads as cook/fry; find a clearer breakfast picture. Evidence: native reader 2026-11-28
+- 7 (v1 r3 c3) Two e2e specs time out at load average > 16 (verify.md e2e note): find which waits depend on real time and make them deterministic as in #15. Evidence: verify.md, run 5
 - 6 (v1 r2 c3) Triage 20 moderate npm audit advisories in production dependencies. Evidence: npm audit --omit=dev 2026-11-28
 - 6 (v1 r1 c4) grant CLI: a non-SQLite --db crashes with a stack trace; a grant counts from now, not from the end of current Premium, yet prints the new end. Evidence: plans review round 2
 - 6 (v1 r1 c4) Nickname check: blank-rendering letters (Hangul filler) pass as visible. Evidence: family security review round 2
