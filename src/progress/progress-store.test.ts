@@ -83,6 +83,48 @@ describe('progress store', () => {
     expect(progress.answers['everyday-a0-u1-e1'].map((answer) => answer.at)).toEqual(times.slice(2));
   });
 
+  it('adds the local date of an answer to the practised days once, also late in the evening', async () => {
+    // Local times, so the expected dates hold in any time zone the tests run in.
+    const times = [new Date(2026, 10, 28, 23, 50), new Date(2026, 10, 28, 23, 55), new Date(2026, 10, 30, 0, 5)];
+    let calls = 0;
+    const store = createProgressStore({ now: () => times[calls++] });
+
+    await store.recordAnswer(LOCAL_PROFILE_ID, { itemId: 'everyday-a0-u1-1', correct: true });
+    await store.recordAnswer(LOCAL_PROFILE_ID, { itemId: 'everyday-a0-u1-2', correct: false });
+    await store.recordAnswer(LOCAL_PROFILE_ID, { itemId: 'everyday-a0-u1-1', correct: true });
+
+    expect((await createProgressStore().load(LOCAL_PROFILE_ID)).days).toEqual(['2026-11-28', '2026-11-30']);
+  });
+
+  it('does not count finishing a lesson as a practised day of its own', async () => {
+    const store = createProgressStore({ now: clockAt('2026-11-27T08:00:00.000Z') });
+
+    await store.completeLesson(LOCAL_PROFILE_ID, { unitId: 'everyday-a0-u1', correct: 0, total: 0 });
+
+    expect((await store.load(LOCAL_PROFILE_ID)).days).toEqual([]);
+  });
+
+  it('upgrades progress saved by the first version, keeping its lessons and answers', async () => {
+    const answers = { 'everyday-a0-u1-1': [{ at: '2026-11-20T08:00:00.000Z', correct: true }] };
+    const lessons = {
+      'everyday-a0-u1': {
+        firstCompletedAt: '2026-11-20T08:05:00.000Z',
+        lastCompletedAt: '2026-11-20T08:05:00.000Z',
+        bestCorrect: 1,
+        total: 1,
+        timesCompleted: 1,
+      },
+    };
+    await AsyncStorage.setItem(
+      'hocenglish.progress.local',
+      JSON.stringify({ schemaVersion: 1, profileId: 'local', lessons, answers })
+    );
+
+    const progress = await createProgressStore().load(LOCAL_PROFILE_ID);
+
+    expect(progress).toEqual({ schemaVersion: 2, profileId: 'local', lessons, answers, days: ['2026-11-20'] });
+  });
+
   it('updates a lesson finished again but keeps when it was first finished', async () => {
     const store = createProgressStore({
       now: clockAt('2026-11-27T08:00:00.000Z', '2026-11-29T20:15:00.000Z', '2026-11-30T06:00:00.000Z'),
@@ -132,8 +174,8 @@ describe('progress store', () => {
     });
 
     const saved = JSON.parse((await AsyncStorage.getItem('hocenglish.progress.local')) ?? 'null');
-    expect(saved.schemaVersion).toBe(1);
-    expect(PROGRESS_SCHEMA_VERSION).toBe(1);
+    expect(saved.schemaVersion).toBe(2);
+    expect(PROGRESS_SCHEMA_VERSION).toBe(2);
   });
 
   it.each([

@@ -1,10 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { mergeAnswers, mergeProgress } from './merge';
-import { emptyProgress, parseProgress, type LessonCompletion, type Progress } from './schema';
+import { mergeAnswers, mergeDays, mergeProgress } from './merge';
+import { emptyProgress, localDay, parseProgress, type LessonCompletion, type Progress } from './schema';
 
 export {
   LOCAL_PROFILE_ID,
+  localDay,
   PROGRESS_SCHEMA_VERSION,
   upgradeProgress,
   type AnswerRecord,
@@ -60,6 +61,7 @@ function withAnswer(progress: Progress, answer: Answer, at: string): Progress {
   return {
     ...progress,
     answers: { ...progress.answers, [answer.itemId]: mergeAnswers(history, [{ at, correct: answer.correct }]) },
+    days: mergeDays(progress.days, [localDay(new Date(at))]),
   };
 }
 

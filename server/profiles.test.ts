@@ -72,7 +72,7 @@ describe('family profiles', () => {
 
   function progressDocument(profileId: string) {
     return {
-      schemaVersion: 1,
+      schemaVersion: 2,
       profileId,
       lessons: {
         'kids-a0-u1': {
@@ -84,6 +84,7 @@ describe('family profiles', () => {
         },
       },
       answers: { 'kids-a0-u1-cat': [{ at: '2026-11-27T07:59:00.000Z', correct: true }] },
+      days: ['2026-11-27'],
     };
   }
 
@@ -357,7 +358,7 @@ describe('family profiles', () => {
 
     test("a child's token gets 404 for the owner's and a sibling's progress, and changes neither", async () => {
       const { parent, sibling, childToken } = await family();
-      const empty = (id: string) => ({ schemaVersion: 1, profileId: id, lessons: {}, answers: {} });
+      const empty = (id: string) => ({ schemaVersion: 2, profileId: id, lessons: {}, answers: {}, days: [] });
 
       for (const profile of [parent.owner, sibling]) {
         const path = `/api/profiles/${profile.id}/progress`;
