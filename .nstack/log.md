@@ -1059,6 +1059,16 @@
 - [x] 2. Sync. origin/main has nothing new since 8951498
 - [x] 3. Push. nstack/voices
 - [x] 4. Open the PR. #9
+- [ ] 4. Read the reply
+- [ ] 5. Prove it yourself.
+- [ ] 6. Record.
+- [ ] Done when: the ticket is committed on the slice's branch with items 1-6 ticked in its log entry, or is parked in `plan.md`.
+## 2026-11-29 ship voices
+- Read: ship/SKILL.md b51cd2a
+- [x] 1. Commit. slice commits on nstack/voices; plan Done line, verify.md results, features row
+- [ ] 2. Sync.
+- [ ] 3. Push
+- [ ] 4. Open the PR
 - [ ] 5. Wait for CI
 - [ ] 6. Merge
 - [ ] 7. Confirm and clean up.
