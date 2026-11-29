@@ -11,6 +11,7 @@ import {
   expectSound,
   listen,
   loadUnit,
+  rightHeading,
   watchPlayback,
   withoutSpeech,
   withoutSpeechRecognition,
@@ -140,7 +141,7 @@ test('a learner completes everyday A0 u1, reloads, and sees it completed', async
       await expect(page.getByTestId('listen-exercise')).toBeVisible();
     }
     await answerRight(page, exercise);
-    await expect(page.getByText('Đúng rồi!')).toBeVisible();
+    await expect(page.getByText(rightHeading(exercise))).toBeVisible();
     await button(page, 'Tiếp tục').click();
   }
 
@@ -261,7 +262,8 @@ test('a speak exercise falls back to self-check where the browser has no recogni
   await expectNoSeriousAxeViolations(page);
   await button(page, 'Tôi chưa nói được').click();
 
-  await expect(page.getByText('Chưa đúng.')).toBeVisible();
+  await expect(page.getByText('Bạn tự chấm: chưa được')).toBeVisible();
+  await expect(page.getByText('Chưa đúng.')).toHaveCount(0);
   await expect(page.getByText(`Đáp án đúng: ${speak.text}`)).toBeVisible();
 });
 
@@ -281,7 +283,7 @@ test('with the real speech API, "Nói" explains the microphone first and falls b
   await expect(page.getByText(/Chưa nghe thấy bạn nói/)).toBeVisible();
   await button(page, 'Không dùng micrô, tự chấm').click();
   await button(page, 'Tôi nói được rồi').click();
-  await expect(page.getByText('Đúng rồi!')).toBeVisible();
+  await expect(page.getByText('Bạn tự chấm: nói được')).toBeVisible();
 });
 
 test('an unknown lesson says so and links home', async ({ page }) => {
@@ -399,7 +401,7 @@ for (const width of [1280, 390]) {
       await button(page, 'Tiếp tục').click();
       for (const [i, exercise] of rest.entries()) {
         await answerRight(page, exercise);
-        await expect(page.getByText('Đúng rồi!')).toBeVisible();
+        await expect(page.getByText(rightHeading(exercise))).toBeVisible();
         if (i === 0) await snap('sheet-right');
         // Time stands still from the last answer, so the burst is caught 600 ms in.
         if (i === rest.length - 1) await page.clock.pauseAt(await page.evaluate(() => Date.now() + 500));

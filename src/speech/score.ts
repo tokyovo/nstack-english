@@ -1,6 +1,7 @@
 // Judges what a speech recogniser heard against the English the learner was asked to say.
 // Forgiving on purpose (research need 5): case, punctuation, contractions and digits do not
-// count, counting run together ("123") is split, and one misheard word in five still passes.
+// count, counting run together ("123") is split, a short number may be its digits read one by one
+// ("12" for "one, two"), and one misheard word in five still passes.
 
 /** Share of words that must line up for a pass. */
 export const PASS_SIMILARITY = 0.8;
@@ -37,12 +38,36 @@ function counted(digits: string): string[] {
   return [digits];
 }
 
-/** The words of a phrase as they would be said: lowercase, contractions expanded, 0-20 spelled out. */
-export function spokenWords(text: string): string[] {
+/** The words and digit runs of a phrase: lowercase, contractions expanded. */
+function tokens(text: string): string[] {
   let spoken = text.toLowerCase().replace(/’/g, "'");
   for (const [pattern, full] of contractions) spoken = spoken.replace(pattern, full);
-  const words = (spoken.match(/[a-z]+|\d+/g) ?? []).flatMap((word) => (/^\d+$/.test(word) ? counted(word) : [word]));
+  return spoken.match(/[a-z]+|\d+/g) ?? [];
+}
+
+/** How a token is said: a word as it is, a number counted out or spelled out when 0-20. */
+function said(token: string): string[] {
+  const words = /^\d+$/.test(token) ? counted(token) : [token];
   return words.map((word) => numbers[Number(word)] ?? word);
+}
+
+/** The words of a phrase as they would be said: lowercase, contractions expanded, 0-20 spelled out. */
+export function spokenWords(text: string): string[] {
+  return tokens(text).flatMap(said);
+}
+
+/**
+ * Every way a recogniser's transcript may have been said: a 2-3 digit number ("12") is the
+ * number ("twelve") or its digits read one by one ("one two").
+ */
+function heardReadings(text: string): string[][] {
+  let readings: string[][] = [[]];
+  for (const token of tokens(text)) {
+    const ways = [said(token)];
+    if (/^\d{2,3}$/.test(token)) ways.push(token.split('').map((digit) => numbers[Number(digit)]));
+    readings = readings.flatMap((reading) => ways.map((way) => [...reading, ...way]));
+  }
+  return readings;
 }
 
 /** Word-level edit distance (insertions, deletions, substitutions). */
@@ -58,12 +83,15 @@ function editDistance(a: string[], b: string[]): number {
   return previous[b.length];
 }
 
-/** 1 when the spoken words are the same, 0 when none line up. */
+/** 1 when the spoken words are the same, 0 when none line up; the best reading of what was heard counts. */
 export function similarity(expected: string, heard: string): number {
   const want = spokenWords(expected);
-  const got = spokenWords(heard);
-  const longest = Math.max(want.length, got.length);
-  return longest === 0 ? 0 : 1 - editDistance(want, got) / longest;
+  return Math.max(
+    ...heardReadings(heard).map((got) => {
+      const longest = Math.max(want.length, got.length);
+      return longest === 0 ? 0 : 1 - editDistance(want, got) / longest;
+    })
+  );
 }
 
 /**

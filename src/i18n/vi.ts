@@ -212,6 +212,8 @@ export const vi = {
   'lesson.check': 'Kiểm tra',
   'lesson.correct': 'Đúng rồi!',
   'lesson.wrong': 'Chưa đúng.',
+  'lesson.selfMarkedPass': 'Bạn tự chấm: nói được',
+  'lesson.selfMarkedFail': 'Bạn tự chấm: chưa được',
   'lesson.rightAnswer': 'Đáp án đúng: {answer}',
   'lesson.continue': 'Tiếp tục',
   'lesson.unitNumber': 'Bài {number}',
