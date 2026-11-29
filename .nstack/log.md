@@ -1124,3 +1124,24 @@
 - [ ] 6. Merge
 - [ ] 7. Confirm and clean up.
 - [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
+## 2026-11-29 improve
+- Read: improve/SKILL.md c8daf07
+- [x] 1. Gather evidence
+  - [x] 1.1. Broken things. CI green on main bc82755; verify.md checks pass at 2663817; e2e under load average 22 timed out twice (verify.md notes it); celebration burst test slow (5.5 s) -> candidate
+  - [x] 1.2. Known problems. no open issues (gh issue list empty); needs-human: payments and FREE_UNITS still need a person; listening check is new; backlog rewritten: 13 built items moved to Rejected/Built, run-5 lines scored
+  - [x] 1.3. Gaps against the goal. every Done-when item has a passing check (Android flows, Vietnamese-only UI test, tracks/lessons/audio, speech fallback, SRS test, sync API + e2e, family, entitlements, sources, audio content test + Whisper check, screenshot critiques, Maestro on nstack35); none open
+  - [x] 1.4. Outside demand. research.md dated 2026-11-28 (1 day, under 7): needs 11-15 built this run; pronunciation drills (need 5) remains at 8
+  - [x] 1.5. Risk. npm audit 0 high (check-security); secure-store backup rules (9) is the top risk item
+  - [x] 1.6. User experience. drive screens of every screen at 1280/390 light/dark this run (/tmp/colour-screens, habit shots): critique findings already listed (burst crosses label, week panel at midnight)
+  - [x] 1.7. Code health. only where it slows work: celebration test speed (candidate)
+- [x] 2. Score. scripts/score: 32 candidates, 0 totals corrected; top 9 secure-store backup, then ten at 8
+- [x] 3. Decide. bar 8 met: plan slice "polish" from the score-9 and score-8 items that touch existing screens (secure-store, focus outline, profiles focus, self-check wording, "12" scoring, kids type_answer, useRise, burst vs label, week panel at midnight, celebration test speed); pronunciation drills (8, cost 2) is its own later slice
+- [x] Done when: every source checked, candidates scored, slice planned (below)
+## 2026-11-29 plan polish
+- Read: plan/SKILL.md e056824
+- [ ] 1. Learn the ground truth
+- [ ] 2. Interrogate the goal yourself
+- [ ] 3. Write the spec
+- [ ] 4. Cut tickets
+- [ ] 5. Check the plan
+- [ ] Done when: every criterion has a proof, the fresh reader's questions are answered in the plan, and the slice is in `plan.md`.
