@@ -36,15 +36,15 @@ export type Word = {
   source?: string;
 };
 
-/**
- * A pattern to fill in, such as "My name is ..." or "Where is the ...?": taught and recognised,
- * but not a sentence the learner can type or say as written.
- */
 /** The English the learner hears for a word, and says when asked to say it: `audio`, else `en`. */
 export function wordAudio(word: Word): string {
   return word.audio ?? word.en;
 }
 
+/**
+ * A pattern to fill in, such as "My name is ..." or "Where is the ...?": taught and recognised,
+ * but not a sentence the learner can type or say as written.
+ */
 export function isTemplate(english: string): boolean {
   return english.includes('...') || english.includes('…');
 }
