@@ -9,7 +9,7 @@ Acceptance criteria:
 3. A self-marked speak step shows self-assessment wording on the answer sheet ("Bạn tự chấm: nói được" / "Bạn tự chấm: chưa được", new vi.ts keys), never "Đúng rồi!"/"Chưa đúng"; machine-checked answers keep their wording. Jest on the sheet for both paths.
 4. Speech scoring: a number a recogniser wrote as digits that also matches the expected words read one by one passes: "One, two" heard as "12" passes, "One, two, three" heard as "123" still passes, "twelve" expected and "12" heard still passes. score.test cases for each.
 5. The answer sheet's rise animation does not move until the motion setting is known and never moves when it is reduced (uses `useMotionPreference`); Jest with the setting held unresolved and with reduced.
-6. Result celebration: no burst square overlaps the count or the label at any frame (positions come from a pure function of index and progress, Jest checks every square at sampled frames against the text block); the celebration Jest file runs in under 3 s alone (squares' interpolations built once, not per render).
+6. Result celebration: no burst square overlaps the card's text (count, label, score and message lines) at any frame (positions come from a pure function of index and progress, Jest checks every square at sampled frames against the text block); the celebration Jest file runs in under 3 s alone (squares' interpolations built once, not per render).
 7. The week panel's today follows the clock: it re-reads the local day when the app returns to the foreground and at the next local midnight while open; Jest with fake timers crossing midnight shows the new day ringed.
 8. Kids A0 units (u1-u5) have no type_answer exercise: each is replaced by a listen_choose or speak exercise on the same word (unit counts unchanged); the content test fails on a type_answer in a kids A0 unit; the native reader checks the new items.
 
@@ -21,7 +21,7 @@ Answers for builders:
 - Decision: the burst keeps 16 squares; their paths are bent to stay outside the text rectangle (a band above the count and below the label) rather than hidden behind it.
 
 - Fresh reader's questions, answered:
-  1. Burst: the text block is measured with onLayout (count + label as one View); squares may start inside it only at progress 0 and must be outside its rectangle (a square's centre plus half its scaled size, rotation ignored) at every progress step of 0.05 from 0.05 to 1.
+  1. Burst: the text block is measured with onLayout (all text in the card: count, label, score and message; spec change after the first build crossed the score line); squares may start inside it only at progress 0 and must be outside its rectangle (a square's centre plus half its scaled size, rotation ignored) at every progress step of 0.05 from 0.05 to 1.
   2. Focus: the indication is a 2 px border in the same colour Tactile's outline uses (`ink.base`; danger text colour for a TextField in error), outline width 0 on web; TypeAnswer gets no error state.
   3. Self-check sheet: only the heading changes ("Bạn tự chấm: nói được" / "Bạn tự chấm: chưa được"); tint, icon, right answer, hint and listen button stay as today; sounds stay as today (correct/wrong sound by the mark).
   4. `onCheck` gains a source: `onCheck(correct, { by: 'self' })` (machine is the default); a self-marked fail still counts as a mistake in progress and review (unchanged).
