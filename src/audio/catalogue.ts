@@ -96,6 +96,7 @@ const endings: Record<string, string> = {
   in: '!',
   sheet: '!',
   the: '!',
+  treat: '!',
   went: '',
 };
 
