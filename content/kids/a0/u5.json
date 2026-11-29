@@ -102,10 +102,10 @@
     },
     {
       "id": "kids-a0-u5-e11",
-      "type": "type_answer",
-      "prompt": "mắt",
-      "answer": "eye",
-      "accepted": ["eyes"]
+      "type": "listen_choose",
+      "audio": "eye",
+      "options": ["foot", "mouth", "eye"],
+      "answer": "eye"
     },
     {
       "id": "kids-a0-u5-e13",
@@ -121,8 +121,9 @@
     },
     {
       "id": "kids-a0-u5-e12",
-      "type": "type_answer",
-      "prompt": "mũi",
+      "type": "listen_choose",
+      "audio": "nose",
+      "options": ["nose", "hand", "ear"],
       "answer": "nose"
     }
   ]

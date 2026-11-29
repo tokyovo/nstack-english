@@ -80,6 +80,19 @@ describe('checkContent', () => {
     ]);
   });
 
+  it('reports a type_answer in a kids A0 unit, where the youngest children (4-5) cannot type yet', () => {
+    const cat: Word = { id: 'kids-a0-u1-cat', en: 'cat', vi: 'con mèo', picture: 'cat_face' };
+    const typeCat: Exercise = { id: 'kids-a0-u1-e1', type: 'type_answer', prompt: 'con mèo', answer: 'cat' };
+    const kidsA0 = unit('kids-a0-u1', [cat], [typeCat]);
+    const kidsA1 = unit('kids-a1-u6', [], [{ ...typeCat, id: 'kids-a1-u6-e1' }]);
+    const everydayA0 = unit('everyday-a0-u1', [hello], [
+      { id: 'everyday-a0-u1-e1', type: 'type_answer', prompt: 'Xin chào', answer: 'Hello' },
+    ]);
+    expect(checkContent([kidsA0, kidsA1, everydayA0], ['original'])).toEqual([
+      'kids-a0-u1-e1: kids A0 is for children who cannot type yet; use listen_choose or speak',
+    ]);
+  });
+
   it('does not let one track use words another track teaches', () => {
     const work = unit('work-a0-u1', [], [
       { id: 'work-a0-u1-e1', type: 'type_answer', prompt: 'Xin chào', answer: 'Hello' },
