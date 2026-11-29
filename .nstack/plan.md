@@ -33,4 +33,4 @@ Later slices (from the backlog, in order): polish (score-8 items: focus outlines
 - plans: T23-T25b, PR #7
 - hardening: T33-T37, PR #8
 - voices: T38-T39, PR #9
-- colour: T40-T47, PR #(pending)
+- colour: T40-T47, PR #10

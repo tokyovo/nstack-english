@@ -1086,12 +1086,12 @@
 - Read: ship/SKILL.md b51cd2a
 - [x] 1. Commit. slice on nstack/colour-audio (pushed as nstack/colour, a fast-forward of the old remote branch); plan Done line, verify.md results
 - [x] 2. Sync. origin/main 3006083 already merged (9ac0936); nothing newer
-- [ ] 3. Push
-- [ ] 4. Open the PR
-- [ ] 5. Wait for CI
-- [ ] 6. Merge
-- [ ] 7. Confirm and clean up.
-- [ ] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
+- [x] 3. Push. nstack/colour-audio pushed as nstack/colour (fast-forward)
+- [x] 4. Open the PR. #10
+- [x] 5. Wait for CI. run 46217280792: lint/typecheck/tests/e2e pass 4m16s, iOS simulator build pass 24m22s (the first watch ran before checks were registered: 'no checks reported', re-armed)
+- [x] 6. Merge. squash bc82755 (merge: auto, review pass)
+- [x] 7. Confirm and clean up. main bc82755: npm ci 0, typecheck 0, lint 0, jest 641, test:server 0, test:drive 0; CI on bc82755 success. Deleted nstack/colour (local, remote), nstack/colour-audio, nstack/habit-fix (all contained in nstack/habit), worktrees nstack-english-colour and -colour-audio, reviewer worktrees
+- [x] Done when: the PR is merged, CI is green on the default branch, and the fast checks pass there, or the PR is parked with a reason.
 ## 2026-11-29 verify habit
 - Read: verify/SKILL.md adc6a8a
 - [x] 1. Clean tree. nstack/habit (synced with colour-audio bcc26b7) + drive fix c70c2c8, clean
