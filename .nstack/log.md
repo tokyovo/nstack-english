@@ -1234,3 +1234,11 @@
 - [x] 9. Access is enforced. units are premium through the existing route; check-security 0 (14 deny proofs)
 - [ ] Done when: every gate item is ticked in the log entry with its evidence, and Not verified is empty or every entry in it is parked.
 - Critique /tmp/drills-shots/track-390-light.png: A1 group reads Bài 8, 9, 10, 16, 17 then A2 Bài 11: the numbers look broken -> fix: drill units show "Luyện phát âm" instead of "Bài n" wherever a unit number is shown (track row and its label, Học tiếp card); spec change logged in plan
+## 2026-11-29 review drills
+- Read: review/SKILL.md c151f88
+- [x] 1. Dispatch. reviewer at 290cf67, diff origin/main...290cf67
+- [x] 2. n/a: content and a check only; units go through the existing premium route
+- [ ] 3. Act on every finding.
+- [ ] 4. Review the fixes
+- [ ] Done when: the latest round has no important findings, `verify` passed after the last fix, and nits are fixed or in `backlog.md`.
+- Round 1: 1 important (same as the controller critique): A1 reads Bài 16/17 before A2 Bài 11 -> label builder dispatched ("Luyện phát âm"); reviewer also proved: cross-unit rule bites, `check --keys` 24/24, API 401/403/200 for u16/u17, premium text not in the bundle
