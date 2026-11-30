@@ -67,6 +67,23 @@
     "trim": 0.1,
     "file": "01359a3079f1d01e.mp3"
   },
+  "01a6b260f0428fb2": {
+    "text": "socks",
+    "spoken": "socks.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "01a6b260f0428fb2.mp3"
+  },
   "01c0f092bdf35feb": {
     "text": "Vietnam",
     "spoken": "Vietnam.",
@@ -143,6 +160,58 @@
       "file": "033b9552df0ce3ed-slow.mp3"
     }
   },
+  "03b10c0debc62559": {
+    "text": "park",
+    "spoken": "park.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "03b10c0debc62559.mp3"
+  },
+  "042f6dd52037cc78": {
+    "text": "Excuse me, can you help me? Where is the station?\nThe station? Turn right.\nTurn right. Thank you!",
+    "spoken": "Excuse me, can you help me? Where is the station?\nThe station? Turn right.\nTurn right. Thank you!",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "042f6dd52037cc78.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "042f6dd52037cc78-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Excuse me, can you help me? Where is the station?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "The station? Turn right.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "Turn right. Thank you!",
+        "voice": "af_heart"
+      }
+    ]
+  },
   "043bedaaaa8f7fca": {
     "text": "Close your book!",
     "spoken": "Close your book…",
@@ -162,6 +231,27 @@
     "slow": {
       "speed": 0.8,
       "file": "043bedaaaa8f7fca-slow.mp3"
+    }
+  },
+  "04480a30888c1e02": {
+    "text": "Do you like music?",
+    "spoken": "Do you like music?",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "04480a30888c1e02.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "04480a30888c1e02-slow.mp3"
     }
   },
   "04a6daa7d527dd07": {
@@ -226,6 +316,45 @@
       "speed": 0.8,
       "file": "067d968702d65b7f-slow.mp3"
     }
+  },
+  "06a5daadefb3e4fe": {
+    "text": "What day is it today?\nIt's Saturday.\nSaturday! What time is it?\nIt's nine o'clock.",
+    "spoken": "What day is it today?\nIt's Saturday.\nSaturday! What time is it?\nIt's nine o'clock.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "06a5daadefb3e4fe.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "06a5daadefb3e4fe-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "What day is it today?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "It's Saturday.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "Saturday! What time is it?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "It's nine o'clock.",
+        "voice": "am_michael"
+      }
+    ]
   },
   "0729e5adc143b0d8": {
     "text": "This is an apple.",
@@ -595,6 +724,23 @@
     "trim": 0.1,
     "file": "0af16b6b2e499098.mp3"
   },
+  "0af6a0b04979769c": {
+    "text": "trousers",
+    "spoken": "trousers.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "0af6a0b04979769c.mp3"
+  },
   "0b78a75306f3b8fb": {
     "text": "Good morning, Lan.",
     "spoken": "Good morning, Lan.",
@@ -635,6 +781,27 @@
     "slow": {
       "speed": 0.8,
       "file": "0b8237cd35a5535e-slow.mp3"
+    }
+  },
+  "0b967ed447e0c0b0": {
+    "text": "I'd like a room for two nights, please.",
+    "spoken": "I'd like a room for two nights, please.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "0b967ed447e0c0b0.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "0b967ed447e0c0b0-slow.mp3"
     }
   },
   "0bc477140b16a4e9": {
@@ -911,6 +1078,66 @@
       "file": "0fdf487e5d246f8e-slow.mp3"
     }
   },
+  "0ff2b26aafece4f2": {
+    "text": "We are going to Da Nang by train.",
+    "spoken": "We are going to Da Nang by train.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "0ff2b26aafece4f2.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "0ff2b26aafece4f2-slow.mp3"
+    }
+  },
+  "10101b524b9910d7": {
+    "text": "Six, three, nine, one.\nSix, three, five, one?\nNine. Six, three, nine, one.\nSix, three, nine, one. Thank you.",
+    "spoken": "Six, three, nine, one.\nSix, three, five, one?\nNine. Six, three, nine, one.\nSix, three, nine, one. Thank you.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "10101b524b9910d7.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "10101b524b9910d7-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Six, three, nine, one.",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Six, three, five, one?",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "Nine. Six, three, nine, one.",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Six, three, nine, one. Thank you.",
+        "voice": "am_michael"
+      }
+    ]
+  },
   "1046018918f8e8d0": {
     "text": "Please take a seat.",
     "spoken": "Please take a seat.",
@@ -993,6 +1220,27 @@
     "slow": {
       "speed": 0.8,
       "file": "114d9899508e8795-slow.mp3"
+    }
+  },
+  "118a61bd34d51a22": {
+    "text": "What about Saturday?",
+    "spoken": "What about Saturday?",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "118a61bd34d51a22.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "118a61bd34d51a22-slow.mp3"
     }
   },
   "11d0a624412ba420": {
@@ -1078,6 +1326,23 @@
       "speed": 0.8,
       "file": "13b525ed4df562b8-slow.mp3"
     }
+  },
+  "15b2ab854904cac8": {
+    "text": "swimming",
+    "spoken": "swimming.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "15b2ab854904cac8.mp3"
   },
   "16baf1220372246d": {
     "text": "What's the weather like today?",
@@ -1344,6 +1609,45 @@
       "file": "1c0293b57c4c8f2f-slow.mp3"
     }
   },
+  "1c253394bf2745cc": {
+    "text": "Excuse me, what time does the train to Hanoi leave?\nIt leaves at seven o'clock.\nCan I have a ticket, please?\nIt's ten dollars.",
+    "spoken": "Excuse me, what time does the train to Hanoi leave?\nIt leaves at seven o'clock.\nCan I have a ticket, please?\nIt's ten dollars.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "1c253394bf2745cc.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "1c253394bf2745cc-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Excuse me, what time does the train to Hanoi leave?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "It leaves at seven o'clock.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "Can I have a ticket, please?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "It's ten dollars.",
+        "voice": "am_michael"
+      }
+    ]
+  },
   "1c2eae35f432c18d": {
     "text": "This is my friend.",
     "spoken": "This is my friend.",
@@ -1544,6 +1848,48 @@
     "slow": {
       "speed": 0.8,
       "file": "1dd143ce64c1432c-slow.mp3"
+    }
+  },
+  "2013d39744afd209": {
+    "text": "for two nights",
+    "spoken": "for two nights.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "2013d39744afd209.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "2013d39744afd209-slow.mp3"
+    }
+  },
+  "20d46235fb57b2cb": {
+    "text": "read books",
+    "spoken": "read books.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "20d46235fb57b2cb.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "20d46235fb57b2cb-slow.mp3"
     }
   },
   "2173ee8e25ef94be": {
@@ -1769,6 +2115,23 @@
     "trim": 0.1,
     "file": "2579c7ef323d0d96.mp3"
   },
+  "25935d7a83a03da9": {
+    "text": "leaves",
+    "spoken": "leaves.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "25935d7a83a03da9.mp3"
+  },
   "26e7f344d64fabc3": {
     "text": "last night",
     "spoken": "last night.",
@@ -1809,6 +2172,27 @@
     "slow": {
       "speed": 0.8,
       "file": "26f44ebac6a81f40-slow.mp3"
+    }
+  },
+  "2893287f5d1a6281": {
+    "text": "Here's my passport.",
+    "spoken": "Here's my passport.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "2893287f5d1a6281.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "2893287f5d1a6281-slow.mp3"
     }
   },
   "28b2b0041ac21a2d": {
@@ -2013,6 +2397,23 @@
       "file": "2a71d78d0cd999b3-slow.mp3"
     }
   },
+  "2a7364019f7a95f0": {
+    "text": "airport",
+    "spoken": "airport.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "2a7364019f7a95f0.mp3"
+  },
   "2a8ee58b1f180dae": {
     "text": "My pen is yellow.",
     "spoken": "My pen is yellow.",
@@ -2033,6 +2434,41 @@
       "speed": 0.8,
       "file": "2a8ee58b1f180dae-slow.mp3"
     }
+  },
+  "2bcc109b4a979a8b": {
+    "text": "Hello, Nam! This is Lan. I'm wearing white trousers and black shoes.\nHi, Lan! I'm wearing blue trousers and white shoes.\nThank you, Nam! Goodbye!",
+    "spoken": "Hello, Nam! This is Lan. I'm wearing white trousers and black shoes.\nHi, Lan! I'm wearing blue trousers and white shoes.\nThank you, Nam! Goodbye!",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "2bcc109b4a979a8b.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "2bcc109b4a979a8b-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Hello, Nam! This is Lan. I'm wearing white trousers and black shoes.",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Hi, Lan! I'm wearing blue trousers and white shoes.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "Thank you, Nam! Goodbye!",
+        "voice": "af_heart"
+      }
+    ]
   },
   "2bf94be9f50e6e1a": {
     "text": "He works in Da Nang.",
@@ -2249,6 +2685,23 @@
     "trim": 0.1,
     "file": "2f2f93248c9eb42f.mp3"
   },
+  "2f91c667d7bcde5d": {
+    "text": "Great!",
+    "spoken": "Great!",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "2f91c667d7bcde5d.mp3"
+  },
   "2fc1d66b49ef0ff9": {
     "text": "We have a problem.",
     "spoken": "We have a problem.",
@@ -2268,6 +2721,27 @@
     "slow": {
       "speed": 0.8,
       "file": "2fc1d66b49ef0ff9-slow.mp3"
+    }
+  },
+  "3109d51533bced2c": {
+    "text": "I'm wearing blue trousers and black shoes.",
+    "spoken": "I'm wearing blue trousers and black shoes.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "3109d51533bced2c.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "3109d51533bced2c-slow.mp3"
     }
   },
   "3159725aaed21bb6": {
@@ -2290,6 +2764,41 @@
       "speed": 0.8,
       "file": "3159725aaed21bb6-slow.mp3"
     }
+  },
+  "315f41b370469515": {
+    "text": "Hi, Nam! This is my daughter.\nHello!\nMy daughter is seven.",
+    "spoken": "Hi, Nam! This is my daughter.\nHello!\nMy daughter is seven.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "315f41b370469515.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "315f41b370469515-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Hi, Nam! This is my daughter.",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Hello!",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "My daughter is seven.",
+        "voice": "af_heart"
+      }
+    ]
   },
   "31fc9c6bde865d6f": {
     "text": "phone",
@@ -2342,6 +2851,23 @@
     "trim": 0.1,
     "file": "335813192fef9543.mp3"
   },
+  "335818192fef9dc2": {
+    "text": "hat",
+    "spoken": "hat.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "335818192fef9dc2.mp3"
+  },
   "335f24192ff5d0d4": {
     "text": "hot",
     "spoken": "hot.",
@@ -2358,6 +2884,27 @@
     "silence": -50,
     "trim": 0.1,
     "file": "335f24192ff5d0d4.mp3"
+  },
+  "339ae64831a8cd7f": {
+    "text": "Do you like cooking?",
+    "spoken": "Do you like cooking?",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "339ae64831a8cd7f.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "339ae64831a8cd7f-slow.mp3"
+    }
   },
   "339fee56b9e343d3": {
     "text": "How much is this?",
@@ -2418,6 +2965,27 @@
       "file": "3450cf2a3b7dc1bc-slow.mp3"
     }
   },
+  "35280f3fb1ee5bb0": {
+    "text": "Would you like to ...?",
+    "spoken": "Would you like to ...?",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "35280f3fb1ee5bb0.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "35280f3fb1ee5bb0-slow.mp3"
+    }
+  },
   "353d837f64e7b85c": {
     "text": "problem",
     "spoken": "problem.",
@@ -2434,6 +3002,27 @@
     "silence": -50,
     "trim": 0.1,
     "file": "353d837f64e7b85c.mp3"
+  },
+  "3554ad6328f49ea2": {
+    "text": "My shirt is white.",
+    "spoken": "My shirt is white.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "3554ad6328f49ea2.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "3554ad6328f49ea2-slow.mp3"
+    }
   },
   "36516b57ff05f447": {
     "text": "This is",
@@ -2738,6 +3327,23 @@
       "file": "3996b892cc8df26e-slow.mp3"
     }
   },
+  "3a0844c9222d65f0": {
+    "text": "dress",
+    "spoken": "dress.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "3a0844c9222d65f0.mp3"
+  },
   "3a858be6a363f1a1": {
     "text": "It's a good idea.",
     "spoken": "It's a good idea.",
@@ -2911,6 +3517,23 @@
     "trim": 0.1,
     "file": "3db3f1f61a19018c.mp3"
   },
+  "3dc94a19365b10ec": {
+    "text": "key",
+    "spoken": "key,",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "3dc94a19365b10ec.mp3"
+  },
   "3e91ba5eeddd2b99": {
     "text": "Hello, I'm Lan.",
     "spoken": "Hello, I'm Lan.",
@@ -2990,6 +3613,45 @@
       "speed": 0.8,
       "file": "3f509f39e2835617-slow.mp3"
     }
+  },
+  "3f70332df817c68a": {
+    "text": "Coffee, Nam?\nTea, please. I like tea.\nTea and bread?\nThank you!",
+    "spoken": "Coffee, Nam?\nTea, please. I like tea.\nTea and bread?\nThank you!",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "3f70332df817c68a.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "3f70332df817c68a-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Coffee, Nam?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Tea, please. I like tea.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "Tea and bread?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Thank you!",
+        "voice": "am_michael"
+      }
+    ]
   },
   "3fb4c0cd05bee09e": {
     "text": "angry",
@@ -3189,6 +3851,23 @@
       "file": "42a2e717e397eee6-slow.mp3"
     }
   },
+  "42aaef7b47cd3d5d": {
+    "text": "hotel",
+    "spoken": "hotel.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "42aaef7b47cd3d5d.mp3"
+  },
   "42ff01a2e311ee9a": {
     "text": "menu",
     "spoken": "menu.",
@@ -3205,6 +3884,27 @@
     "silence": -50,
     "trim": 0.1,
     "file": "42ff01a2e311ee9a.mp3"
+  },
+  "4345a355de6f4c96": {
+    "text": "I went to the airport by taxi.",
+    "spoken": "I went to the airport by taxi.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "4345a355de6f4c96.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "4345a355de6f4c96-slow.mp3"
+    }
   },
   "43b55012d7348c6e": {
     "text": "Nice to meet you. What's your phone number?",
@@ -3281,6 +3981,49 @@
     "silence": -50,
     "trim": 0.1,
     "file": "4544f751f0e763bc.mp3"
+  },
+  "459afa2bdc677bf1": {
+    "text": "Good morning! Can I help you?\nHello. I'd like a room for three nights, please.\nCan I have your passport, please?\nYes, here's my passport.\nThank you. Here's your key.",
+    "spoken": "Good morning! Can I help you?\nHello. I'd like a room for three nights, please.\nCan I have your passport, please?\nYes, here's my passport.\nThank you. Here's your key.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "459afa2bdc677bf1.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "459afa2bdc677bf1-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Good morning! Can I help you?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Hello. I'd like a room for three nights, please.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "Can I have your passport, please?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Yes, here's my passport.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "Thank you. Here's your key.",
+        "voice": "af_heart"
+      }
+    ]
   },
   "45e6d4a05da8a0bd": {
     "text": "Nam worked on Saturday.",
@@ -3425,6 +4168,27 @@
       "file": "4768a5fe751ff8ab-slow.mp3"
     }
   },
+  "479be2f89878c968": {
+    "text": "I like this dress.",
+    "spoken": "I like this dress.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "479be2f89878c968.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "479be2f89878c968-slow.mp3"
+    }
+  },
   "480b227ca618e526": {
     "text": "tomorrow",
     "spoken": "tomorrow.",
@@ -3479,6 +4243,27 @@
     "silence": -50,
     "trim": 0.1,
     "file": "4993381093dd57f7.mp3"
+  },
+  "4a3df14765ad156c": {
+    "text": "Can I have a ticket to Hanoi, please?",
+    "spoken": "Can I have a ticket to Hanoi, please?",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "4a3df14765ad156c.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "4a3df14765ad156c-slow.mp3"
+    }
   },
   "4aa5830a2c0c55bf": {
     "text": "I go to work by bus.",
@@ -3580,6 +4365,41 @@
       "speed": 0.8,
       "file": "4bac43617aba75ce-slow.mp3"
     }
+  },
+  "4c9a4d39b4d66c6f": {
+    "text": "Nam, I like this green dress.\nI like this red dress.\nRed? I like red!",
+    "spoken": "Nam, I like this green dress.\nI like this red dress.\nRed? I like red!",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "4c9a4d39b4d66c6f.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "4c9a4d39b4d66c6f-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Nam, I like this green dress.",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "I like this red dress.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "Red? I like red!",
+        "voice": "af_heart"
+      }
+    ]
   },
   "4cb66f1fbfb4e1d7": {
     "text": "rest",
@@ -3725,6 +4545,23 @@
     "trim": 0.1,
     "file": "4e2e8418e6525c72.mp3"
   },
+  "4e38ff6cb2a7b05a": {
+    "text": "cinema",
+    "spoken": "cinema.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "4e38ff6cb2a7b05a.mp3"
+  },
   "4f420c5e72f80f29": {
     "text": "works",
     "spoken": "works.",
@@ -3799,6 +4636,27 @@
     "slow": {
       "speed": 0.8,
       "file": "4f5e10ec45903b9c-slow.mp3"
+    }
+  },
+  "502c201fddb8aedf": {
+    "text": "I'm sorry, I can't. I'm busy.",
+    "spoken": "I'm sorry, I can't. I'm busy.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "502c201fddb8aedf.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "502c201fddb8aedf-slow.mp3"
     }
   },
   "50f7c47caa52176f": {
@@ -4116,6 +4974,45 @@
       "file": "5632001618a86490-slow.mp3"
     }
   },
+  "567b211e55e82339": {
+    "text": "Nam, would you like to have dinner at my house tomorrow?\nI'm sorry, I can't. I'm going to visit my mother in Da Nang.\nWhat about next week?\nGreat! I'd like to.",
+    "spoken": "Nam, would you like to have dinner at my house tomorrow?\nI'm sorry, I can't. I'm going to visit my mother in Da Nang.\nWhat about next week?\nGreat! I'd like to.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "567b211e55e82339.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "567b211e55e82339-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Nam, would you like to have dinner at my house tomorrow?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "I'm sorry, I can't. I'm going to visit my mother in Da Nang.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "What about next week?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Great! I'd like to.",
+        "voice": "am_michael"
+      }
+    ]
+  },
   "56e4c91944536249": {
     "text": "tea",
     "spoken": "tea.",
@@ -4285,6 +5182,45 @@
     "trim": 0.1,
     "file": "5a73f1720ca645a3.mp3"
   },
+  "5aa33f7b16edd0d4": {
+    "text": "Hello, I'm Lan. Where are you from?\nI'm Nam. I'm from Vietnam.\nWhere do you live?\nI live in Da Nang. My brother lives in Hanoi.",
+    "spoken": "Hello, I'm Lan. Where are you from?\nI'm Nam. I'm from Vietnam.\nWhere do you live?\nI live in Da Nang. My brother lives in Hanoi.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "5aa33f7b16edd0d4.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "5aa33f7b16edd0d4-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Hello, I'm Lan. Where are you from?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "I'm Nam. I'm from Vietnam.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "Where do you live?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "I live in Da Nang. My brother lives in Hanoi.",
+        "voice": "am_michael"
+      }
+    ]
+  },
   "5b25b8ef511eb395": {
     "text": "tree",
     "spoken": "tree.",
@@ -4402,6 +5338,45 @@
       "speed": 0.8,
       "file": "5c11a842aa59f5a5-slow.mp3"
     }
+  },
+  "5c36caabb838efed": {
+    "text": "Hello, Nam. What's the matter?\nI have a headache and a fever.\nYou should rest and take medicine.\nThank you, doctor.",
+    "spoken": "Hello, Nam. What's the matter?\nI have a headache and a fever.\nYou should rest and take medicine.\nThank you, doctor.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "5c36caabb838efed.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "5c36caabb838efed-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Hello, Nam. What's the matter?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "I have a headache and a fever.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "You should rest and take medicine.",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Thank you, doctor.",
+        "voice": "am_michael"
+      }
+    ]
   },
   "5d4dbfa266d02d0f": {
     "text": "I'm a",
@@ -4554,6 +5529,23 @@
       "speed": 0.8,
       "file": "5f034286667460c3-slow.mp3"
     }
+  },
+  "5f28f649bb0c16c6": {
+    "text": "T-shirt",
+    "spoken": "T-shirt.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "5f28f649bb0c16c6.mp3"
   },
   "60124eb7464d8776": {
     "text": "restaurant",
@@ -4715,6 +5707,41 @@
       "file": "62883f7ae14e3756-slow.mp3"
     }
   },
+  "62c53271238e7d7a": {
+    "text": "What did you do last night, Nam?\nI went home and cooked fish. And you?\nI went to a restaurant. The noodles were delicious!",
+    "spoken": "What did you do last night, Nam?\nI went home and cooked fish. And you?\nI went to a restaurant. The noodles were delicious!",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "62c53271238e7d7a.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "62c53271238e7d7a-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "What did you do last night, Nam?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "I went home and cooked fish. And you?",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "I went to a restaurant. The noodles were delicious!",
+        "voice": "af_heart"
+      }
+    ]
+  },
   "62cb0048f029d3fe": {
     "text": "Lan went to the station.",
     "spoken": "Lan went to the station.",
@@ -4832,6 +5859,27 @@
     "silence": -50,
     "trim": 0.1,
     "file": "650c8bdfdff74ed1.mp3"
+  },
+  "65214fc2074bf901": {
+    "text": "Would you like to go to the cinema on Saturday?",
+    "spoken": "Would you like to go to the cinema on Saturday?",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "65214fc2074bf901.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "65214fc2074bf901-slow.mp3"
+    }
   },
   "6658a13f3dbceebd": {
     "text": "Mr. Brown is a customer.",
@@ -5090,6 +6138,48 @@
       "file": "6c8377d3ab82dfe3-slow.mp3"
     }
   },
+  "6c85f39d104df3fb": {
+    "text": "No, I don't.",
+    "spoken": "No, I don't.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "6c85f39d104df3fb.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "6c85f39d104df3fb-slow.mp3"
+    }
+  },
+  "6e1cc915f0c1ef42": {
+    "text": "The hotel is next to the beach.",
+    "spoken": "The hotel is next to the beach.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "6e1cc915f0c1ef42.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "6e1cc915f0c1ef42-slow.mp3"
+    }
+  },
   "6e2da54f6af33603": {
     "text": "Good morning!",
     "spoken": "Good morning!",
@@ -5109,6 +6199,27 @@
     "slow": {
       "speed": 0.8,
       "file": "6e2da54f6af33603-slow.mp3"
+    }
+  },
+  "6e4594eb8496762b": {
+    "text": "Here's ...",
+    "spoken": "Here's ...",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "6e4594eb8496762b.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "6e4594eb8496762b-slow.mp3"
     }
   },
   "6ebb501420a858fc": {
@@ -5216,6 +6327,53 @@
       "file": "700e40b0cd883488-slow.mp3"
     }
   },
+  "702501f49c453def": {
+    "text": "Would you like to go to the cinema on Saturday?\nI'm sorry, I can't. I'm busy on Saturday.\nWhat about Sunday?\nSunday is good. What time?\nAt seven.\nGreat! See you then.",
+    "spoken": "Would you like to go to the cinema on Saturday?\nI'm sorry, I can't. I'm busy on Saturday.\nWhat about Sunday?\nSunday is good. What time?\nAt seven.\nGreat! See you then.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "702501f49c453def.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "702501f49c453def-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Would you like to go to the cinema on Saturday?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "I'm sorry, I can't. I'm busy on Saturday.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "What about Sunday?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Sunday is good. What time?",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "At seven.",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Great! See you then.",
+        "voice": "am_michael"
+      }
+    ]
+  },
   "7058edf6366825c0": {
     "text": "work",
     "spoken": "work.",
@@ -5252,6 +6410,27 @@
     "slow": {
       "speed": 0.8,
       "file": "70611951b9ecf34c-slow.mp3"
+    }
+  },
+  "713bcc9e3ef72cbf": {
+    "text": "watch films",
+    "spoken": "watch films.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "713bcc9e3ef72cbf.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "713bcc9e3ef72cbf-slow.mp3"
     }
   },
   "71428dcb01eef3c1": {
@@ -5294,6 +6473,27 @@
     "slow": {
       "speed": 0.8,
       "file": "717b037f087a2872-slow.mp3"
+    }
+  },
+  "72dd5cceb7c2388f": {
+    "text": "Would you like to have dinner at my house?",
+    "spoken": "Would you like to have dinner at my house?",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "72dd5cceb7c2388f.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "72dd5cceb7c2388f-slow.mp3"
     }
   },
   "7386be5cdb1c851d": {
@@ -5452,6 +6652,41 @@
     "trim": 0.1,
     "file": "76aaaa535714d805.mp3"
   },
+  "76b7ab4bdb674615": {
+    "text": "What are you going to do this weekend?\nI'm going to visit my mother in Da Nang. And you?\nMy husband and I are going to stay home.",
+    "spoken": "What are you going to do this weekend?\nI'm going to visit my mother in Da Nang. And you?\nMy husband and I are going to stay home.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "76b7ab4bdb674615.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "76b7ab4bdb674615-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "What are you going to do this weekend?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "I'm going to visit my mother in Da Nang. And you?",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "My husband and I are going to stay home.",
+        "voice": "af_heart"
+      }
+    ]
+  },
   "77203729b376a83f": {
     "text": "table",
     "spoken": "table.",
@@ -5486,6 +6721,27 @@
     "trim": 0.1,
     "file": "778265686c5a6d9f.mp3"
   },
+  "778439949fdcb134": {
+    "text": "My hat is yellow.",
+    "spoken": "My hat is yellow.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "778439949fdcb134.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "778439949fdcb134-slow.mp3"
+    }
+  },
   "77af6f19565fff6f": {
     "text": "pig",
     "spoken": "pig.",
@@ -5519,6 +6775,27 @@
     "silence": -50,
     "trim": 0.1,
     "file": "77bc7619566a95b0.mp3"
+  },
+  "7805e1492a0fc60a": {
+    "text": "The train leaves at eight o'clock.",
+    "spoken": "The train leaves at eight o'clock.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "7805e1492a0fc60a.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "7805e1492a0fc60a-slow.mp3"
+    }
   },
   "78065a66f284b29a": {
     "text": "Nam, what do you think?",
@@ -5684,6 +6961,23 @@
       "file": "7b352e7c27d6b469-slow.mp3"
     }
   },
+  "7bd70f38875a4245": {
+    "text": "ticket",
+    "spoken": "ticket.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "7bd70f38875a4245.mp3"
+  },
   "7c34f041d351ff6e": {
     "text": "Five, six, seven.",
     "spoken": "Five, six, seven.",
@@ -5724,6 +7018,48 @@
     "slow": {
       "speed": 0.8,
       "file": "7ce51f035bcc3a36-slow.mp3"
+    }
+  },
+  "7d57cd4a6dbcc30c": {
+    "text": "play football",
+    "spoken": "play football.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "7d57cd4a6dbcc30c.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "7d57cd4a6dbcc30c-slow.mp3"
+    }
+  },
+  "7d9fadd1e962c109": {
+    "text": "Excuse me, what time does the train leave?",
+    "spoken": "Excuse me, what time does the train leave?",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "7d9fadd1e962c109.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "7d9fadd1e962c109-slow.mp3"
     }
   },
   "7dbe99e61fbef8ed": {
@@ -5806,6 +7142,27 @@
       "file": "7ed98142e7868bae-slow.mp3"
     }
   },
+  "7f17571965dfd3d1": {
+    "text": "I listen to music on the bus.",
+    "spoken": "I listen to music on the bus.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "7f17571965dfd3d1.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "7f17571965dfd3d1-slow.mp3"
+    }
+  },
   "7f879138f16fda17": {
     "text": "Hello. Can I speak to Mr. Brown?",
     "spoken": "Hello. Can I speak to Mr. Brown?",
@@ -5826,6 +7183,23 @@
       "speed": 0.8,
       "file": "7f879138f16fda17-slow.mp3"
     }
+  },
+  "7f8b8f86eff17b3b": {
+    "text": "jacket",
+    "spoken": "jacket.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "7f8b8f86eff17b3b.mp3"
   },
   "8003d4298492be69": {
     "text": "I'd like a coffee, please.",
@@ -5909,6 +7283,27 @@
     "slow": {
       "speed": 0.8,
       "file": "80ce7f2fca29b5a5-slow.mp3"
+    }
+  },
+  "815e67e6e1ef32dd": {
+    "text": "My socks are white.",
+    "spoken": "My socks are white.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "815e67e6e1ef32dd.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "815e67e6e1ef32dd-slow.mp3"
     }
   },
   "81b00f424684c003": {
@@ -6245,6 +7640,48 @@
       "file": "87103f4e83988fda-slow.mp3"
     }
   },
+  "874fdafabd7d31c5": {
+    "text": "Do you like ...?",
+    "spoken": "Do you like ...?",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "874fdafabd7d31c5.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "874fdafabd7d31c5-slow.mp3"
+    }
+  },
+  "8878f795f224a863": {
+    "text": "We went to the park yesterday.",
+    "spoken": "We went to the park yesterday.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "8878f795f224a863.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "8878f795f224a863-slow.mp3"
+    }
+  },
   "88aaa7e62e60bb8c": {
     "text": "One, two, three!",
     "spoken": "One, two, three!",
@@ -6430,6 +7867,27 @@
       "file": "8c0e086486acbf7e-slow.mp3"
     }
   },
+  "8c1fea6d348273ed": {
+    "text": "I'm busy on Saturday.",
+    "spoken": "I'm busy on Saturday.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "8c1fea6d348273ed.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "8c1fea6d348273ed-slow.mp3"
+    }
+  },
   "8ca98204688dc954": {
     "text": "This is my dad.",
     "spoken": "This is my dad.",
@@ -6508,6 +7966,27 @@
     "slow": {
       "speed": 0.8,
       "file": "8d89636c2853775f-slow.mp3"
+    }
+  },
+  "8d92612857bb6da9": {
+    "text": "I'm sorry, I can't.",
+    "spoken": "I'm sorry, I can't.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "8d92612857bb6da9.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "8d92612857bb6da9-slow.mp3"
     }
   },
   "8de0f1c4bbb1f9b5": {
@@ -6628,6 +8107,27 @@
       "file": "9015705a1c84d1ff-slow.mp3"
     }
   },
+  "910cd95cf1ac5c87": {
+    "text": "Let's go to the cinema on Saturday.",
+    "spoken": "Let's go to the cinema on Saturday.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "910cd95cf1ac5c87.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "910cd95cf1ac5c87-slow.mp3"
+    }
+  },
   "91ec8da0bdc898e1": {
     "text": "Don't worry. I can fix it.",
     "spoken": "Don't worry. I can fix it.",
@@ -6689,6 +8189,27 @@
     "slow": {
       "speed": 0.8,
       "file": "92fcfbf25dd96409-slow.mp3"
+    }
+  },
+  "936db09365f486d3": {
+    "text": "What about Sunday?",
+    "spoken": "What about Sunday?",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "936db09365f486d3.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "936db09365f486d3-slow.mp3"
     }
   },
   "93b7581debc7cc85": {
@@ -6804,6 +8325,41 @@
     "silence": -50,
     "trim": 0.1,
     "file": "95d0c314f3b24de6.mp3"
+  },
+  "95d82618fa334796": {
+    "text": "Nam, where is my phone?\nIt's on the table in the kitchen.\nThank you!",
+    "spoken": "Nam, where is my phone?\nIt's on the table in the kitchen.\nThank you!",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "95d82618fa334796.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "95d82618fa334796-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Nam, where is my phone?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "It's on the table in the kitchen.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "Thank you!",
+        "voice": "af_heart"
+      }
+    ]
   },
   "96651be3ef9ba99b": {
     "text": "We are going to go by bus.",
@@ -6965,6 +8521,27 @@
       "file": "98d90f57a4f5c9b1-slow.mp3"
     }
   },
+  "996368b7c1ff7599": {
+    "text": "I'm sorry, I can't. What about Sunday?",
+    "spoken": "I'm sorry, I can't. What about Sunday?",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "996368b7c1ff7599.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "996368b7c1ff7599-slow.mp3"
+    }
+  },
   "9a13d89ba9fbca24": {
     "text": "ball",
     "spoken": "ball.",
@@ -7104,6 +8681,125 @@
       "file": "9c402b6c58484dcc-slow.mp3"
     }
   },
+  "9c53e3c0c6bec31d": {
+    "text": "What about ...?",
+    "spoken": "What about ...?",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "9c53e3c0c6bec31d.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "9c53e3c0c6bec31d-slow.mp3"
+    }
+  },
+  "9c556dea84c304ce": {
+    "text": "Do you like music, Nam?\nYes, I do. I listen to music on the bus.\nDo you like films?\nNo, I don't. I like books.",
+    "spoken": "Do you like music, Nam?\nYes, I do. I listen to music on the bus.\nDo you like films?\nNo, I don't. I like books.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "9c556dea84c304ce.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "9c556dea84c304ce-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Do you like music, Nam?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Yes, I do. I listen to music on the bus.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "Do you like films?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "No, I don't. I like books.",
+        "voice": "am_michael"
+      }
+    ]
+  },
+  "9d33b30e0f56ab92": {
+    "text": "What do you do in your free time?",
+    "spoken": "What do you do in your free time?",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "9d33b30e0f56ab92.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "9d33b30e0f56ab92-slow.mp3"
+    }
+  },
+  "9d9746bbda32af3e": {
+    "text": "Can I have your passport, please?",
+    "spoken": "Can I have your passport, please?",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "9d9746bbda32af3e.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "9d9746bbda32af3e-slow.mp3"
+    }
+  },
+  "9deee49047a8c2f7": {
+    "text": "cooking",
+    "spoken": "cooking.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "9deee49047a8c2f7.mp3"
+  },
   "9e0a6b0df92517d8": {
     "text": "You should rest today.",
     "spoken": "You should rest today.",
@@ -7222,6 +8918,49 @@
       "file": "a05110443f5ca44c-slow.mp3"
     }
   },
+  "a064e991a4e474de": {
+    "text": "Hello. How much is this shirt?\nThe shirt is ten dollars.\nAnd the umbrella?\nThe umbrella is four dollars.\nThe umbrella, please.",
+    "spoken": "Hello. How much is this shirt?\nThe shirt is ten dollars.\nAnd the umbrella?\nThe umbrella is four dollars.\nThe umbrella, please.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "a064e991a4e474de.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "a064e991a4e474de-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Hello. How much is this shirt?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "The shirt is ten dollars.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "And the umbrella?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "The umbrella is four dollars.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "The umbrella, please.",
+        "voice": "af_heart"
+      }
+    ]
+  },
   "a15651aa185c2b34": {
     "text": "lives",
     "spoken": "lives.",
@@ -7275,6 +9014,27 @@
     "slow": {
       "speed": 0.8,
       "file": "a28951a19a1d4159-slow.mp3"
+    }
+  },
+  "a3127870025076fb": {
+    "text": "I'm wearing black trousers.",
+    "spoken": "I'm wearing black trousers.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "a3127870025076fb.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "a3127870025076fb-slow.mp3"
     }
   },
   "a34ced66f9572e0e": {
@@ -7390,6 +9150,27 @@
     "silence": -50,
     "trim": 0.1,
     "file": "a43a103dd3b5b38f.mp3"
+  },
+  "a48a2c23167dd3d4": {
+    "text": "listen to music",
+    "spoken": "listen to music.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "a48a2c23167dd3d4.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "a48a2c23167dd3d4-slow.mp3"
+    }
   },
   "a51a757d5b591941": {
     "text": "worked",
@@ -7859,6 +9640,27 @@
       "file": "adf1795e495a97e0-slow.mp3"
     }
   },
+  "adfb0c83a4d7e290": {
+    "text": "I'm wearing black shoes.",
+    "spoken": "I'm wearing black shoes.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "adfb0c83a4d7e290.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "adfb0c83a4d7e290-slow.mp3"
+    }
+  },
   "aefd4d191d95cde0": {
     "text": "stay",
     "spoken": "stay.",
@@ -7994,6 +9796,27 @@
       "file": "afe35ec6beafedf2-slow.mp3"
     }
   },
+  "b00f3dc8339eb7ad": {
+    "text": "My trousers are black.",
+    "spoken": "My trousers are black.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "b00f3dc8339eb7ad.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "b00f3dc8339eb7ad-slow.mp3"
+    }
+  },
   "b090d3be5a9eba98": {
     "text": "I have a meeting",
     "spoken": "I have a meeting.",
@@ -8108,6 +9931,27 @@
     "trim": 0.1,
     "file": "b2525a1ff8991e50.mp3"
   },
+  "b2a8f55f6944e359": {
+    "text": "This is my blue jacket.",
+    "spoken": "This is my blue jacket.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "b2a8f55f6944e359.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "b2a8f55f6944e359-slow.mp3"
+    }
+  },
   "b2fad3b9798f0c21": {
     "text": "This is my sister.",
     "spoken": "This is my sister.",
@@ -8186,6 +10030,27 @@
     "slow": {
       "speed": 0.8,
       "file": "b42a0bfe09a4e178-slow.mp3"
+    }
+  },
+  "b465fda28397bc0f": {
+    "text": "Sunday at seven? Great! See you then.",
+    "spoken": "Sunday at seven? Great! See you then.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "b465fda28397bc0f.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "b465fda28397bc0f-slow.mp3"
     }
   },
   "b49800ce52309bb7": {
@@ -8395,6 +10260,27 @@
       "file": "b5a8ec7c879aba9b-slow.mp3"
     }
   },
+  "b65de619a9cb5506": {
+    "text": "I'd like a room for two nights.",
+    "spoken": "I'd like a room for two nights.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "b65de619a9cb5506.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "b65de619a9cb5506-slow.mp3"
+    }
+  },
   "b68de77fa44b9bf0": {
     "text": "I have a headache.",
     "spoken": "I have a headache.",
@@ -8415,6 +10301,41 @@
       "speed": 0.8,
       "file": "b68de77fa44b9bf0-slow.mp3"
     }
+  },
+  "b7b044e994d2427a": {
+    "text": "Hi, Nam! What's the weather like in Da Nang?\nIt's very hot and sunny. And in Hanoi?\nIt's raining in Hanoi. It's cold.",
+    "spoken": "Hi, Nam! What's the weather like in Da Nang?\nIt's very hot and sunny. And in Hanoi?\nIt's raining in Hanoi. It's cold.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "b7b044e994d2427a.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "b7b044e994d2427a-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Hi, Nam! What's the weather like in Da Nang?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "It's very hot and sunny. And in Hanoi?",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "It's raining in Hanoi. It's cold.",
+        "voice": "af_heart"
+      }
+    ]
   },
   "b818276e5c993763": {
     "text": "Thank you, Lan.",
@@ -8521,6 +10442,27 @@
       "file": "bb04310067875af3-slow.mp3"
     }
   },
+  "bb48a2654eebb865": {
+    "text": "Would you like to go to the cinema?",
+    "spoken": "Would you like to go to the cinema?",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "bb48a2654eebb865.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "bb48a2654eebb865-slow.mp3"
+    }
+  },
   "bcb01828f0c1fe63": {
     "text": "father",
     "spoken": "father.",
@@ -8537,6 +10479,83 @@
     "silence": -50,
     "trim": 0.1,
     "file": "bcb01828f0c1fe63.mp3"
+  },
+  "bd92e066155b0400": {
+    "text": "What time does the train leave?",
+    "spoken": "What time does the train leave?",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "bd92e066155b0400.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "bd92e066155b0400-slow.mp3"
+    }
+  },
+  "bda5031ae2433c7c": {
+    "text": "Let's",
+    "spoken": "Let's.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "bda5031ae2433c7c.mp3"
+  },
+  "becfd50fb4971725": {
+    "text": "Good morning! What would you like?\nI'd like fish and rice, please.\nWould you like a coffee?\nNo, thank you. Can I have tea, please?",
+    "spoken": "Good morning! What would you like?\nI'd like fish and rice, please.\nWould you like a coffee?\nNo, thank you. Can I have tea, please?",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "becfd50fb4971725.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "becfd50fb4971725-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Good morning! What would you like?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "I'd like fish and rice, please.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "Would you like a coffee?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "No, thank you. Can I have tea, please?",
+        "voice": "am_michael"
+      }
+    ]
   },
   "bed75daa0f2d4d9b": {
     "text": "What day is it today? It's Monday.",
@@ -8650,6 +10669,44 @@
     "slow": {
       "speed": 0.8,
       "file": "c02287009d5dd0a4-slow.mp3"
+    }
+  },
+  "c02f4afe8a9e2523": {
+    "text": "passport",
+    "spoken": "passport.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "c02f4afe8a9e2523.mp3"
+  },
+  "c06ee9d45fb6ffd2": {
+    "text": "Do you like swimming? No, I don't.",
+    "spoken": "Do you like swimming? No, I don't.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "c06ee9d45fb6ffd2.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "c06ee9d45fb6ffd2-slow.mp3"
     }
   },
   "c09c4878cb6b755d": {
@@ -8808,6 +10865,27 @@
     "trim": 0.1,
     "file": "c3152418f072a45a.mp3"
   },
+  "c35b1dcc6c9abba0": {
+    "text": "I'd like a room for three nights.",
+    "spoken": "I'd like a room for three nights.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "c35b1dcc6c9abba0.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "c35b1dcc6c9abba0-slow.mp3"
+    }
+  },
   "c37f630318e9a35a": {
     "text": "There is a table in the kitchen.",
     "spoken": "There is a table in the kitchen.",
@@ -8908,6 +10986,62 @@
       "speed": 0.8,
       "file": "c5f409d3a7ac2110-slow.mp3"
     }
+  },
+  "c642592faac0278f": {
+    "text": "I'm wearing ...",
+    "spoken": "I'm wearing ...",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "c642592faac0278f.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "c642592faac0278f-slow.mp3"
+    }
+  },
+  "c74613024777aa3a": {
+    "text": "Nam, my bag, please.\nThis black bag?\nMy bag is red.",
+    "spoken": "Nam, my bag, please.\nThis black bag?\nMy bag is red.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "c74613024777aa3a.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "c74613024777aa3a-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Nam, my bag, please.",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "This black bag?",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "My bag is red.",
+        "voice": "af_heart"
+      }
+    ]
   },
   "c85b78e3dea334ff": {
     "text": "driver",
@@ -9436,6 +11570,27 @@
       "file": "ce61830ba75da9f0-slow.mp3"
     }
   },
+  "ce64bd42e882b136": {
+    "text": "I watch films on Saturday.",
+    "spoken": "I watch films on Saturday.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "ce64bd42e882b136.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "ce64bd42e882b136-slow.mp3"
+    }
+  },
   "ced973885856e206": {
     "text": "white",
     "spoken": "white.",
@@ -9452,6 +11607,27 @@
     "silence": -50,
     "trim": 0.1,
     "file": "ced973885856e206.mp3"
+  },
+  "ceefa6e1721784b8": {
+    "text": "My shoes are red.",
+    "spoken": "My shoes are red.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "ceefa6e1721784b8.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "ceefa6e1721784b8-slow.mp3"
+    }
   },
   "cf188e05bee8fd54": {
     "text": "I agree",
@@ -9472,6 +11648,27 @@
     "slow": {
       "speed": 0.8,
       "file": "cf188e05bee8fd54-slow.mp3"
+    }
+  },
+  "cf1b4197a28deb5d": {
+    "text": "Do you like films? Yes, I do.",
+    "spoken": "Do you like films? Yes, I do.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "cf1b4197a28deb5d.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "cf1b4197a28deb5d-slow.mp3"
     }
   },
   "cf8453e5611646a8": {
@@ -9802,6 +11999,48 @@
       "file": "d7c66f9175125d48-slow.mp3"
     }
   },
+  "d7e953113234f5a7": {
+    "text": "Here's your key.",
+    "spoken": "Here's your key.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "d7e953113234f5a7.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "d7e953113234f5a7-slow.mp3"
+    }
+  },
+  "d827248ae8b9a64c": {
+    "text": "Do you like football?",
+    "spoken": "Do you like football!",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "d827248ae8b9a64c.mp3",
+    "slow": {
+      "speed": 0.88,
+      "file": "d827248ae8b9a64c-slow.mp3"
+    }
+  },
   "d97f55ef07c42f09": {
     "text": "taxi",
     "spoken": "taxi.",
@@ -9860,6 +12099,45 @@
       "speed": 0.8,
       "file": "d9fd47a7c2ae3cb8-slow.mp3"
     }
+  },
+  "da44ebbaf7b1e377": {
+    "text": "Hello! My name is Lan.\nHi, Lan. My name is Nam.\nNice to meet you, Nam.\nNice to meet you.",
+    "spoken": "Hello! My name is Lan.\nHi, Lan. My name is Nam.\nNice to meet you, Nam.\nNice to meet you.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "da44ebbaf7b1e377.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "da44ebbaf7b1e377-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "Hello! My name is Lan.",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Hi, Lan. My name is Nam.",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "Nice to meet you, Nam.",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "Nice to meet you.",
+        "voice": "am_michael"
+      }
+    ]
   },
   "da4add9b0ccd6564": {
     "text": "Nam, what time is it?",
@@ -10032,6 +12310,27 @@
     "slow": {
       "speed": 0.8,
       "file": "dd81d73e1623cd91-slow.mp3"
+    }
+  },
+  "dde61b29861bac96": {
+    "text": "Yes, I do.",
+    "spoken": "Yes, I do.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "dde61b29861bac96.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "dde61b29861bac96-slow.mp3"
     }
   },
   "de0a1df48273a72f": {
@@ -10237,6 +12536,41 @@
       "file": "df9da20c18adf3b6-slow.mp3"
     }
   },
+  "dfd5a9dc18984cb2": {
+    "text": "What do you do in your free time?\nI play football. Do you like football?\nNo, I don't. I like swimming.",
+    "spoken": "What do you do in your free time?\nI play football. Do you like football?\nNo, I don't. I like swimming.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "dfd5a9dc18984cb2.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "dfd5a9dc18984cb2-slow.mp3"
+    },
+    "lines": [
+      {
+        "spoken": "What do you do in your free time?",
+        "voice": "af_heart"
+      },
+      {
+        "spoken": "I play football. Do you like football?",
+        "voice": "am_michael"
+      },
+      {
+        "spoken": "No, I don't. I like swimming.",
+        "voice": "af_heart"
+      }
+    ]
+  },
   "e005890dd747fe6d": {
     "text": "pear",
     "spoken": "pear.",
@@ -10294,6 +12628,48 @@
     "slow": {
       "speed": 0.8,
       "file": "e031749ab432aaaf-slow.mp3"
+    }
+  },
+  "e048415947eaa026": {
+    "text": "Great! Let's go.",
+    "spoken": "Great! Let's go.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "e048415947eaa026.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "e048415947eaa026-slow.mp3"
+    }
+  },
+  "e056ec1333c9edc5": {
+    "text": "What do you do in your free time, Lan?",
+    "spoken": "What do you do in your free time, Lan?",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "e056ec1333c9edc5.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "e056ec1333c9edc5-slow.mp3"
     }
   },
   "e0771d8d1be6a2fe": {
@@ -10456,6 +12832,27 @@
     "trim": 0.1,
     "file": "e49f58e8ca3c1a61.mp3"
   },
+  "e4ac7ac28d0d134a": {
+    "text": "I like swimming.",
+    "spoken": "I like swimming.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "e4ac7ac28d0d134a.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "e4ac7ac28d0d134a-slow.mp3"
+    }
+  },
   "e59367ea12bc61cc": {
     "text": "winter",
     "spoken": "winter.",
@@ -10472,6 +12869,27 @@
     "silence": -50,
     "trim": 0.1,
     "file": "e59367ea12bc61cc.mp3"
+  },
+  "e6019b6f0b2ba1a3": {
+    "text": "Let's go to the park on Sunday.",
+    "spoken": "Let's go to the park on Sunday.",
+    "voice": "am_michael",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "e6019b6f0b2ba1a3.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "e6019b6f0b2ba1a3-slow.mp3"
+    }
   },
   "e6f79719051ff286": {
     "text": "and",
@@ -10629,6 +13047,27 @@
     "trim": 0.1,
     "file": "e9ff6e9a514d8cf9.mp3"
   },
+  "ea1c2a1c8db980ca": {
+    "text": "I like this T-shirt.",
+    "spoken": "I like this T-shirt.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "ea1c2a1c8db980ca.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "ea1c2a1c8db980ca-slow.mp3"
+    }
+  },
   "eac2c4c694b553e1": {
     "text": "My family.",
     "spoken": "My family.",
@@ -10690,6 +13129,27 @@
     "slow": {
       "speed": 0.8,
       "file": "eb4b85ee23810301-slow.mp3"
+    }
+  },
+  "eb5059f3789ed6da": {
+    "text": "In my free time, I read books.",
+    "spoken": "In my free time, I read books.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "eb5059f3789ed6da.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "eb5059f3789ed6da-slow.mp3"
     }
   },
   "eba27c6c1604f915": {
@@ -10922,6 +13382,27 @@
     "slow": {
       "speed": 0.8,
       "file": "f0c9ac6d5709d4f0-slow.mp3"
+    }
+  },
+  "f0f6db2cf4a1ff7a": {
+    "text": "I play football on Sunday.",
+    "spoken": "I play football on Sunday.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "f0f6db2cf4a1ff7a.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "f0f6db2cf4a1ff7a-slow.mp3"
     }
   },
   "f155b51f1311fb0e": {
@@ -11252,6 +13733,23 @@
       "speed": 0.8,
       "file": "f669343705168c36-slow.mp3"
     }
+  },
+  "f66b4e48f760f233": {
+    "text": "shoes",
+    "spoken": "shoes.",
+    "voice": "am_michael",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "f66b4e48f760f233.mp3"
   },
   "f74a62a458befdbf": {
     "text": "apple",
@@ -11590,6 +14088,27 @@
     "trim": 0.1,
     "file": "fe25eee7f74fa11e.mp3"
   },
+  "feb074a787b8401c": {
+    "text": "See you then.",
+    "spoken": "See you then.",
+    "voice": "af_heart",
+    "speed": 0.9,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "feb074a787b8401c.mp3",
+    "slow": {
+      "speed": 0.8,
+      "file": "feb074a787b8401c-slow.mp3"
+    }
+  },
   "ff14afbac279c754": {
     "text": "My phone is black.",
     "spoken": "My phone is black.",
@@ -11610,6 +14129,23 @@
       "speed": 0.8,
       "file": "ff14afbac279c754-slow.mp3"
     }
+  },
+  "ff75d19be2aea620": {
+    "text": "busy",
+    "spoken": "busy.",
+    "voice": "af_heart",
+    "speed": 1,
+    "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "dtype": "fp32",
+    "bitrate": 96,
+    "sampleRate": 24000,
+    "loudness": -16,
+    "truePeak": -1.5,
+    "limiter": -2.5,
+    "silence": -50,
+    "trim": 0.1,
+    "file": "ff75d19be2aea620.mp3"
   },
   "ff8cda9be2c1944c": {
     "text": "buzz",

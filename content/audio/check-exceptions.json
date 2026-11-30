@@ -23,6 +23,12 @@
     "heard": "A clock. (base), A clock. (small)",
     "reason": "\"o'clock\" is said /əˈklɒk/, the same sounds as \"a clock\"; no recogniser can tell them apart without a number before it"
   },
+  "7bd70f38875a4245": {
+    "text": "ticket",
+    "voice": "am_michael",
+    "heard": "Take it now. / TIGANO / TIGIETTA (base), To get / To gettin' (small)",
+    "reason": "On its own, the flapped /t/ of \"ticket\" in the male US voice is written as \"tiget\" or \"take it\" by both recognisers, with every ending tried (! … , none) and at speeds 0.95 and 1.05; the same word in sentences (\"a ticket\", in u20) is heard right"
+  },
   "aa7b1678efe232a3": {
     "text": "fish",
     "voice": "am_michael",

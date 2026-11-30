@@ -116,6 +116,8 @@ const endings: Record<string, string> = {
   foot: '…',
   home: '',
   in: '!',
+  'Do you like football?': '!',
+  key: ',',
   sheet: '!',
   the: '!',
   treat: '!',
@@ -129,6 +131,7 @@ const endings: Record<string, string> = {
 const paceFixes: Record<string, { speed?: number; slow?: number }> = {
   "It's a": { speed: 0.95, slow: 0.85 },
   'Can you help me?': { slow: 0.85 },
+  'Do you like football?': { slow: 0.88 },
   'Nam, what do you think?': { slow: 0.85 },
   'next to': { slow: 0.85 },
 };
