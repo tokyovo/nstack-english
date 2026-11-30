@@ -168,7 +168,7 @@ describe('Lesson screen', () => {
     await press('Bắt đầu học');
     const bar = () => screen.getByRole('progressbar');
 
-    expect(bar()).toHaveAccessibilityValue({ min: 0, max: 25, now: 0 });
+    expect(bar()).toHaveAccessibilityValue({ min: 0, max: (unit?.words.length ?? 0) + (unit?.exercises.length ?? 0), now: 0 });
     expect(screen.getByTestId('progress-fill')).toHaveStyle({ backgroundColor: Colors.light.lotus.base });
     for (let i = 0; i < unit.words.length; i++) await press('Tiếp tục');
     expect(bar()).toHaveAccessibilityValue({ now: 9 });
