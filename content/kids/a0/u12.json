@@ -1,0 +1,155 @@
+{
+  "id": "kids-a0-u12",
+  "track": "kids",
+  "level": "a0",
+  "number": 12,
+  "title": "Quần áo",
+  "picture": "t-shirt",
+  "goals": ["Con gọi được tên sáu thứ con mặc và đi hằng ngày", "Con làm theo được khi bố mẹ nói “Put on your ...!”"],
+  "note_vi": "“Put on your ...!” nghĩa là “Con mặc ... vào nào!”. Tiếng Việt nói mặc áo, đội mũ, đi giày, còn tiếng Anh chỉ cần “put on”. Màu đứng trước tên đồ: “a red hat” là cái mũ đỏ. Mỗi sáng bố mẹ nói “Put on your shoes!”, con làm theo.",
+  "source": "original",
+  "words": [
+    {
+      "id": "kids-a0-u12-hat",
+      "en": "hat",
+      "vi": "cái mũ (cái nón)",
+      "picture": "billed_cap",
+      "example": { "en": "It's a red hat.", "vi": "Đó là cái mũ đỏ." }
+    },
+    {
+      "id": "kids-a0-u12-shoes",
+      "en": "shoes",
+      "vi": "đôi giày",
+      "picture": "running_shoe",
+      "example": { "en": "Put on your shoes!", "vi": "Con đi giày vào nào!" }
+    },
+    { "id": "kids-a0-u12-socks", "en": "socks", "vi": "đôi tất (đôi vớ)", "picture": "socks" },
+    { "id": "kids-a0-u12-t-shirt", "en": "T-shirt", "vi": "áo phông (áo thun)", "picture": "t-shirt" },
+    {
+      "id": "kids-a0-u12-dress",
+      "en": "dress",
+      "vi": "cái váy (cái đầm)",
+      "picture": "dress",
+      "example": { "en": "It's a pink dress.", "vi": "Đó là cái váy hồng." }
+    },
+    { "id": "kids-a0-u12-coat", "en": "coat", "vi": "áo khoác", "picture": "coat" },
+    {
+      "id": "kids-a0-u12-put-on-your",
+      "en": "Put on your ...!",
+      "vi": "Con mặc ... vào nào!",
+      "abstract": true,
+      "audio": "Put on your",
+      "example": { "en": "Put on your coat!", "vi": "Con mặc áo khoác vào nào!" }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "kids-a0-u12-e01",
+      "type": "choose_meaning",
+      "prompt": "kids-a0-u12-hat",
+      "options": ["cái mũ (cái nón)", "đôi giày", "áo khoác"],
+      "answer": "cái mũ (cái nón)"
+    },
+    {
+      "id": "kids-a0-u12-e02",
+      "type": "listen_choose",
+      "audio": "socks",
+      "options": ["shoes", "socks", "coat"],
+      "answer": "socks"
+    },
+    {
+      "id": "kids-a0-u12-e03",
+      "type": "choose_english",
+      "prompt": "áo khoác",
+      "options": ["dress", "hat", "coat"],
+      "answer": "coat"
+    },
+    {
+      "id": "kids-a0-u12-e04",
+      "type": "choose_meaning",
+      "prompt": "kids-a0-u12-t-shirt",
+      "options": ["cái váy (cái đầm)", "áo phông (áo thun)", "đôi tất (đôi vớ)"],
+      "answer": "áo phông (áo thun)"
+    },
+    {
+      "id": "kids-a0-u12-e05",
+      "type": "listen_choose",
+      "audio": "Put on your hat!",
+      "options": ["Put on your coat!", "Put on your socks!", "Put on your hat!"],
+      "answer": "Put on your hat!"
+    },
+    {
+      "id": "kids-a0-u12-e06",
+      "type": "build_sentence",
+      "prompt": "Đó là cái mũ đỏ.",
+      "tiles": ["hat", "a", "red", "It's", "blue"],
+      "answer": ["It's", "a", "red", "hat"]
+    },
+    {
+      "id": "kids-a0-u12-e07",
+      "type": "choose_english",
+      "prompt": "đôi giày",
+      "options": ["shoes", "socks", "T-shirt"],
+      "answer": "shoes"
+    },
+    {
+      "id": "kids-a0-u12-e08",
+      "type": "choose_meaning",
+      "prompt": "kids-a0-u12-dress",
+      "options": ["áo khoác", "cái váy (cái đầm)", "cái mũ (cái nón)"],
+      "answer": "cái váy (cái đầm)"
+    },
+    {
+      "id": "kids-a0-u12-e09",
+      "type": "listen_choose",
+      "audio": "dress",
+      "options": ["duck", "dress", "T-shirt"],
+      "answer": "dress"
+    },
+    {
+      "id": "kids-a0-u12-e10",
+      "type": "build_sentence",
+      "prompt": "Con đi giày vào nào!",
+      "tiles": ["your", "Put", "shoes", "on", "hat"],
+      "answer": ["Put", "on", "your", "shoes"],
+      "accepted": [
+        ["Put", "your", "shoes", "on"]
+      ],
+      "fixedOrder": "“on” ở đây đi với “put” (mặc vào, đi vào), không chỉ chỗ, nên không đưa lên đầu câu; “Put your shoes on” cũng đúng."
+    },
+    {
+      "id": "kids-a0-u12-e11",
+      "type": "speak",
+      "text": "Put on your coat!",
+      "vi": "Con mặc áo khoác vào nào!"
+    },
+    {
+      "id": "kids-a0-u12-e12",
+      "type": "speak",
+      "text": "It's a pink dress.",
+      "vi": "Đó là cái váy hồng."
+    },
+    {
+      "id": "kids-a0-u12-e13",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "A red hat?", "vi": "Mũ đỏ hả bố?" },
+        { "speaker": "B", "en": "No, your yellow hat! Put on your yellow hat!", "vi": "Không, mũ vàng của con cơ! Con đội mũ vàng vào nào!" }
+      ],
+      "question": "Bố bảo con đội mũ màu gì?",
+      "options": ["màu đỏ", "màu vàng", "màu xanh lá", "màu trắng"],
+      "answer": "màu vàng"
+    },
+    {
+      "id": "kids-a0-u12-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "What's this?", "vi": "Đây là cái gì?" },
+        { "speaker": "B", "en": "It's a T-shirt. A green T-shirt!", "vi": "Đó là áo phông. Áo phông màu xanh lá!" }
+      ],
+      "question": "Đó là cái gì?",
+      "options": ["áo phông màu xanh lá", "váy màu xanh lá", "áo khoác màu xanh lá", "áo phông màu đỏ"],
+      "answer": "áo phông màu xanh lá"
+    }
+  ]
+}

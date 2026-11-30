@@ -9,7 +9,7 @@
     "Con nói được mình đang thấy thế nào: vui, buồn, mệt, đói",
     "Con hỏi được “How are you?” và trả lời bằng “I'm ...”"
   ],
-  "note_vi": "Tiếng Việt nói “Con vui.”, “Mẹ mệt.”: chỉ cần người và cảm xúc. Tiếng Anh phải thêm một từ ở giữa. Với “I” (con) dùng “am”: “I am happy.” (Con vui.), nói nhanh thành “I'm happy.”; không nói “I happy.”. Nói về một người khác như Mom, Dad thì dùng “is”: “Mom is tired.” (Mẹ mệt.), “Dad is hungry.” (Bố đói.). Với “you” thì dùng “are”, như trong câu hỏi “How are you?”. Muốn hỏi con thấy thế nào, bố mẹ hỏi “How are you?”, con đáp “I'm happy!” hoặc “I'm tired.”.",
+  "note_vi": "Tiếng Việt nói “Con vui.”, “Mẹ mệt.”: chỉ cần người và cảm xúc. Tiếng Anh phải thêm một từ ở giữa. Với “I” (con) dùng “am”: “I am happy.” (Con vui.), nói nhanh thành “I'm happy.”; không nói “I happy.”. Nói về một người khác như Mom, Dad thì dùng “is”: “Mom is tired.” (Mẹ mệt.), “Dad is hungry.” (Bố đói.). Với “you” thì dùng “are”, như trong câu hỏi “How are you?”. Muốn hỏi con thấy thế nào, bố mẹ hỏi “How are you?”, con đáp “I'm happy!” hoặc “I'm tired.”. Muốn nói hai ý ngược nhau, con nối bằng “but” (nhưng): “I'm tired, but I'm happy.” (Con mệt, nhưng con vui.).",
   "source": "original",
   "words": [
     { "id": "kids-a2-u10-happy", "en": "happy", "vi": "vui", "picture": "grinning_face" },
@@ -26,7 +26,14 @@
       "audio": "I'm",
       "example": { "en": "I'm happy.", "vi": "Con vui." }
     },
-    { "id": "kids-a2-u10-how-are-you", "en": "How are you?", "vi": "Con thấy thế nào?", "abstract": true }
+    { "id": "kids-a2-u10-how-are-you", "en": "How are you?", "vi": "Con thấy thế nào?", "abstract": true },
+    {
+      "id": "kids-a2-u10-but",
+      "en": "but",
+      "vi": "nhưng",
+      "abstract": true,
+      "example": { "en": "I'm tired, but I'm happy.", "vi": "Con mệt, nhưng con vui." }
+    }
   ],
   "exercises": [
     {
@@ -131,6 +138,18 @@
       "type": "speak",
       "text": "How are you?",
       "vi": "Mẹ thấy thế nào ạ?"
+    },
+    {
+      "id": "kids-a2-u10-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "How are you?", "vi": "Bố thấy thế nào ạ?" },
+        { "speaker": "B", "en": "I'm tired. How are you?", "vi": "Bố mệt. Còn con thấy thế nào?" },
+        { "speaker": "A", "en": "I'm happy!", "vi": "Con vui lắm!" }
+      ],
+      "question": "Bố thấy thế nào?",
+      "options": ["vui", "mệt", "buồn", "đói"],
+      "answer": "mệt"
     }
   ]
 }

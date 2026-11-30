@@ -1,0 +1,176 @@
+{
+  "id": "kids-a1-u18",
+  "track": "kids",
+  "level": "a1",
+  "number": 18,
+  "title": "Sinh nhật",
+  "picture": "birthday_cake",
+  "goals": [
+    "Con chúc được “Happy birthday!” và cảm ơn khi được tặng quà",
+    "Con hỏi và nói được tuổi: “How old are you?” “I'm seven.”"
+  ],
+  "note_vi": "Hỏi tuổi, tiếng Anh nói “How old are you?” (Con mấy tuổi rồi?). Trả lời bằng “I'm” và số tuổi: “I'm seven.” (Con bảy tuổi.), không cần thêm chữ “tuổi”. Khi tặng quà, con nói “This is for you!” (Cái này tặng bạn!), người nhận đáp “Thank you!” (Cảm ơn bạn!). Đến sinh nhật ai, con nhớ chúc “Happy birthday!”.",
+  "source": "original",
+  "names": ["Lan"],
+  "words": [
+    {
+      "id": "kids-a1-u18-birthday",
+      "en": "birthday",
+      "vi": "sinh nhật",
+      "picture": "birthday_cake",
+      "example": { "en": "It's my birthday!", "vi": "Hôm nay là sinh nhật con!" }
+    },
+    { "id": "kids-a1-u18-candle", "en": "candle", "vi": "cây nến", "picture": "candle" },
+    {
+      "id": "kids-a1-u18-present",
+      "en": "present",
+      "vi": "món quà",
+      "picture": "wrapped_gift",
+      "example": { "en": "I have a present.", "vi": "Con có một món quà." }
+    },
+    { "id": "kids-a1-u18-party", "en": "party", "vi": "bữa tiệc", "picture": "party_popper" },
+    {
+      "id": "kids-a1-u18-candy",
+      "en": "candy",
+      "vi": "kẹo",
+      "picture": "candy",
+      "example": { "en": "I like candy.", "vi": "Con thích kẹo." }
+    },
+    {
+      "id": "kids-a1-u18-happy-birthday",
+      "en": "Happy birthday!",
+      "vi": "Chúc mừng sinh nhật!",
+      "picture": "partying_face",
+      "example": { "en": "Happy birthday, Lan!", "vi": "Chúc mừng sinh nhật Lan!" }
+    },
+    {
+      "id": "kids-a1-u18-how-old-are-you",
+      "en": "How old are you?",
+      "vi": "Con mấy tuổi rồi?",
+      "abstract": true
+    },
+    { "id": "kids-a1-u18-i-m-seven", "en": "I'm seven.", "vi": "Con bảy tuổi.", "abstract": true },
+    {
+      "id": "kids-a1-u18-this-is-for-you",
+      "en": "This is for you!",
+      "vi": "Cái này tặng bạn!",
+      "abstract": true
+    },
+    { "id": "kids-a1-u18-thank-you", "en": "Thank you!", "vi": "Cảm ơn bạn!", "abstract": true }
+  ],
+  "exercises": [
+    {
+      "id": "kids-a1-u18-e01",
+      "type": "choose_meaning",
+      "prompt": "kids-a1-u18-present",
+      "options": ["món quà", "cây nến", "kẹo"],
+      "answer": "món quà"
+    },
+    {
+      "id": "kids-a1-u18-e02",
+      "type": "listen_choose",
+      "audio": "candle",
+      "options": ["candy", "candle", "cake"],
+      "answer": "candle"
+    },
+    {
+      "id": "kids-a1-u18-e03",
+      "type": "choose_english",
+      "prompt": "bữa tiệc",
+      "options": ["present", "birthday", "party"],
+      "answer": "party"
+    },
+    {
+      "id": "kids-a1-u18-e04",
+      "type": "choose_meaning",
+      "prompt": "kids-a1-u18-candy",
+      "options": ["bánh ngọt", "kẹo", "cây nến"],
+      "answer": "kẹo"
+    },
+    {
+      "id": "kids-a1-u18-e05",
+      "type": "listen_choose",
+      "audio": "How old are you?",
+      "options": ["Happy birthday!", "Thank you!", "How old are you?"],
+      "answer": "How old are you?"
+    },
+    {
+      "id": "kids-a1-u18-e06",
+      "type": "build_sentence",
+      "prompt": "Con tám tuổi.",
+      "tiles": ["eight", "I'm", "seven"],
+      "answer": ["I'm", "eight"]
+    },
+    {
+      "id": "kids-a1-u18-e07",
+      "type": "choose_english",
+      "prompt": "Cảm ơn bạn!",
+      "options": ["This is for you!", "Thank you!", "Happy birthday!"],
+      "answer": "Thank you!"
+    },
+    {
+      "id": "kids-a1-u18-e08",
+      "type": "choose_meaning",
+      "prompt": "kids-a1-u18-birthday",
+      "options": ["sinh nhật", "bữa tiệc", "món quà"],
+      "answer": "sinh nhật"
+    },
+    {
+      "id": "kids-a1-u18-e09",
+      "type": "type_answer",
+      "prompt": "kẹo",
+      "answer": "candy",
+      "accepted": ["sweets"]
+    },
+    {
+      "id": "kids-a1-u18-e10",
+      "type": "build_sentence",
+      "prompt": "Cái này tặng bạn!",
+      "tiles": ["for", "is", "This", "you", "my"],
+      "answer": ["This", "is", "for", "you"]
+    },
+    {
+      "id": "kids-a1-u18-e11",
+      "type": "listen_choose",
+      "audio": "I'm seven.",
+      "options": ["I'm six.", "I'm seven.", "I'm ten."],
+      "answer": "I'm seven."
+    },
+    {
+      "id": "kids-a1-u18-e12",
+      "type": "speak",
+      "text": "Happy birthday!",
+      "vi": "Chúc mừng sinh nhật!"
+    },
+    {
+      "id": "kids-a1-u18-e13",
+      "type": "speak",
+      "text": "Thank you!",
+      "vi": "Cảm ơn bạn!"
+    },
+    {
+      "id": "kids-a1-u18-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "It's my birthday!", "vi": "Hôm nay là sinh nhật cháu ạ!" },
+        { "speaker": "B", "en": "Happy birthday, Lan! How old are you?", "vi": "Chúc mừng sinh nhật Lan! Cháu mấy tuổi rồi?" },
+        { "speaker": "A", "en": "I'm eight!", "vi": "Cháu tám tuổi ạ!" }
+      ],
+      "question": "Lan mấy tuổi?",
+      "options": ["bảy tuổi", "sáu tuổi", "tám tuổi", "mười tuổi"],
+      "answer": "tám tuổi"
+    },
+    {
+      "id": "kids-a1-u18-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Happy birthday! This is for you.", "vi": "Chúc mừng sinh nhật bố! Con tặng bố cái này." },
+        { "speaker": "B", "en": "Thank you! What's this?", "vi": "Cảm ơn con! Cái gì đây?" },
+        { "speaker": "A", "en": "It's a robot!", "vi": "Một con rô-bốt ạ!" }
+      ],
+      "question": "Món quà là gì?",
+      "options": ["quả bóng", "cái trống", "ô tô", "con rô-bốt"],
+      "answer": "con rô-bốt"
+    }
+  ]
+}

@@ -118,6 +118,18 @@
       "audio": "apple",
       "options": ["watermelon", "apple", "orange"],
       "answer": "apple"
+    },
+    {
+      "id": "kids-a0-u4-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "What's this?", "vi": "Đây là quả gì?" },
+        { "speaker": "B", "en": "It's a pear.", "vi": "Đó là quả lê." },
+        { "speaker": "A", "en": "A green pear!", "vi": "Quả lê xanh!" }
+      ],
+      "question": "Đó là quả gì?",
+      "options": ["quả táo", "quả lê", "quả cam", "quả dứa"],
+      "answer": "quả lê"
     }
   ]
 }

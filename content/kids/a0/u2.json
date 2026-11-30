@@ -118,6 +118,18 @@
       "prompt": "con vịt màu vàng",
       "options": ["a yellow duck", "a yellow chicken", "a white duck"],
       "answer": "a yellow duck"
+    },
+    {
+      "id": "kids-a0-u2-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "What's this?", "vi": "Đây là con gì?" },
+        { "speaker": "B", "en": "It's a white duck.", "vi": "Đó là con vịt trắng." },
+        { "speaker": "A", "en": "A white duck!", "vi": "Con vịt trắng!" }
+      ],
+      "question": "Con vịt màu gì?",
+      "options": ["màu vàng", "màu trắng", "màu đen", "màu hồng"],
+      "answer": "màu trắng"
     }
   ]
 }

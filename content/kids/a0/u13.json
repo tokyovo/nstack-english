@@ -1,0 +1,154 @@
+{
+  "id": "kids-a0-u13",
+  "track": "kids",
+  "level": "a0",
+  "number": 13,
+  "title": "Hình dạng",
+  "picture": "star",
+  "goals": [
+    "Con gọi được tên năm hình: tròn, vuông, tam giác, ngôi sao, trái tim",
+    "Con nói được một hình to hay nhỏ: “a big star”"
+  ],
+  "note_vi": "“Big” là to, “small” là nhỏ. Tiếng Anh đặt to nhỏ và màu trước tên hình: “a big star” là ngôi sao to, “a small red heart” là trái tim nhỏ màu đỏ. Bố mẹ cùng con tìm hình quanh nhà: cái đồng hồ tròn, ô cửa sổ vuông.",
+  "source": "original",
+  "words": [
+    { "id": "kids-a0-u13-circle", "en": "circle", "vi": "hình tròn", "picture": "hollow_red_circle" },
+    { "id": "kids-a0-u13-square", "en": "square", "vi": "hình vuông", "picture": "orange_square" },
+    { "id": "kids-a0-u13-triangle", "en": "triangle", "vi": "hình tam giác", "picture": "red_triangle" },
+    {
+      "id": "kids-a0-u13-star",
+      "en": "star",
+      "vi": "ngôi sao",
+      "picture": "star",
+      "example": { "en": "It's a star!", "vi": "Đó là ngôi sao!" }
+    },
+    {
+      "id": "kids-a0-u13-heart",
+      "en": "heart",
+      "vi": "trái tim",
+      "picture": "red_heart",
+      "example": { "en": "It's a pink heart.", "vi": "Đó là trái tim màu hồng." }
+    },
+    {
+      "id": "kids-a0-u13-big",
+      "en": "big",
+      "vi": "to",
+      "abstract": true,
+      "example": { "en": "It's a big star.", "vi": "Đó là ngôi sao to." }
+    },
+    {
+      "id": "kids-a0-u13-small",
+      "en": "small",
+      "vi": "nhỏ",
+      "abstract": true,
+      "example": { "en": "It's a small circle.", "vi": "Đó là hình tròn nhỏ." }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "kids-a0-u13-e01",
+      "type": "choose_meaning",
+      "prompt": "kids-a0-u13-circle",
+      "options": ["hình tròn", "hình vuông", "ngôi sao"],
+      "answer": "hình tròn"
+    },
+    {
+      "id": "kids-a0-u13-e02",
+      "type": "listen_choose",
+      "audio": "square",
+      "options": ["star", "square", "circle"],
+      "answer": "square"
+    },
+    {
+      "id": "kids-a0-u13-e03",
+      "type": "choose_english",
+      "prompt": "hình tam giác",
+      "options": ["heart", "square", "triangle"],
+      "answer": "triangle"
+    },
+    {
+      "id": "kids-a0-u13-e04",
+      "type": "choose_meaning",
+      "prompt": "kids-a0-u13-heart",
+      "options": ["ngôi sao", "trái tim", "hình tròn"],
+      "answer": "trái tim"
+    },
+    {
+      "id": "kids-a0-u13-e05",
+      "type": "listen_choose",
+      "audio": "It's a big star.",
+      "options": ["It's a small star.", "It's a big heart.", "It's a big star."],
+      "answer": "It's a big star."
+    },
+    {
+      "id": "kids-a0-u13-e06",
+      "type": "choose_english",
+      "prompt": "nhỏ",
+      "options": ["big", "small", "pink"],
+      "answer": "small"
+    },
+    {
+      "id": "kids-a0-u13-e07",
+      "type": "build_sentence",
+      "prompt": "Đó là ngôi sao to.",
+      "tiles": ["big", "a", "star", "It's", "small"],
+      "answer": ["It's", "a", "big", "star"]
+    },
+    {
+      "id": "kids-a0-u13-e08",
+      "type": "choose_meaning",
+      "prompt": "kids-a0-u13-big",
+      "options": ["nhỏ", "to", "trái tim"],
+      "answer": "to"
+    },
+    {
+      "id": "kids-a0-u13-e09",
+      "type": "listen_choose",
+      "audio": "triangle",
+      "options": ["triangle", "circle", "square"],
+      "answer": "triangle"
+    },
+    {
+      "id": "kids-a0-u13-e10",
+      "type": "build_sentence",
+      "prompt": "Đó là hình tròn nhỏ.",
+      "tiles": ["circle", "small", "It's", "a", "big"],
+      "answer": ["It's", "a", "small", "circle"]
+    },
+    {
+      "id": "kids-a0-u13-e11",
+      "type": "speak",
+      "text": "It's a star!",
+      "vi": "Đó là ngôi sao!"
+    },
+    {
+      "id": "kids-a0-u13-e12",
+      "type": "speak",
+      "text": "A big red heart.",
+      "vi": "Một trái tim to màu đỏ."
+    },
+    {
+      "id": "kids-a0-u13-e13",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "What's this?", "vi": "Đây là hình gì?" },
+        { "speaker": "B", "en": "It's a star.", "vi": "Đó là ngôi sao." },
+        { "speaker": "A", "en": "A big star!", "vi": "Ngôi sao to quá!" }
+      ],
+      "question": "Đó là hình gì?",
+      "options": ["ngôi sao nhỏ", "ngôi sao to", "trái tim to", "hình tròn to"],
+      "answer": "ngôi sao to"
+    },
+    {
+      "id": "kids-a0-u13-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "A big heart?", "vi": "Trái tim to à?" },
+        { "speaker": "B", "en": "No, a small heart! A pink heart!", "vi": "Không, trái tim nhỏ! Trái tim màu hồng!" }
+      ],
+      "question": "Trái tim như thế nào?",
+      "options": ["nhỏ, màu hồng", "to, màu hồng", "nhỏ, màu đỏ", "to, màu đỏ"],
+      "answer": "nhỏ, màu hồng"
+    }
+  ]
+}
