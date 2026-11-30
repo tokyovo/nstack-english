@@ -12,7 +12,7 @@
   ],
   "note_vi": "Email công việc ngắn thường có bốn phần: lời chào “Dear Mr. Brown,” (Kính gửi ông Brown), một câu cảm ơn hoặc nêu lý do “Thank you for your email.” / “I'm writing to ...”, nội dung bằng vài câu ngắn, và lời chào cuối “Best regards,” rồi tên mình. “Sent” là quá khứ của “send”: “I sent the report yesterday.” (Hôm qua tôi đã gửi báo cáo.)",
   "source": "original",
-  "names": ["Lan", "Nam", "Tom", "Anna", "Mr. Brown", "Ms. Hoa"],
+  "names": ["Lan", "Nam", "Tom", "Anna", "Mr. Brown", "Ms. Hoa", "Mr. Black"],
   "words": [
     {
       "id": "work-a2-u18-dear",
@@ -25,7 +25,7 @@
     {
       "id": "work-a2-u18-thank-you-for",
       "en": "Thank you for ...",
-      "vi": "Cảm ơn anh/chị về ...",
+      "vi": "Cảm ơn anh/chị vì / đã ...",
       "abstract": true,
       "audio": "Thank you for",
       "example": { "en": "Thank you for your email.", "vi": "Cảm ơn anh/chị đã gửi email." }
@@ -94,7 +94,7 @@
       "id": "work-a2-u18-e01",
       "type": "choose_meaning",
       "prompt": "work-a2-u18-best-regards",
-      "options": ["Kính gửi ...", "Trân trọng", "Cảm ơn anh/chị về ..."],
+      "options": ["Kính gửi ...", "Trân trọng", "Cảm ơn anh/chị vì / đã ..."],
       "answer": "Trân trọng"
     },
     {
@@ -145,7 +145,7 @@
       "id": "work-a2-u18-e08",
       "type": "listen_choose",
       "audio": "Dear Mr. Brown,",
-      "options": ["Dear Mr. Brown,", "Hello, Mr. Brown.", "Goodbye, Mr. Brown."],
+      "options": ["Dear Mr. Brown,", "Dear Ms. Hoa,", "Dear Mr. Black,"],
       "answer": "Dear Mr. Brown,"
     },
     {
@@ -198,7 +198,7 @@
       "type": "listen_dialogue",
       "lines": [
         { "speaker": "A", "en": "Tom, can you send the report to Mr. Brown today?", "vi": "Anh Tom, hôm nay anh gửi báo cáo cho ông Brown được không?" },
-        { "speaker": "B", "en": "I sent it yesterday. The report is attached to my email.", "vi": "Tôi gửi hôm qua rồi. Báo cáo được đính kèm trong email của tôi." },
+        { "speaker": "B", "en": "I sent it yesterday. It's attached to my email.", "vi": "Tôi gửi hôm qua rồi. Báo cáo có đính kèm trong email của tôi." },
         { "speaker": "A", "en": "Yesterday? Thank you, Tom.", "vi": "Hôm qua à? Cảm ơn anh Tom." }
       ],
       "question": "Anh Tom gửi báo cáo cho ông Brown khi nào?",

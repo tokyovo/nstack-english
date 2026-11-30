@@ -198,7 +198,7 @@
       "lines": [
         { "speaker": "A", "en": "Good morning. How can I help you?", "vi": "Chào anh. Tôi có thể giúp gì cho anh?" },
         { "speaker": "B", "en": "Good morning. Is there a toilet here?", "vi": "Chào chị. Ở đây có nhà vệ sinh không?" },
-        { "speaker": "A", "en": "Yes, there is. It's there.", "vi": "Có ạ. Ở kia." },
+        { "speaker": "A", "en": "Yes, there is. It's over there.", "vi": "Có ạ. Ở đằng kia." },
         { "speaker": "B", "en": "Thank you.", "vi": "Cảm ơn chị." }
       ],
       "question": "Người khách hỏi gì?",

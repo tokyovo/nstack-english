@@ -75,6 +75,14 @@
       "vi": "Mọi người có câu hỏi gì không?",
       "picture": "red_question_mark",
       "example": { "en": "Thank you. Any questions?", "vi": "Cảm ơn. Mọi người có câu hỏi gì không?" }
+    },
+    {
+      "id": "work-a2-u7-thats",
+      "en": "That's ...",
+      "vi": "Đó là ...",
+      "audio": "That's",
+      "abstract": true,
+      "example": { "en": "That's a good idea.", "vi": "Đó là một ý hay." }
     }
   ],
   "exercises": [
@@ -196,7 +204,7 @@
       "lines": [
         { "speaker": "A", "en": "Let's start. I think we should start work at 8 o'clock.", "vi": "Chúng ta bắt đầu nhé. Tôi nghĩ chúng ta nên bắt đầu làm việc lúc 8 giờ." },
         { "speaker": "B", "en": "Sorry, I don't agree. We should start at 9 o'clock.", "vi": "Xin lỗi, tôi không đồng ý. Chúng ta nên bắt đầu lúc 9 giờ." },
-        { "speaker": "A", "en": "At 9 o'clock? Yes, I agree. It's a good idea.", "vi": "Lúc 9 giờ à? Ừ, tôi đồng ý. Ý hay đấy." }
+        { "speaker": "A", "en": "At 9 o'clock? OK, I agree. That's a good idea.", "vi": "Lúc 9 giờ à? Ừ, tôi đồng ý. Ý hay đấy." }
       ],
       "question": "Cuối cùng họ đồng ý bắt đầu làm việc lúc mấy giờ?",
       "options": ["Lúc 9 giờ", "Lúc 8 giờ", "Lúc 10 giờ"],

@@ -76,6 +76,13 @@
       "vi": "Ở kia",
       "abstract": true,
       "example": { "en": "Where is the printer? It's there.", "vi": "Máy in ở đâu? Ở kia." }
+    },
+    {
+      "id": "work-a0-u3-its-over-there",
+      "en": "It's over there",
+      "vi": "Ở đằng kia",
+      "picture": "backhand_index_pointing_right",
+      "example": { "en": "Where is the meeting room? It's over there.", "vi": "Phòng họp ở đâu? Ở đằng kia." }
     }
   ],
   "exercises": [

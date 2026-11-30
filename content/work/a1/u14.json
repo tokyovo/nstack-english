@@ -10,7 +10,7 @@
     "Có thể nói một nơi ở tầng mấy",
     "Có thể chỉ đường đơn giản: đi thang máy, cầu thang bộ, bên cạnh"
   ],
-  "note_vi": "Hỏi đường lịch sự, bắt đầu bằng “Excuse me”: “Excuse me, where is the toilet?” Nói tầng thì dùng “on the ... floor”: “on the second floor”. Ở Anh, tầng sát mặt đất là “ground floor” (tầng trệt), tầng ngay trên là “first floor”; ở Mỹ, tầng sát mặt đất đã là “first floor”. Người Anh nói “lift”, người Mỹ nói “elevator”.",
+  "note_vi": "Hỏi đường lịch sự, bắt đầu bằng “Excuse me”: “Excuse me, where is the toilet?” Nói tầng thì dùng “on the ... floor”: “on the second floor”. Ở Anh, tầng sát mặt đất là “ground floor” (tầng trệt), tầng ngay trên là “first floor”; ở Mỹ, tầng sát mặt đất đã là “first floor”. Người Anh nói “lift”, người Mỹ nói “elevator”. “I'll” là cách nói ngắn của “I will” (tôi sẽ), dùng khi vừa quyết định làm gì: “I'll take the stairs.”",
   "source": "original",
   "names": ["Lan", "Nam", "Tom", "Anna", "Mr. Brown", "Ms. Hoa"],
   "words": [
@@ -76,6 +76,14 @@
       "vi": "quầy lễ tân",
       "picture": "person_tipping_hand",
       "example": { "en": "Reception is on the ground floor.", "vi": "Quầy lễ tân ở tầng trệt." }
+    },
+    {
+      "id": "work-a1-u14-ill",
+      "en": "I'll ...",
+      "vi": "Tôi sẽ ...",
+      "audio": "I'll",
+      "abstract": true,
+      "example": { "en": "Thank you. I'll take the stairs.", "vi": "Cảm ơn anh. Tôi sẽ đi cầu thang bộ." }
     }
   ],
   "exercises": [

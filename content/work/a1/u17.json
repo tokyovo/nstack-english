@@ -10,9 +10,9 @@
     "Có thể nói phòng ở tầng mấy và đưa chìa khóa",
     "Có thể trả lời giờ ăn sáng và chỗ ăn sáng"
   ],
-  "note_vi": "Ở quầy lễ tân, chào khách theo giờ: “Good morning”, “Good afternoon”, “Good evening”, rồi hỏi “How can I help you?”. “Check in” là làm thủ tục nhận phòng, “check out” là trả phòng. Khi đưa đồ cho khách, nói “Here you are.” (Của anh/chị đây.). Nói số đêm ở: “for 2 nights” (2 đêm).",
+  "note_vi": "Ở quầy lễ tân, chào khách theo giờ: “Good morning”, “Good afternoon”, “Good evening”, rồi hỏi “How can I help you?”. “Check in” là làm thủ tục nhận phòng, “check out” là trả phòng. Khi đưa đồ cho khách, nói “Here you are.” (Của anh/chị đây.). Nói số đêm ở: “for 2 nights” (2 đêm). “I'd like to check in.” và “Can I see your passport, please?” là những câu cố định ở quầy lễ tân, cứ học thuộc cả câu mà dùng.",
   "source": "original",
-  "names": ["Lan", "Nam", "Tom", "Anna", "Mr. Brown", "Ms. Hoa"],
+  "names": ["Lan", "Nam", "Tom", "Anna", "Mr. Brown", "Ms. Hoa", "David Smith"],
   "words": [
     {
       "id": "work-a1-u17-check-in",
@@ -174,12 +174,12 @@
       "type": "listen_dialogue",
       "lines": [
         { "speaker": "A", "en": "Good evening. How can I help you?", "vi": "Chào anh. Tôi có thể giúp gì cho anh?" },
-        { "speaker": "B", "en": "I'd like to check in. I have a reservation for 2 nights. I'm Tom Brown.", "vi": "Tôi muốn nhận phòng. Tôi đã đặt phòng 2 đêm. Tôi là Tom Brown." },
+        { "speaker": "B", "en": "I'd like to check in. I have a reservation for 2 nights. I'm David Smith.", "vi": "Tôi muốn nhận phòng. Tôi đã đặt phòng 2 đêm. Tôi là David Smith." },
         { "speaker": "A", "en": "Can I see your passport, please?", "vi": "Cho tôi xem hộ chiếu của anh được không?" },
-        { "speaker": "B", "en": "Here you are.", "vi": "Của chị đây." },
+        { "speaker": "B", "en": "Here you are.", "vi": "Hộ chiếu của tôi đây." },
         { "speaker": "A", "en": "Thank you. Here is your key. Your room is on the second floor.", "vi": "Cảm ơn anh. Chìa khóa của anh đây. Phòng của anh ở tầng hai." }
       ],
-      "question": "Anh Tom ở mấy đêm, phòng ở tầng mấy?",
+      "question": "Anh ấy ở mấy đêm, phòng ở tầng mấy?",
       "options": ["2 đêm, tầng hai", "3 đêm, tầng hai", "2 đêm, tầng trệt"],
       "answer": "2 đêm, tầng hai"
     },

@@ -47,7 +47,7 @@
       "en": "before",
       "vi": "trước đây",
       "abstract": true,
-      "example": { "en": "Before, I worked in a factory.", "vi": "Trước đây, tôi làm ở nhà máy." }
+      "example": { "en": "I worked in a factory before.", "vi": "Trước đây tôi làm ở nhà máy." }
     },
     {
       "id": "work-a2-u21-helped",
@@ -66,10 +66,11 @@
     },
     {
       "id": "work-a2-u21-liked",
-      "en": "liked",
-      "vi": "đã thích",
+      "en": "liked ... a lot",
+      "vi": "đã rất thích ...",
+      "audio": "liked it a lot",
       "picture": "thumbs_up",
-      "example": { "en": "I liked my last job.", "vi": "Tôi đã rất thích công việc trước đây." }
+      "example": { "en": "I liked my last job a lot.", "vi": "Tôi thích công việc trước đây của tôi lắm." }
     },
     {
       "id": "work-a2-u21-what-did-you-do",
@@ -77,6 +78,13 @@
       "vi": "Anh/chị đã làm gì?",
       "abstract": true,
       "example": { "en": "What did you do in your last job?", "vi": "Ở công việc trước, anh/chị đã làm gì?" }
+    },
+    {
+      "id": "work-a2-u21-talk-to",
+      "en": "talk to",
+      "vi": "nói chuyện với",
+      "picture": "speech_balloon",
+      "example": { "en": "I learned how to talk to customers.", "vi": "Tôi đã học được cách nói chuyện với khách hàng." }
     }
   ],
   "exercises": [
@@ -141,17 +149,17 @@
     {
       "id": "work-a2-u21-e09",
       "type": "build_sentence",
-      "prompt": "Trước đây, tôi làm ở nhà máy.",
-      "tiles": ["in", "worked", "Before", "a", "I", "factory", "work"],
-      "answer": ["Before", "I", "worked", "in", "a", "factory"],
-      "fixedOrder": "“in a factory” nói làm ở đâu, đứng ngay sau “worked”; câu bắt đầu bằng “Before” nên không đưa “in a factory” lên đầu."
+      "prompt": "Trước đây tôi làm ở nhà máy.",
+      "tiles": ["I", "worked", "in", "a", "factory", "before", "work"],
+      "answer": ["I", "worked", "in", "a", "factory", "before"],
+      "fixedOrder": "“in a factory” nói làm ở đâu, đứng ngay sau “worked”; “before” đứng cuối câu, nên không đưa “in a factory” lên đầu."
     },
     {
       "id": "work-a2-u21-e10",
       "type": "choose_meaning",
       "prompt": "work-a2-u21-liked",
-      "options": ["đã thích", "đã giúp", "đã bắt đầu"],
-      "answer": "đã thích"
+      "options": ["đã rất thích ...", "đã giúp", "đã bắt đầu"],
+      "answer": "đã rất thích ..."
     },
     {
       "id": "work-a2-u21-e11",
@@ -176,10 +184,10 @@
       "id": "work-a2-u21-e14",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Tell me about your last job.", "vi": "Anh hãy kể về công việc trước đây của anh." },
+        { "speaker": "A", "en": "Tell me about your last job.", "vi": "Anh kể cho tôi nghe về công việc trước đây của anh nhé." },
         { "speaker": "B", "en": "I was a delivery driver for two years.", "vi": "Tôi làm tài xế giao hàng trong hai năm." },
         { "speaker": "A", "en": "Did you like it?", "vi": "Anh có thích công việc đó không?" },
-        { "speaker": "B", "en": "Yes, I liked it. I learned to help customers.", "vi": "Có, tôi thích. Tôi đã học được cách giúp khách hàng." }
+        { "speaker": "B", "en": "Yes, I liked it a lot. I learned how to talk to customers.", "vi": "Có, tôi rất thích. Tôi đã học được cách nói chuyện với khách hàng." }
       ],
       "question": "Anh ấy làm tài xế giao hàng bao lâu?",
       "options": ["Trong hai năm", "Trong ba năm", "Cách đây hai năm"],

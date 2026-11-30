@@ -197,9 +197,9 @@
         { "speaker": "A", "en": "Yes, thank you. I'm Lan. My phone number is 0912 345 678.", "vi": "Vâng, cảm ơn anh. Tôi là Lan. Số điện thoại của tôi là 0912 345 678." },
         { "speaker": "B", "en": "Thank you, Lan. Goodbye.", "vi": "Cảm ơn chị Lan. Chào chị." }
       ],
-      "question": "Người nghe máy làm gì?",
-      "options": ["Ghi lại lời nhắn và số điện thoại của chị Lan", "Chuyển máy cho ông Brown", "Gửi email cho chị Lan"],
-      "answer": "Ghi lại lời nhắn và số điện thoại của chị Lan"
+      "question": "Chị Lan để lại gì cho ông Brown?",
+      "options": ["Tên và số điện thoại", "Tên và địa chỉ email", "Tên và giờ họp"],
+      "answer": "Tên và số điện thoại"
     }
   ]
 }

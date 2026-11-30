@@ -63,21 +63,28 @@
       "en": "at",
       "vi": "a còng (@)",
       "abstract": true,
-      "example": { "en": "It's lan at hotel dot com.", "vi": "Là lan@hotel.com." }
+      "example": { "en": "It's lan at hotel dot com.", "vi": "lan@hotel.com nhé." }
     },
     {
       "id": "work-a0-u13-dot-com",
       "en": "dot com",
       "vi": "chấm com (.com)",
       "abstract": true,
-      "example": { "en": "It's nam at office dot com.", "vi": "Là nam@office.com." }
+      "example": { "en": "It's nam at office dot com.", "vi": "nam@office.com nhé." }
     },
     {
       "id": "work-a0-u13-again-please",
-      "en": "Again, please.",
-      "vi": "Anh/chị nhắc lại giúp tôi.",
+      "en": "Sorry, again, please?",
+      "vi": "Xin lỗi, anh/chị nhắc lại giúp tôi.",
       "abstract": true,
-      "example": { "en": "Your phone number? Again, please.", "vi": "Số điện thoại của anh ạ? Anh nhắc lại giúp tôi." }
+      "example": { "en": "Sorry? Again, please.", "vi": "Xin lỗi, anh nhắc lại giúp tôi được không?" }
+    },
+    {
+      "id": "work-a0-u13-ok",
+      "en": "OK",
+      "vi": "Được, vâng, ổn rồi",
+      "abstract": true,
+      "example": { "en": "Tom at hotel dot com? OK.", "vi": "tom@hotel.com à? Được rồi." }
     }
   ],
   "exercises": [
@@ -127,9 +134,9 @@
     {
       "id": "work-a0-u13-e07",
       "type": "choose_english",
-      "prompt": "Anh/chị nhắc lại giúp tôi.",
-      "options": ["Again, please.", "Nice to meet you.", "See you tomorrow."],
-      "answer": "Again, please."
+      "prompt": "Xin lỗi, anh/chị nhắc lại giúp tôi.",
+      "options": ["Sorry, again, please?", "Nice to meet you.", "See you tomorrow."],
+      "answer": "Sorry, again, please?"
     },
     {
       "id": "work-a0-u13-e08",
@@ -142,15 +149,15 @@
       "id": "work-a0-u13-e09",
       "type": "choose_meaning",
       "prompt": "work-a0-u13-again-please",
-      "options": ["Anh/chị nhắc lại giúp tôi.", "Số điện thoại của tôi là ...", "Rất vui được gặp anh/chị"],
-      "answer": "Anh/chị nhắc lại giúp tôi."
+      "options": ["Xin lỗi, anh/chị nhắc lại giúp tôi.", "Số điện thoại của tôi là ...", "Rất vui được gặp anh/chị"],
+      "answer": "Xin lỗi, anh/chị nhắc lại giúp tôi."
     },
     {
       "id": "work-a0-u13-e10",
       "type": "type_answer",
       "prompt": "số điện thoại",
       "answer": "phone number",
-      "accepted": ["telephone number", "number"]
+      "accepted": ["telephone number"]
     },
     {
       "id": "work-a0-u13-e11",
@@ -176,9 +183,10 @@
       "type": "listen_dialogue",
       "lines": [
         { "speaker": "A", "en": "Nam, what's your phone number?", "vi": "Anh Nam, số điện thoại của anh là gì?" },
-        { "speaker": "B", "en": "It's 0912 345 678.", "vi": "Là 0912 345 678." },
-        { "speaker": "A", "en": "Again, please.", "vi": "Anh nhắc lại giúp tôi." },
-        { "speaker": "B", "en": "0912 345 678.", "vi": "0912 345 678." }
+        { "speaker": "B", "en": "It's 0912 345 678.", "vi": "0912 345 678 chị nhé." },
+        { "speaker": "A", "en": "Sorry, again, please?", "vi": "Xin lỗi, anh nhắc lại giúp tôi được không?" },
+        { "speaker": "B", "en": "0912 345 678.", "vi": "0912 345 678." },
+        { "speaker": "A", "en": "0912 345 678. OK.", "vi": "0912 345 678. Được rồi." }
       ],
       "question": "Số điện thoại của anh Nam là gì?",
       "options": ["0912 345 678", "0912 345 687", "0921 345 678"],
@@ -189,7 +197,7 @@
       "type": "listen_dialogue",
       "lines": [
         { "speaker": "A", "en": "Hello, Mr. Brown. What's your email?", "vi": "Chào ông Brown. Email của ông là gì ạ?" },
-        { "speaker": "B", "en": "It's brown at hotel dot com. What's your phone number?", "vi": "Là brown@hotel.com. Số điện thoại của chị là gì?" },
+        { "speaker": "B", "en": "It's brown at hotel dot com. What's your phone number?", "vi": "brown@hotel.com chị nhé. Số điện thoại của chị là gì?" },
         { "speaker": "A", "en": "My phone number is 0987 654 321.", "vi": "Số điện thoại của tôi là 0987 654 321." }
       ],
       "question": "Email của ông Brown là gì?",

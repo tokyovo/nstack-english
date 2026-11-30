@@ -65,12 +65,11 @@
       "example": { "en": "Can I have a day off on Friday?", "vi": "Thứ Sáu tôi xin nghỉ một ngày được không?" }
     },
     {
-      "id": "work-a2-u19-can-i-have",
-      "en": "Can I have ...?",
-      "vi": "Cho tôi xin ... được không?",
+      "id": "work-a2-u19-oh-no-whats-wrong",
+      "en": "Oh no. What's wrong?",
+      "vi": "Ôi, anh/chị bị sao vậy?",
       "abstract": true,
-      "audio": "Can I have",
-      "example": { "en": "Can I have a day off next week?", "vi": "Tuần sau tôi xin nghỉ một ngày được không?" }
+      "example": { "en": "Oh no. What's wrong, Tom?", "vi": "Ôi, anh Tom bị sao vậy?" }
     },
     {
       "id": "work-a2-u19-next-week",
@@ -83,7 +82,7 @@
       "id": "work-a2-u19-get-well-soon",
       "en": "Get well soon",
       "vi": "Mau khỏe nhé",
-      "picture": "folded_hands",
+      "picture": "bouquet",
       "example": { "en": "Don't worry, Lan. Get well soon.", "vi": "Đừng lo, Lan. Mau khỏe nhé." }
     }
   ],
@@ -184,7 +183,7 @@
       "type": "listen_dialogue",
       "lines": [
         { "speaker": "A", "en": "Hello, Mr. Brown. This is Lan. I'm sorry, I can't come in today.", "vi": "Chào ông Brown. Tôi là Lan đây. Tôi xin lỗi, hôm nay tôi không đến làm được." },
-        { "speaker": "B", "en": "What happened, Lan?", "vi": "Có chuyện gì vậy, Lan?" },
+        { "speaker": "B", "en": "Oh no. What's wrong, Lan?", "vi": "Ôi, chị bị sao vậy, Lan?" },
         { "speaker": "A", "en": "I'm sick. I have a headache. I have to see a doctor.", "vi": "Tôi bị ốm. Tôi bị đau đầu. Tôi phải đi khám bác sĩ." },
         { "speaker": "B", "en": "Don't worry. Get well soon.", "vi": "Đừng lo. Mau khỏe nhé." }
       ],

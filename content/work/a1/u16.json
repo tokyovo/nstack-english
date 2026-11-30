@@ -10,7 +10,7 @@
     "Có thể nói phải đeo găng tay, đội mũ bảo hộ",
     "Có thể hỏi lối thoát hiểm ở đâu"
   ],
-  "note_vi": "Lời nhắc an toàn thường là câu mệnh lệnh: bắt đầu bằng động từ, không cần chủ ngữ: “Wear gloves.” (Đeo găng tay vào.) Muốn cấm thì thêm “Don't” trước động từ: “Don't touch the machine.” (Đừng chạm vào máy.) “You must ...” (Anh/chị phải ...) dùng cho quy định bắt buộc: “You must wear a helmet here.”",
+  "note_vi": "Lời nhắc an toàn thường là câu mệnh lệnh: bắt đầu bằng động từ, không cần chủ ngữ: “Wear gloves.” (Đeo găng tay vào.) Muốn cấm thì thêm “Don't” trước động từ: “Don't touch the machine.” (Đừng chạm vào máy.) “You must ...” (Anh/chị phải ...) dùng cho quy định bắt buộc: “You must wear a helmet here.” Mũ bảo hộ ở công trường, nhà máy còn gọi là “hard hat”.",
   "source": "original",
   "names": ["Lan", "Nam", "Tom", "Anna", "Mr. Brown", "Ms. Hoa"],
   "words": [
@@ -37,8 +37,9 @@
     },
     {
       "id": "work-a1-u16-helmet",
-      "en": "helmet",
+      "en": "helmet / helmets",
       "vi": "mũ bảo hộ",
+      "audio": "helmet",
       "picture": "rescue_workers_helmet",
       "example": { "en": "Where is my helmet?", "vi": "Mũ bảo hộ của tôi đâu rồi?" }
     },
@@ -82,7 +83,7 @@
       "id": "work-a1-u16-dont-run",
       "en": "Don't run",
       "vi": "Đừng chạy",
-      "picture": "person_running",
+      "picture": "no_pedestrians",
       "example": { "en": "Don't run in the kitchen.", "vi": "Đừng chạy trong bếp." }
     }
   ],
@@ -188,8 +189,8 @@
       "type": "listen_dialogue",
       "lines": [
         { "speaker": "A", "en": "Nam, you must wear a helmet here.", "vi": "Anh Nam, ở đây anh phải đội mũ bảo hộ." },
-        { "speaker": "B", "en": "Sorry. Where is the helmet?", "vi": "Xin lỗi chị. Mũ bảo hộ ở đâu ạ?" },
-        { "speaker": "A", "en": "It's there, next to the fire exit.", "vi": "Ở kia, bên cạnh lối thoát hiểm." },
+        { "speaker": "B", "en": "Sorry. Where are the helmets?", "vi": "Xin lỗi chị. Mũ bảo hộ để ở đâu ạ?" },
+        { "speaker": "A", "en": "The helmets are over there, next to the fire exit.", "vi": "Mũ để ở đằng kia, bên cạnh lối thoát hiểm." },
         { "speaker": "B", "en": "Thank you.", "vi": "Cảm ơn chị." }
       ],
       "question": "Mũ bảo hộ ở đâu?",
@@ -201,7 +202,7 @@
       "type": "listen_dialogue",
       "lines": [
         { "speaker": "A", "en": "Excuse me, where is the fire exit?", "vi": "Xin lỗi, cho tôi hỏi lối thoát hiểm ở đâu?" },
-        { "speaker": "B", "en": "It's next to the stairs. Don't take the lift.", "vi": "Ở bên cạnh cầu thang bộ. Đừng đi thang máy nhé." },
+        { "speaker": "B", "en": "It's next to the stairs. In a fire, don't take the lift.", "vi": "Ở bên cạnh cầu thang bộ. Khi có cháy thì đừng đi thang máy nhé." },
         { "speaker": "A", "en": "Next to the stairs. Thank you.", "vi": "Bên cạnh cầu thang bộ. Cảm ơn anh." }
       ],
       "question": "Anh ấy dặn điều gì?",

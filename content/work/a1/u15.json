@@ -10,7 +10,7 @@
     "Có thể nhận hàng và ký nhận",
     "Có thể hỏi số lượng bằng “How many ...?”"
   ],
-  "note_vi": "“How many” dùng để hỏi số lượng những thứ đếm được, theo sau là danh từ số nhiều: “How many boxes?” (Bao nhiêu thùng?). Số nhiều thường thêm -s; từ tận cùng bằng -x thì thêm -es: box → boxes. “I'd like” là cách nói ngắn và lịch sự của “I would like” (tôi muốn): “I'd like to order 20 boxes.”",
+  "note_vi": "“How many” dùng để hỏi số lượng những thứ đếm được, theo sau là danh từ số nhiều: “How many boxes?” (Bao nhiêu thùng?). Số nhiều thường thêm -s; từ tận cùng bằng -x thì thêm -es: box → boxes. “I'd like” là cách nói ngắn và lịch sự của “I would like” (tôi muốn): “I'd like to order 20 boxes.” “I'd like to ...” và “When can you ...?” (Khi nào anh/chị ... được?) là những câu cố định, cứ học thuộc cả câu mà dùng. “Isn't” là cách nói ngắn của “is not”.",
   "source": "original",
   "names": ["Lan", "Nam", "Tom", "Anna", "Mr. Brown", "Ms. Hoa"],
   "words": [
@@ -48,7 +48,7 @@
     {
       "id": "work-a1-u15-how-many",
       "en": "How many ...?",
-      "vi": "Bao nhiêu ...? (đếm được)",
+      "vi": "Bao nhiêu ...?",
       "abstract": true,
       "audio": "How many",
       "example": { "en": "How many boxes are there?", "vi": "Có bao nhiêu thùng?" }
@@ -74,6 +74,20 @@
       "vi": "Anh/chị vui lòng ký vào đây",
       "picture": "writing_hand",
       "example": { "en": "Here you are. Sign here, please.", "vi": "Hàng của anh đây. Anh vui lòng ký vào đây." }
+    },
+    {
+      "id": "work-a1-u15-isnt",
+      "en": "isn't",
+      "vi": "không (là, ở) — cách nói ngắn của “is not”",
+      "abstract": true,
+      "example": { "en": "Ms. Hoa isn't here today.", "vi": "Hôm nay chị Hoa không có ở đây." }
+    },
+    {
+      "id": "work-a1-u15-can-i-sign-for-him",
+      "en": "Can I sign for him?",
+      "vi": "Tôi ký nhận thay anh ấy được không?",
+      "picture": "writing_hand",
+      "example": { "en": "Mr. Brown isn't here. Can I sign for him?", "vi": "Ông Brown không có ở đây. Tôi ký nhận thay được không?" }
     }
   ],
   "exercises": [
@@ -143,8 +157,8 @@
       "id": "work-a1-u15-e10",
       "type": "choose_meaning",
       "prompt": "work-a1-u15-how-many",
-      "options": ["Bao nhiêu tiền ạ?", "Bao nhiêu ...? (đếm được)", "Mấy giờ?"],
-      "answer": "Bao nhiêu ...? (đếm được)"
+      "options": ["Bao nhiêu ...?", "Bao nhiêu tiền ạ?", "Mấy giờ?"],
+      "answer": "Bao nhiêu ...?"
     },
     {
       "id": "work-a1-u15-e11",
@@ -156,10 +170,10 @@
     {
       "id": "work-a1-u15-e12",
       "type": "build_sentence",
-      "prompt": "Hôm nay tôi giao 3 đơn hàng.",
-      "tiles": ["deliver", "3", "today", "orders", "I", "boxes"],
-      "answer": ["I", "deliver", "3", "orders", "today"],
-      "accepted": [["today", "I", "deliver", "3", "orders"]]
+      "prompt": "Hôm nay có 3 đơn hàng.",
+      "tiles": ["There", "are", "3", "orders", "today", "is", "boxes"],
+      "answer": ["There", "are", "3", "orders", "today"],
+      "accepted": [["today", "There", "are", "3", "orders"]]
     },
     {
       "id": "work-a1-u15-e13",
@@ -191,12 +205,12 @@
       "type": "listen_dialogue",
       "lines": [
         { "speaker": "A", "en": "Hello. I have a delivery for Mr. Brown. There are 3 boxes.", "vi": "Xin chào. Tôi có hàng giao cho ông Brown. Có 3 thùng." },
-        { "speaker": "B", "en": "Mr. Brown is not here. Can I sign?", "vi": "Ông Brown không có ở đây. Tôi ký thay được không?" },
+        { "speaker": "B", "en": "Mr. Brown isn't here. Can I sign for him?", "vi": "Ông Brown không có ở đây. Tôi ký nhận thay được không?" },
         { "speaker": "A", "en": "Yes, of course. Sign here, please.", "vi": "Vâng, được ạ. Anh vui lòng ký vào đây." },
         { "speaker": "B", "en": "Thank you.", "vi": "Cảm ơn chị." }
       ],
       "question": "Ai ký nhận 3 thùng hàng?",
-      "options": ["Người đàn ông, thay cho ông Brown", "Ông Brown", "Người giao hàng"],
+      "options": ["Người đàn ông, thay cho ông Brown", "Người phụ nữ, thay cho ông Brown", "Ông Brown, khi ông ấy quay lại"],
       "answer": "Người đàn ông, thay cho ông Brown"
     }
   ]

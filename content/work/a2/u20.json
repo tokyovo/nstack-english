@@ -84,7 +84,7 @@
       "vi": "đóng cửa / đã đóng cửa",
       "audio": "close the door",
       "picture": "door",
-      "example": { "en": "I closed the door of the warehouse.", "vi": "Tôi đã đóng cửa nhà kho." }
+      "example": { "en": "I closed the warehouse door.", "vi": "Tôi đã đóng cửa nhà kho." }
     },
     {
       "id": "work-a2-u20-did-you",
@@ -201,9 +201,9 @@
       "type": "listen_dialogue",
       "lines": [
         { "speaker": "A", "en": "Nam, did you clean the kitchen?", "vi": "Anh Nam, anh đã dọn bếp chưa?" },
-        { "speaker": "B", "en": "Yes. First, I cleaned the kitchen. Then I checked the boxes.", "vi": "Rồi chị. Đầu tiên tôi dọn bếp. Sau đó tôi kiểm tra các thùng hàng." },
+        { "speaker": "B", "en": "Yes, I did. Then I checked the boxes.", "vi": "Rồi chị. Sau đó tôi kiểm tra các thùng hàng." },
         { "speaker": "A", "en": "Did you turn off the machine?", "vi": "Anh đã tắt máy chưa?" },
-        { "speaker": "B", "en": "Sorry! I can turn it off right now.", "vi": "Xin lỗi chị! Tôi tắt ngay bây giờ đây." }
+        { "speaker": "B", "en": "Oh, sorry! I'll turn it off now.", "vi": "Ôi, xin lỗi chị! Tôi tắt ngay đây." }
       ],
       "question": "Anh Nam chưa làm việc gì?",
       "options": ["Tắt máy", "Dọn bếp", "Kiểm tra các thùng hàng"],

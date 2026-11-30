@@ -10,7 +10,7 @@
     "Có thể nói mình làm việc vào ngày nào",
     "Có thể nói hôm nay, ngày mai mình làm ca sáng hay ca tối"
   ],
-  "note_vi": "Tên các ngày trong tuần luôn viết hoa chữ cái đầu: Monday, Tuesday. Trước tên ngày dùng “on”: “I work on Monday.” (Tôi làm việc vào thứ Hai.) Với “today” (hôm nay) và “tomorrow” (ngày mai) thì không cần “on”: “I work the morning shift today.”",
+  "note_vi": "Tên các ngày trong tuần luôn viết hoa chữ cái đầu: Monday, Tuesday. Trước tên ngày dùng “on”: “I work on Monday.” (Tôi làm việc vào thứ Hai.) Với “today” (hôm nay) và “tomorrow” (ngày mai) thì không cần “on”: “I work the morning shift today.” Nói lịch cố định mỗi tuần: “I work on Mondays.” (thứ Hai nào tôi cũng làm).",
   "source": "original",
   "names": ["Lan", "Nam", "Tom", "Anna"],
   "words": [
@@ -191,7 +191,7 @@
       "lines": [
         { "speaker": "A", "en": "Good morning, Nam. I work on Monday, Wednesday and Friday.", "vi": "Chào anh Nam. Tôi làm việc vào thứ Hai, thứ Tư và thứ Sáu." },
         { "speaker": "B", "en": "I work on Tuesday and Friday.", "vi": "Tôi làm việc vào thứ Ba và thứ Sáu." },
-        { "speaker": "A", "en": "See you on Friday, Nam.", "vi": "Hẹn gặp anh vào thứ Sáu nhé, anh Nam." }
+        { "speaker": "A", "en": "See you on Friday, Nam.", "vi": "Thứ Sáu gặp lại anh nhé, Nam." }
       ],
       "question": "Hai người cùng làm việc vào ngày nào?",
       "options": ["Thứ Sáu", "Thứ Hai", "Thứ Ba", "Thứ Tư"],
