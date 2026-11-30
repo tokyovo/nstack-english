@@ -8,6 +8,7 @@ import {
   audioSettings,
   audioTexts,
   checkAudio,
+  entryFiles,
   filesSource,
   levelProblems,
   plannedEntry,
@@ -133,11 +134,22 @@ describe('audioTexts', () => {
       { id: 'kids-a0-u1-e1', type: 'listen_choose', audio: ' cat ', options: ['cat', 'dog', 'fish'], answer: 'cat' },
       { id: 'kids-a0-u1-e2', type: 'speak', text: 'I see a dog.', vi: 'Tôi thấy một con chó.' },
       { id: 'kids-a0-u1-e3', type: 'choose_english', prompt: 'con cá', options: ['fish', 'cat', 'dog'], answer: 'fish' },
+      {
+        id: 'kids-a0-u1-e4',
+        type: 'listen_dialogue',
+        lines: [
+          { speaker: 'A', en: 'I see a cat.', vi: 'Tớ thấy một con mèo.' },
+          { speaker: 'B', en: 'I see a dog.', vi: 'Tớ thấy một con chó.' },
+        ],
+        question: 'Bạn B thấy con gì?',
+        options: ['Con chó', 'Con mèo', 'Con cá'],
+        answer: 'Con chó',
+      },
     ],
   };
 
   it('lists each distinct text a learner hears once, trimmed: word audio or English, examples, listen and speak items', () => {
-    expect(audioTexts([unit]).sort()).toEqual(['I see a cat.', 'I see a dog.', 'cat', 'dog']);
+    expect(audioTexts([unit]).sort()).toEqual(['I see a cat.', 'I see a cat.\nI see a dog.', 'I see a dog.', 'cat', 'dog']);
   });
 });
 
@@ -155,6 +167,31 @@ describe('plannedEntry', () => {
   it('renders a text at the pace it was found to be heard right at', () => {
     expect(plannedEntry('next to').entry).toMatchObject({ speed: 0.9, slow: { speed: 0.85, file: '19859c8a55aa7dd1-slow.mp3' } });
     expect(plannedEntry("It's a").entry).toMatchObject({ speed: 0.95, slow: { speed: 0.85 } });
+  });
+});
+
+describe('plannedEntry for a dialogue', () => {
+  const text = "Hi, Lan! How are you?\nI'm fine, thanks.\nGood";
+
+  it('says each line in its speaker\'s voice, A female and B male, with a slow clip, pace from the voice alone', () => {
+    const { entry } = plannedEntry(text);
+
+    expect(entry.lines).toEqual([
+      { spoken: 'Hi, Lan! How are you?', voice: 'af_heart' },
+      { spoken: "I'm fine, thanks.", voice: 'am_michael' },
+      { spoken: 'Good.', voice: 'af_heart' },
+    ]);
+    expect(entry).toMatchObject({ voice: 'af_heart', speed: 0.9, slow: { speed: 0.8 } });
+  });
+
+  it('is stale when a line was rendered in another voice', () => {
+    const { key, entry } = plannedEntry(text);
+    const lines = entry.lines?.map((line, i) => (i === 1 ? { ...line, voice: 'af_heart' as const } : line));
+    const files = entryFiles(entry);
+
+    const errors = checkAudio([text], { manifest: { [key]: { ...entry, lines } }, files });
+
+    expect(errors).toEqual([expect.stringContaining('is stale (lines')]);
   });
 });
 

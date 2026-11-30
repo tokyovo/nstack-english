@@ -1,0 +1,204 @@
+{
+  "id": "everyday-a0-u18",
+  "track": "everyday",
+  "level": "a0",
+  "number": 18,
+  "title": "Quần áo",
+  "picture": "womans_clothes",
+  "goals": [
+    "Có thể gọi tên các loại quần áo, giày, mũ thường mặc",
+    "Có thể nói màu quần áo của mình: “My shoes are black.”",
+    "Có thể nói mình đang mặc gì: “I'm wearing blue trousers.”"
+  ],
+  "note_vi": "Tiếng Việt nói mặc áo, đi giày, đội mũ; tiếng Anh dùng một cụm cho tất cả: “I'm wearing ...” (Tôi đang mặc ...): “I'm wearing black shoes.” (Tôi đang đi giày đen). “trousers” (quần dài) luôn ở số nhiều vì có hai ống; “shoes” (giày) và “socks” (tất) thường nói ở số nhiều vì đi theo đôi. Vì vậy chúng đi với “are”: “My shoes are white.” Áo, váy, mũ là một cái, đi với “is”: “My hat is red.” Màu vẫn đứng trước đồ vật: “black trousers”.",
+  "source": "original",
+  "names": ["Lan", "Nam"],
+  "words": [
+    {
+      "id": "everyday-a0-u18-shirt",
+      "en": "shirt",
+      "vi": "áo sơ mi",
+      "picture": "necktie",
+      "example": { "en": "My shirt is white.", "vi": "Áo sơ mi của tôi màu trắng." }
+    },
+    {
+      "id": "everyday-a0-u18-t-shirt",
+      "en": "T-shirt",
+      "vi": "áo phông, áo thun",
+      "picture": "t-shirt",
+      "example": { "en": "I like this T-shirt.", "vi": "Tôi thích cái áo phông này." }
+    },
+    {
+      "id": "everyday-a0-u18-trousers",
+      "en": "trousers",
+      "vi": "quần dài",
+      "picture": "jeans",
+      "example": { "en": "My trousers are black.", "vi": "Quần của tôi màu đen." }
+    },
+    {
+      "id": "everyday-a0-u18-shoes",
+      "en": "shoes",
+      "vi": "giày",
+      "picture": "mans_shoe",
+      "example": { "en": "My shoes are red.", "vi": "Giày của tôi màu đỏ." }
+    },
+    {
+      "id": "everyday-a0-u18-dress",
+      "en": "dress",
+      "vi": "váy liền, đầm",
+      "picture": "dress",
+      "example": { "en": "I like this dress.", "vi": "Tôi thích cái váy này." }
+    },
+    {
+      "id": "everyday-a0-u18-hat",
+      "en": "hat",
+      "vi": "mũ, nón",
+      "picture": "womans_hat",
+      "example": { "en": "My hat is yellow.", "vi": "Mũ của tôi màu vàng." }
+    },
+    {
+      "id": "everyday-a0-u18-socks",
+      "en": "socks",
+      "vi": "tất, vớ",
+      "picture": "socks",
+      "example": { "en": "My socks are white.", "vi": "Tất của tôi màu trắng." }
+    },
+    {
+      "id": "everyday-a0-u18-jacket",
+      "en": "jacket",
+      "vi": "áo khoác",
+      "picture": "coat",
+      "example": { "en": "This is my blue jacket.", "vi": "Đây là áo khoác màu xanh dương của tôi." }
+    },
+    {
+      "id": "everyday-a0-u18-im-wearing",
+      "en": "I'm wearing ...",
+      "vi": "Tôi đang mặc ...",
+      "abstract": true,
+      "example": { "en": "I'm wearing blue trousers and black shoes.", "vi": "Tôi đang mặc quần xanh dương và đi giày đen." }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "everyday-a0-u18-e01",
+      "type": "choose_meaning",
+      "prompt": "everyday-a0-u18-shirt",
+      "options": ["áo phông, áo thun", "áo sơ mi", "áo khoác"],
+      "answer": "áo sơ mi"
+    },
+    {
+      "id": "everyday-a0-u18-e02",
+      "type": "choose_english",
+      "prompt": "giày",
+      "options": ["socks", "shoes", "hat"],
+      "answer": "shoes"
+    },
+    {
+      "id": "everyday-a0-u18-e03",
+      "type": "listen_choose",
+      "audio": "dress",
+      "options": ["dress", "hat", "trousers"],
+      "answer": "dress"
+    },
+    {
+      "id": "everyday-a0-u18-e04",
+      "type": "build_sentence",
+      "prompt": "Giày của tôi màu đen.",
+      "tiles": ["are", "black", "My", "shoes", "is"],
+      "answer": ["My", "shoes", "are", "black"],
+      "hint_vi": "“shoes” là số nhiều nên dùng “are”."
+    },
+    {
+      "id": "everyday-a0-u18-e05",
+      "type": "choose_meaning",
+      "prompt": "everyday-a0-u18-hat",
+      "options": ["tất, vớ", "mũ, nón", "giày"],
+      "answer": "mũ, nón"
+    },
+    {
+      "id": "everyday-a0-u18-e06",
+      "type": "type_answer",
+      "prompt": "áo khoác",
+      "answer": "jacket"
+    },
+    {
+      "id": "everyday-a0-u18-e07",
+      "type": "listen_choose",
+      "audio": "I'm wearing black trousers.",
+      "options": ["I'm wearing black shoes.", "I'm wearing black trousers.", "I'm wearing blue trousers."],
+      "answer": "I'm wearing black trousers."
+    },
+    {
+      "id": "everyday-a0-u18-e08",
+      "type": "choose_english",
+      "prompt": "Mũ của tôi màu vàng.",
+      "options": ["My hat are yellow.", "My shoes are yellow.", "My hat is yellow."],
+      "answer": "My hat is yellow.",
+      "hint_vi": "Mũ là một cái nên dùng “is”."
+    },
+    {
+      "id": "everyday-a0-u18-e09",
+      "type": "build_sentence",
+      "prompt": "Tôi đang mặc quần dài màu xanh dương.",
+      "tiles": ["wearing", "blue", "I'm", "trousers", "is"],
+      "answer": ["I'm", "wearing", "blue", "trousers"],
+      "hint_vi": "Màu đứng trước đồ vật: “blue trousers”."
+    },
+    {
+      "id": "everyday-a0-u18-e10",
+      "type": "choose_meaning",
+      "prompt": "everyday-a0-u18-socks",
+      "options": ["giày", "quần dài", "tất, vớ"],
+      "answer": "tất, vớ"
+    },
+    {
+      "id": "everyday-a0-u18-e11",
+      "type": "type_answer",
+      "prompt": "Tôi thích cái váy này.",
+      "answer": "I like this dress."
+    },
+    {
+      "id": "everyday-a0-u18-e12",
+      "type": "choose_english",
+      "prompt": "áo phông, áo thun",
+      "options": ["shirt", "T-shirt", "jacket"],
+      "answer": "T-shirt"
+    },
+    {
+      "id": "everyday-a0-u18-e13",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Hello, Nam! This is Lan. I'm wearing white trousers and black shoes.", "vi": "A lô, Nam à! Lan đây. Tôi đang mặc quần trắng, đi giày đen." },
+        { "speaker": "B", "en": "Hi, Lan! I'm wearing blue trousers and white shoes.", "vi": "Chào Lan! Tôi đang mặc quần xanh dương, đi giày trắng." },
+        { "speaker": "A", "en": "Thank you, Nam! Goodbye!", "vi": "Cảm ơn Nam! Tạm biệt!" }
+      ],
+      "question": "Lan đang mặc gì?",
+      "options": ["quần xanh dương, giày trắng", "quần trắng, giày đen", "quần đen, giày trắng", "váy đỏ, giày đen"],
+      "answer": "quần trắng, giày đen"
+    },
+    {
+      "id": "everyday-a0-u18-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Nam, I like this green dress.", "vi": "Nam ơi, tôi thích cái váy xanh lá này." },
+        { "speaker": "B", "en": "I like this red dress.", "vi": "Tôi thích cái váy đỏ này." },
+        { "speaker": "A", "en": "Red? I like red!", "vi": "Đỏ à? Tôi thích màu đỏ!" }
+      ],
+      "question": "Nam thích cái váy màu gì?",
+      "options": ["màu xanh lá", "màu đỏ", "màu vàng"],
+      "answer": "màu đỏ"
+    },
+    {
+      "id": "everyday-a0-u18-e15",
+      "type": "speak",
+      "text": "I'm wearing black shoes.",
+      "vi": "Tôi đang đi giày đen."
+    },
+    {
+      "id": "everyday-a0-u18-e16",
+      "type": "speak",
+      "text": "My shirt is white.",
+      "vi": "Áo sơ mi của tôi màu trắng."
+    }
+  ]
+}

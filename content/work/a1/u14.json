@@ -1,0 +1,205 @@
+{
+  "id": "work-a1-u14",
+  "track": "work",
+  "level": "a1",
+  "number": 14,
+  "title": "Trong tòa nhà",
+  "picture": "elevator",
+  "goals": [
+    "Có thể hỏi một phòng hay nhà vệ sinh ở đâu trong tòa nhà",
+    "Có thể nói một nơi ở tầng mấy",
+    "Có thể chỉ đường đơn giản: đi thang máy, cầu thang bộ, bên cạnh"
+  ],
+  "note_vi": "Hỏi đường lịch sự, bắt đầu bằng “Excuse me”: “Excuse me, where is the toilet?” Nói tầng thì dùng “on the ... floor”: “on the second floor”. Ở Anh, tầng sát mặt đất là “ground floor” (tầng trệt), tầng ngay trên là “first floor”; ở Mỹ, tầng sát mặt đất đã là “first floor”. Người Anh nói “lift”, người Mỹ nói “elevator”. “I'll” là cách nói ngắn của “I will” (tôi sẽ), dùng khi vừa quyết định làm gì: “I'll take the stairs.”",
+  "source": "original",
+  "names": ["Lan", "Nam", "Tom", "Anna", "Mr. Brown", "Ms. Hoa"],
+  "words": [
+    {
+      "id": "work-a1-u14-floor",
+      "en": "floor",
+      "vi": "tầng",
+      "picture": "office_building",
+      "example": { "en": "The office is on this floor.", "vi": "Văn phòng ở tầng này." }
+    },
+    {
+      "id": "work-a1-u14-lift",
+      "en": "lift",
+      "vi": "thang máy",
+      "picture": "elevator",
+      "example": { "en": "The lift is there.", "vi": "Thang máy ở kia." }
+    },
+    {
+      "id": "work-a1-u14-stairs",
+      "en": "stairs",
+      "vi": "cầu thang bộ",
+      "abstract": true,
+      "example": { "en": "The stairs are next to the lift.", "vi": "Cầu thang bộ ở bên cạnh thang máy." }
+    },
+    {
+      "id": "work-a1-u14-on-the-ground-floor",
+      "en": "on the ground floor",
+      "vi": "ở tầng trệt",
+      "abstract": true,
+      "example": { "en": "The kitchen is on the ground floor.", "vi": "Nhà bếp ở tầng trệt." }
+    },
+    {
+      "id": "work-a1-u14-on-the-second-floor",
+      "en": "on the second floor",
+      "vi": "ở tầng hai",
+      "abstract": true,
+      "example": { "en": "The meeting room is on the second floor.", "vi": "Phòng họp ở tầng hai." }
+    },
+    {
+      "id": "work-a1-u14-next-to",
+      "en": "next to",
+      "vi": "bên cạnh",
+      "abstract": true,
+      "example": { "en": "The toilet is next to the meeting room.", "vi": "Nhà vệ sinh ở bên cạnh phòng họp." }
+    },
+    {
+      "id": "work-a1-u14-excuse-me",
+      "en": "Excuse me",
+      "vi": "Xin lỗi, cho tôi hỏi",
+      "picture": "person_raising_hand",
+      "example": { "en": "Excuse me, where is the lift?", "vi": "Xin lỗi, cho tôi hỏi thang máy ở đâu?" }
+    },
+    {
+      "id": "work-a1-u14-take-the-lift",
+      "en": "take the lift",
+      "vi": "đi thang máy",
+      "abstract": true,
+      "example": { "en": "Please take the lift to the second floor.", "vi": "Anh/chị vui lòng đi thang máy lên tầng hai." }
+    },
+    {
+      "id": "work-a1-u14-reception",
+      "en": "reception",
+      "vi": "quầy lễ tân",
+      "picture": "person_tipping_hand",
+      "example": { "en": "Reception is on the ground floor.", "vi": "Quầy lễ tân ở tầng trệt." }
+    },
+    {
+      "id": "work-a1-u14-ill",
+      "en": "I'll ...",
+      "vi": "Tôi sẽ ...",
+      "audio": "I'll",
+      "abstract": true,
+      "example": { "en": "Thank you. I'll take the stairs.", "vi": "Cảm ơn anh. Tôi sẽ đi cầu thang bộ." }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "work-a1-u14-e01",
+      "type": "choose_meaning",
+      "prompt": "work-a1-u14-lift",
+      "options": ["cầu thang bộ", "thang máy", "tầng"],
+      "answer": "thang máy"
+    },
+    {
+      "id": "work-a1-u14-e02",
+      "type": "choose_english",
+      "prompt": "cầu thang bộ",
+      "options": ["stairs", "lift", "floor"],
+      "answer": "stairs"
+    },
+    {
+      "id": "work-a1-u14-e03",
+      "type": "listen_choose",
+      "audio": "The meeting room is on the second floor.",
+      "options": ["The meeting room is on the second floor.", "The meeting room is on the ground floor.", "The meeting room is next to the lift."],
+      "answer": "The meeting room is on the second floor."
+    },
+    {
+      "id": "work-a1-u14-e04",
+      "type": "build_sentence",
+      "prompt": "Xin lỗi, cho tôi hỏi nhà vệ sinh ở đâu?",
+      "tiles": ["is", "Excuse", "toilet", "where", "me", "the", "there"],
+      "answer": ["Excuse", "me", "where", "is", "the", "toilet"]
+    },
+    {
+      "id": "work-a1-u14-e05",
+      "type": "choose_meaning",
+      "prompt": "work-a1-u14-next-to",
+      "options": ["bên cạnh", "ở tầng hai", "đi thang máy"],
+      "answer": "bên cạnh"
+    },
+    {
+      "id": "work-a1-u14-e06",
+      "type": "choose_english",
+      "prompt": "Quầy lễ tân ở tầng trệt.",
+      "options": ["Reception is on the ground floor.", "Reception is on the second floor.", "The toilet is on the ground floor."],
+      "answer": "Reception is on the ground floor."
+    },
+    {
+      "id": "work-a1-u14-e07",
+      "type": "build_sentence",
+      "prompt": "Nhà vệ sinh ở bên cạnh thang máy.",
+      "tiles": ["next", "lift", "The", "toilet", "is", "the", "to", "stairs"],
+      "answer": ["The", "toilet", "is", "next", "to", "the", "lift"],
+      "fixedOrder": "“next to the lift” nói nhà vệ sinh ở đâu, đứng sau “is”; không đưa lên đầu câu."
+    },
+    {
+      "id": "work-a1-u14-e08",
+      "type": "listen_choose",
+      "audio": "Please take the lift.",
+      "options": ["Please take the lift.", "Please take a seat.", "Please wait here."],
+      "answer": "Please take the lift."
+    },
+    {
+      "id": "work-a1-u14-e09",
+      "type": "type_answer",
+      "prompt": "thang máy",
+      "answer": "lift",
+      "accepted": ["elevator", "the lift"]
+    },
+    {
+      "id": "work-a1-u14-e10",
+      "type": "choose_meaning",
+      "prompt": "work-a1-u14-reception",
+      "options": ["phòng họp", "quầy lễ tân", "nhà bếp"],
+      "answer": "quầy lễ tân"
+    },
+    {
+      "id": "work-a1-u14-e11",
+      "type": "type_answer",
+      "prompt": "Phòng họp ở tầng hai.",
+      "answer": "The meeting room is on the second floor.",
+      "accepted": ["The meeting room is on the 2nd floor.", "It's on the second floor."]
+    },
+    {
+      "id": "work-a1-u14-e12",
+      "type": "speak",
+      "text": "Excuse me, where is the lift?",
+      "vi": "Xin lỗi, cho tôi hỏi thang máy ở đâu?"
+    },
+    {
+      "id": "work-a1-u14-e13",
+      "type": "speak",
+      "text": "It's on the second floor, next to the lift.",
+      "vi": "Ở tầng hai, bên cạnh thang máy."
+    },
+    {
+      "id": "work-a1-u14-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, where is the meeting room?", "vi": "Xin lỗi, cho tôi hỏi phòng họp ở đâu?" },
+        { "speaker": "B", "en": "It's on the second floor. Please take the lift.", "vi": "Ở tầng hai. Chị đi thang máy nhé." },
+        { "speaker": "A", "en": "Thank you.", "vi": "Cảm ơn anh." }
+      ],
+      "question": "Phòng họp ở đâu?",
+      "options": ["Ở tầng hai", "Ở tầng trệt", "Bên cạnh quầy lễ tân"],
+      "answer": "Ở tầng hai"
+    },
+    {
+      "id": "work-a1-u14-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, is there a toilet on this floor?", "vi": "Xin lỗi, tầng này có nhà vệ sinh không?" },
+        { "speaker": "B", "en": "Yes, there is. It's next to the stairs.", "vi": "Có ạ. Ở bên cạnh cầu thang bộ." },
+        { "speaker": "A", "en": "Next to the stairs? Thank you.", "vi": "Bên cạnh cầu thang bộ à? Cảm ơn anh." }
+      ],
+      "question": "Nhà vệ sinh ở đâu?",
+      "options": ["Ở tầng này, bên cạnh cầu thang bộ", "Ở tầng này, bên cạnh thang máy", "Ở tầng hai, bên cạnh cầu thang bộ"],
+      "answer": "Ở tầng này, bên cạnh cầu thang bộ"
+    }
+  ]
+}

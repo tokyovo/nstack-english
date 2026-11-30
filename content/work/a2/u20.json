@@ -1,0 +1,225 @@
+{
+  "id": "work-a2-u20",
+  "track": "work",
+  "level": "a2",
+  "number": 20,
+  "title": "Hướng dẫn công việc",
+  "picture": "memo",
+  "goals": [
+    "Có thể hiểu và đưa ra hướng dẫn công việc theo từng bước",
+    "Có thể dùng first, then, after that, finally để nói thứ tự",
+    "Có thể báo lại những việc mình đã làm xong"
+  ],
+  "note_vi": "Hướng dẫn công việc dùng câu mệnh lệnh, bắt đầu bằng động từ: “Turn on the machine.” Nói thứ tự các bước bằng “First” (đầu tiên), “Then” (sau đó), “After that” (tiếp theo), “Finally” (cuối cùng). Khi báo lại việc đã làm, dùng quá khứ đơn: thêm -ed vào động từ: clean → cleaned, check → checked, turn off → turned off. Hỏi đã làm chưa: “Did you ...?” và động từ giữ nguyên: “Did you clean the kitchen?”",
+  "source": "original",
+  "names": ["Lan", "Nam", "Tom", "Anna", "Mr. Brown", "Ms. Hoa"],
+  "words": [
+    {
+      "id": "work-a2-u20-first",
+      "en": "First, ...",
+      "vi": "Đầu tiên, ...",
+      "abstract": true,
+      "audio": "First",
+      "example": { "en": "First, turn on the computer.", "vi": "Đầu tiên, bật máy tính lên." }
+    },
+    {
+      "id": "work-a2-u20-then",
+      "en": "Then ...",
+      "vi": "Sau đó ...",
+      "abstract": true,
+      "audio": "Then",
+      "example": { "en": "Then check the orders.", "vi": "Sau đó kiểm tra các đơn hàng." }
+    },
+    {
+      "id": "work-a2-u20-after-that",
+      "en": "After that, ...",
+      "vi": "Tiếp theo, ...",
+      "abstract": true,
+      "audio": "After that",
+      "example": { "en": "After that, send an email to the customers.", "vi": "Tiếp theo, gửi email cho khách hàng." }
+    },
+    {
+      "id": "work-a2-u20-finally",
+      "en": "Finally, ...",
+      "vi": "Cuối cùng, ...",
+      "abstract": true,
+      "audio": "Finally",
+      "example": { "en": "Finally, close the door.", "vi": "Cuối cùng, đóng cửa lại." }
+    },
+    {
+      "id": "work-a2-u20-turn-on",
+      "en": "turn on / turned on",
+      "vi": "bật / đã bật",
+      "audio": "turn on",
+      "picture": "light_bulb",
+      "example": { "en": "I turned on the machine at 8 o'clock.", "vi": "Tôi đã bật máy lúc 8 giờ." }
+    },
+    {
+      "id": "work-a2-u20-turn-off",
+      "en": "turn off / turned off",
+      "vi": "tắt / đã tắt",
+      "audio": "turn off",
+      "picture": "mobile_phone_off",
+      "example": { "en": "Please turn off the computer.", "vi": "Anh/chị vui lòng tắt máy tính." }
+    },
+    {
+      "id": "work-a2-u20-clean",
+      "en": "clean / cleaned",
+      "vi": "lau dọn / đã lau dọn",
+      "audio": "clean",
+      "picture": "broom",
+      "example": { "en": "I cleaned the kitchen yesterday.", "vi": "Hôm qua tôi đã dọn bếp." }
+    },
+    {
+      "id": "work-a2-u20-check",
+      "en": "check / checked",
+      "vi": "kiểm tra / đã kiểm tra",
+      "audio": "check",
+      "picture": "check_mark_button",
+      "example": { "en": "I checked the boxes. There are 20.", "vi": "Tôi đã kiểm tra các thùng hàng. Có 20 thùng." }
+    },
+    {
+      "id": "work-a2-u20-close",
+      "en": "close the door / closed the door",
+      "vi": "đóng cửa / đã đóng cửa",
+      "audio": "close the door",
+      "picture": "door",
+      "example": { "en": "I closed the warehouse door.", "vi": "Tôi đã đóng cửa nhà kho." }
+    },
+    {
+      "id": "work-a2-u20-did-you",
+      "en": "Did you ...?",
+      "vi": "Anh/chị đã ... chưa?",
+      "abstract": true,
+      "audio": "Did you",
+      "example": { "en": "Did you check the orders?", "vi": "Anh/chị đã kiểm tra các đơn hàng chưa?" }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "work-a2-u20-e01",
+      "type": "choose_meaning",
+      "prompt": "work-a2-u20-finally",
+      "options": ["Đầu tiên, ...", "Sau đó ...", "Cuối cùng, ..."],
+      "answer": "Cuối cùng, ..."
+    },
+    {
+      "id": "work-a2-u20-e02",
+      "type": "choose_english",
+      "prompt": "Đầu tiên, ...",
+      "options": ["First, ...", "Finally, ...", "After that, ..."],
+      "answer": "First, ..."
+    },
+    {
+      "id": "work-a2-u20-e03",
+      "type": "listen_choose",
+      "audio": "First, turn on the machine.",
+      "options": ["First, turn on the machine.", "First, turn off the machine.", "Finally, turn off the machine."],
+      "answer": "First, turn on the machine."
+    },
+    {
+      "id": "work-a2-u20-e04",
+      "type": "build_sentence",
+      "prompt": "Hôm qua tôi đã dọn bếp.",
+      "tiles": ["the", "cleaned", "kitchen", "I", "yesterday", "clean"],
+      "answer": ["I", "cleaned", "the", "kitchen", "yesterday"],
+      "accepted": [["yesterday", "I", "cleaned", "the", "kitchen"]],
+      "hint_vi": "Việc đã làm hôm qua: dùng “cleaned”."
+    },
+    {
+      "id": "work-a2-u20-e05",
+      "type": "choose_meaning",
+      "prompt": "work-a2-u20-check",
+      "options": ["kiểm tra / đã kiểm tra", "lau dọn / đã lau dọn", "bật / đã bật"],
+      "answer": "kiểm tra / đã kiểm tra"
+    },
+    {
+      "id": "work-a2-u20-e06",
+      "type": "choose_english",
+      "prompt": "Anh/chị đã tắt máy chưa?",
+      "options": ["Did you turn off the machine?", "Did you turn on the machine?", "Can you turn off the machine?"],
+      "answer": "Did you turn off the machine?"
+    },
+    {
+      "id": "work-a2-u20-e07",
+      "type": "build_sentence",
+      "prompt": "Sau đó kiểm tra các đơn hàng.",
+      "tiles": ["the", "check", "Then", "orders", "checked"],
+      "answer": ["Then", "check", "the", "orders"]
+    },
+    {
+      "id": "work-a2-u20-e08",
+      "type": "listen_choose",
+      "audio": "I checked the boxes.",
+      "options": ["I checked the boxes.", "Check the boxes.", "I cleaned the boxes."],
+      "answer": "I checked the boxes."
+    },
+    {
+      "id": "work-a2-u20-e09",
+      "type": "type_answer",
+      "prompt": "Cuối cùng, đóng cửa lại.",
+      "answer": "Finally, close the door.",
+      "accepted": ["Finally close the door.", "Finally, close the door, please."]
+    },
+    {
+      "id": "work-a2-u20-e10",
+      "type": "choose_meaning",
+      "prompt": "work-a2-u20-after-that",
+      "options": ["Tiếp theo, ...", "Cuối cùng, ...", "Đầu tiên, ..."],
+      "answer": "Tiếp theo, ..."
+    },
+    {
+      "id": "work-a2-u20-e11",
+      "type": "type_answer",
+      "prompt": "Tôi đã kiểm tra các đơn hàng.",
+      "answer": "I checked the orders.",
+      "accepted": ["I checked the orders"]
+    },
+    {
+      "id": "work-a2-u20-e12",
+      "type": "build_sentence",
+      "prompt": "Đầu tiên, bật máy tính lên.",
+      "tiles": ["on", "the", "First", "turn", "computer", "off"],
+      "answer": ["First", "turn", "on", "the", "computer"],
+      "accepted": [["First", "turn", "the", "computer", "on"]],
+      "fixedOrder": "“on” đi với “turn” (turn on: bật), không phải chỉ nơi chốn, nên không chuyển lên đầu câu."
+    },
+    {
+      "id": "work-a2-u20-e13",
+      "type": "speak",
+      "text": "First, I cleaned the kitchen. Then I checked the boxes.",
+      "vi": "Đầu tiên, tôi đã dọn bếp. Sau đó tôi đã kiểm tra các thùng hàng."
+    },
+    {
+      "id": "work-a2-u20-e14",
+      "type": "speak",
+      "text": "Did you turn off the machine?",
+      "vi": "Anh/chị đã tắt máy chưa?"
+    },
+    {
+      "id": "work-a2-u20-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Nam, did you clean the kitchen?", "vi": "Anh Nam, anh đã dọn bếp chưa?" },
+        { "speaker": "B", "en": "Yes, I did. Then I checked the boxes.", "vi": "Rồi chị. Sau đó tôi kiểm tra các thùng hàng." },
+        { "speaker": "A", "en": "Did you turn off the machine?", "vi": "Anh đã tắt máy chưa?" },
+        { "speaker": "B", "en": "Oh, sorry! I'll turn it off now.", "vi": "Ôi, xin lỗi chị! Tôi tắt ngay đây." }
+      ],
+      "question": "Anh Nam chưa làm việc gì?",
+      "options": ["Tắt máy", "Dọn bếp", "Kiểm tra các thùng hàng"],
+      "answer": "Tắt máy"
+    },
+    {
+      "id": "work-a2-u20-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "First, turn on the computer. Then check the orders.", "vi": "Đầu tiên, bật máy tính lên. Sau đó kiểm tra các đơn hàng." },
+        { "speaker": "B", "en": "And after that?", "vi": "Rồi tiếp theo thì sao?" },
+        { "speaker": "A", "en": "After that, send an email to the customers. Finally, turn off the computer.", "vi": "Tiếp theo, gửi email cho khách hàng. Cuối cùng, tắt máy tính." }
+      ],
+      "question": "Việc thứ ba cần làm là gì?",
+      "options": ["Gửi email cho khách hàng", "Kiểm tra các đơn hàng", "Tắt máy tính"],
+      "answer": "Gửi email cho khách hàng"
+    }
+  ]
+}

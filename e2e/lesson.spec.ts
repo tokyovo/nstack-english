@@ -41,6 +41,11 @@ async function expectLanguagesMarked(page: Page, exercise: Exercise) {
       await expectEnglish(page, exercise.text);
       await expect(page.getByText(exercise.vi, { exact: true })).not.toHaveAttribute('lang', 'en');
       return;
+    case 'listen_dialogue':
+      // The question and its answers are Vietnamese; the lines are heard, not shown.
+      await expect(page.getByText(exercise.question, { exact: true })).not.toHaveAttribute('lang', 'en');
+      for (const option of exercise.options) await expect(page.getByText(option, { exact: true })).not.toHaveAttribute('lang', 'en');
+      return;
     case 'type_answer':
   }
 }
@@ -65,7 +70,8 @@ async function answerRight(page: Page, exercise: Exercise) {
   switch (exercise.type) {
     case 'choose_meaning':
     case 'choose_english':
-    case 'listen_choose': {
+    case 'listen_choose':
+    case 'listen_dialogue': {
       const option = button(page, exercise.answer);
       await option.focus();
       await page.keyboard.press('Enter');

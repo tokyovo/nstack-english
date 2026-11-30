@@ -1,0 +1,213 @@
+{
+  "id": "work-a1-u16",
+  "track": "work",
+  "level": "a1",
+  "number": 16,
+  "title": "An toàn lao động",
+  "picture": "warning",
+  "goals": [
+    "Có thể hiểu và nói các lời nhắc an toàn: cẩn thận, đừng chạm vào, sàn ướt",
+    "Có thể nói phải đeo găng tay, đội mũ bảo hộ",
+    "Có thể hỏi lối thoát hiểm ở đâu"
+  ],
+  "note_vi": "Lời nhắc an toàn thường là câu mệnh lệnh: bắt đầu bằng động từ, không cần chủ ngữ: “Wear gloves.” (Đeo găng tay vào.) Muốn cấm thì thêm “Don't” trước động từ: “Don't touch the machine.” (Đừng chạm vào máy.) “You must ...” (Anh/chị phải ...) dùng cho quy định bắt buộc: “You must wear a helmet here.” Mũ bảo hộ ở công trường, nhà máy còn gọi là “hard hat”.",
+  "source": "original",
+  "names": ["Lan", "Nam", "Tom", "Anna", "Mr. Brown", "Ms. Hoa"],
+  "words": [
+    {
+      "id": "work-a1-u16-be-careful",
+      "en": "Be careful",
+      "vi": "Cẩn thận",
+      "picture": "warning",
+      "example": { "en": "Be careful, Nam!", "vi": "Cẩn thận, anh Nam!" }
+    },
+    {
+      "id": "work-a1-u16-wear",
+      "en": "wear",
+      "vi": "mặc, đeo, đội",
+      "abstract": true,
+      "example": { "en": "Please wear gloves here.", "vi": "Ở đây anh/chị vui lòng đeo găng tay." }
+    },
+    {
+      "id": "work-a1-u16-gloves",
+      "en": "gloves",
+      "vi": "găng tay",
+      "picture": "gloves",
+      "example": { "en": "Wear gloves in the kitchen.", "vi": "Đeo găng tay khi làm trong bếp." }
+    },
+    {
+      "id": "work-a1-u16-helmet",
+      "en": "helmet / helmets",
+      "vi": "mũ bảo hộ",
+      "audio": "helmet",
+      "picture": "rescue_workers_helmet",
+      "example": { "en": "Where is my helmet?", "vi": "Mũ bảo hộ của tôi đâu rồi?" }
+    },
+    {
+      "id": "work-a1-u16-you-must",
+      "en": "You must ...",
+      "vi": "Anh/chị phải ...",
+      "abstract": true,
+      "audio": "You must",
+      "example": { "en": "You must wear a helmet in the factory.", "vi": "Trong nhà máy anh/chị phải đội mũ bảo hộ." }
+    },
+    {
+      "id": "work-a1-u16-dont-touch",
+      "en": "Don't touch",
+      "vi": "Đừng chạm vào",
+      "picture": "raised_hand",
+      "example": { "en": "Don't touch the machine.", "vi": "Đừng chạm vào máy." }
+    },
+    {
+      "id": "work-a1-u16-machine",
+      "en": "machine",
+      "vi": "máy, máy móc",
+      "picture": "gear",
+      "example": { "en": "Be careful. The machine is on.", "vi": "Cẩn thận. Máy đang chạy." }
+    },
+    {
+      "id": "work-a1-u16-wet-floor",
+      "en": "wet floor",
+      "vi": "sàn ướt",
+      "picture": "droplet",
+      "example": { "en": "Be careful. Wet floor.", "vi": "Cẩn thận. Sàn ướt." }
+    },
+    {
+      "id": "work-a1-u16-fire-exit",
+      "en": "fire exit",
+      "vi": "lối thoát hiểm",
+      "picture": "door",
+      "example": { "en": "The fire exit is next to the stairs.", "vi": "Lối thoát hiểm ở bên cạnh cầu thang bộ." }
+    },
+    {
+      "id": "work-a1-u16-dont-run",
+      "en": "Don't run",
+      "vi": "Đừng chạy",
+      "picture": "no_pedestrians",
+      "example": { "en": "Don't run in the kitchen.", "vi": "Đừng chạy trong bếp." }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "work-a1-u16-e01",
+      "type": "choose_meaning",
+      "prompt": "work-a1-u16-helmet",
+      "options": ["găng tay", "mũ bảo hộ", "lối thoát hiểm"],
+      "answer": "mũ bảo hộ"
+    },
+    {
+      "id": "work-a1-u16-e02",
+      "type": "choose_english",
+      "prompt": "găng tay",
+      "options": ["gloves", "helmet", "machine"],
+      "answer": "gloves"
+    },
+    {
+      "id": "work-a1-u16-e03",
+      "type": "listen_choose",
+      "audio": "Don't touch the machine.",
+      "options": ["Don't touch the machine.", "Don't run in the kitchen.", "Be careful. Wet floor."],
+      "answer": "Don't touch the machine."
+    },
+    {
+      "id": "work-a1-u16-e04",
+      "type": "build_sentence",
+      "prompt": "Anh/chị phải đội mũ bảo hộ.",
+      "tiles": ["wear", "a", "helmet", "must", "You", "gloves"],
+      "answer": ["You", "must", "wear", "a", "helmet"]
+    },
+    {
+      "id": "work-a1-u16-e05",
+      "type": "choose_meaning",
+      "prompt": "work-a1-u16-wet-floor",
+      "options": ["sàn ướt", "tầng trệt", "lối thoát hiểm"],
+      "answer": "sàn ướt"
+    },
+    {
+      "id": "work-a1-u16-e06",
+      "type": "choose_english",
+      "prompt": "Lối thoát hiểm ở đâu?",
+      "options": ["Where is the fire exit?", "Where is the lift?", "Where is the machine?"],
+      "answer": "Where is the fire exit?"
+    },
+    {
+      "id": "work-a1-u16-e07",
+      "type": "build_sentence",
+      "prompt": "Đừng chạy trong nhà máy.",
+      "tiles": ["the", "run", "in", "Don't", "factory", "touch"],
+      "answer": ["Don't", "run", "in", "the", "factory"],
+      "accepted": [["in", "the", "factory", "Don't", "run"]]
+    },
+    {
+      "id": "work-a1-u16-e08",
+      "type": "listen_choose",
+      "audio": "Please wear gloves.",
+      "options": ["Please wear gloves.", "Please wear a helmet.", "Please take a seat."],
+      "answer": "Please wear gloves."
+    },
+    {
+      "id": "work-a1-u16-e09",
+      "type": "choose_meaning",
+      "prompt": "work-a1-u16-dont-touch",
+      "options": ["Đừng chạy", "Đừng chạm vào", "Cẩn thận"],
+      "answer": "Đừng chạm vào"
+    },
+    {
+      "id": "work-a1-u16-e10",
+      "type": "type_answer",
+      "prompt": "Cẩn thận!",
+      "answer": "Be careful!",
+      "accepted": ["Be careful", "Careful!", "Careful"]
+    },
+    {
+      "id": "work-a1-u16-e11",
+      "type": "type_answer",
+      "prompt": "găng tay",
+      "answer": "gloves"
+    },
+    {
+      "id": "work-a1-u16-e12",
+      "type": "choose_english",
+      "prompt": "Cẩn thận. Sàn ướt.",
+      "options": ["Be careful. Wet floor.", "Be careful. Fire exit.", "Don't run. Wet floor."],
+      "answer": "Be careful. Wet floor."
+    },
+    {
+      "id": "work-a1-u16-e13",
+      "type": "speak",
+      "text": "You must wear a helmet here.",
+      "vi": "Ở đây anh/chị phải đội mũ bảo hộ."
+    },
+    {
+      "id": "work-a1-u16-e14",
+      "type": "speak",
+      "text": "Excuse me, where is the fire exit?",
+      "vi": "Xin lỗi, cho tôi hỏi lối thoát hiểm ở đâu?"
+    },
+    {
+      "id": "work-a1-u16-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Nam, you must wear a helmet here.", "vi": "Anh Nam, ở đây anh phải đội mũ bảo hộ." },
+        { "speaker": "B", "en": "Sorry. Where are the helmets?", "vi": "Xin lỗi chị. Mũ bảo hộ để ở đâu ạ?" },
+        { "speaker": "A", "en": "The helmets are over there, next to the fire exit.", "vi": "Mũ để ở đằng kia, bên cạnh lối thoát hiểm." },
+        { "speaker": "B", "en": "Thank you.", "vi": "Cảm ơn chị." }
+      ],
+      "question": "Mũ bảo hộ ở đâu?",
+      "options": ["Bên cạnh lối thoát hiểm", "Bên cạnh cái máy", "Bên cạnh thang máy"],
+      "answer": "Bên cạnh lối thoát hiểm"
+    },
+    {
+      "id": "work-a1-u16-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, where is the fire exit?", "vi": "Xin lỗi, cho tôi hỏi lối thoát hiểm ở đâu?" },
+        { "speaker": "B", "en": "It's next to the stairs. In a fire, don't take the lift.", "vi": "Ở bên cạnh cầu thang bộ. Khi có cháy thì đừng đi thang máy nhé." },
+        { "speaker": "A", "en": "Next to the stairs. Thank you.", "vi": "Bên cạnh cầu thang bộ. Cảm ơn anh." }
+      ],
+      "question": "Anh ấy dặn điều gì?",
+      "options": ["Đừng đi thang máy", "Đừng chạy", "Phải đeo găng tay"],
+      "answer": "Đừng đi thang máy"
+    }
+  ]
+}

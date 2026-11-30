@@ -8,6 +8,7 @@ import { ExpoSpeechRecognitionModule } from 'expo-speech-recognition';
 import { audioFiles } from '@/audio/files';
 import { audioKey } from '@/audio/key';
 import { ExerciseStep } from '@/components/lesson/exercise-step';
+import { ScrollToEndContext } from '@/components/scroll-to-end';
 import { Colors } from '@/constants/theme';
 import { getUnit, type Exercise } from '@/content';
 import { seeded } from '@/lesson/__fixtures__/seeded';
@@ -102,6 +103,22 @@ describe('choose_meaning', () => {
 
 describe('answer sheet', () => {
   const light = Colors.light;
+
+  it('asks the screen to scroll down to it once it is laid out, so Continue is never below the fold', async () => {
+    const scrollToEnd = jest.fn();
+    await render(
+      <ScrollToEndContext.Provider value={scrollToEnd}>
+        <ExerciseStep exercise={exercise('e01')} words={words} onAnswer={onAnswer} onContinue={onContinue} />
+      </ScrollToEndContext.Provider>
+    );
+    await act(() => Promise.resolve());
+    expect(scrollToEnd).not.toHaveBeenCalled();
+
+    await press('Xin chào');
+    await fireEvent(screen.getByTestId('feedback'), 'layout', { nativeEvent: { layout: { x: 0, y: 900, width: 390, height: 200 } } });
+
+    expect(scrollToEnd).toHaveBeenCalledTimes(1);
+  });
 
   it('is not shown before an answer, so it never covers the options', async () => {
     await renderStep(exercise('e01'));
@@ -289,6 +306,63 @@ describe('listen_choose', () => {
     expect(screen.queryByRole('button', { name: 'Nghe' })).toBeNull();
     expect(screen.getByText('Chọn câu giống với câu này')).toBeOnTheScreen();
     expect(screen.getByTestId('listen-text')).toHaveTextContent(notInTheCourse);
+  });
+});
+
+describe('listen_dialogue', () => {
+  const dialogue: Exercise = {
+    id: 'everyday-a0-u1-e99',
+    type: 'listen_dialogue',
+    lines: [
+      { speaker: 'A', en: 'Hello, Lan! How are you?', vi: 'Chào Lan! Lan khỏe không?' },
+      { speaker: 'B', en: "I'm fine, thank you.", vi: 'Mình khỏe, cảm ơn.' },
+    ],
+    question: 'Lan trả lời thế nào?',
+    options: ['Lan khỏe', 'Lan mệt', 'Lan đói'],
+    answer: 'Lan khỏe',
+  };
+
+  it('plays the dialogue on "Nghe", shows the question in Vietnamese, and hides what is said until the answer', async () => {
+    voices.mockResolvedValue([englishVoice]);
+    await renderStep(dialogue);
+
+    expect(screen.getByText('Nghe đoạn hội thoại rồi trả lời')).toBeOnTheScreen();
+    expect(screen.getByText('Lan trả lời thế nào?')).toBeOnTheScreen();
+    expect(screen.queryByText("I'm fine, thank you.")).toBeNull();
+    await press('Nghe');
+    // No recording in this test: the device voice says the whole dialogue, line by line.
+    expect(Speech.speak).toHaveBeenCalledWith("Hello, Lan! How are you?\nI'm fine, thank you.", expect.objectContaining({ language: 'en-US' }));
+
+    await press('Lan khỏe');
+    expect(onAnswer).toHaveBeenCalledWith(true);
+  });
+
+  it('shows every line with its speaker and meaning after the answer, right or wrong', async () => {
+    voices.mockResolvedValue([englishVoice]);
+    await renderStep(dialogue);
+
+    await press('Lan mệt');
+
+    expect(onAnswer).toHaveBeenCalledWith(false);
+    expect(screen.getByText('Đáp án đúng: Lan khỏe')).toBeOnTheScreen();
+    const transcript = screen.getByTestId('dialogue-transcript');
+    expect(within(transcript).getByText('Hello, Lan! How are you?')).toBeOnTheScreen();
+    expect(within(transcript).getByText('Chào Lan! Lan khỏe không?')).toBeOnTheScreen();
+    expect(within(transcript).getByText("I'm fine, thank you.")).toBeOnTheScreen();
+    expect(within(transcript).getByText('Mình khỏe, cảm ơn.')).toBeOnTheScreen();
+    expect(transcript.props).toMatchObject({ role: 'group', 'aria-label': 'Lời đoạn hội thoại' });
+    expect(within(transcript).getAllByRole('img').map((badge) => badge.props['aria-label'])).toEqual(['Người nói A', 'Người nói B']);
+    // The right answer is Vietnamese, so the sheet offers no recording of it.
+    expect(screen.queryByTestId('listen-answer')).toBeNull();
+  });
+
+  it('shows the dialogue to read instead of "Nghe" when it has no recording and the device no English voice', async () => {
+    voices.mockResolvedValue([]);
+    await renderStep(dialogue);
+
+    expect(screen.queryByRole('button', { name: 'Nghe' })).toBeNull();
+    expect(screen.getByText('Đọc đoạn hội thoại rồi trả lời')).toBeOnTheScreen();
+    expect(within(screen.getByTestId('dialogue-transcript')).getByText("I'm fine, thank you.")).toBeOnTheScreen();
   });
 });
 

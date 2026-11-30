@@ -75,7 +75,7 @@ describe('parseUnit', () => {
         'everyday-a0-u1-e01: answer "Cảm ơn" is not among the options',
         'everyday-a0-u1-e02.options: needs 3 to 4 items, has 2',
         'everyday-a0-u1-e03: options repeat "Hello"',
-        'everyday-a0-u1-e04.type: must be one of choose_meaning, choose_english, listen_choose, build_sentence, type_answer, speak',
+        'everyday-a0-u1-e04.type: must be one of choose_meaning, choose_english, listen_choose, build_sentence, type_answer, speak, listen_dialogue',
         'everyday-a0-u1-e05: answer tile "Lan" is not among the tiles',
         'everyday-a0-u1-e06: at most 2 distractor tiles, has 3',
         'everyday-a0-u1-e07.audio: missing or empty',
@@ -123,6 +123,77 @@ describe('parseUnit', () => {
       'everyday-a0-u9-e11.text: missing or empty',
       'everyday-a0-u9-e11.vi: missing or empty',
     ].sort());
+  });
+
+  describe('a dialogue to listen to (listen_dialogue)', () => {
+    const dialogue = {
+      id: 'everyday-a0-u9-e11',
+      type: 'listen_dialogue',
+      lines: [
+        { speaker: 'A', en: 'Hello, Lan! How are you?', vi: 'Chào Lan! Lan khỏe không?' },
+        { speaker: 'B', en: "I'm fine, thank you.", vi: 'Mình khỏe, cảm ơn.' },
+      ],
+      question: 'Lan trả lời thế nào?',
+      options: ['Lan khỏe', 'Lan mệt', 'Lan đói'],
+      answer: 'Lan khỏe',
+    };
+    const withDialogue = (changed: Record<string, unknown>) => {
+      const unit = validUnit();
+      return parseUnit({ ...unit, exercises: [...unit.exercises, { ...dialogue, ...changed }] });
+    };
+
+    it('reads its lines, each said by A or B with its Vietnamese meaning, the question and the options', () => {
+      const result = withDialogue({});
+
+      if (!result.ok) throw new Error(result.errors.join('\n'));
+      expect(result.unit.exercises.at(-1)).toEqual(dialogue);
+    });
+
+    it('needs 2 to 6 lines, said by both speakers, never the same one twice in a row', () => {
+      const line = dialogue.lines[0];
+      expect(withDialogue({ lines: [line] })).toEqual({
+        ok: false,
+        errors: ['everyday-a0-u9-e11.lines: needs 2 to 6 lines, has 1'],
+      });
+      expect(withDialogue({ lines: Array.from({ length: 7 }, (_, i) => ({ ...line, speaker: i % 2 ? 'B' : 'A' })) })).toEqual({
+        ok: false,
+        errors: ['everyday-a0-u9-e11.lines: needs 2 to 6 lines, has 7'],
+      });
+      expect(withDialogue({ lines: [line, { ...dialogue.lines[1], speaker: 'A' }] })).toEqual({
+        ok: false,
+        errors: ['everyday-a0-u9-e11.lines.1: A speaks twice in a row; a dialogue takes turns'],
+      });
+      // A opens, so each line's voice follows from its place (A female, B male).
+      expect(withDialogue({ lines: [{ ...dialogue.lines[1] }, { ...line }] })).toEqual({
+        ok: false,
+        errors: ['everyday-a0-u9-e11.lines.0: a dialogue starts with A'],
+      });
+    });
+
+    it('reports a line without its speaker, its English or its Vietnamese meaning', () => {
+      const result = withDialogue({ lines: [{ speaker: 'C', en: ' ', vi: 'x' }, { speaker: 'B', en: 'Hi', note: 'x' }] });
+
+      expect(result).toEqual({
+        ok: false,
+        errors: [
+          'everyday-a0-u9-e11.lines.0.speaker: must be one of A, B',
+          'everyday-a0-u9-e11.lines.0.en: missing or empty',
+          'everyday-a0-u9-e11.lines.1.note: unknown field',
+          'everyday-a0-u9-e11.lines.1.vi: missing or empty',
+        ],
+      });
+    });
+
+    it('needs 3 or 4 options with the answer among them, and a question', () => {
+      expect(withDialogue({ options: ['Lan khỏe', 'Lan mệt'], question: '' })).toEqual({
+        ok: false,
+        errors: [
+          'everyday-a0-u9-e11.question: missing or empty',
+          'everyday-a0-u9-e11.options: needs 3 to 4 items, has 2',
+        ],
+      });
+      expect(withDialogue({ answer: 'Lan buồn' }).ok).toBe(false);
+    });
   });
 
   it('reports a unit with fewer than 2 speak items', () => {

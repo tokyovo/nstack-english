@@ -1,0 +1,217 @@
+{
+  "id": "work-a1-u15",
+  "track": "work",
+  "level": "a1",
+  "number": 15,
+  "title": "Đặt hàng và giao hàng",
+  "picture": "delivery_truck",
+  "goals": [
+    "Có thể đặt hàng qua điện thoại: bao nhiêu thùng, giao khi nào",
+    "Có thể nhận hàng và ký nhận",
+    "Có thể hỏi số lượng bằng “How many ...?”"
+  ],
+  "note_vi": "“How many” dùng để hỏi số lượng những thứ đếm được, theo sau là danh từ số nhiều: “How many boxes?” (Bao nhiêu thùng?). Số nhiều thường thêm -s; từ tận cùng bằng -x thì thêm -es: box → boxes. “I'd like” là cách nói ngắn và lịch sự của “I would like” (tôi muốn): “I'd like to order 20 boxes.” “I'd like to ...” và “When can you ...?” (Khi nào anh/chị ... được?) là những câu cố định, cứ học thuộc cả câu mà dùng. “Isn't” là cách nói ngắn của “is not”.",
+  "source": "original",
+  "names": ["Lan", "Nam", "Tom", "Anna", "Mr. Brown", "Ms. Hoa"],
+  "words": [
+    {
+      "id": "work-a1-u15-order",
+      "en": "order / orders",
+      "vi": "đơn hàng; đặt hàng",
+      "audio": "order",
+      "picture": "clipboard",
+      "example": { "en": "There are 3 orders today.", "vi": "Hôm nay có 3 đơn hàng." }
+    },
+    {
+      "id": "work-a1-u15-box",
+      "en": "box / boxes",
+      "vi": "thùng, hộp",
+      "audio": "box",
+      "picture": "package",
+      "example": { "en": "There are 10 boxes in the warehouse.", "vi": "Trong kho có 10 thùng hàng." }
+    },
+    {
+      "id": "work-a1-u15-deliver",
+      "en": "deliver",
+      "vi": "giao (hàng)",
+      "picture": "delivery_truck",
+      "example": { "en": "I deliver boxes from Monday to Friday.", "vi": "Tôi giao hàng từ thứ Hai đến thứ Sáu." }
+    },
+    {
+      "id": "work-a1-u15-a-delivery-for",
+      "en": "a delivery for ...",
+      "vi": "hàng giao cho ...",
+      "abstract": true,
+      "audio": "a delivery for",
+      "example": { "en": "Hello. I have a delivery for Ms. Hoa.", "vi": "Xin chào. Tôi có hàng giao cho chị Hoa." }
+    },
+    {
+      "id": "work-a1-u15-how-many",
+      "en": "How many ...?",
+      "vi": "Bao nhiêu ...?",
+      "abstract": true,
+      "audio": "How many",
+      "example": { "en": "How many boxes are there?", "vi": "Có bao nhiêu thùng?" }
+    },
+    {
+      "id": "work-a1-u15-id-like-to-order",
+      "en": "I'd like to order ...",
+      "vi": "Tôi muốn đặt ...",
+      "abstract": true,
+      "audio": "I'd like to order",
+      "example": { "en": "Good morning. I'd like to order 20 boxes.", "vi": "Chào anh. Tôi muốn đặt 20 thùng." }
+    },
+    {
+      "id": "work-a1-u15-when-can-you-deliver",
+      "en": "When can you deliver?",
+      "vi": "Khi nào anh/chị giao hàng được?",
+      "abstract": true,
+      "example": { "en": "Thank you. When can you deliver?", "vi": "Cảm ơn anh. Khi nào anh giao hàng được?" }
+    },
+    {
+      "id": "work-a1-u15-sign-here-please",
+      "en": "Sign here, please",
+      "vi": "Anh/chị vui lòng ký vào đây",
+      "picture": "writing_hand",
+      "example": { "en": "Here you are. Sign here, please.", "vi": "Hàng của anh đây. Anh vui lòng ký vào đây." }
+    },
+    {
+      "id": "work-a1-u15-isnt",
+      "en": "isn't",
+      "vi": "không (là, ở) — cách nói ngắn của “is not”",
+      "abstract": true,
+      "example": { "en": "Ms. Hoa isn't here today.", "vi": "Hôm nay chị Hoa không có ở đây." }
+    },
+    {
+      "id": "work-a1-u15-can-i-sign-for-him",
+      "en": "Can I sign for him?",
+      "vi": "Tôi ký nhận thay anh ấy được không?",
+      "picture": "writing_hand",
+      "example": { "en": "Mr. Brown isn't here. Can I sign for him?", "vi": "Ông Brown không có ở đây. Tôi ký nhận thay được không?" }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "work-a1-u15-e01",
+      "type": "choose_meaning",
+      "prompt": "work-a1-u15-box",
+      "options": ["đơn hàng; đặt hàng", "thùng, hộp", "giao (hàng)"],
+      "answer": "thùng, hộp"
+    },
+    {
+      "id": "work-a1-u15-e02",
+      "type": "choose_english",
+      "prompt": "giao (hàng)",
+      "options": ["deliver", "order", "sign"],
+      "answer": "deliver"
+    },
+    {
+      "id": "work-a1-u15-e03",
+      "type": "listen_choose",
+      "audio": "How many boxes are there?",
+      "options": ["How many boxes are there?", "How much is it?", "How can I help you?"],
+      "answer": "How many boxes are there?"
+    },
+    {
+      "id": "work-a1-u15-e04",
+      "type": "build_sentence",
+      "prompt": "Tôi muốn đặt 20 thùng.",
+      "tiles": ["order", "like", "boxes", "I'd", "to", "20", "box"],
+      "answer": ["I'd", "like", "to", "order", "20", "boxes"]
+    },
+    {
+      "id": "work-a1-u15-e05",
+      "type": "choose_meaning",
+      "prompt": "work-a1-u15-sign-here-please",
+      "options": ["Mời anh/chị ngồi", "Anh/chị vui lòng ký vào đây", "Mời anh/chị chờ ở đây"],
+      "answer": "Anh/chị vui lòng ký vào đây"
+    },
+    {
+      "id": "work-a1-u15-e06",
+      "type": "choose_english",
+      "prompt": "Khi nào anh/chị giao hàng được?",
+      "options": ["When can you deliver?", "Can you call me back?", "How many boxes?"],
+      "answer": "When can you deliver?"
+    },
+    {
+      "id": "work-a1-u15-e07",
+      "type": "build_sentence",
+      "prompt": "Tôi có hàng giao cho ông Brown.",
+      "tiles": ["delivery", "Mr. Brown", "I", "a", "for", "have", "to"],
+      "answer": ["I", "have", "a", "delivery", "for", "Mr. Brown"]
+    },
+    {
+      "id": "work-a1-u15-e08",
+      "type": "listen_choose",
+      "audio": "There are 12 orders today.",
+      "options": ["There are 12 orders today.", "There are 20 orders today.", "There are 12 boxes today."],
+      "answer": "There are 12 orders today."
+    },
+    {
+      "id": "work-a1-u15-e09",
+      "type": "type_answer",
+      "prompt": "thùng (số nhiều: những cái thùng)",
+      "answer": "boxes"
+    },
+    {
+      "id": "work-a1-u15-e10",
+      "type": "choose_meaning",
+      "prompt": "work-a1-u15-how-many",
+      "options": ["Bao nhiêu ...?", "Bao nhiêu tiền ạ?", "Mấy giờ?"],
+      "answer": "Bao nhiêu ...?"
+    },
+    {
+      "id": "work-a1-u15-e11",
+      "type": "type_answer",
+      "prompt": "Anh/chị vui lòng ký vào đây.",
+      "answer": "Sign here, please.",
+      "accepted": ["Please sign here.", "Sign here please."]
+    },
+    {
+      "id": "work-a1-u15-e12",
+      "type": "build_sentence",
+      "prompt": "Hôm nay có 3 đơn hàng.",
+      "tiles": ["There", "are", "3", "orders", "today", "is", "boxes"],
+      "answer": ["There", "are", "3", "orders", "today"],
+      "accepted": [["today", "There", "are", "3", "orders"]]
+    },
+    {
+      "id": "work-a1-u15-e13",
+      "type": "speak",
+      "text": "I'd like to order 20 boxes.",
+      "vi": "Tôi muốn đặt 20 thùng."
+    },
+    {
+      "id": "work-a1-u15-e14",
+      "type": "speak",
+      "text": "When can you deliver?",
+      "vi": "Khi nào anh/chị giao hàng được?"
+    },
+    {
+      "id": "work-a1-u15-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Good morning. I'd like to order 20 boxes.", "vi": "Chào anh. Tôi muốn đặt 20 thùng." },
+        { "speaker": "B", "en": "20 boxes? Yes, of course.", "vi": "20 thùng ạ? Vâng, được ạ." },
+        { "speaker": "A", "en": "When can you deliver?", "vi": "Khi nào anh giao hàng được?" },
+        { "speaker": "B", "en": "On Friday.", "vi": "Vào thứ Sáu." }
+      ],
+      "question": "Chị ấy đặt bao nhiêu thùng, giao vào ngày nào?",
+      "options": ["20 thùng, giao thứ Sáu", "12 thùng, giao thứ Sáu", "20 thùng, giao thứ Hai"],
+      "answer": "20 thùng, giao thứ Sáu"
+    },
+    {
+      "id": "work-a1-u15-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Hello. I have a delivery for Mr. Brown. There are 3 boxes.", "vi": "Xin chào. Tôi có hàng giao cho ông Brown. Có 3 thùng." },
+        { "speaker": "B", "en": "Mr. Brown isn't here. Can I sign for him?", "vi": "Ông Brown không có ở đây. Tôi ký nhận thay được không?" },
+        { "speaker": "A", "en": "Yes, of course. Sign here, please.", "vi": "Vâng, được ạ. Anh vui lòng ký vào đây." },
+        { "speaker": "B", "en": "Thank you.", "vi": "Cảm ơn chị." }
+      ],
+      "question": "Ai ký nhận 3 thùng hàng?",
+      "options": ["Người đàn ông, thay cho ông Brown", "Người phụ nữ, thay cho ông Brown", "Ông Brown, khi ông ấy quay lại"],
+      "answer": "Người đàn ông, thay cho ông Brown"
+    }
+  ]
+}

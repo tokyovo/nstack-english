@@ -69,3 +69,34 @@ describe('sameWords', () => {
     expect(sameWords('cat', 'cats')).toBe(false);
   });
 });
+
+describe('sameWords: ways of writing the same speech met in dialogues and work units', () => {
+  it('takes "know" for "no" and "okay" for "OK"', () => {
+    expect(sameWords('No, a small heart!', 'Know a small heart.')).toBe(true);
+    expect(sameWords('At 9 o\'clock? OK, I agree.', 'At nine o\'clock, okay, I agree.')).toBe(true);
+  });
+
+  it('takes the American spelling of a British word', () => {
+    expect(sameWords('My favourite season is summer.', 'My favorite season is summer.')).toBe(true);
+    expect(sameWords('What colour is it?', 'What color is it?')).toBe(true);
+  });
+
+  it('takes words that sound the same on their own', () => {
+    expect(sameWords('our', 'Hour')).toBe(true);
+    expect(sameWords('wear', 'Where?')).toBe(true);
+    expect(sameWords('sea', 'See?')).toBe(true);
+    expect(sameWords('sea', 'C')).toBe(true);
+  });
+
+  it('reads an email address as it is said: "at" and "dot"', () => {
+    expect(sameWords("It's brown at hotel dot com.", "It's brown@hotel.com.")).toBe(true);
+    expect(sameWords('My email is anna@hotel.com.', 'My email is Anna at hotel dot com.')).toBe(true);
+    expect(sameWords("It's tom at hotel dot com.", "It's Tom@hotel.com", ['Tom'])).toBe(true);
+  });
+
+  it('still tells different words apart', () => {
+    expect(sameWords("It's a duck.", "It's a dock.")).toBe(false);
+    expect(sameWords('I checked the boxes.', 'I check the boxes.')).toBe(false);
+    expect(sameWords('My email is anna@hotel.com.', 'My email is Anna@hotelcom.')).toBe(false);
+  });
+});

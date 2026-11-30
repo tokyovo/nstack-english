@@ -1,0 +1,188 @@
+{
+  "id": "kids-a2-u21",
+  "track": "kids",
+  "level": "a2",
+  "number": 21,
+  "title": "Kỳ nghỉ của con",
+  "picture": "umbrella_on_ground",
+  "goals": [
+    "Con kể được kỳ nghỉ của mình đã đi đâu, thấy gì: “I went to the beach.”, “I saw the sea.”",
+    "Con nói được kỳ nghỉ thế nào: “It was fun!”"
+  ],
+  "note_vi": "Kể chuyện đã qua, tiếng Việt chỉ cần thêm “đã” hay “hôm qua”, còn tiếng Anh đổi chính từ chỉ việc làm: “go” (đi) thành “went” (đã đi), “see” (thấy) thành “saw” (đã thấy), “is” thành “was”: “It was fun!” (Vui lắm!). Khi hỏi “Where did you go?” (Con đã đi đâu?) thì “go” giữ nguyên, vì “did” đã cho biết là chuyện đã qua. Sau kỳ nghỉ, bố mẹ hỏi “Where did you go?”, con kể “I went to ... I saw ...”.",
+  "source": "original",
+  "names": ["Sa Pa"],
+  "words": [
+    {
+      "id": "kids-a2-u21-holiday",
+      "en": "holiday",
+      "vi": "kỳ nghỉ",
+      "picture": "luggage",
+      "example": { "en": "My holiday was fun!", "vi": "Kỳ nghỉ của con vui lắm!" }
+    },
+    {
+      "id": "kids-a2-u21-beach",
+      "en": "beach",
+      "vi": "bãi biển",
+      "picture": "umbrella_on_ground",
+      "example": { "en": "I went to the beach.", "vi": "Con đã đi biển." }
+    },
+    {
+      "id": "kids-a2-u21-sea",
+      "en": "sea",
+      "vi": "biển",
+      "picture": "water_wave",
+      "example": { "en": "I saw the sea.", "vi": "Con đã nhìn thấy biển." }
+    },
+    {
+      "id": "kids-a2-u21-mountain",
+      "en": "mountain",
+      "vi": "ngọn núi",
+      "picture": "mountain",
+      "example": { "en": "I saw a big mountain.", "vi": "Con đã thấy một ngọn núi to." }
+    },
+    {
+      "id": "kids-a2-u21-shell",
+      "en": "shell",
+      "vi": "vỏ ốc",
+      "picture": "spiral_shell",
+      "example": { "en": "Look! A pink shell!", "vi": "Nhìn kìa! Một cái vỏ ốc màu hồng!" }
+    },
+    { "id": "kids-a2-u21-where-did-you-go", "en": "Where did you go?", "vi": "Con đã đi đâu?", "abstract": true },
+    {
+      "id": "kids-a2-u21-i-went-to",
+      "en": "I went to ...",
+      "vi": "Con đã đi ...",
+      "abstract": true,
+      "audio": "I went to"
+    },
+    {
+      "id": "kids-a2-u21-i-saw",
+      "en": "I saw ...",
+      "vi": "Con đã thấy ...",
+      "abstract": true,
+      "audio": "I saw"
+    },
+    { "id": "kids-a2-u21-it-was-fun", "en": "It was fun!", "vi": "Vui lắm!", "abstract": true }
+  ],
+  "exercises": [
+    {
+      "id": "kids-a2-u21-e01",
+      "type": "choose_meaning",
+      "prompt": "kids-a2-u21-beach",
+      "options": ["bãi biển", "ngọn núi", "kỳ nghỉ"],
+      "answer": "bãi biển"
+    },
+    {
+      "id": "kids-a2-u21-e02",
+      "type": "listen_choose",
+      "audio": "sea",
+      "options": ["beach", "sea", "shell"],
+      "answer": "sea"
+    },
+    {
+      "id": "kids-a2-u21-e03",
+      "type": "choose_english",
+      "prompt": "vỏ ốc",
+      "options": ["sea", "fish", "shell"],
+      "answer": "shell"
+    },
+    {
+      "id": "kids-a2-u21-e04",
+      "type": "choose_meaning",
+      "prompt": "kids-a2-u21-holiday",
+      "options": ["sinh nhật", "kỳ nghỉ", "bãi biển"],
+      "answer": "kỳ nghỉ"
+    },
+    {
+      "id": "kids-a2-u21-e05",
+      "type": "listen_choose",
+      "audio": "I went to the beach.",
+      "options": ["I went to the park.", "I went to the beach.", "I went to school."],
+      "answer": "I went to the beach."
+    },
+    {
+      "id": "kids-a2-u21-e06",
+      "type": "build_sentence",
+      "prompt": "Con đã thấy một ngọn núi to.",
+      "tiles": ["saw", "a", "mountain", "I", "big", "went"],
+      "answer": ["I", "saw", "a", "big", "mountain"]
+    },
+    {
+      "id": "kids-a2-u21-e07",
+      "type": "choose_english",
+      "prompt": "Vui lắm!",
+      "options": ["Thank you!", "It was fun!", "I'm tired."],
+      "answer": "It was fun!"
+    },
+    {
+      "id": "kids-a2-u21-e08",
+      "type": "choose_meaning",
+      "prompt": "kids-a2-u21-mountain",
+      "options": ["biển", "công viên", "ngọn núi"],
+      "answer": "ngọn núi"
+    },
+    {
+      "id": "kids-a2-u21-e09",
+      "type": "type_answer",
+      "prompt": "biển",
+      "answer": "sea"
+    },
+    {
+      "id": "kids-a2-u21-e10",
+      "type": "build_sentence",
+      "prompt": "Con đã đi biển.",
+      "tiles": ["the", "to", "went", "beach", "I", "saw"],
+      "answer": ["I", "went", "to", "the", "beach"]
+    },
+    {
+      "id": "kids-a2-u21-e11",
+      "type": "type_answer",
+      "prompt": "Vui lắm!",
+      "answer": "It was fun!"
+    },
+    {
+      "id": "kids-a2-u21-e12",
+      "type": "speak",
+      "text": "I went to the beach.",
+      "vi": "Con đã đi biển."
+    },
+    {
+      "id": "kids-a2-u21-e13",
+      "type": "speak",
+      "text": "It was fun!",
+      "vi": "Vui lắm!"
+    },
+    {
+      "id": "kids-a2-u21-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Where did you go on holiday?", "vi": "Kỳ nghỉ vừa rồi chú đi đâu thế ạ?" },
+        { "speaker": "B", "en": "I went to Sa Pa. I saw a big mountain.", "vi": "Chú đi Sa Pa. Chú thấy một ngọn núi to lắm." },
+        { "speaker": "A", "en": "Was it cold?", "vi": "Ở đó có lạnh không ạ?" },
+        { "speaker": "B", "en": "Yes, it was cold! But it was fun!", "vi": "Có! Lạnh lắm. Nhưng vui lắm!" }
+      ],
+      "question": "Ở Sa Pa trời thế nào?",
+      "options": ["nóng", "ấm", "lạnh", "mưa nhiều"],
+      "answer": "lạnh"
+    },
+    {
+      "id": "kids-a2-u21-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Where did you go, Grandpa?", "vi": "Ông đã đi đâu thế ạ?" },
+        { "speaker": "B", "en": "I went to the beach. I saw a big fish in the sea!", "vi": "Ông đi biển. Ông thấy một con cá to dưới biển!" }
+      ],
+      "question": "Ông đã thấy gì dưới biển?",
+      "options": ["một vỏ ốc", "một con cá to", "một con cá nhỏ", "một chiếc thuyền"],
+      "answer": "một con cá to"
+    },
+    {
+      "id": "kids-a2-u21-e16",
+      "type": "listen_choose",
+      "audio": "I saw the sea.",
+      "options": ["I saw a shell.", "I went to the sea.", "I saw the sea."],
+      "answer": "I saw the sea."
+    }
+  ]
+}

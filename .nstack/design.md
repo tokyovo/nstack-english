@@ -38,17 +38,17 @@ Signature: the "vở ô ly" grid. The word card sits on a faint squared grid tin
 - Tracks: `everyday` (Đời sống, adults), `work` (Công việc, adults), `kids` (Trẻ em, ages 4-10 by assumption, used with a parent nearby).
 - Can statements are written per unit in the content files (`goals`), e.g. "Có thể chào hỏi và nói tên mình".
 
-### Units (planned; content files are the source of truth once written)
-- everyday A0: 1 Chào hỏi, 2 Số 1-10, 3 Gia đình, 4 Đồ ăn và đồ uống, 5 Màu sắc và đồ vật
-- everyday A1: 6 Giới thiệu bản thân, 7 Mua sắm và giá cả, 8 Giờ và ngày, 9 Đi lại và hỏi đường, 10 Nhà cửa
-- everyday A2: 11 Ở nhà hàng, 12 Sức khỏe, 13 Thời tiết, 14 Kể chuyện hôm qua (quá khứ đơn), 15 Kế hoạch (be going to)
-- work A0: 1 Chào hỏi nơi làm việc, 2 Nghề nghiệp, 3 Văn phòng và đồ dùng
-- work A1: 4 Lịch và giờ làm, 5 Điện thoại và tin nhắn, 6 Phục vụ khách hàng
-- work A2: 7 Họp và nêu ý kiến, 8 Phỏng vấn xin việc, 9 Báo cáo sự cố
-- kids A0: 1 Con vật, 2 Màu sắc, 3 Số đếm, 4 Hoa quả, 5 Cơ thể
-- kids A1: 6 Gia đình, 7 Đồ chơi, 8 Trường học
-- kids A2: 9 Một ngày của em, 10 Cảm xúc
-- Each unit: 6-10 new words or phrases, one short grammar or usage note in Vietnamese (A1 and up), at least 10 exercises. A word is used in an exercise only in or after the unit that introduces it.
+### Units (content files are the source of truth; 21 per track)
+- everyday A0: 1 Chào hỏi, 2 Số 1-10, 3 Gia đình, 4 Đồ ăn và đồ uống, 5 Màu sắc và đồ vật, 18 Quần áo
+- everyday A1: 6 Giới thiệu bản thân, 7 Mua sắm và giá cả, 8 Giờ và ngày, 9 Đi lại và hỏi đường, 10 Nhà cửa, 16 Âm cuối (phát âm), 17 Âm th, s và z, cụm phụ âm (phát âm), 19 Sở thích
+- everyday A2: 11 Ở nhà hàng, 12 Sức khỏe, 13 Thời tiết, 14 Kể chuyện hôm qua, 15 Kế hoạch, 20 Đi du lịch, 21 Rủ bạn đi chơi
+- work A0: 1 Chào hỏi nơi làm việc, 2 Nghề nghiệp, 3 Văn phòng và đồ dùng, 10 Ngày và ca làm, 11 Đồng nghiệp, 12 Nơi làm việc, 13 Số điện thoại và email
+- work A1: 4 Lịch và giờ làm, 5 Điện thoại và tin nhắn, 6 Phục vụ khách hàng, 14 Trong tòa nhà, 15 Đặt hàng và giao hàng, 16 An toàn lao động, 17 Ở khách sạn
+- work A2: 7 Họp và nêu ý kiến, 8 Phỏng vấn xin việc, 9 Báo cáo sự cố, 18 Email ngắn, 19 Xin nghỉ phép, 20 Hướng dẫn công việc, 21 Kinh nghiệm làm việc
+- kids A0: 1 Con vật, 2 Màu sắc, 3 Số đếm, 4 Hoa quả, 5 Cơ thể, 11 Đồ ăn của con, 12 Quần áo, 13 Hình dạng, 14 Trời hôm nay
+- kids A1: 6 Gia đình, 7 Đồ chơi, 8 Trường học, 15 Nhà của con, 16 Ở công viên, 17 Xe cộ, 18 Sinh nhật
+- kids A2: 9 Một ngày của con, 10 Cảm xúc, 19 Thể thao và trò chơi, 20 Bốn mùa, 21 Kỳ nghỉ của con
+- Each unit: 6-10 new words or phrases, one short grammar or usage note in Vietnamese (A1 and up), at least 10 exercises, and at least one dialogue to listen to (topic units; new units have two). A word is used in an exercise only in or after the unit that introduces it.
 
 ### Item types (fields)
 - `word`: id, en, vi, audio (English text to speak, defaults to en), example {en, vi} optional, picture (a Fluent Emoji 3D asset name, every track) required unless `abstract: true`
@@ -57,6 +57,7 @@ Signature: the "vở ô ly" grid. The word card sits on a faint squared grid tin
 - `listen_choose`: audio en; options en (3-4), answer
 - `build_sentence`: prompt vi; tiles en (answer words plus 0-2 distractors), answer (ordered)
 - `type_answer`: prompt vi; answer en; accepted variants
+- `listen_dialogue`: lines (2-6, A then B in turn, each en and vi), question vi, options vi (3-4), answer. Heard as one clip in two voices (A female, B male, 0.45 s between turns), then answered; the lines with their meanings show after the answer, or before it where no audio can play.
 - `speak`: text en, vi; recognised speech is compared after normalising case and punctuation; fallback where recognition is missing or denied: listen, repeat aloud, then self-check
 - Every exercise: id, type, hint_vi optional. Ids are stable (`<track>-<level>-u<n>-<k>`) because progress refers to them.
 

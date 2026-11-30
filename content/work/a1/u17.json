@@ -1,0 +1,200 @@
+{
+  "id": "work-a1-u17",
+  "track": "work",
+  "level": "a1",
+  "number": 17,
+  "title": "Ở khách sạn",
+  "picture": "bellhop_bell",
+  "goals": [
+    "Có thể chào khách và làm thủ tục nhận phòng đơn giản",
+    "Có thể nói phòng ở tầng mấy và đưa chìa khóa",
+    "Có thể trả lời giờ ăn sáng và chỗ ăn sáng"
+  ],
+  "note_vi": "Ở quầy lễ tân, chào khách theo giờ: “Good morning”, “Good afternoon”, “Good evening”, rồi hỏi “How can I help you?”. “Check in” là làm thủ tục nhận phòng, “check out” là trả phòng. Khi đưa đồ cho khách, nói “Here you are.” (Của anh/chị đây.). Nói số đêm ở: “for 2 nights” (2 đêm). “I'd like to check in.” và “Can I see your passport, please?” là những câu cố định ở quầy lễ tân, cứ học thuộc cả câu mà dùng.",
+  "source": "original",
+  "names": ["Lan", "Nam", "Tom", "Anna", "Mr. Brown", "Ms. Hoa", "David Smith"],
+  "words": [
+    {
+      "id": "work-a1-u17-check-in",
+      "en": "check in",
+      "vi": "làm thủ tục nhận phòng",
+      "picture": "bellhop_bell",
+      "example": { "en": "Good evening. I'd like to check in.", "vi": "Chào chị. Tôi muốn nhận phòng." }
+    },
+    {
+      "id": "work-a1-u17-check-out",
+      "en": "check out",
+      "vi": "trả phòng",
+      "abstract": true,
+      "example": { "en": "I'd like to check out, please.", "vi": "Tôi muốn trả phòng." }
+    },
+    {
+      "id": "work-a1-u17-i-have-a-reservation",
+      "en": "I have a reservation",
+      "vi": "Tôi đã đặt phòng trước",
+      "abstract": true,
+      "example": { "en": "Good afternoon. I have a reservation.", "vi": "Chào chị. Tôi đã đặt phòng trước." }
+    },
+    {
+      "id": "work-a1-u17-passport",
+      "en": "passport",
+      "vi": "hộ chiếu",
+      "picture": "passport_control",
+      "example": { "en": "Can I see your passport, please?", "vi": "Cho tôi xem hộ chiếu của anh/chị được không?" }
+    },
+    {
+      "id": "work-a1-u17-room",
+      "en": "room",
+      "vi": "phòng",
+      "picture": "bed",
+      "example": { "en": "Your room is on the second floor.", "vi": "Phòng của anh/chị ở tầng hai." }
+    },
+    {
+      "id": "work-a1-u17-key",
+      "en": "key",
+      "vi": "chìa khóa",
+      "picture": "key",
+      "example": { "en": "Here is your key.", "vi": "Chìa khóa của anh/chị đây." }
+    },
+    {
+      "id": "work-a1-u17-night",
+      "en": "night / nights",
+      "vi": "đêm",
+      "audio": "night",
+      "picture": "night_with_stars",
+      "example": { "en": "I have a reservation for 2 nights.", "vi": "Tôi đã đặt phòng 2 đêm." }
+    },
+    {
+      "id": "work-a1-u17-breakfast",
+      "en": "breakfast",
+      "vi": "bữa sáng",
+      "picture": "croissant",
+      "example": { "en": "Breakfast is from 6 to 10 o'clock.", "vi": "Bữa sáng từ 6 đến 10 giờ." }
+    },
+    {
+      "id": "work-a1-u17-good-evening",
+      "en": "Good evening",
+      "vi": "Chào buổi tối",
+      "abstract": true,
+      "example": { "en": "Good evening. How can I help you?", "vi": "Chào anh/chị. Tôi có thể giúp gì cho anh/chị?" }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "work-a1-u17-e01",
+      "type": "choose_meaning",
+      "prompt": "work-a1-u17-key",
+      "options": ["chìa khóa", "hộ chiếu", "phòng"],
+      "answer": "chìa khóa"
+    },
+    {
+      "id": "work-a1-u17-e02",
+      "type": "choose_english",
+      "prompt": "bữa sáng",
+      "options": ["breakfast", "morning shift", "Good morning"],
+      "answer": "breakfast"
+    },
+    {
+      "id": "work-a1-u17-e03",
+      "type": "listen_choose",
+      "audio": "I'd like to check in.",
+      "options": ["I'd like to check in.", "I'd like to check out.", "I'd like to order."],
+      "answer": "I'd like to check in."
+    },
+    {
+      "id": "work-a1-u17-e04",
+      "type": "build_sentence",
+      "prompt": "Cho tôi xem hộ chiếu của anh/chị được không?",
+      "tiles": ["see", "passport", "Can", "your", "I", "key", "my"],
+      "answer": ["Can", "I", "see", "your", "passport"]
+    },
+    {
+      "id": "work-a1-u17-e05",
+      "type": "choose_meaning",
+      "prompt": "work-a1-u17-check-out",
+      "options": ["làm thủ tục nhận phòng", "trả phòng", "Tôi đã đặt phòng trước"],
+      "answer": "trả phòng"
+    },
+    {
+      "id": "work-a1-u17-e06",
+      "type": "choose_english",
+      "prompt": "Tôi đã đặt phòng trước.",
+      "options": ["I have a reservation.", "I have a meeting.", "I have a delivery for you."],
+      "answer": "I have a reservation."
+    },
+    {
+      "id": "work-a1-u17-e07",
+      "type": "listen_choose",
+      "audio": "Your room is on the second floor.",
+      "options": ["Your room is on the second floor.", "Your room is on the ground floor.", "Your room is next to the lift."],
+      "answer": "Your room is on the second floor."
+    },
+    {
+      "id": "work-a1-u17-e08",
+      "type": "build_sentence",
+      "prompt": "Bữa sáng từ 6 đến 10 giờ.",
+      "tiles": ["is", "6", "Breakfast", "to", "from", "10", "o'clock", "at"],
+      "answer": ["Breakfast", "is", "from", "6", "to", "10", "o'clock"],
+      "accepted": [["Breakfast", "is", "from", "6", "to", "10"]],
+      "fixedOrder": "“from 6 to 10 o'clock” trả lời cho bữa sáng lúc nào, đứng sau “Breakfast is”."
+    },
+    {
+      "id": "work-a1-u17-e09",
+      "type": "type_answer",
+      "prompt": "chìa khóa",
+      "answer": "key"
+    },
+    {
+      "id": "work-a1-u17-e10",
+      "type": "choose_meaning",
+      "prompt": "work-a1-u17-night",
+      "options": ["đêm", "bữa sáng", "buổi tối"],
+      "answer": "đêm"
+    },
+    {
+      "id": "work-a1-u17-e11",
+      "type": "type_answer",
+      "prompt": "Chào buổi tối",
+      "answer": "Good evening"
+    },
+    {
+      "id": "work-a1-u17-e12",
+      "type": "speak",
+      "text": "Good evening. How can I help you?",
+      "vi": "Chào anh/chị. Tôi có thể giúp gì cho anh/chị?"
+    },
+    {
+      "id": "work-a1-u17-e13",
+      "type": "speak",
+      "text": "Here is your key. Your room is on the second floor.",
+      "vi": "Chìa khóa của anh/chị đây. Phòng của anh/chị ở tầng hai."
+    },
+    {
+      "id": "work-a1-u17-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Good evening. How can I help you?", "vi": "Chào anh. Tôi có thể giúp gì cho anh?" },
+        { "speaker": "B", "en": "I'd like to check in. I have a reservation for 2 nights. I'm David Smith.", "vi": "Tôi muốn nhận phòng. Tôi đã đặt phòng 2 đêm. Tôi là David Smith." },
+        { "speaker": "A", "en": "Can I see your passport, please?", "vi": "Cho tôi xem hộ chiếu của anh được không?" },
+        { "speaker": "B", "en": "Here you are.", "vi": "Hộ chiếu của tôi đây." },
+        { "speaker": "A", "en": "Thank you. Here is your key. Your room is on the second floor.", "vi": "Cảm ơn anh. Chìa khóa của anh đây. Phòng của anh ở tầng hai." }
+      ],
+      "question": "Anh ấy ở mấy đêm, phòng ở tầng mấy?",
+      "options": ["2 đêm, tầng hai", "3 đêm, tầng hai", "2 đêm, tầng trệt"],
+      "answer": "2 đêm, tầng hai"
+    },
+    {
+      "id": "work-a1-u17-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, what time is breakfast?", "vi": "Xin lỗi, bữa sáng lúc mấy giờ?" },
+        { "speaker": "B", "en": "Breakfast is from 6 to 10 o'clock.", "vi": "Bữa sáng từ 6 đến 10 giờ." },
+        { "speaker": "A", "en": "Where is it?", "vi": "Ăn sáng ở đâu ạ?" },
+        { "speaker": "B", "en": "It's on the ground floor, next to reception.", "vi": "Ở tầng trệt, bên cạnh quầy lễ tân." }
+      ],
+      "question": "Bữa sáng ở đâu, lúc mấy giờ?",
+      "options": ["Tầng trệt, từ 6 đến 10 giờ", "Tầng hai, từ 6 đến 10 giờ", "Tầng trệt, từ 7 đến 9 giờ"],
+      "answer": "Tầng trệt, từ 6 đến 10 giờ"
+    }
+  ]
+}

@@ -192,6 +192,19 @@
       "prompt": "Cảm ơn",
       "answer": "Thank you",
       "accepted": ["Thanks", "Thank you very much"]
+    },
+    {
+      "id": "everyday-a0-u1-e17",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Hello! My name is Lan.", "vi": "Xin chào! Tên tôi là Lan." },
+        { "speaker": "B", "en": "Hi, Lan. My name is Nam.", "vi": "Chào Lan. Tên tôi là Nam." },
+        { "speaker": "A", "en": "Nice to meet you, Nam.", "vi": "Rất vui được gặp bạn, Nam." },
+        { "speaker": "B", "en": "Nice to meet you.", "vi": "Rất vui được gặp bạn." }
+      ],
+      "question": "Người đàn ông tên là gì?",
+      "options": ["Lan", "Nam", "Minh"],
+      "answer": "Nam"
     }
   ]
 }

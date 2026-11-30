@@ -27,7 +27,9 @@ import {
   plannedEntry,
   readAudioDir,
   renderFilters,
+  DIALOGUE_GAP,
   type AudioEntry,
+  type DialogueClipLine,
   type AudioManifest,
   type Levels,
   type Loudness,
@@ -54,7 +56,8 @@ type Recogniser = keyof typeof recognisers;
 const maxWorkers = 6;
 
 /** One file to render or transcribe: a text's clip or its slow clip. */
-type Job = { key: string; text: string; spoken: string; voice: string; speed: number; file: string };
+/** `lines`: a dialogue, each line rendered in its own voice and joined with DIALOGUE_GAP between. */
+type Job = { key: string; text: string; spoken: string; voice: string; speed: number; file: string; lines?: DialogueClipLine[] };
 type Result = { key: string; file: string; transcript?: string };
 
 function fail(message: string): never {
@@ -84,7 +87,7 @@ function seconds(since: number): string {
 
 /** The jobs for every file of an entry: its clip at its speed, and its slow clip. */
 function jobsOf(key: string, entry: AudioEntry): Job[] {
-  const job = { key, text: entry.text, spoken: entry.spoken, voice: entry.voice };
+  const job = { key, text: entry.text, spoken: entry.spoken, voice: entry.voice, ...(entry.lines ? { lines: entry.lines } : {}) };
   const normal = { ...job, speed: entry.speed, file: entry.file };
   return entry.slow ? [normal, { ...job, speed: entry.slow.speed, file: entry.slow.file }] : [normal];
 }
@@ -347,10 +350,27 @@ async function renderWorker() {
   const tokenizer = await AutoTokenizer.from_pretrained(id, { revision });
   const tts = new KokoroTTS(model, tokenizer);
   process.on('message', async (job: Job) => {
-    const audio = await tts.generate(job.spoken, { voice: job.voice as 'af_heart', speed: job.speed });
-    if (audio.sampling_rate !== sampleRate) throw new Error(`Kokoro rendered ${audio.sampling_rate} Hz, expected ${sampleRate}`);
+    const say = async (spoken: string, voice: string) => {
+      const audio = await tts.generate(spoken, { voice: voice as 'af_heart', speed: job.speed });
+      if (audio.sampling_rate !== sampleRate) throw new Error(`Kokoro rendered ${audio.sampling_rate} Hz, expected ${sampleRate}`);
+      return audio.audio;
+    };
+    let samples: Float32Array;
+    if (job.lines) {
+      // Each line in its speaker's voice, a short pause between turns, as one clip.
+      const gap = new Float32Array(Math.round(DIALOGUE_GAP * sampleRate));
+      const parts: Float32Array[] = [];
+      for (const [i, line] of job.lines.entries()) {
+        if (i > 0) parts.push(gap);
+        parts.push(await say(line.spoken, line.voice));
+      }
+      samples = new Float32Array(parts.reduce((length, part) => length + part.length, 0));
+      parts.reduce((offset, part) => (samples.set(part, offset), offset + part.length), 0);
+    } else {
+      samples = await say(job.spoken, job.voice);
+    }
     const partial = join(audioDir, `${job.file}.part`);
-    encode(Buffer.from(audio.audio.buffer, audio.audio.byteOffset, audio.audio.byteLength), partial);
+    encode(Buffer.from(samples.buffer, samples.byteOffset, samples.byteLength), partial);
     renameSync(partial, join(audioDir, job.file));
     process.send?.({ key: job.key, file: job.file });
   });

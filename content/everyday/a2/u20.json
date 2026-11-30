@@ -1,0 +1,215 @@
+{
+  "id": "everyday-a2-u20",
+  "track": "everyday",
+  "level": "a2",
+  "number": 20,
+  "title": "Đi du lịch",
+  "picture": "luggage",
+  "goals": [
+    "Có thể đặt phòng khách sạn: “I'd like a room for two nights.”",
+    "Có thể mua vé và hỏi giờ tàu chạy: “What time does the train leave?”",
+    "Có thể nói mình đi bằng tàu hỏa hay máy bay"
+  ],
+  "note_vi": "Đặt phòng hay mua vé, dùng “I'd like ...” cho lịch sự: “I'd like a room for two nights.” (Tôi muốn đặt một phòng hai đêm). Nói ở bao lâu thì dùng “for” + khoảng thời gian: “for two nights”, “for three nights”. Hỏi giờ tàu chạy: “What time does the train leave?”; sau “does” động từ giữ nguyên là “leave”, còn câu trả lời thêm -s: “The train leaves at eight o'clock.” Giờ tàu, xe, máy bay theo lịch thì dùng thì hiện tại, kể cả khi nói về ngày mai: “The train leaves at six tomorrow.” Khi đưa cho ai cái gì, nói “Here's ...” (... đây): “Here's my passport.” (Hộ chiếu của tôi đây).",
+  "source": "original",
+  "names": ["Lan", "Nam", "Hanoi", "Da Nang"],
+  "words": [
+    {
+      "id": "everyday-a2-u20-hotel",
+      "en": "hotel",
+      "vi": "khách sạn",
+      "picture": "hotel",
+      "example": { "en": "The hotel is next to the beach.", "vi": "Khách sạn ở ngay cạnh bãi biển." }
+    },
+    {
+      "id": "everyday-a2-u20-for-two-nights",
+      "en": "for two nights",
+      "vi": "(ở) hai đêm",
+      "picture": "night_with_stars",
+      "example": { "en": "I'd like a room for two nights.", "vi": "Tôi muốn đặt một phòng hai đêm." }
+    },
+    {
+      "id": "everyday-a2-u20-key",
+      "en": "key",
+      "vi": "chìa khóa",
+      "picture": "key",
+      "example": { "en": "Here's your key.", "vi": "Chìa khóa của anh đây." }
+    },
+    {
+      "id": "everyday-a2-u20-passport",
+      "en": "passport",
+      "vi": "hộ chiếu",
+      "picture": "passport_control",
+      "example": { "en": "Can I have your passport, please?", "vi": "Cho tôi xem hộ chiếu của chị." }
+    },
+    {
+      "id": "everyday-a2-u20-ticket",
+      "en": "ticket",
+      "vi": "vé",
+      "picture": "ticket",
+      "example": { "en": "Can I have a ticket to Hanoi, please?", "vi": "Cho tôi một vé đi Hà Nội." }
+    },
+    {
+      "id": "everyday-a2-u20-train",
+      "en": "train",
+      "vi": "tàu hỏa",
+      "picture": "train",
+      "example": { "en": "We are going to Da Nang by train.", "vi": "Chúng tôi đi Đà Nẵng bằng tàu hỏa." }
+    },
+    {
+      "id": "everyday-a2-u20-what-time-leave",
+      "en": "What time does the train leave?",
+      "vi": "Mấy giờ tàu chạy?",
+      "abstract": true,
+      "example": { "en": "Excuse me, what time does the train leave?", "vi": "Xin lỗi, mấy giờ tàu chạy ạ?" }
+    },
+    {
+      "id": "everyday-a2-u20-leaves",
+      "en": "leaves",
+      "vi": "khởi hành, rời đi (dùng sau he, she, it)",
+      "abstract": true,
+      "example": { "en": "The train leaves at eight o'clock.", "vi": "Tàu chạy lúc tám giờ." }
+    },
+    {
+      "id": "everyday-a2-u20-airport",
+      "en": "airport",
+      "vi": "sân bay",
+      "picture": "airplane_departure",
+      "example": { "en": "I went to the airport by taxi.", "vi": "Tôi đi taxi ra sân bay." }
+    },
+    {
+      "id": "everyday-a2-u20-heres",
+      "en": "Here's ...",
+      "vi": "... đây (khi đưa cho ai cái gì)",
+      "abstract": true,
+      "example": { "en": "Here's my passport.", "vi": "Hộ chiếu của tôi đây." }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "everyday-a2-u20-e01",
+      "type": "choose_meaning",
+      "prompt": "everyday-a2-u20-hotel",
+      "options": ["nhà hàng", "khách sạn", "sân bay"],
+      "answer": "khách sạn"
+    },
+    {
+      "id": "everyday-a2-u20-e02",
+      "type": "choose_english",
+      "prompt": "hộ chiếu",
+      "options": ["ticket", "key", "passport"],
+      "answer": "passport"
+    },
+    {
+      "id": "everyday-a2-u20-e03",
+      "type": "listen_choose",
+      "audio": "What time does the train leave?",
+      "options": ["What time does the train leave?", "What time is it?", "Where is the station?"],
+      "answer": "What time does the train leave?"
+    },
+    {
+      "id": "everyday-a2-u20-e04",
+      "type": "build_sentence",
+      "prompt": "Tôi muốn đặt một phòng hai đêm.",
+      "tiles": ["like", "I'd", "a", "room", "for", "two", "nights", "an"],
+      "answer": ["I'd", "like", "a", "room", "for", "two", "nights"]
+    },
+    {
+      "id": "everyday-a2-u20-e05",
+      "type": "choose_meaning",
+      "prompt": "everyday-a2-u20-airport",
+      "options": ["nhà ga", "khách sạn", "sân bay"],
+      "answer": "sân bay"
+    },
+    {
+      "id": "everyday-a2-u20-e06",
+      "type": "type_answer",
+      "prompt": "Tàu chạy lúc tám giờ.",
+      "answer": "The train leaves at eight o'clock.",
+      "accepted": ["The train leaves at eight.", "The train leaves at 8 o'clock.", "The train leaves at 8."]
+    },
+    {
+      "id": "everyday-a2-u20-e07",
+      "type": "listen_choose",
+      "audio": "I'd like a room for three nights.",
+      "options": ["I'd like a room for two nights.", "I'd like a room for three nights.", "I'd like three rooms, please."],
+      "answer": "I'd like a room for three nights."
+    },
+    {
+      "id": "everyday-a2-u20-e08",
+      "type": "choose_english",
+      "prompt": "Tôi sẽ đi Đà Nẵng bằng tàu hỏa.",
+      "options": ["I went to Da Nang by train.", "I'm going to go to Da Nang by bus.", "I'm going to go to Da Nang by train."],
+      "answer": "I'm going to go to Da Nang by train."
+    },
+    {
+      "id": "everyday-a2-u20-e09",
+      "type": "build_sentence",
+      "prompt": "Hôm qua tôi đi taxi ra sân bay.",
+      "tiles": ["went", "I", "to", "the", "airport", "by", "taxi", "yesterday", "go"],
+      "answer": ["I", "went", "to", "the", "airport", "by", "taxi", "yesterday"],
+      "accepted": [["yesterday", "I", "went", "to", "the", "airport", "by", "taxi"], ["I", "went", "by", "taxi", "to", "the", "airport", "yesterday"], ["yesterday", "I", "went", "by", "taxi", "to", "the", "airport"]],
+      "hint_vi": "Kể chuyện hôm qua: “go” thành “went”."
+    },
+    {
+      "id": "everyday-a2-u20-e10",
+      "type": "choose_meaning",
+      "prompt": "everyday-a2-u20-leaves",
+      "options": ["đến nơi", "khởi hành, rời đi (dùng sau he, she, it)", "ở lại, ở (nhà)"],
+      "answer": "khởi hành, rời đi (dùng sau he, she, it)"
+    },
+    {
+      "id": "everyday-a2-u20-e11",
+      "type": "type_answer",
+      "prompt": "Mấy giờ tàu chạy?",
+      "answer": "What time does the train leave?",
+      "accepted": ["What time does the train leave"]
+    },
+    {
+      "id": "everyday-a2-u20-e12",
+      "type": "choose_english",
+      "prompt": "Cho tôi một vé đi Hà Nội.",
+      "options": ["Can I have a ticket to Hanoi, please?", "Can I have a room in Hanoi, please?", "I'd like a ticket to Da Nang, please."],
+      "answer": "Can I have a ticket to Hanoi, please?"
+    },
+    {
+      "id": "everyday-a2-u20-e13",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Good morning! Can I help you?", "vi": "Chào anh! Tôi giúp gì được anh ạ?" },
+        { "speaker": "B", "en": "Hello. I'd like a room for three nights, please.", "vi": "Chào chị. Tôi muốn đặt một phòng ba đêm." },
+        { "speaker": "A", "en": "Can I have your passport, please?", "vi": "Cho tôi xem hộ chiếu của anh." },
+        { "speaker": "B", "en": "Yes, here's my passport.", "vi": "Vâng, đây ạ." },
+        { "speaker": "A", "en": "Thank you. Here's your key.", "vi": "Cảm ơn anh. Chìa khóa của anh đây." }
+      ],
+      "question": "Người đàn ông muốn ở khách sạn mấy đêm?",
+      "options": ["một đêm", "hai đêm", "ba đêm", "bốn đêm"],
+      "answer": "ba đêm"
+    },
+    {
+      "id": "everyday-a2-u20-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, what time does the train to Hanoi leave?", "vi": "Xin lỗi, tàu đi Hà Nội mấy giờ chạy ạ?" },
+        { "speaker": "B", "en": "It leaves at seven o'clock.", "vi": "Bảy giờ tàu chạy." },
+        { "speaker": "A", "en": "Can I have a ticket, please?", "vi": "Cho tôi một vé." },
+        { "speaker": "B", "en": "It's ten dollars.", "vi": "Mười đô la." }
+      ],
+      "question": "Tàu đi Hà Nội chạy lúc mấy giờ?",
+      "options": ["sáu giờ", "bảy giờ", "mười giờ", "hai giờ"],
+      "answer": "bảy giờ"
+    },
+    {
+      "id": "everyday-a2-u20-e15",
+      "type": "speak",
+      "text": "I'd like a room for two nights, please.",
+      "vi": "Tôi muốn đặt một phòng hai đêm."
+    },
+    {
+      "id": "everyday-a2-u20-e16",
+      "type": "speak",
+      "text": "What time does the train leave?",
+      "vi": "Mấy giờ tàu chạy?"
+    }
+  ]
+}

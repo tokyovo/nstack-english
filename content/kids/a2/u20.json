@@ -1,0 +1,172 @@
+{
+  "id": "kids-a2-u20",
+  "track": "kids",
+  "level": "a2",
+  "number": 20,
+  "title": "Bốn mùa",
+  "picture": "maple_leaf",
+  "goals": [
+    "Con gọi được tên bốn mùa: xuân, hè, thu, đông",
+    "Con nói được mỗi mùa trời thế nào: “In summer, it's hot.”"
+  ],
+  "note_vi": "Nói về một mùa, tiếng Anh dùng “in”: “in summer” (vào mùa hè). Cụm này đứng đầu hay cuối câu đều được: “In summer, it's hot.” hoặc “It's hot in summer.” (Mùa hè trời nóng.). Trước tên mùa không cần “the”. Người Anh gọi mùa thu là “autumn”, người Mỹ hay gọi là “fall”. Miền Nam nước mình chỉ có mùa mưa và mùa khô; bố mẹ có thể kể cho con nghe về bốn mùa ở miền Bắc.",
+  "source": "original",
+  "words": [
+    {
+      "id": "kids-a2-u20-spring",
+      "en": "spring",
+      "vi": "mùa xuân",
+      "picture": "cherry_blossom",
+      "example": { "en": "In spring, it's warm.", "vi": "Mùa xuân trời ấm." }
+    },
+    {
+      "id": "kids-a2-u20-summer",
+      "en": "summer",
+      "vi": "mùa hè",
+      "picture": "beach_with_umbrella",
+      "example": { "en": "In summer, it's hot.", "vi": "Mùa hè trời nóng." }
+    },
+    {
+      "id": "kids-a2-u20-autumn",
+      "en": "autumn",
+      "vi": "mùa thu",
+      "picture": "fallen_leaf",
+      "example": { "en": "In autumn, it's cool.", "vi": "Mùa thu trời mát." }
+    },
+    {
+      "id": "kids-a2-u20-winter",
+      "en": "winter",
+      "vi": "mùa đông",
+      "picture": "snowman",
+      "example": { "en": "In winter, it's cold.", "vi": "Mùa đông trời lạnh." }
+    },
+    { "id": "kids-a2-u20-warm", "en": "warm", "vi": "ấm", "abstract": true },
+    { "id": "kids-a2-u20-cool", "en": "cool", "vi": "mát", "abstract": true },
+    {
+      "id": "kids-a2-u20-my-favourite-season-is",
+      "en": "My favourite season is ...",
+      "vi": "Mùa con thích nhất là ...",
+      "abstract": true,
+      "audio": "My favourite season is",
+      "example": { "en": "My favourite season is spring.", "vi": "Mùa con thích nhất là mùa xuân." }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "kids-a2-u20-e01",
+      "type": "choose_meaning",
+      "prompt": "kids-a2-u20-spring",
+      "options": ["mùa xuân", "mùa hè", "mùa thu"],
+      "answer": "mùa xuân"
+    },
+    {
+      "id": "kids-a2-u20-e02",
+      "type": "listen_choose",
+      "audio": "winter",
+      "options": ["summer", "window", "winter"],
+      "answer": "winter"
+    },
+    {
+      "id": "kids-a2-u20-e03",
+      "type": "choose_english",
+      "prompt": "mùa thu",
+      "options": ["spring", "autumn", "winter"],
+      "answer": "autumn"
+    },
+    {
+      "id": "kids-a2-u20-e04",
+      "type": "choose_meaning",
+      "prompt": "kids-a2-u20-warm",
+      "options": ["mát", "ấm", "lạnh"],
+      "answer": "ấm"
+    },
+    {
+      "id": "kids-a2-u20-e05",
+      "type": "listen_choose",
+      "audio": "In autumn, it's cool.",
+      "options": ["In winter, it's cold.", "In autumn, it's cool.", "In spring, it's warm."],
+      "answer": "In autumn, it's cool."
+    },
+    {
+      "id": "kids-a2-u20-e06",
+      "type": "build_sentence",
+      "prompt": "Mùa hè trời nóng.",
+      "tiles": ["hot", "In", "it's", "summer", "cold"],
+      "answer": ["In", "summer", "it's", "hot"],
+      "accepted": [
+        ["it's", "hot", "In", "summer"]
+      ]
+    },
+    {
+      "id": "kids-a2-u20-e07",
+      "type": "choose_english",
+      "prompt": "mùa hè",
+      "options": ["sun", "summer", "spring"],
+      "answer": "summer"
+    },
+    {
+      "id": "kids-a2-u20-e08",
+      "type": "choose_meaning",
+      "prompt": "kids-a2-u20-cool",
+      "options": ["mát", "ấm", "nóng"],
+      "answer": "mát"
+    },
+    {
+      "id": "kids-a2-u20-e09",
+      "type": "type_answer",
+      "prompt": "mùa đông",
+      "answer": "winter"
+    },
+    {
+      "id": "kids-a2-u20-e10",
+      "type": "build_sentence",
+      "prompt": "Mùa con thích nhất là mùa xuân.",
+      "tiles": ["season", "is", "My", "spring", "favourite", "summer"],
+      "answer": ["My", "favourite", "season", "is", "spring"],
+      "accepted": [
+        ["spring", "is", "My", "favourite", "season"]
+      ]
+    },
+    {
+      "id": "kids-a2-u20-e11",
+      "type": "type_answer",
+      "prompt": "Mùa xuân trời ấm.",
+      "answer": "In spring, it's warm.",
+      "accepted": ["It's warm in spring."]
+    },
+    {
+      "id": "kids-a2-u20-e12",
+      "type": "speak",
+      "text": "In winter, it's cold.",
+      "vi": "Mùa đông trời lạnh."
+    },
+    {
+      "id": "kids-a2-u20-e13",
+      "type": "speak",
+      "text": "My favourite season is summer.",
+      "vi": "Mùa con thích nhất là mùa hè."
+    },
+    {
+      "id": "kids-a2-u20-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "My favourite season is winter.", "vi": "Con thích nhất là mùa đông." },
+        { "speaker": "B", "en": "Winter? It's cold! My favourite season is summer.", "vi": "Mùa đông á? Lạnh lắm! Bố thích nhất là mùa hè." }
+      ],
+      "question": "Bố thích mùa nào nhất?",
+      "options": ["mùa đông", "mùa hè", "mùa xuân", "mùa thu"],
+      "answer": "mùa hè"
+    },
+    {
+      "id": "kids-a2-u20-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Dad, is spring hot?", "vi": "Bố ơi, mùa xuân có nóng không?" },
+        { "speaker": "B", "en": "No, it's warm. Summer is hot.", "vi": "Không con ạ, trời ấm thôi. Mùa hè mới nóng." }
+      ],
+      "question": "Theo bố, mùa xuân trời thế nào?",
+      "options": ["nóng", "lạnh", "ấm", "mát"],
+      "answer": "ấm"
+    }
+  ]
+}

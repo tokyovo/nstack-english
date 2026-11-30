@@ -191,6 +191,19 @@
       "type": "speak",
       "text": "I live in Hanoi.",
       "vi": "Tôi sống ở Hà Nội."
+    },
+    {
+      "id": "everyday-a1-u6-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Hello, I'm Lan. Where are you from?", "vi": "Xin chào, tôi là Lan. Bạn đến từ đâu?" },
+        { "speaker": "B", "en": "I'm Nam. I'm from Vietnam.", "vi": "Tôi là Nam. Tôi đến từ Việt Nam." },
+        { "speaker": "A", "en": "Where do you live?", "vi": "Bạn sống ở đâu?" },
+        { "speaker": "B", "en": "I live in Da Nang. My brother lives in Hanoi.", "vi": "Tôi sống ở Đà Nẵng. Anh trai tôi sống ở Hà Nội." }
+      ],
+      "question": "Nam sống ở đâu?",
+      "options": ["Hà Nội", "Đà Nẵng", "Thành phố Hồ Chí Minh"],
+      "answer": "Đà Nẵng"
     }
   ]
 }

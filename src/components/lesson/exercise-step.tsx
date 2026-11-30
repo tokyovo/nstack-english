@@ -5,6 +5,7 @@ import { Animated, Easing, StyleSheet, View, type ViewProps } from 'react-native
 import { useCanListen } from '@/audio/play';
 import { playSound } from '@/audio/sounds';
 import { GridCard } from '@/components/grid-card';
+import { useScrollToEnd } from '@/components/scroll-to-end';
 import { ActionButton } from '@/components/lesson/action-button';
 import { BuildSentence } from '@/components/lesson/build-sentence';
 import { ChoiceList } from '@/components/lesson/choice-list';
@@ -14,7 +15,7 @@ import { SpeakAnswer } from '@/components/lesson/speak-answer';
 import { TypeAnswer } from '@/components/lesson/type-answer';
 import { EnglishText, ThemedText } from '@/components/themed-text';
 import { Elevation, Radius, Space, type HueName } from '@/constants/theme';
-import type { Exercise, Word } from '@/content';
+import { dialogueText, type DialogueLine, type Exercise, type Word } from '@/content';
 import { useMotionPreference, type MotionPreference } from '@/hooks/use-reduced-motion';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n';
@@ -64,6 +65,46 @@ function TaughtWord({ children }: { children: string }) {
 /** Vietnamese text the learner translates, shown large in plain text colour. */
 function VietnamesePrompt({ text }: { text: string }) {
   return <ThemedText type="heading">{text}</ThemedText>;
+}
+
+/**
+ * The lines of a dialogue, each after its speaker's letter; with `withMeaning`, each line's
+ * Vietnamese below it (after the answer, so the question is not answered by reading).
+ */
+function DialogueTranscript({ lines, withMeaning }: { lines: readonly DialogueLine[]; withMeaning: boolean }) {
+  const theme = useTheme();
+  const hue = theme[useLessonHue()];
+  return (
+    <PromptCard
+      testID="dialogue-transcript"
+      role="group"
+      aria-label={t('lesson.dialogueTranscript')}
+      style={styles.transcript}>
+      {lines.map((line, i) => (
+        <View key={i} style={styles.line}>
+          {/* A filled, B outlined: the two voices told apart at a glance. */}
+          <View
+            accessible
+            role="img"
+            aria-label={t('lesson.dialogueSpeaker', { speaker: line.speaker })}
+            style={[
+              styles.speaker,
+              line.speaker === 'A'
+                ? { backgroundColor: hue.fill, borderColor: hue.fill }
+                : { backgroundColor: theme.surface, borderColor: hue.text },
+            ]}>
+            <ThemedText type="lead" style={{ color: line.speaker === 'A' ? theme.onFill : hue.text }}>
+              {line.speaker}
+            </ThemedText>
+          </View>
+          <View style={styles.shrink}>
+            <EnglishText type="lead">{line.en}</EnglishText>
+            {withMeaning ? <ThemedText type="meta">{line.vi}</ThemedText> : null}
+          </View>
+        </View>
+      ))}
+    </PromptCard>
+  );
 }
 
 function EnglishPrompt({ text, testID }: { text: string; testID?: string }) {
@@ -123,8 +164,16 @@ function Feedback({
   const hue = theme[sheetHue];
   const Icon = correct ? Check : X;
   const offset = useRise(motion);
+  const scrollToEnd = useScrollToEnd();
+  const [shown, setShown] = useState(false);
+  // Once, when the sheet first has its place: bring it, and Continue, into view.
+  function onLayout() {
+    if (shown) return;
+    setShown(true);
+    scrollToEnd();
+  }
   const answer = rightAnswer(exercise);
-  const answerIsEnglish = exercise.type !== 'choose_meaning';
+  const answerIsEnglish = exercise.type !== 'choose_meaning' && exercise.type !== 'listen_dialogue';
   const canListen = useCanListen(answerIsEnglish ? answer : undefined);
 
   return (
@@ -137,6 +186,7 @@ function Feedback({
           transform: [{ translateY: offset }],
         },
       ]}
+      onLayout={onLayout}
       testID="feedback">
       <View role="status" aria-live="polite" accessibilityLiveRegion="polite" style={styles.sheetText}>
         <View style={styles.sheetTitle}>
@@ -170,6 +220,7 @@ function Feedback({
 function heardText(exercise: Exercise): string | undefined {
   if (exercise.type === 'listen_choose') return exercise.audio;
   if (exercise.type === 'speak') return exercise.text;
+  if (exercise.type === 'listen_dialogue') return dialogueText(exercise.lines);
   return undefined;
 }
 
@@ -195,6 +246,8 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
   let instruction: string;
   let prompt: ReactNode;
   let control: ReactNode;
+  /** Shown under the answers, so they stay in place when it appears. */
+  let after: ReactNode = null;
   switch (exercise.type) {
     case 'choose_meaning':
       instruction = t('lesson.chooseMeaning');
@@ -265,6 +318,33 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
       );
       control = <SpeakAnswer exercise={exercise} canListen={canListen} answered={answered} onCheck={check} />;
       break;
+    case 'listen_dialogue':
+      instruction = canListen ? t('lesson.listenDialogue') : t('lesson.readDialogue');
+      prompt = (
+        <>
+          {canListen ? (
+            <PromptCard>
+              <ListenButton text={dialogueText(exercise.lines)} testID="listen-exercise" withSlow />
+            </PromptCard>
+          ) : null}
+          {/* Read instead where nothing can say it. */}
+          {!canListen ? <DialogueTranscript lines={exercise.lines} withMeaning={answered} /> : null}
+          <VietnamesePrompt text={exercise.question} />
+        </>
+      );
+      control = (
+        <ChoiceList
+          options={exercise.options}
+          answer={exercise.answer}
+          english={false}
+          pictureOf={() => undefined}
+          onCheck={check}
+          random={random}
+        />
+      );
+      // Heard, then answered: now what each line said and meant.
+      if (answered && canListen) after = <DialogueTranscript lines={exercise.lines} withMeaning />;
+      break;
   }
 
   return (
@@ -275,6 +355,7 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
         </ThemedText>
         {prompt}
         {control}
+        {after}
       </View>
       {mark ? <Feedback exercise={exercise} mark={mark} motion={motion} onContinue={onContinue} /> : null}
     </View>
@@ -295,6 +376,16 @@ const styles = StyleSheet.create({
     elevation: Elevation.android,
   },
   prompt: { alignItems: 'center' },
+  transcript: { alignItems: 'stretch', gap: Space.md },
+  line: { flexDirection: 'row', alignItems: 'flex-start', gap: Space.md },
+  speaker: {
+    minWidth: 32,
+    minHeight: 32,
+    borderRadius: 16,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   sheetText: { gap: Space.xs },
   sheetTitle: { flexDirection: 'row', alignItems: 'center', gap: Space.md },
   sheetIcon: {

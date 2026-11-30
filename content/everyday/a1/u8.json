@@ -201,6 +201,19 @@
       "type": "speak",
       "text": "I get up at six o'clock.",
       "vi": "Tôi thức dậy lúc sáu giờ."
+    },
+    {
+      "id": "everyday-a1-u8-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "What day is it today?", "vi": "Hôm nay là thứ mấy?" },
+        { "speaker": "B", "en": "It's Saturday.", "vi": "Hôm nay là thứ Bảy." },
+        { "speaker": "A", "en": "Saturday! What time is it?", "vi": "Thứ Bảy à! Mấy giờ rồi?" },
+        { "speaker": "B", "en": "It's nine o'clock.", "vi": "Chín giờ rồi." }
+      ],
+      "question": "Hôm nay là thứ mấy, và bây giờ là mấy giờ?",
+      "options": ["thứ Bảy, chín giờ", "Chủ nhật, chín giờ", "thứ Bảy, năm giờ", "thứ Hai, chín giờ"],
+      "answer": "thứ Bảy, chín giờ"
     }
   ]
 }

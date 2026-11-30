@@ -1,0 +1,180 @@
+{
+  "id": "kids-a0-u11",
+  "track": "kids",
+  "level": "a0",
+  "number": 11,
+  "title": "Đồ ăn của con",
+  "picture": "steaming_bowl",
+  "goals": ["Con gọi được tên bảy món ăn, đồ uống quen thuộc", "Con nói được “I like ...” để kể món mình thích"],
+  "note_vi": "“I like ...” nghĩa là “Con thích ...”. Với cơm, bánh mì, sữa, nước thì không thêm “a”: “I like bread.”, không nói “I like a bread.”. Muốn xin gì, con nói tên món rồi thêm “please”: “Water, please!” (Con xin nước ạ!). “No” nghĩa là “không”. Trong bữa ăn, bố mẹ chỉ vào từng món và hỏi “Rice?”, “Milk?”, con nói “Rice! I like rice!”.",
+  "source": "original",
+  "words": [
+    {
+      "id": "kids-a0-u11-milk",
+      "en": "milk",
+      "vi": "sữa",
+      "picture": "glass_of_milk",
+      "example": { "en": "I like milk.", "vi": "Con thích sữa." }
+    },
+    { "id": "kids-a0-u11-water", "en": "water", "vi": "nước", "picture": "potable_water" },
+    {
+      "id": "kids-a0-u11-rice",
+      "en": "rice",
+      "vi": "cơm",
+      "picture": "cooked_rice",
+      "example": { "en": "I like rice.", "vi": "Con thích ăn cơm." }
+    },
+    {
+      "id": "kids-a0-u11-bread",
+      "en": "bread",
+      "vi": "bánh mì",
+      "picture": "bread",
+      "example": { "en": "I like bread.", "vi": "Con thích bánh mì." }
+    },
+    { "id": "kids-a0-u11-egg", "en": "egg", "vi": "quả trứng", "picture": "egg" },
+    {
+      "id": "kids-a0-u11-cake",
+      "en": "cake",
+      "vi": "bánh ngọt",
+      "picture": "shortcake",
+      "example": { "en": "It's a cake!", "vi": "Bánh ngọt đây!" }
+    },
+    {
+      "id": "kids-a0-u11-noodles",
+      "en": "noodles",
+      "vi": "mì, phở",
+      "picture": "steaming_bowl",
+      "example": { "en": "I like noodles.", "vi": "Con thích ăn mì." }
+    },
+    {
+      "id": "kids-a0-u11-i-like",
+      "en": "I like ...",
+      "vi": "Con thích ...",
+      "abstract": true,
+      "audio": "I like",
+      "example": { "en": "I like cake!", "vi": "Con thích bánh ngọt!" }
+    },
+    {
+      "id": "kids-a0-u11-please",
+      "en": "please",
+      "vi": "ạ (khi xin hay nhờ)",
+      "abstract": true,
+      "example": { "en": "Milk, please!", "vi": "Con xin sữa ạ!" }
+    },
+    {
+      "id": "kids-a0-u11-no",
+      "en": "no",
+      "vi": "không",
+      "abstract": true,
+      "example": { "en": "No, rice, please!", "vi": "Không ạ, con xin cơm cơ!" }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "kids-a0-u11-e01",
+      "type": "choose_meaning",
+      "prompt": "kids-a0-u11-milk",
+      "options": ["sữa", "nước", "cơm"],
+      "answer": "sữa"
+    },
+    {
+      "id": "kids-a0-u11-e02",
+      "type": "listen_choose",
+      "audio": "rice",
+      "options": ["egg", "rice", "bread"],
+      "answer": "rice"
+    },
+    {
+      "id": "kids-a0-u11-e03",
+      "type": "choose_english",
+      "prompt": "quả trứng",
+      "options": ["cake", "milk", "egg"],
+      "answer": "egg"
+    },
+    {
+      "id": "kids-a0-u11-e04",
+      "type": "choose_meaning",
+      "prompt": "kids-a0-u11-bread",
+      "options": ["bánh ngọt", "bánh mì", "quả trứng"],
+      "answer": "bánh mì"
+    },
+    {
+      "id": "kids-a0-u11-e05",
+      "type": "listen_choose",
+      "audio": "I like milk.",
+      "options": ["I like water.", "I like milk.", "I like rice."],
+      "answer": "I like milk."
+    },
+    {
+      "id": "kids-a0-u11-e06",
+      "type": "build_sentence",
+      "prompt": "Con thích bánh mì.",
+      "tiles": ["bread", "like", "I", "milk"],
+      "answer": ["I", "like", "bread"]
+    },
+    {
+      "id": "kids-a0-u11-e07",
+      "type": "choose_english",
+      "prompt": "nước",
+      "options": ["water", "milk", "noodles"],
+      "answer": "water"
+    },
+    {
+      "id": "kids-a0-u11-e08",
+      "type": "choose_meaning",
+      "prompt": "kids-a0-u11-noodles",
+      "options": ["cơm", "mì, phở", "bánh mì"],
+      "answer": "mì, phở"
+    },
+    {
+      "id": "kids-a0-u11-e09",
+      "type": "listen_choose",
+      "audio": "cake",
+      "options": ["cat", "egg", "cake"],
+      "answer": "cake"
+    },
+    {
+      "id": "kids-a0-u11-e10",
+      "type": "build_sentence",
+      "prompt": "Con thích ăn cơm.",
+      "tiles": ["rice", "I", "egg", "like"],
+      "answer": ["I", "like", "rice"]
+    },
+    {
+      "id": "kids-a0-u11-e11",
+      "type": "speak",
+      "text": "I like cake!",
+      "vi": "Con thích bánh ngọt!"
+    },
+    {
+      "id": "kids-a0-u11-e12",
+      "type": "speak",
+      "text": "I like milk.",
+      "vi": "Con thích sữa."
+    },
+    {
+      "id": "kids-a0-u11-e13",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "What's this?", "vi": "Đây là gì?" },
+        { "speaker": "B", "en": "It's a cake!", "vi": "Bánh ngọt đấy!" },
+        { "speaker": "A", "en": "I like cake!", "vi": "Con thích bánh ngọt!" }
+      ],
+      "question": "Đó là món gì?",
+      "options": ["bánh mì", "bánh ngọt", "quả trứng", "cơm"],
+      "answer": "bánh ngọt"
+    },
+    {
+      "id": "kids-a0-u11-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Water, please!", "vi": "Bố ơi, con xin nước ạ!" },
+        { "speaker": "B", "en": "Milk?", "vi": "Sữa à?" },
+        { "speaker": "A", "en": "No, water, please! I like water.", "vi": "Không ạ, con uống nước cơ! Con thích uống nước." }
+      ],
+      "question": "Bạn ấy muốn uống gì?",
+      "options": ["sữa", "nước", "nước cam", "không uống gì"],
+      "answer": "nước"
+    }
+  ]
+}

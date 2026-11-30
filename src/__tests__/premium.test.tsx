@@ -130,7 +130,7 @@ describe('the Học tiếp card for a pronunciation unit', () => {
   it('says "Luyện phát âm", not "Bài 16"', async () => {
     fakeServer('premium');
     const store = createProgressStore();
-    for (const id of ['a0-u1', 'a0-u2', 'a0-u3', 'a0-u4', 'a0-u5', 'a1-u6', 'a1-u7', 'a1-u8', 'a1-u9', 'a1-u10']) {
+    for (const id of ['a0-u1', 'a0-u2', 'a0-u3', 'a0-u4', 'a0-u5', 'a0-u18', 'a1-u6', 'a1-u7', 'a1-u8', 'a1-u9', 'a1-u10']) {
       await store.completeLesson(LOCAL_PROFILE_ID, { unitId: `everyday-${id}`, correct: 10, total: 12 });
     }
     await signIn(user.email, 'hoc-english-demo');

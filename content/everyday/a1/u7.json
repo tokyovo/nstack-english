@@ -188,6 +188,20 @@
       "type": "speak",
       "text": "The shirt is cheap.",
       "vi": "Cái áo sơ mi đó rẻ."
+    },
+    {
+      "id": "everyday-a1-u7-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Hello. How much is this shirt?", "vi": "Chào anh. Cái áo sơ mi này bao nhiêu tiền?" },
+        { "speaker": "B", "en": "The shirt is ten dollars.", "vi": "Áo sơ mi mười đô la." },
+        { "speaker": "A", "en": "And the umbrella?", "vi": "Còn cái ô thì sao?" },
+        { "speaker": "B", "en": "The umbrella is four dollars.", "vi": "Cái ô bốn đô la." },
+        { "speaker": "A", "en": "The umbrella, please.", "vi": "Cho tôi lấy cái ô." }
+      ],
+      "question": "Người phụ nữ mua gì, giá bao nhiêu?",
+      "options": ["cái ô, bốn đô la", "áo sơ mi, mười đô la", "cái ô, mười đô la", "áo sơ mi, bốn đô la"],
+      "answer": "cái ô, bốn đô la"
     }
   ]
 }

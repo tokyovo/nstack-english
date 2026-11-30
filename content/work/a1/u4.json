@@ -201,6 +201,19 @@
       "type": "speak",
       "text": "What time do you start work?",
       "vi": "Mấy giờ anh/chị bắt đầu làm việc?"
+    },
+    {
+      "id": "work-a1-u4-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "What time do you start work, Tom?", "vi": "Anh Tom, mấy giờ anh bắt đầu làm việc?" },
+        { "speaker": "B", "en": "I start work at 8 o'clock.", "vi": "Tôi bắt đầu làm việc lúc 8 giờ." },
+        { "speaker": "A", "en": "What time do you finish work?", "vi": "Mấy giờ anh tan làm?" },
+        { "speaker": "B", "en": "I finish work at 5 o'clock.", "vi": "Tôi tan làm lúc 5 giờ." }
+      ],
+      "question": "Anh Tom tan làm lúc mấy giờ?",
+      "options": ["Lúc 5 giờ", "Lúc 8 giờ", "Lúc 9 giờ"],
+      "answer": "Lúc 5 giờ"
     }
   ]
 }

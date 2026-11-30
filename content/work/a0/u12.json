@@ -1,0 +1,207 @@
+{
+  "id": "work-a0-u12",
+  "track": "work",
+  "level": "a0",
+  "number": 12,
+  "title": "Nơi làm việc",
+  "picture": "office_building",
+  "goals": [
+    "Có thể gọi tên các nơi làm việc: văn phòng, cửa hàng, nhà máy, khách sạn",
+    "Có thể nói mình làm việc ở đâu",
+    "Có thể hỏi người khác làm việc ở đâu"
+  ],
+  "note_vi": "Nói nơi làm việc: “I work in a ...” (Tôi làm việc ở một ...). Trước từ bắt đầu bằng nguyên âm (a, e, i, o, u) thì dùng “an”: “I work in an office.” Hỏi: “Where do you work?” (Anh/chị làm việc ở đâu?). Khi nói về một người khác, “work” thêm -s: “Anna works in a hotel.”",
+  "source": "original",
+  "names": ["Lan", "Nam", "Tom", "Anna"],
+  "words": [
+    {
+      "id": "work-a0-u12-office",
+      "en": "office",
+      "vi": "văn phòng",
+      "picture": "office_building",
+      "example": { "en": "I work in an office.", "vi": "Tôi làm việc ở văn phòng." }
+    },
+    {
+      "id": "work-a0-u12-shop",
+      "en": "shop",
+      "vi": "cửa hàng",
+      "picture": "convenience_store",
+      "example": { "en": "Lan works in a shop.", "vi": "Chị Lan làm việc ở một cửa hàng." }
+    },
+    {
+      "id": "work-a0-u12-restaurant",
+      "en": "restaurant",
+      "vi": "nhà hàng",
+      "picture": "fork_and_knife_with_plate",
+      "example": { "en": "I'm a cook. I work in a restaurant.", "vi": "Tôi là đầu bếp. Tôi làm việc ở một nhà hàng." }
+    },
+    {
+      "id": "work-a0-u12-kitchen",
+      "en": "kitchen",
+      "vi": "nhà bếp",
+      "picture": "cooking",
+      "example": { "en": "Where is the kitchen?", "vi": "Nhà bếp ở đâu?" }
+    },
+    {
+      "id": "work-a0-u12-factory",
+      "en": "factory",
+      "vi": "nhà máy",
+      "picture": "factory",
+      "example": { "en": "Nam works in a factory. He's an engineer.", "vi": "Anh Nam làm việc ở nhà máy. Anh ấy là kỹ sư." }
+    },
+    {
+      "id": "work-a0-u12-hotel",
+      "en": "hotel",
+      "vi": "khách sạn",
+      "picture": "hotel",
+      "example": { "en": "I work in a hotel kitchen.", "vi": "Tôi làm việc trong bếp của một khách sạn." }
+    },
+    {
+      "id": "work-a0-u12-warehouse",
+      "en": "warehouse",
+      "vi": "nhà kho",
+      "picture": "package",
+      "example": { "en": "Tom works in a warehouse. He's a driver.", "vi": "Anh Tom làm việc ở nhà kho. Anh ấy là tài xế." }
+    },
+    {
+      "id": "work-a0-u12-i-work-in-a",
+      "en": "I work in a ... / I work in an ...",
+      "vi": "Tôi làm việc ở (một) ...",
+      "abstract": true,
+      "audio": "I work in a",
+      "example": { "en": "I work in a factory.", "vi": "Tôi làm việc ở nhà máy." }
+    },
+    {
+      "id": "work-a0-u12-where-do-you-work",
+      "en": "Where do you work?",
+      "vi": "Anh/chị làm việc ở đâu?",
+      "abstract": true,
+      "example": { "en": "Hello, Tom. Where do you work?", "vi": "Chào anh Tom. Anh làm việc ở đâu?" }
+    },
+    {
+      "id": "work-a0-u12-works",
+      "en": "works",
+      "vi": "làm việc (sau “he”, “she” hoặc tên một người)",
+      "abstract": true,
+      "example": { "en": "Anna works in a hotel.", "vi": "Anna làm việc ở khách sạn." }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "work-a0-u12-e01",
+      "type": "choose_meaning",
+      "prompt": "work-a0-u12-factory",
+      "options": ["nhà kho", "nhà máy", "văn phòng"],
+      "answer": "nhà máy"
+    },
+    {
+      "id": "work-a0-u12-e02",
+      "type": "choose_english",
+      "prompt": "khách sạn",
+      "options": ["hotel", "office", "kitchen"],
+      "answer": "hotel"
+    },
+    {
+      "id": "work-a0-u12-e03",
+      "type": "listen_choose",
+      "audio": "I work in a warehouse.",
+      "options": ["I work in a warehouse.", "I work in a restaurant.", "I work in an office."],
+      "answer": "I work in a warehouse."
+    },
+    {
+      "id": "work-a0-u12-e04",
+      "type": "choose_meaning",
+      "prompt": "work-a0-u12-shop",
+      "options": ["nhà hàng", "nhà bếp", "cửa hàng"],
+      "answer": "cửa hàng"
+    },
+    {
+      "id": "work-a0-u12-e05",
+      "type": "build_sentence",
+      "prompt": "Tôi làm việc ở văn phòng.",
+      "tiles": ["an", "work", "office", "I", "in", "a"],
+      "answer": ["I", "work", "in", "an", "office"],
+      "fixedOrder": "“in an office” trả lời cho “Where?”, nên đứng sau “I work”; không đưa lên đầu câu ngắn này.",
+      "hint_vi": "“office” bắt đầu bằng nguyên âm, nên dùng “an”."
+    },
+    {
+      "id": "work-a0-u12-e06",
+      "type": "choose_english",
+      "prompt": "Anh/chị làm việc ở đâu?",
+      "options": ["Where do you work?", "What do you do?", "Where is the kitchen?"],
+      "answer": "Where do you work?"
+    },
+    {
+      "id": "work-a0-u12-e07",
+      "type": "listen_choose",
+      "audio": "Where is the kitchen?",
+      "options": ["Where is the kitchen?", "Where is the office?", "Where do you work?"],
+      "answer": "Where is the kitchen?"
+    },
+    {
+      "id": "work-a0-u12-e08",
+      "type": "build_sentence",
+      "prompt": "Anna làm việc ở khách sạn.",
+      "tiles": ["hotel", "in", "works", "a", "Anna", "work"],
+      "answer": ["Anna", "works", "in", "a", "hotel"],
+      "fixedOrder": "“in a hotel” nói làm việc ở đâu, đứng ngay sau “works”.",
+      "hint_vi": "Sau tên một người thì “work” thêm -s: “works”."
+    },
+    {
+      "id": "work-a0-u12-e09",
+      "type": "choose_meaning",
+      "prompt": "work-a0-u12-warehouse",
+      "options": ["nhà kho", "nhà máy", "nhà hàng"],
+      "answer": "nhà kho"
+    },
+    {
+      "id": "work-a0-u12-e10",
+      "type": "type_answer",
+      "prompt": "nhà bếp",
+      "answer": "kitchen"
+    },
+    {
+      "id": "work-a0-u12-e11",
+      "type": "type_answer",
+      "prompt": "cửa hàng",
+      "answer": "shop",
+      "accepted": ["store"]
+    },
+    {
+      "id": "work-a0-u12-e12",
+      "type": "speak",
+      "text": "Where do you work?",
+      "vi": "Anh/chị làm việc ở đâu?"
+    },
+    {
+      "id": "work-a0-u12-e13",
+      "type": "speak",
+      "text": "I work in a restaurant.",
+      "vi": "Tôi làm việc ở một nhà hàng."
+    },
+    {
+      "id": "work-a0-u12-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Hello, I'm Anna. Where do you work?", "vi": "Xin chào, tôi là Anna. Anh làm việc ở đâu?" },
+        { "speaker": "B", "en": "I'm a cook. I work in a hotel kitchen.", "vi": "Tôi là đầu bếp. Tôi làm việc trong bếp của một khách sạn." },
+        { "speaker": "A", "en": "I work in a shop.", "vi": "Tôi làm việc ở một cửa hàng." }
+      ],
+      "question": "Anh ấy làm đầu bếp ở đâu?",
+      "options": ["Trong bếp của một khách sạn", "Trong bếp của một nhà hàng", "Ở một cửa hàng"],
+      "answer": "Trong bếp của một khách sạn"
+    },
+    {
+      "id": "work-a0-u12-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Nam, where do you work?", "vi": "Anh Nam, anh làm việc ở đâu?" },
+        { "speaker": "B", "en": "I work in a factory. And you?", "vi": "Tôi làm việc ở nhà máy. Còn chị?" },
+        { "speaker": "A", "en": "I work in an office. I'm an accountant.", "vi": "Tôi làm việc ở văn phòng. Tôi là kế toán." }
+      ],
+      "question": "Chị ấy làm nghề gì, ở đâu?",
+      "options": ["Kế toán, ở văn phòng", "Kế toán, ở nhà máy", "Kỹ sư, ở văn phòng"],
+      "answer": "Kế toán, ở văn phòng"
+    }
+  ]
+}

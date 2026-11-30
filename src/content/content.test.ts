@@ -8,7 +8,7 @@ import { emptyProgress } from '@/progress/schema';
 import { reviewSession } from '@/review/session';
 
 import { pictureMapSource, picturesListSource, requiredPictures } from '../pictures/sources';
-import { checkContent, picturesWithoutFile } from './check';
+import { checkContent, picturesWithoutFile, unitsWithoutDialogue } from './check';
 import { unitFiles } from './files';
 import { bundledUnits, getUnit, unitsOf } from './index';
 import { parseUnit, type Unit } from './schema';
@@ -47,6 +47,18 @@ describe('content files', () => {
 
   it('passes the cross-unit checks with the sources listed in SOURCES.md', () => {
     expect(checkContent(valid, listedSources())).toEqual([]);
+  });
+
+  it('has a dialogue to listen to in every topic unit', () => {
+    expect(unitsWithoutDialogue(valid)).toEqual([]);
+  });
+
+  it('has 20 to 25 units in each track, across A0, A1 and A2', () => {
+    for (const track of ['everyday', 'work', 'kids'] as const) {
+      const ofTrack = valid.filter((unit) => unit.track === track);
+      expect({ track, units: ofTrack.length >= 20 && ofTrack.length <= 25 }).toEqual({ track, units: true });
+      expect({ track, levels: [...new Set(ofTrack.map((unit) => unit.level))].sort() }).toEqual({ track, levels: ['a0', 'a1', 'a2'] });
+    }
   });
 
   it('has a picture file for every picture a word names', () => {
