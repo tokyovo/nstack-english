@@ -8,6 +8,7 @@ import { ExpoSpeechRecognitionModule } from 'expo-speech-recognition';
 import { audioFiles } from '@/audio/files';
 import { audioKey } from '@/audio/key';
 import { ExerciseStep } from '@/components/lesson/exercise-step';
+import { ScrollToEndContext } from '@/components/scroll-to-end';
 import { Colors } from '@/constants/theme';
 import { getUnit, type Exercise } from '@/content';
 import { seeded } from '@/lesson/__fixtures__/seeded';
@@ -102,6 +103,22 @@ describe('choose_meaning', () => {
 
 describe('answer sheet', () => {
   const light = Colors.light;
+
+  it('asks the screen to scroll down to it once it is laid out, so Continue is never below the fold', async () => {
+    const scrollToEnd = jest.fn();
+    await render(
+      <ScrollToEndContext.Provider value={scrollToEnd}>
+        <ExerciseStep exercise={exercise('e01')} words={words} onAnswer={onAnswer} onContinue={onContinue} />
+      </ScrollToEndContext.Provider>
+    );
+    await act(() => Promise.resolve());
+    expect(scrollToEnd).not.toHaveBeenCalled();
+
+    await press('Xin chào');
+    await fireEvent(screen.getByTestId('feedback'), 'layout', { nativeEvent: { layout: { x: 0, y: 900, width: 390, height: 200 } } });
+
+    expect(scrollToEnd).toHaveBeenCalledTimes(1);
+  });
 
   it('is not shown before an answer, so it never covers the options', async () => {
     await renderStep(exercise('e01'));

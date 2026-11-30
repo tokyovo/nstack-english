@@ -5,6 +5,7 @@ import { Animated, Easing, StyleSheet, View, type ViewProps } from 'react-native
 import { useCanListen } from '@/audio/play';
 import { playSound } from '@/audio/sounds';
 import { GridCard } from '@/components/grid-card';
+import { useScrollToEnd } from '@/components/scroll-to-end';
 import { ActionButton } from '@/components/lesson/action-button';
 import { BuildSentence } from '@/components/lesson/build-sentence';
 import { ChoiceList } from '@/components/lesson/choice-list';
@@ -163,6 +164,14 @@ function Feedback({
   const hue = theme[sheetHue];
   const Icon = correct ? Check : X;
   const offset = useRise(motion);
+  const scrollToEnd = useScrollToEnd();
+  const [shown, setShown] = useState(false);
+  // Once, when the sheet first has its place: bring it, and Continue, into view.
+  function onLayout() {
+    if (shown) return;
+    setShown(true);
+    scrollToEnd();
+  }
   const answer = rightAnswer(exercise);
   const answerIsEnglish = exercise.type !== 'choose_meaning' && exercise.type !== 'listen_dialogue';
   const canListen = useCanListen(answerIsEnglish ? answer : undefined);
@@ -177,6 +186,7 @@ function Feedback({
           transform: [{ translateY: offset }],
         },
       ]}
+      onLayout={onLayout}
       testID="feedback">
       <View role="status" aria-live="polite" accessibilityLiveRegion="polite" style={styles.sheetText}>
         <View style={styles.sheetTitle}>

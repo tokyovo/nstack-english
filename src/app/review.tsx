@@ -1,8 +1,10 @@
 import { Stack } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useLearner } from '@/account/use-learner';
+import { ScrollToEndView } from '@/components/scroll-to-end';
 import { BackLink } from '@/components/back-link';
 import { ReviewSession } from '@/components/review/review-session';
 import { MaxContentWidth, Space } from '@/constants/theme';
@@ -19,7 +21,7 @@ export default function ReviewScreen() {
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: theme.background }]}>
       <Stack.Screen options={{ title: t('review.title') }} />
-      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+      <ScrollToEndView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={styles.column}>
           {/* Answers are saved as they are given, so leaving mid-review loses none. */}
           <BackLink href="/" label={t('review.leave')} accessibilityLabel={t('review.leaveLabel')} />
@@ -28,7 +30,7 @@ export default function ReviewScreen() {
             <ReviewSession key={learner.progressId} store={store} profileId={learner.progressId} />
           )}
         </View>
-      </ScrollView>
+      </ScrollToEndView>
     </SafeAreaView>
   );
 }
