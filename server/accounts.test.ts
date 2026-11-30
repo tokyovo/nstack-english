@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { after, before, beforeEach, describe, test } from 'node:test';
 
-import { MAX_SIGNUPS, MAX_SIGNUPS_PER_ADDRESS, hashPassword } from './accounts.ts';
-import { startServer, type RunningServer } from './server.ts';
+import { MAX_FAILURES_PER_ADDRESS, MAX_SIGNUPS, MAX_SIGNUPS_PER_ADDRESS, hashPassword } from './accounts.ts';
+import { startServer, type RunningServer, type ServerConfig } from './server.ts';
 
 /** The body of a signup, signin or /api/me answer. */
 type AccountBody = {
@@ -534,5 +534,193 @@ describe('sign-up rate limit before hashing', () => {
 
     assert.deepEqual(statuses, [201, 409, 409, 409, 409, 429]);
     assert.equal(hashes, 5);
+  });
+});
+
+/** A server on a fresh database; `clock` is read on every request. */
+async function testServer(prefix: string, config: Partial<ServerConfig>, clock: () => number) {
+  const dir = mkdtempSync(join(tmpdir(), prefix));
+  const server = await startServer({ port: 0, dbPath: join(dir, 'app.sqlite'), now: () => new Date(clock()), ...config });
+  return {
+    server,
+    close: async () => {
+      await server.close();
+      rmSync(dir, { recursive: true, force: true });
+    },
+  };
+}
+
+function postFrom(server: RunningServer, path: string, body: unknown, headers: Record<string, string> = {}) {
+  return fetch(`${server.url}${path}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...headers },
+    body: JSON.stringify(body),
+  });
+}
+
+describe('sign-in limit per email and client address (behind a proxy)', () => {
+  let clock = Date.parse('2026-11-28T09:00:00Z');
+  let running: Awaited<ReturnType<typeof testServer>>;
+  let emailCounter = 0;
+
+  before(async () => {
+    running = await testServer('signin-address-test-', { trustProxy: 'x-forwarded-for', signupsPerAddress: 1000 }, () => clock);
+  });
+
+  after(() => running.close());
+
+  beforeEach(() => {
+    clock += 16 * MINUTE;
+  });
+
+  const from = (address: string) => ({ 'x-forwarded-for': address });
+
+  async function account() {
+    emailCounter += 1;
+    const email = `owner${emailCounter}@example.com`;
+    const password = 'correct horse';
+    const response = await postFrom(running.server, '/api/auth/signup', { email, password }, from('198.51.100.200'));
+    assert.equal(response.status, 201);
+    return { email, password };
+  }
+
+  async function failFrom(address: string, email: string, times: number) {
+    for (let i = 0; i < times; i += 1) {
+      const response = await postFrom(running.server, '/api/auth/signin', { email, password: 'not the password' }, from(address));
+      assert.equal(response.status, 401, `failure ${i + 1} from ${address}`);
+    }
+  }
+
+  function signIn(address: string, email: string, password: string) {
+    return postFrom(running.server, '/api/auth/signin', { email, password }, from(address));
+  }
+
+  test("someone who knows a learner's email cannot lock the learner out from another address", async () => {
+    const { email, password } = await account();
+    await failFrom('203.0.113.66', email, 10);
+    assert.equal((await signIn('203.0.113.66', email, password)).status, 429, 'the guesser is locked out');
+
+    assert.equal((await signIn('198.51.100.7', email, password)).status, 200, 'the learner still signs in');
+  });
+
+  test('each address has its own 10 failures for an email', async () => {
+    const { email, password } = await account();
+    await failFrom('203.0.113.66', email, 10);
+
+    await failFrom('203.0.113.67', email, 9);
+
+    assert.equal((await signIn('203.0.113.67', email, password)).status, 200);
+  });
+
+  test('a right password clears only its own address', async () => {
+    const { email, password } = await account();
+    await failFrom('203.0.113.66', email, 10);
+    await failFrom('198.51.100.7', email, 9);
+    assert.equal((await signIn('198.51.100.7', email, password)).status, 200);
+
+    assert.equal((await signIn('203.0.113.66', email, password)).status, 429);
+    await failFrom('198.51.100.7', email, 9);
+    assert.equal((await signIn('198.51.100.7', email, password)).status, 200);
+  });
+
+  test(`one address guessing many emails is stopped after ${MAX_FAILURES_PER_ADDRESS} failures in all`, async () => {
+    const target = await account();
+    for (let i = 0; i < MAX_FAILURES_PER_ADDRESS; i += 1) {
+      const response = await postFrom(running.server, '/api/auth/signin', { email: `guess${i}@example.com`, password: 'x' }, from('203.0.113.99'));
+      assert.equal(response.status, 401, `guess ${i + 1}`);
+    }
+
+    assert.equal((await signIn('203.0.113.99', target.email, target.password)).status, 429);
+    assert.equal((await signIn('198.51.100.7', target.email, target.password)).status, 200);
+  });
+
+  test('the per-address total also resets after 15 minutes', async () => {
+    const target = await account();
+    for (let i = 0; i < MAX_FAILURES_PER_ADDRESS; i += 1) {
+      await postFrom(running.server, '/api/auth/signin', { email: `later${i}@example.com`, password: 'x' }, from('203.0.113.98'));
+    }
+    clock += 15 * MINUTE;
+
+    assert.equal((await signIn('203.0.113.98', target.email, target.password)).status, 200);
+  });
+});
+
+describe('client address for the limits', () => {
+  let clock = Date.parse('2026-11-28T09:00:00Z');
+  let emailCounter = 0;
+  const signUpBody = () => {
+    emailCounter += 1;
+    return { email: `addr${emailCounter}@example.com`, password: 'correct horse' };
+  };
+
+  test('without TRUST_PROXY, forwarded headers are ignored: a forged X-Forwarded-For does not escape the sign-up limit', async () => {
+    const running = await testServer('no-proxy-test-', { signupsPerAddress: 2 }, () => clock);
+    try {
+      const statuses: number[] = [];
+      for (let i = 0; i < 3; i += 1) {
+        const forged = { 'x-forwarded-for': `203.0.113.${i}`, 'cf-connecting-ip': `198.51.100.${i}` };
+        statuses.push((await postFrom(running.server, '/api/auth/signup', signUpBody(), forged)).status);
+      }
+      assert.deepEqual(statuses, [201, 201, 429]);
+    } finally {
+      await running.close();
+    }
+  });
+
+  test('without TRUST_PROXY, a forged X-Forwarded-For does not escape the sign-in limit', async () => {
+    const running = await testServer('no-proxy-signin-test-', {}, () => clock);
+    try {
+      for (let i = 0; i < 10; i += 1) {
+        const response = await postFrom(running.server, '/api/auth/signin', { email: 'someone@example.com', password: 'x' }, { 'x-forwarded-for': `203.0.113.${i}` });
+        assert.equal(response.status, 401);
+      }
+      const next = await postFrom(running.server, '/api/auth/signin', { email: 'someone@example.com', password: 'x' }, { 'x-forwarded-for': '203.0.113.200' });
+      assert.equal(next.status, 429);
+    } finally {
+      await running.close();
+    }
+  });
+
+  test('TRUST_PROXY=x-forwarded-for counts the last address, the one the proxy added', async () => {
+    const running = await testServer('xff-test-', { trustProxy: 'x-forwarded-for', signupsPerAddress: 2 }, () => clock);
+    try {
+      const statuses: number[] = [];
+      // The client controls everything before the proxy's own entry, so a changing first entry is the same client.
+      for (let i = 0; i < 3; i += 1) {
+        const headers = { 'x-forwarded-for': `10.0.0.${i}, 203.0.113.5` };
+        statuses.push((await postFrom(running.server, '/api/auth/signup', signUpBody(), headers)).status);
+      }
+      const other = await postFrom(running.server, '/api/auth/signup', signUpBody(), { 'x-forwarded-for': '203.0.113.6' });
+      assert.deepEqual(statuses, [201, 201, 429]);
+      assert.equal(other.status, 201);
+    } finally {
+      await running.close();
+    }
+  });
+
+  test('TRUST_PROXY=cloudflare counts CF-Connecting-IP and ignores X-Forwarded-For', async () => {
+    const running = await testServer('cf-test-', { trustProxy: 'cloudflare', signupsPerAddress: 2 }, () => clock);
+    try {
+      const statuses: number[] = [];
+      for (let i = 0; i < 3; i += 1) {
+        const headers = { 'cf-connecting-ip': '203.0.113.5', 'x-forwarded-for': `203.0.113.${100 + i}` };
+        statuses.push((await postFrom(running.server, '/api/auth/signup', signUpBody(), headers)).status);
+      }
+      const other = await postFrom(running.server, '/api/auth/signup', signUpBody(), { 'cf-connecting-ip': '203.0.113.6' });
+      assert.deepEqual(statuses, [201, 201, 429]);
+      assert.equal(other.status, 201);
+    } finally {
+      await running.close();
+    }
+  });
+
+  test('with TRUST_PROXY but no header, the socket peer is counted', async () => {
+    const running = await testServer('proxy-missing-header-test-', { trustProxy: 'cloudflare', signupsPerAddress: 1 }, () => clock);
+    try {
+      assert.equal((await postFrom(running.server, '/api/auth/signup', signUpBody())).status, 201);
+      assert.equal((await postFrom(running.server, '/api/auth/signup', signUpBody())).status, 429);
+    } finally {
+      await running.close();
+    }
   });
 });

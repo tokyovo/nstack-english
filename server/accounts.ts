@@ -13,7 +13,18 @@ export type Profile = { id: string; kind: 'owner' | 'child'; name: string; pictu
 export type SessionScope = { kind: 'account' } | { kind: 'profile'; profileId: string };
 export type AuthEnv = { Variables: { user: User; token: string; scope: SessionScope } };
 
-export type AccountOptions = { signupsPerAddress?: number; hash?: (password: string) => Promise<string> };
+/**
+ * Which proxy, if any, sits in front of the server and says who the client is:
+ * `cloudflare` reads CF-Connecting-IP, `x-forwarded-for` the last X-Forwarded-For entry
+ * (the one the proxy added). Unset, only the socket peer counts and those headers are ignored,
+ * since any client can send them.
+ */
+export type TrustProxy = 'cloudflare' | 'x-forwarded-for';
+export type AccountOptions = {
+  signupsPerAddress?: number;
+  hash?: (password: string) => Promise<string>;
+  trustProxy?: TrustProxy;
+};
 type Credentials = { email: string; password: string };
 type ErrorBody = { error: string; field?: 'email' | 'password' };
 
@@ -25,7 +36,10 @@ const MAX_PASSWORD = 256;
 const MAX_EMAIL = 254;
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DAY = 24 * 60 * 60 * 1000;
+/** Failed sign-ins per email from one client address in `FAILURE_WINDOW`. */
 const MAX_FAILURES = 10;
+/** Failed sign-ins from one client address over all emails in `FAILURE_WINDOW` (guessing many accounts). */
+export const MAX_FAILURES_PER_ADDRESS = 100;
 const FAILURE_WINDOW = 15 * 60 * 1000;
 /** Sign-ups allowed per email, and by default per client address, in `SIGNUP_WINDOW`. */
 export const MAX_SIGNUPS = 5;
@@ -42,11 +56,12 @@ const tooManySignups: ErrorBody = { error: 'too_many_signups' };
  * Sign-up, sign-in, sign-out and `GET /api/me`, mounted at `/api`.
  * `now` is injected so tests can move the clock. `signupsPerAddress` caps sign-ups from one
  * client address per 15 minutes. `hash` hashes a new password (tests count its calls).
+ * `trustProxy` says which forwarded header names the client address (see `TrustProxy`).
  */
 export function accountRoutes(
   db: DatabaseSync,
   now: () => Date,
-  { signupsPerAddress = MAX_SIGNUPS_PER_ADDRESS, hash = hashPassword }: AccountOptions = {},
+  { signupsPerAddress = MAX_SIGNUPS_PER_ADDRESS, hash = hashPassword, trustProxy }: AccountOptions = {},
 ) {
   const app = new Hono<AuthEnv>();
   const requireUser = requireUserMiddleware(db, now);
@@ -54,8 +69,7 @@ export function accountRoutes(
   app.use('/auth/*', bodyLimit({ maxSize: 4 * 1024, onError: (c) => c.json({ error: 'invalid_body' }, 413) }));
 
   app.post('/auth/signup', async (c) => {
-    // The socket peer: no proxy sits in front of the server, so forwarded headers are not trusted.
-    const address = getConnInfo(c).remote.address ?? 'unknown';
+    const address = clientAddress(c, trustProxy);
     if (!countSignup(db, 'address', address, signupsPerAddress, now())) return c.json(tooManySignups, 429);
     const input = await readCredentials(c);
     if ('error' in input) return c.json(input, 400);
@@ -72,14 +86,15 @@ export function accountRoutes(
   app.post('/auth/signin', async (c) => {
     const input = await readCredentials(c);
     if ('error' in input) return c.json(invalidCredentials, 401);
-    if (!countAttempt(db, input.email, now())) {
+    const address = clientAddress(c, trustProxy);
+    if (!countAttempt(db, input.email, address, now())) {
       return c.json({ error: 'too_many_attempts' } satisfies ErrorBody, 429);
     }
     const row = db.prepare('SELECT id, email, password_hash FROM users WHERE email = ?').get(input.email);
     // An unknown email still pays for one scrypt, so timing does not reveal which emails exist.
     const matches = await verifyPassword(input.password, row ? String(row.password_hash) : await dummyHash());
     if (!row || !matches) return c.json(invalidCredentials, 401);
-    db.prepare('DELETE FROM signin_failures WHERE email = ?').run(input.email);
+    db.prepare('DELETE FROM signin_failures WHERE email = ? AND address = ?').run(input.email, address);
     return c.json(signedIn(db, { id: String(row.id), email: String(row.email) }, now()));
   });
 
@@ -207,17 +222,35 @@ function sessionForToken(db: DatabaseSync, token: string, at: Date): { user: Use
 }
 
 /**
- * Counts a sign-in attempt for `email` as a failure before its password is checked, so parallel
- * attempts cannot all pass the limit while scrypt runs (a right password clears the count).
- * False when 10 attempts in the last 15 minutes already failed; older ones are deleted.
- * Synchronous from check to insert, so no other request runs in between.
+ * Counts a sign-in attempt for `email` from `address` as a failure before its password is checked,
+ * so parallel attempts cannot all pass the limit while scrypt runs (a right password clears the
+ * count for that email and address). False when, in the last 15 minutes, 10 attempts for this
+ * email from this address, or 100 from this address in all, already failed; older ones are deleted.
+ * Keyed by address as well as email so that failures from someone else's address never lock a
+ * learner out. Synchronous from check to insert, so no other request runs in between.
  */
-function countAttempt(db: DatabaseSync, email: string, at: Date): boolean {
+function countAttempt(db: DatabaseSync, email: string, address: string, at: Date): boolean {
   db.prepare('DELETE FROM signin_failures WHERE failed_at <= ?').run(at.getTime() - FAILURE_WINDOW);
-  const row = db.prepare('SELECT count(*) AS n FROM signin_failures WHERE email = ?').get(email);
-  if (Number(row?.n) >= MAX_FAILURES) return false;
-  db.prepare('INSERT INTO signin_failures (email, failed_at) VALUES (?, ?)').run(email, at.getTime());
+  const pair = db.prepare('SELECT count(*) AS n FROM signin_failures WHERE email = ? AND address = ?').get(email, address);
+  if (Number(pair?.n) >= MAX_FAILURES) return false;
+  const all = db.prepare('SELECT count(*) AS n FROM signin_failures WHERE address = ?').get(address);
+  if (Number(all?.n) >= MAX_FAILURES_PER_ADDRESS) return false;
+  db.prepare('INSERT INTO signin_failures (email, address, failed_at) VALUES (?, ?, ?)').run(email, address, at.getTime());
   return true;
+}
+
+/**
+ * The client's address for the rate limits. Forwarded headers count only when `trustProxy`
+ * names the proxy in front (the server must then be reachable only through it); otherwise,
+ * or when the header is missing or blank, the socket peer.
+ */
+function clientAddress(c: Context, trustProxy: TrustProxy | undefined): string {
+  const peer = getConnInfo(c).remote.address ?? 'unknown';
+  if (trustProxy === 'cloudflare') return c.req.header('cf-connecting-ip')?.trim() || peer;
+  if (trustProxy === 'x-forwarded-for') {
+    return c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim() || peer;
+  }
+  return peer;
 }
 
 /**

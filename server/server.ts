@@ -9,7 +9,7 @@ import { secureHeaders } from 'hono/secure-headers';
 
 import { readUnits } from '../src/content/files.ts';
 import type { Unit } from '../src/content/schema.ts';
-import { accountRoutes } from './accounts.ts';
+import { accountRoutes, type TrustProxy } from './accounts.ts';
 import { migrate } from './migrate.ts';
 import { profileRoutes } from './profiles.ts';
 import { progressRoutes } from './progress.ts';
@@ -21,9 +21,13 @@ import { unitRoutes } from './units.ts';
  * `contentDir`: the unit files; defaults to the repo's content/.
  * `signupsPerAddress`: sign-ups allowed from one client address per 15 minutes; defaults to 30 (MAX_SIGNUPS_PER_ADDRESS).
  * `hashPassword`: hashes a new account's password; defaults to scrypt (tests count its calls).
+ * `host`: the address to listen on; defaults to 127.0.0.1 (this machine only). 0.0.0.0 lets a phone on the LAN reach a dev server.
+ * `trustProxy`: the reverse proxy in front, whose header names the client address for the rate limits; unset, none is trusted.
  */
 export type ServerConfig = {
   port: number;
+  host?: string;
+  trustProxy?: TrustProxy;
   dbPath: string;
   webDir?: string;
   now?: () => Date;
@@ -31,7 +35,8 @@ export type ServerConfig = {
   signupsPerAddress?: number;
   hashPassword?: (password: string) => Promise<string>;
 };
-export type RunningServer = { url: string; close: () => Promise<void> };
+/** `url` opens the server from this machine; `listening` is the address it is bound to. */
+export type RunningServer = { url: string; listening: string; close: () => Promise<void> };
 
 const MIGRATIONS_DIR = join(import.meta.dirname, 'migrations');
 const CONTENT_DIR = join(import.meta.dirname, '..', 'content');
@@ -42,8 +47,15 @@ export function readConfig(env: Record<string, string | undefined>): ServerConfi
     dbPath: env.DB_PATH || './data/dev.sqlite',
   };
   if (env.WEB_DIR) config.webDir = env.WEB_DIR;
+  if (env.HOST) config.host = env.HOST;
+  if (env.TRUST_PROXY) config.trustProxy = parseTrustProxy(env.TRUST_PROXY);
   if (env.SIGNUPS_PER_ADDRESS) config.signupsPerAddress = parseCount('SIGNUPS_PER_ADDRESS', env.SIGNUPS_PER_ADDRESS);
   return config;
+}
+
+function parseTrustProxy(value: string): TrustProxy {
+  if (value === 'cloudflare' || value === 'x-forwarded-for') return value;
+  throw new Error(`TRUST_PROXY must be cloudflare or x-forwarded-for, got ${JSON.stringify(value)}`);
 }
 
 function parseCount(name: string, value: string): number {
@@ -79,7 +91,11 @@ function createApp(db: DatabaseSync, config: ServerConfig, units: readonly Unit[
   app.use(secureHeaders({ xFrameOptions: 'DENY', contentSecurityPolicy }));
   app.get('/api/health', (c) => c.json({ ok: true }));
   const now = config.now ?? (() => new Date());
-  app.route('/api', accountRoutes(db, now, { signupsPerAddress: config.signupsPerAddress, hash: config.hashPassword }));
+  app.route('/api', accountRoutes(db, now, {
+      signupsPerAddress: config.signupsPerAddress,
+      hash: config.hashPassword,
+      trustProxy: config.trustProxy,
+    }),);
   app.route('/api', progressRoutes(db, now, units));
   app.route('/api', profileRoutes(db, now));
   app.route('/api', unitRoutes(db, now, units));
@@ -115,10 +131,11 @@ export async function startServer(config: ServerConfig): Promise<RunningServer> 
     throw error;
   }
 
+  const host = config.host ?? '127.0.0.1';
   const server = createAdaptorServer({ fetch: createApp(db, config, units).fetch });
   await new Promise<void>((resolve, reject) => {
     server.once('error', reject);
-    server.listen(config.port, '127.0.0.1', () => resolve());
+    server.listen(config.port, host, () => resolve());
   });
   const address = server.address();
   if (address === null || typeof address === 'string') {
@@ -126,7 +143,8 @@ export async function startServer(config: ServerConfig): Promise<RunningServer> 
   }
 
   return {
-    url: `http://127.0.0.1:${address.port}`,
+    url: `http://${localHost(host)}:${address.port}`,
+    listening: host,
     close: () =>
       new Promise<void>((resolve, reject) => {
         server.close((error) => {
@@ -136,4 +154,11 @@ export async function startServer(config: ServerConfig): Promise<RunningServer> 
         });
       }),
   };
+}
+
+/** A host this machine can open for a server bound to `host`: the loopback for a wildcard address. */
+function localHost(host: string): string {
+  if (host === '0.0.0.0') return '127.0.0.1';
+  if (host === '::') return '[::1]';
+  return host.includes(':') ? `[${host}]` : host;
 }

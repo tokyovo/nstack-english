@@ -180,4 +180,46 @@ describe('readConfig', () => {
       assert.throws(() => readConfig({ SIGNUPS_PER_ADDRESS }), /SIGNUPS_PER_ADDRESS/, SIGNUPS_PER_ADDRESS);
     }
   });
+
+  test('reads HOST, the address to listen on', () => {
+    assert.deepEqual(readConfig({ HOST: '0.0.0.0' }), { port: 8787, dbPath: './data/dev.sqlite', host: '0.0.0.0' });
+    assert.equal(readConfig({ HOST: '' }).host, undefined);
+  });
+
+  test('reads TRUST_PROXY: cloudflare or x-forwarded-for, nothing else', () => {
+    assert.equal(readConfig({ TRUST_PROXY: 'cloudflare' }).trustProxy, 'cloudflare');
+    assert.equal(readConfig({ TRUST_PROXY: 'x-forwarded-for' }).trustProxy, 'x-forwarded-for');
+    assert.equal(readConfig({}).trustProxy, undefined);
+    assert.equal(readConfig({ TRUST_PROXY: '' }).trustProxy, undefined);
+    for (const TRUST_PROXY of ['1', 'true', 'yes', 'Cloudflare ']) {
+      assert.throws(() => readConfig({ TRUST_PROXY }), /TRUST_PROXY/, TRUST_PROXY);
+    }
+  });
+});
+
+describe('HOST', () => {
+  test('defaults to 127.0.0.1 only', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'host-test-'));
+    const server = await startServer({ port: 0, dbPath: join(dir, 'app.sqlite') });
+    try {
+      assert.match(server.url, /^http:\/\/127\.0\.0\.1:\d+$/);
+      assert.equal((await fetch(`${server.url}/api/health`)).status, 200);
+    } finally {
+      await server.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test('0.0.0.0 listens on every address; the url printed is one this machine can open', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'host-test-'));
+    const server = await startServer({ port: 0, dbPath: join(dir, 'app.sqlite'), host: '0.0.0.0' });
+    try {
+      assert.match(server.url, /^http:\/\/127\.0\.0\.1:\d+$/);
+      assert.equal(server.listening, '0.0.0.0');
+      assert.equal((await fetch(`${server.url}/api/health`)).status, 200);
+    } finally {
+      await server.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
