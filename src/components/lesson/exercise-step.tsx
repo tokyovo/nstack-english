@@ -77,8 +77,15 @@ function DialogueTranscript({ lines, withMeaning }: { lines: readonly DialogueLi
     <PromptCard testID="dialogue-transcript" aria-label={t('lesson.dialogueTranscript')} style={styles.transcript}>
       {lines.map((line, i) => (
         <View key={i} style={styles.line}>
-          <View style={[styles.speaker, { backgroundColor: hue.tint }]}>
-            <ThemedText type="lead" style={{ color: hue.text }}>
+          {/* A filled, B outlined: the two voices told apart at a glance. */}
+          <View
+            style={[
+              styles.speaker,
+              line.speaker === 'A'
+                ? { backgroundColor: hue.fill, borderColor: hue.fill }
+                : { backgroundColor: theme.surface, borderColor: hue.text },
+            ]}>
+            <ThemedText type="lead" style={{ color: line.speaker === 'A' ? theme.onFill : hue.text }}>
               {line.speaker}
             </ThemedText>
           </View>
@@ -222,6 +229,8 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
   let instruction: string;
   let prompt: ReactNode;
   let control: ReactNode;
+  /** Shown under the answers, so they stay in place when it appears. */
+  let after: ReactNode = null;
   switch (exercise.type) {
     case 'choose_meaning':
       instruction = t('lesson.chooseMeaning');
@@ -301,8 +310,8 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
               <ListenButton text={dialogueText(exercise.lines)} testID="listen-exercise" withSlow />
             </PromptCard>
           ) : null}
-          {/* Read instead where nothing can say it; after the answer, with what each line means. */}
-          {answered || !canListen ? <DialogueTranscript lines={exercise.lines} withMeaning={answered} /> : null}
+          {/* Read instead where nothing can say it. */}
+          {!canListen ? <DialogueTranscript lines={exercise.lines} withMeaning={answered} /> : null}
           <VietnamesePrompt text={exercise.question} />
         </>
       );
@@ -316,6 +325,8 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
           random={random}
         />
       );
+      // Heard, then answered: now what each line said and meant.
+      if (answered && canListen) after = <DialogueTranscript lines={exercise.lines} withMeaning />;
       break;
   }
 
@@ -327,6 +338,7 @@ export function ExerciseStep({ exercise, words, onAnswer, onContinue, random }: 
         </ThemedText>
         {prompt}
         {control}
+        {after}
       </View>
       {mark ? <Feedback exercise={exercise} mark={mark} motion={motion} onContinue={onContinue} /> : null}
     </View>
@@ -349,7 +361,14 @@ const styles = StyleSheet.create({
   prompt: { alignItems: 'center' },
   transcript: { alignItems: 'stretch', gap: Space.md },
   line: { flexDirection: 'row', alignItems: 'flex-start', gap: Space.md },
-  speaker: { minWidth: 32, minHeight: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  speaker: {
+    minWidth: 32,
+    minHeight: 32,
+    borderRadius: 16,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   sheetText: { gap: Space.xs },
   sheetTitle: { flexDirection: 'row', alignItems: 'center', gap: Space.md },
   sheetIcon: {
