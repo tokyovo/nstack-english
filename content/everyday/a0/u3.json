@@ -201,7 +201,7 @@
       "type": "listen_dialogue",
       "lines": [
         { "speaker": "A", "en": "Hi, Nam! This is my daughter.", "vi": "Chào Nam! Đây là con gái tôi." },
-        { "speaker": "B", "en": "Hello! Nice to meet you.", "vi": "Chào cháu! Rất vui được gặp cháu." },
+        { "speaker": "B", "en": "Hello!", "vi": "Chào cháu!" },
         { "speaker": "A", "en": "My daughter is seven.", "vi": "Con gái tôi bảy tuổi." }
       ],
       "question": "Con gái của người phụ nữ mấy tuổi?",

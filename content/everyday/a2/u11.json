@@ -199,8 +199,8 @@
       "lines": [
         { "speaker": "A", "en": "Good morning! What would you like?", "vi": "Chào anh! Anh dùng gì ạ?" },
         { "speaker": "B", "en": "I'd like fish and rice, please.", "vi": "Cho tôi cá và cơm." },
-        { "speaker": "A", "en": "And coffee?", "vi": "Anh có dùng cà phê không ạ?" },
-        { "speaker": "B", "en": "Can I have tea, please?", "vi": "Cho tôi trà được không?" }
+        { "speaker": "A", "en": "Would you like a coffee?", "vi": "Anh có dùng cà phê không ạ?" },
+        { "speaker": "B", "en": "No, thank you. Can I have tea, please?", "vi": "Không, cảm ơn. Cho tôi trà được không?" }
       ],
       "question": "Người đàn ông gọi gì?",
       "options": ["cá, cơm và trà", "cá, cơm và cà phê", "mì và trà", "gà, cơm và trà"],

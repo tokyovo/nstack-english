@@ -10,7 +10,7 @@
     "Có thể nhận lời hoặc từ chối lịch sự: “Great!”, “I'm sorry, I can't. I'm busy.”",
     "Có thể hẹn ngày khác và chốt hẹn: “What about Sunday?”, “See you then.”"
   ],
-  "note_vi": "Rủ ai đó một cách lịch sự: “Would you like to” + động từ gốc: “Would you like to go to the cinema?” (Bạn có muốn đi xem phim không?). Với bạn thân, nói “Let's” + động từ gốc: “Let's go to the park.” (Mình đi công viên đi). Nhận lời: “Great!” (Hay quá!) hoặc “Yes, I'd like to.” Từ chối thì xin lỗi trước rồi nói lý do: “I'm sorry, I can't. I'm busy.” Muốn gợi ý ngày khác: “What about Sunday?” (Chủ nhật thì sao?). Hẹn xong thì chào: “See you then.” (Hẹn gặp bạn lúc đó nhé).",
+  "note_vi": "Rủ ai đó một cách lịch sự: “Would you like to” + động từ gốc: “Would you like to go to the cinema?” (Bạn có muốn đi xem phim không?). Với bạn thân, nói “Let's” + động từ gốc: “Let's go to the park.” (Mình đi công viên đi). Nhận lời: “Great!” (Hay quá!) hoặc “Yes, I'd like to.” Từ chối thì xin lỗi trước rồi nói lý do: “I'm sorry, I can't. I'm busy.” Muốn gợi ý ngày khác: “What about Sunday?” (Chủ nhật thì sao?). Hẹn xong thì chào: “See you then.” (Vậy hẹn gặp bạn nhé).",
   "source": "original",
   "names": ["Lan", "Nam", "Da Nang"],
   "words": [
@@ -59,16 +59,16 @@
     {
       "id": "everyday-a2-u21-see-you-then",
       "en": "See you then.",
-      "vi": "Hẹn gặp bạn lúc đó nhé.",
+      "vi": "Vậy hẹn gặp bạn nhé.",
       "abstract": true,
-      "example": { "en": "Sunday at seven? Great! See you then.", "vi": "Bảy giờ Chủ nhật à? Hay quá! Hẹn gặp bạn lúc đó nhé." }
+      "example": { "en": "Sunday at seven? Great! See you then.", "vi": "Bảy giờ Chủ nhật à? Hay quá! Vậy hẹn gặp bạn nhé." }
     },
     {
       "id": "everyday-a2-u21-cinema",
       "en": "cinema",
       "vi": "rạp chiếu phim",
-      "picture": "cinema",
-      "example": { "en": "Let's watch films at the cinema.", "vi": "Mình ra rạp xem phim đi." }
+      "picture": "popcorn",
+      "example": { "en": "Let's go to the cinema on Saturday.", "vi": "Thứ Bảy mình đi xem phim đi." }
     },
     {
       "id": "everyday-a2-u21-park",
@@ -155,15 +155,15 @@
       "id": "everyday-a2-u21-e10",
       "type": "choose_meaning",
       "prompt": "everyday-a2-u21-see-you-then",
-      "options": ["Tạm biệt", "Hẹn gặp bạn lúc đó nhé.", "Rất vui được gặp bạn"],
-      "answer": "Hẹn gặp bạn lúc đó nhé."
+      "options": ["Tạm biệt.", "Vậy hẹn gặp bạn nhé.", "Rất vui được gặp bạn."],
+      "answer": "Vậy hẹn gặp bạn nhé."
     },
     {
       "id": "everyday-a2-u21-e11",
       "type": "type_answer",
       "prompt": "Mình đi xem phim đi. (dùng “Let's”)",
       "answer": "Let's go to the cinema.",
-      "accepted": ["Let us go to the cinema.", "Let's go to the cinema!"]
+      "accepted": ["Let us go to the cinema.", "Let's go to the cinema!", "Let's watch a film.", "Let's see a film.", "Let's go and see a film.", "Let's go to the movies.", "Let's watch a movie."]
     },
     {
       "id": "everyday-a2-u21-e12",
@@ -181,7 +181,7 @@
         { "speaker": "A", "en": "What about Sunday?", "vi": "Thế Chủ nhật thì sao?" },
         { "speaker": "B", "en": "Sunday is good. What time?", "vi": "Chủ nhật thì được. Mấy giờ?" },
         { "speaker": "A", "en": "At seven.", "vi": "Bảy giờ nhé." },
-        { "speaker": "B", "en": "Great! See you then.", "vi": "Hay quá! Hẹn gặp bạn lúc đó nhé." }
+        { "speaker": "B", "en": "Great! See you then.", "vi": "Hay quá! Vậy hẹn gặp bạn nhé." }
       ],
       "question": "Hai người hẹn đi xem phim khi nào?",
       "options": ["thứ Bảy, lúc bảy giờ", "Chủ nhật, lúc bảy giờ", "Chủ nhật, lúc sáu giờ", "thứ Hai, lúc bảy giờ"],
@@ -192,9 +192,9 @@
       "type": "listen_dialogue",
       "lines": [
         { "speaker": "A", "en": "Nam, would you like to have dinner at my house tomorrow?", "vi": "Nam ơi, mai bạn có muốn đến nhà tôi ăn tối không?" },
-        { "speaker": "B", "en": "I'm sorry, I can't. I'm going to visit my mother in Da Nang.", "vi": "Xin lỗi, tôi không đi được. Tôi định về Đà Nẵng thăm mẹ." },
+        { "speaker": "B", "en": "I'm sorry, I can't. I'm going to visit my mother in Da Nang.", "vi": "Xin lỗi, tôi không đến được. Tôi định về Đà Nẵng thăm mẹ." },
         { "speaker": "A", "en": "What about next week?", "vi": "Thế tuần sau thì sao?" },
-        { "speaker": "B", "en": "Great! I'd like to.", "vi": "Hay quá! Tôi rất muốn." }
+        { "speaker": "B", "en": "Great! I'd like to.", "vi": "Hay quá! Vậy tuần sau nhé." }
       ],
       "question": "Vì sao ngày mai Nam không đến ăn tối được?",
       "options": ["Nam định về Đà Nẵng thăm mẹ", "Nam bị sốt", "Nam phải đi làm", "Nam định đi biển"],

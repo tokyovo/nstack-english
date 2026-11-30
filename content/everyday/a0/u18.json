@@ -10,7 +10,7 @@
     "Có thể nói màu quần áo của mình: “My shoes are black.”",
     "Có thể nói mình đang mặc gì: “I'm wearing blue trousers.”"
   ],
-  "note_vi": "Tiếng Việt nói mặc áo, đi giày, đội mũ; tiếng Anh dùng một cụm cho tất cả: “I'm wearing ...” (Tôi đang mặc ...): “I'm wearing black shoes.” (Tôi đang đi giày đen). “trousers” (quần dài), “shoes” (giày) và “socks” (tất) luôn ở số nhiều vì có hai ống, hai chiếc, nên đi với “are”: “My shoes are white.” Áo, váy, mũ là một cái, đi với “is”: “My hat is red.” Màu vẫn đứng trước đồ vật: “black trousers”.",
+  "note_vi": "Tiếng Việt nói mặc áo, đi giày, đội mũ; tiếng Anh dùng một cụm cho tất cả: “I'm wearing ...” (Tôi đang mặc ...): “I'm wearing black shoes.” (Tôi đang đi giày đen). “trousers” (quần dài) luôn ở số nhiều vì có hai ống; “shoes” (giày) và “socks” (tất) thường nói ở số nhiều vì đi theo đôi. Vì vậy chúng đi với “are”: “My shoes are white.” Áo, váy, mũ là một cái, đi với “is”: “My hat is red.” Màu vẫn đứng trước đồ vật: “black trousers”.",
   "source": "original",
   "names": ["Lan", "Nam"],
   "words": [
@@ -168,9 +168,9 @@
       "id": "everyday-a0-u18-e13",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Hi, Nam! I'm Lan. I'm wearing white trousers and black shoes.", "vi": "Chào Nam! Tôi là Lan. Tôi đang mặc quần trắng, đi giày đen." },
-        { "speaker": "B", "en": "Hello, Lan! I'm wearing blue trousers and white shoes.", "vi": "Chào Lan! Tôi đang mặc quần xanh dương, đi giày trắng." },
-        { "speaker": "A", "en": "Nice to meet you, Nam!", "vi": "Rất vui được gặp bạn, Nam!" }
+        { "speaker": "A", "en": "Hello, Nam! This is Lan. I'm wearing white trousers and black shoes.", "vi": "A lô, Nam à! Lan đây. Tôi đang mặc quần trắng, đi giày đen." },
+        { "speaker": "B", "en": "Hi, Lan! I'm wearing blue trousers and white shoes.", "vi": "Chào Lan! Tôi đang mặc quần xanh dương, đi giày trắng." },
+        { "speaker": "A", "en": "Thank you, Nam! Goodbye!", "vi": "Cảm ơn Nam! Tạm biệt!" }
       ],
       "question": "Lan đang mặc gì?",
       "options": ["quần xanh dương, giày trắng", "quần trắng, giày đen", "quần đen, giày trắng", "váy đỏ, giày đen"],
@@ -181,7 +181,7 @@
       "type": "listen_dialogue",
       "lines": [
         { "speaker": "A", "en": "Nam, I like this green dress.", "vi": "Nam ơi, tôi thích cái váy xanh lá này." },
-        { "speaker": "B", "en": "I like this red dress.", "vi": "Tôi thích cái váy đỏ này hơn." },
+        { "speaker": "B", "en": "I like this red dress.", "vi": "Tôi thích cái váy đỏ này." },
         { "speaker": "A", "en": "Red? I like red!", "vi": "Đỏ à? Tôi thích màu đỏ!" }
       ],
       "question": "Nam thích cái váy màu gì?",

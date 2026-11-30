@@ -196,9 +196,9 @@
       "id": "everyday-a2-u12-e16",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Hello, Nam. What's the matter?", "vi": "Chào Nam. Bạn bị làm sao vậy?" },
+        { "speaker": "A", "en": "Hello, Nam. What's the matter?", "vi": "Chào Nam. Anh bị làm sao vậy?" },
         { "speaker": "B", "en": "I have a headache and a fever.", "vi": "Tôi bị đau đầu và sốt." },
-        { "speaker": "A", "en": "You should rest and take medicine.", "vi": "Bạn nên nghỉ ngơi và uống thuốc." },
+        { "speaker": "A", "en": "You should rest and take medicine.", "vi": "Anh nên nghỉ ngơi và uống thuốc." },
         { "speaker": "B", "en": "Thank you, doctor.", "vi": "Cảm ơn bác sĩ." }
       ],
       "question": "Nam bị làm sao?",

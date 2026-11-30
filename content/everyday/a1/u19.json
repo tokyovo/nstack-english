@@ -127,7 +127,8 @@
       "id": "everyday-a1-u19-e06",
       "type": "type_answer",
       "prompt": "Bạn có thích nấu ăn không?",
-      "answer": "Do you like cooking?"
+      "answer": "Do you like cooking?",
+      "accepted": ["Do you like to cook?"]
     },
     {
       "id": "everyday-a1-u19-e07",
@@ -163,7 +164,8 @@
       "id": "everyday-a1-u19-e11",
       "type": "type_answer",
       "prompt": "Tôi thích bơi.",
-      "answer": "I like swimming."
+      "answer": "I like swimming.",
+      "accepted": ["I like to swim."]
     },
     {
       "id": "everyday-a1-u19-e12",
