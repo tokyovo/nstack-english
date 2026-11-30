@@ -120,6 +120,17 @@
       "audio": "one",
       "options": ["seven", "four", "one"],
       "answer": "one"
+    },
+    {
+      "id": "kids-a0-u3-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "One, two, three, four...", "vi": "Một, hai, ba, bốn..." },
+        { "speaker": "B", "en": "Five, six!", "vi": "Năm, sáu!" }
+      ],
+      "question": "Bạn thứ hai đếm tiếp những số nào?",
+      "options": ["năm, sáu", "bốn, năm", "sáu, bảy", "ba, bốn"],
+      "answer": "năm, sáu"
     }
   ]
 }

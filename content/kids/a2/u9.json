@@ -134,6 +134,18 @@
       "type": "speak",
       "text": "Good night, Mom!",
       "vi": "Chúc mẹ ngủ ngon!"
+    },
+    {
+      "id": "kids-a2-u9-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Good morning! Get up!", "vi": "Chào buổi sáng! Dậy thôi con!" },
+        { "speaker": "B", "en": "Good morning, Mom!", "vi": "Con chào mẹ buổi sáng!" },
+        { "speaker": "A", "en": "Let's eat breakfast!", "vi": "Mình ăn sáng nào!" }
+      ],
+      "question": "Mẹ rủ con làm gì?",
+      "options": ["ăn sáng", "ăn trưa", "đi ngủ", "ăn tối"],
+      "answer": "ăn sáng"
     }
   ]
 }

@@ -1,0 +1,195 @@
+{
+  "id": "kids-a2-u19",
+  "track": "kids",
+  "level": "a2",
+  "number": 19,
+  "title": "Thể thao và trò chơi",
+  "picture": "sports_medal",
+  "goals": [
+    "Con nói được mình biết làm gì, không biết làm gì: “I can swim.”, “I can't dance.”",
+    "Con hỏi được bạn “Can you ride a bike?” và trả lời “Yes, I can.” hoặc “No, I can't.”"
+  ],
+  "note_vi": "“Can” nghĩa là “biết, có thể”. Việc làm đứng ngay sau “can” và giữ nguyên: “I can swim.”, không nói “I can to swim”. “Can't” là cách nói nhanh của “cannot” (không biết, không thể): “I can't climb.”. Muốn hỏi thì đưa “Can” lên đầu câu: “Can you swim?”, trả lời ngắn “Yes, I can.” hoặc “No, I can't.”. Con nhớ nói rõ chữ “t” ở cuối “can't” để người nghe không nhầm với “can”.",
+  "source": "original",
+  "words": [
+    {
+      "id": "kids-a2-u19-swim",
+      "en": "swim",
+      "vi": "bơi",
+      "picture": "person_swimming",
+      "example": { "en": "I can swim.", "vi": "Con biết bơi." }
+    },
+    {
+      "id": "kids-a2-u19-ride-a-bike",
+      "en": "ride a bike",
+      "vi": "đi xe đạp",
+      "picture": "person_biking",
+      "example": { "en": "Can you ride a bike?", "vi": "Con có biết đi xe đạp không?" }
+    },
+    {
+      "id": "kids-a2-u19-play-football",
+      "en": "play football",
+      "vi": "đá bóng",
+      "picture": "soccer_ball",
+      "example": { "en": "Let's play football!", "vi": "Mình đá bóng đi!" }
+    },
+    {
+      "id": "kids-a2-u19-dance",
+      "en": "dance",
+      "vi": "nhảy múa",
+      "picture": "woman_dancing",
+      "example": { "en": "I can dance.", "vi": "Con biết nhảy múa." }
+    },
+    {
+      "id": "kids-a2-u19-climb",
+      "en": "climb",
+      "vi": "leo trèo",
+      "picture": "person_climbing",
+      "example": { "en": "I can't climb.", "vi": "Con không biết leo trèo." }
+    },
+    {
+      "id": "kids-a2-u19-i-can",
+      "en": "I can ...",
+      "vi": "Con biết ...",
+      "abstract": true,
+      "audio": "I can"
+    },
+    {
+      "id": "kids-a2-u19-i-can-t",
+      "en": "I can't ...",
+      "vi": "Con không biết ...",
+      "abstract": true,
+      "audio": "I can't"
+    },
+    {
+      "id": "kids-a2-u19-can-you",
+      "en": "Can you ...?",
+      "vi": "Con có biết ... không?",
+      "abstract": true,
+      "audio": "Can you",
+      "example": { "en": "Can you swim?", "vi": "Con có biết bơi không?" }
+    },
+    { "id": "kids-a2-u19-yes-i-can", "en": "Yes, I can.", "vi": "Có, con biết.", "abstract": true },
+    { "id": "kids-a2-u19-no-i-can-t", "en": "No, I can't.", "vi": "Không, con không biết.", "abstract": true }
+  ],
+  "exercises": [
+    {
+      "id": "kids-a2-u19-e01",
+      "type": "choose_meaning",
+      "prompt": "kids-a2-u19-swim",
+      "options": ["bơi", "leo trèo", "nhảy múa"],
+      "answer": "bơi"
+    },
+    {
+      "id": "kids-a2-u19-e02",
+      "type": "listen_choose",
+      "audio": "dance",
+      "options": ["swim", "dance", "jump"],
+      "answer": "dance"
+    },
+    {
+      "id": "kids-a2-u19-e03",
+      "type": "choose_english",
+      "prompt": "đá bóng",
+      "options": ["ride a bike", "swim", "play football"],
+      "answer": "play football"
+    },
+    {
+      "id": "kids-a2-u19-e04",
+      "type": "choose_meaning",
+      "prompt": "kids-a2-u19-climb",
+      "options": ["chạy", "leo trèo", "đi xe đạp"],
+      "answer": "leo trèo"
+    },
+    {
+      "id": "kids-a2-u19-e05",
+      "type": "listen_choose",
+      "audio": "I can't swim.",
+      "options": ["I can swim.", "I can't swim.", "Can you swim?"],
+      "answer": "I can't swim."
+    },
+    {
+      "id": "kids-a2-u19-e06",
+      "type": "build_sentence",
+      "prompt": "Con biết đi xe đạp.",
+      "tiles": ["ride", "a", "I", "can", "bike", "can't"],
+      "answer": ["I", "can", "ride", "a", "bike"]
+    },
+    {
+      "id": "kids-a2-u19-e07",
+      "type": "choose_english",
+      "prompt": "Không, con không biết.",
+      "options": ["Yes, I can.", "No, I can't.", "I can dance."],
+      "answer": "No, I can't."
+    },
+    {
+      "id": "kids-a2-u19-e08",
+      "type": "choose_meaning",
+      "prompt": "kids-a2-u19-ride-a-bike",
+      "options": ["xe đạp", "đá bóng", "đi xe đạp"],
+      "answer": "đi xe đạp"
+    },
+    {
+      "id": "kids-a2-u19-e09",
+      "type": "type_answer",
+      "prompt": "bơi",
+      "answer": "swim"
+    },
+    {
+      "id": "kids-a2-u19-e10",
+      "type": "build_sentence",
+      "prompt": "Con có biết nhảy múa không?",
+      "tiles": ["dance", "you", "Can", "I", "swim"],
+      "answer": ["Can", "you", "dance"]
+    },
+    {
+      "id": "kids-a2-u19-e11",
+      "type": "type_answer",
+      "prompt": "Con biết leo trèo.",
+      "answer": "I can climb."
+    },
+    {
+      "id": "kids-a2-u19-e12",
+      "type": "speak",
+      "text": "I can swim.",
+      "vi": "Con biết bơi."
+    },
+    {
+      "id": "kids-a2-u19-e13",
+      "type": "speak",
+      "text": "Can you ride a bike?",
+      "vi": "Bạn có biết đi xe đạp không?"
+    },
+    {
+      "id": "kids-a2-u19-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Can you swim?", "vi": "Bạn có biết bơi không?" },
+        { "speaker": "B", "en": "Yes, I can. Can you swim?", "vi": "Có, mình biết. Bạn có biết bơi không?" },
+        { "speaker": "A", "en": "No, I can't.", "vi": "Không, mình không biết." }
+      ],
+      "question": "Ai biết bơi?",
+      "options": ["chỉ bạn thứ nhất", "chỉ bạn thứ hai", "cả hai bạn", "không bạn nào"],
+      "answer": "chỉ bạn thứ hai"
+    },
+    {
+      "id": "kids-a2-u19-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Can you ride a bike?", "vi": "Bạn có biết đi xe đạp không?" },
+        { "speaker": "B", "en": "No, I can't. I can play football!", "vi": "Không, mình không biết. Mình biết đá bóng!" },
+        { "speaker": "A", "en": "Let's play football!", "vi": "Mình đá bóng đi!" }
+      ],
+      "question": "Bạn thứ hai biết làm gì?",
+      "options": ["đi xe đạp", "bơi", "đá bóng", "nhảy múa"],
+      "answer": "đá bóng"
+    },
+    {
+      "id": "kids-a2-u19-e16",
+      "type": "listen_choose",
+      "audio": "Yes, I can.",
+      "options": ["No, I can't.", "Yes, I can.", "I can't dance."],
+      "answer": "Yes, I can."
+    }
+  ]
+}

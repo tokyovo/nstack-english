@@ -9,7 +9,7 @@
     "Con gọi được tên tám con vật quen thuộc",
     "Con nói được “It's a ...” khi nhìn một con vật"
   ],
-  "note_vi": "Bố mẹ cùng con chỉ vào hình và nói to tên con vật. “It's a cat.” nghĩa là “Đó là con mèo.”",
+  "note_vi": "Bố mẹ cùng con chỉ vào hình và nói to tên con vật. “It's a cat.” nghĩa là “Đó là con mèo.” Bố mẹ hỏi “What's this?” (Đây là con gì?), con trả lời “It's a ...”.",
   "source": "original",
   "words": [
     { "id": "kids-a0-u1-cat", "en": "cat", "vi": "con mèo", "picture": "cat_face" },
@@ -27,6 +27,13 @@
       "abstract": true,
       "audio": "It's a",
       "example": { "en": "It's a dog.", "vi": "Đó là con chó." }
+    },
+    {
+      "id": "kids-a0-u1-whats-this",
+      "en": "What's this?",
+      "vi": "Đây là gì?",
+      "abstract": true,
+      "example": { "en": "What's this? It's a cat!", "vi": "Đây là con gì? Con mèo đấy!" }
     }
   ],
   "exercises": [
@@ -125,6 +132,17 @@
       "audio": "cow",
       "options": ["chicken", "cow", "duck"],
       "answer": "cow"
+    },
+    {
+      "id": "kids-a0-u1-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "What's this?", "vi": "Đây là con gì?" },
+        { "speaker": "B", "en": "It's a duck.", "vi": "Đó là con vịt." }
+      ],
+      "question": "Bạn nhỏ nói đó là con gì?",
+      "options": ["con gà", "con vịt", "con chim", "con cá"],
+      "answer": "con vịt"
     }
   ]
 }

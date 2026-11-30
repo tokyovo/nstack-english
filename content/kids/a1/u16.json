@@ -1,0 +1,172 @@
+{
+  "id": "kids-a1-u16",
+  "track": "kids",
+  "level": "a1",
+  "number": 16,
+  "title": "Ở công viên",
+  "picture": "national_park",
+  "goals": [
+    "Con gọi được tên những thứ ở công viên: cây, hoa, cầu trượt, con diều",
+    "Con rủ được bạn cùng chơi: “Let's run!”, “Let's jump!”"
+  ],
+  "note_vi": "Muốn rủ bạn cùng làm gì, con nói “Let's” rồi đến việc làm: “Let's run!” (Mình chạy đi!), “Let's jump!” (Mình nhảy đi!). Con đã gặp “Let's play!” ở bài Đồ chơi. Sau “Let's” không cần thêm “I” hay “you”. Ra công viên, bố mẹ và con thay nhau rủ rồi cùng làm.",
+  "source": "original",
+  "words": [
+    {
+      "id": "kids-a1-u16-park",
+      "en": "park",
+      "vi": "công viên",
+      "picture": "national_park",
+      "example": { "en": "Let's play in the park!", "vi": "Mình ra công viên chơi đi!" }
+    },
+    {
+      "id": "kids-a1-u16-tree",
+      "en": "tree",
+      "vi": "cái cây",
+      "picture": "deciduous_tree",
+      "example": { "en": "It's a big tree.", "vi": "Cái cây to quá." }
+    },
+    {
+      "id": "kids-a1-u16-flower",
+      "en": "flower",
+      "vi": "bông hoa",
+      "picture": "tulip",
+      "example": { "en": "Look! A red flower!", "vi": "Nhìn kìa! Một bông hoa đỏ!" }
+    },
+    { "id": "kids-a1-u16-slide", "en": "slide", "vi": "cầu trượt", "picture": "playground_slide" },
+    {
+      "id": "kids-a1-u16-kite",
+      "en": "kite",
+      "vi": "con diều",
+      "picture": "kite",
+      "example": { "en": "I have a kite.", "vi": "Con có một con diều." }
+    },
+    {
+      "id": "kids-a1-u16-run",
+      "en": "run",
+      "vi": "chạy",
+      "picture": "person_running",
+      "example": { "en": "Let's run!", "vi": "Mình chạy đi!" }
+    },
+    {
+      "id": "kids-a1-u16-jump",
+      "en": "jump",
+      "vi": "nhảy",
+      "abstract": true,
+      "example": { "en": "Let's jump!", "vi": "Mình nhảy đi!" }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "kids-a1-u16-e01",
+      "type": "choose_meaning",
+      "prompt": "kids-a1-u16-tree",
+      "options": ["cái cây", "bông hoa", "công viên"],
+      "answer": "cái cây"
+    },
+    {
+      "id": "kids-a1-u16-e02",
+      "type": "listen_choose",
+      "audio": "kite",
+      "options": ["cat", "slide", "kite"],
+      "answer": "kite"
+    },
+    {
+      "id": "kids-a1-u16-e03",
+      "type": "choose_english",
+      "prompt": "cầu trượt",
+      "options": ["park", "slide", "flower"],
+      "answer": "slide"
+    },
+    {
+      "id": "kids-a1-u16-e04",
+      "type": "choose_meaning",
+      "prompt": "kids-a1-u16-run",
+      "options": ["nhảy", "chạy", "chơi"],
+      "answer": "chạy"
+    },
+    {
+      "id": "kids-a1-u16-e05",
+      "type": "listen_choose",
+      "audio": "Let's jump!",
+      "options": ["Let's run!", "Let's play!", "Let's jump!"],
+      "answer": "Let's jump!"
+    },
+    {
+      "id": "kids-a1-u16-e06",
+      "type": "build_sentence",
+      "prompt": "Mình chạy đi!",
+      "tiles": ["run", "Let's", "jump"],
+      "answer": ["Let's", "run"]
+    },
+    {
+      "id": "kids-a1-u16-e07",
+      "type": "choose_english",
+      "prompt": "bông hoa",
+      "options": ["flower", "tree", "kite"],
+      "answer": "flower"
+    },
+    {
+      "id": "kids-a1-u16-e08",
+      "type": "choose_meaning",
+      "prompt": "kids-a1-u16-park",
+      "options": ["trường học", "công viên", "cầu trượt"],
+      "answer": "công viên"
+    },
+    {
+      "id": "kids-a1-u16-e09",
+      "type": "type_answer",
+      "prompt": "con diều",
+      "answer": "kite"
+    },
+    {
+      "id": "kids-a1-u16-e10",
+      "type": "build_sentence",
+      "prompt": "Mình ra công viên chơi đi!",
+      "tiles": ["the", "play", "park", "Let's", "in", "school"],
+      "answer": ["Let's", "play", "in", "the", "park"],
+      "fixedOrder": "Câu rủ luôn mở đầu bằng “Let's”, nên chỗ chơi “in the park” đứng cuối, không đưa lên đầu."
+    },
+    {
+      "id": "kids-a1-u16-e11",
+      "type": "listen_choose",
+      "audio": "It's a big tree.",
+      "options": ["It's a big flower.", "It's a small tree.", "It's a big tree."],
+      "answer": "It's a big tree."
+    },
+    {
+      "id": "kids-a1-u16-e12",
+      "type": "speak",
+      "text": "Let's run!",
+      "vi": "Mình chạy đi!"
+    },
+    {
+      "id": "kids-a1-u16-e13",
+      "type": "speak",
+      "text": "Look! A red flower!",
+      "vi": "Nhìn kìa! Một bông hoa đỏ!"
+    },
+    {
+      "id": "kids-a1-u16-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Where's my kite?", "vi": "Con diều của mình đâu rồi?" },
+        { "speaker": "B", "en": "Look! It's in the tree!", "vi": "Nhìn kìa! Nó mắc trên cây!" }
+      ],
+      "question": "Con diều ở đâu?",
+      "options": ["ở cầu trượt", "mắc trên cây", "trong nhà", "trong cặp sách"],
+      "answer": "mắc trên cây"
+    },
+    {
+      "id": "kids-a1-u16-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Let's run!", "vi": "Mình chạy đi!" },
+        { "speaker": "B", "en": "Let's play on the slide!", "vi": "Mình chơi cầu trượt đi!" }
+      ],
+      "question": "Bạn thứ hai rủ chơi gì?",
+      "options": ["chạy", "nhảy", "cầu trượt", "thả diều"],
+      "answer": "cầu trượt"
+    }
+  ]
+}

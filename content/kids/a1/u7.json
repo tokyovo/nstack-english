@@ -128,6 +128,18 @@
       "prompt": "Đây là rô-bốt của con.",
       "tiles": ["robot", "is", "This", "my", "train"],
       "answer": ["This", "is", "my", "robot"]
+    },
+    {
+      "id": "kids-a1-u7-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "I have a robot.", "vi": "Mình có một con rô-bốt." },
+        { "speaker": "B", "en": "I have a drum. Let's play!", "vi": "Mình có một cái trống. Mình chơi đi!" },
+        { "speaker": "A", "en": "Let's play!", "vi": "Chơi thôi!" }
+      ],
+      "question": "Bạn thứ hai có đồ chơi gì?",
+      "options": ["con rô-bốt", "cái trống", "quả bóng", "ô tô"],
+      "answer": "cái trống"
     }
   ]
 }

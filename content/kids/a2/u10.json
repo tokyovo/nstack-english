@@ -131,6 +131,18 @@
       "type": "speak",
       "text": "How are you?",
       "vi": "Mẹ thấy thế nào ạ?"
+    },
+    {
+      "id": "kids-a2-u10-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "How are you?", "vi": "Bạn thấy thế nào?" },
+        { "speaker": "B", "en": "I'm tired. How are you?", "vi": "Mình mệt. Còn bạn thấy thế nào?" },
+        { "speaker": "A", "en": "I'm happy!", "vi": "Mình vui lắm!" }
+      ],
+      "question": "Bạn thứ hai thấy thế nào?",
+      "options": ["vui", "mệt", "buồn", "đói"],
+      "answer": "mệt"
     }
   ]
 }

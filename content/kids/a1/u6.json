@@ -144,6 +144,18 @@
       "prompt": "anh trai, em trai",
       "options": ["brother", "dad", "grandpa"],
       "answer": "brother"
+    },
+    {
+      "id": "kids-a1-u6-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "This is my family.", "vi": "Đây là gia đình của mình." },
+        { "speaker": "B", "en": "Baby?", "vi": "Em bé à?" },
+        { "speaker": "A", "en": "My sister!", "vi": "Em gái của mình đấy!" }
+      ],
+      "question": "Em bé là ai của bạn A?",
+      "options": ["em trai", "em gái", "mẹ", "bà"],
+      "answer": "em gái"
     }
   ]
 }
