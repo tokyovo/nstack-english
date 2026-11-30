@@ -1,0 +1,213 @@
+{
+  "id": "everyday-a1-u19",
+  "track": "everyday",
+  "level": "a1",
+  "number": 19,
+  "title": "Sở thích",
+  "picture": "guitar",
+  "goals": [
+    "Có thể nói mình thích làm gì lúc rảnh: “I like swimming.”",
+    "Có thể hỏi người khác có thích gì không: “Do you like music?”",
+    "Có thể trả lời ngắn: “Yes, I do.” / “No, I don't.”"
+  ],
+  "note_vi": "Nói sở thích: “I like” + tên một thứ (“I like music.”, “I like films.”) hoặc + động từ thêm -ing (“I like swimming.”, “I like cooking.”). Hỏi: “Do you like ...?” (Bạn có thích ... không?). Trả lời ngắn, không lặp lại cả câu: “Yes, I do.” (Có, tôi thích) hoặc “No, I don't.” (Không, tôi không thích). Tiếng Việt nói “đá bóng”, “xem phim”, “nghe nhạc”; tiếng Anh là “play football”, “watch films”, và “listen to music” (nhớ có “to” trước thứ mình nghe).",
+  "source": "original",
+  "names": ["Lan", "Nam"],
+  "words": [
+    {
+      "id": "everyday-a1-u19-free-time",
+      "en": "What do you do in your free time?",
+      "vi": "Lúc rảnh bạn làm gì?",
+      "abstract": true,
+      "example": { "en": "What do you do in your free time, Lan?", "vi": "Lúc rảnh bạn làm gì, Lan?" }
+    },
+    {
+      "id": "everyday-a1-u19-play-football",
+      "en": "play football",
+      "vi": "đá bóng",
+      "picture": "soccer_ball",
+      "example": { "en": "I play football on Sunday.", "vi": "Chủ nhật tôi đá bóng." }
+    },
+    {
+      "id": "everyday-a1-u19-read-books",
+      "en": "read books",
+      "vi": "đọc sách",
+      "picture": "books",
+      "example": { "en": "In my free time, I read books.", "vi": "Lúc rảnh, tôi đọc sách." }
+    },
+    {
+      "id": "everyday-a1-u19-listen-to-music",
+      "en": "listen to music",
+      "vi": "nghe nhạc",
+      "picture": "headphone",
+      "example": { "en": "I listen to music on the bus.", "vi": "Tôi nghe nhạc trên xe buýt." }
+    },
+    {
+      "id": "everyday-a1-u19-watch-films",
+      "en": "watch films",
+      "vi": "xem phim",
+      "picture": "clapper_board",
+      "example": { "en": "I watch films on Saturday.", "vi": "Thứ Bảy tôi xem phim." }
+    },
+    {
+      "id": "everyday-a1-u19-swimming",
+      "en": "swimming",
+      "vi": "bơi, bơi lội",
+      "picture": "person_swimming",
+      "example": { "en": "I like swimming.", "vi": "Tôi thích bơi." }
+    },
+    {
+      "id": "everyday-a1-u19-cooking",
+      "en": "cooking",
+      "vi": "nấu ăn",
+      "picture": "cooking",
+      "example": { "en": "Do you like cooking?", "vi": "Bạn có thích nấu ăn không?" }
+    },
+    {
+      "id": "everyday-a1-u19-do-you-like",
+      "en": "Do you like ...?",
+      "vi": "Bạn có thích ... không?",
+      "abstract": true,
+      "example": { "en": "Do you like football?", "vi": "Bạn có thích bóng đá không?" }
+    },
+    {
+      "id": "everyday-a1-u19-yes-i-do",
+      "en": "Yes, I do.",
+      "vi": "Có, tôi thích.",
+      "abstract": true,
+      "example": { "en": "Do you like films? Yes, I do.", "vi": "Bạn có thích xem phim không? Có, tôi thích." }
+    },
+    {
+      "id": "everyday-a1-u19-no-i-dont",
+      "en": "No, I don't.",
+      "vi": "Không, tôi không thích.",
+      "abstract": true,
+      "example": { "en": "Do you like swimming? No, I don't.", "vi": "Bạn có thích bơi không? Không, tôi không thích." }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "everyday-a1-u19-e01",
+      "type": "choose_meaning",
+      "prompt": "everyday-a1-u19-play-football",
+      "options": ["xem phim", "đá bóng", "bơi, bơi lội"],
+      "answer": "đá bóng"
+    },
+    {
+      "id": "everyday-a1-u19-e02",
+      "type": "choose_english",
+      "prompt": "nghe nhạc",
+      "options": ["watch films", "read books", "listen to music"],
+      "answer": "listen to music"
+    },
+    {
+      "id": "everyday-a1-u19-e03",
+      "type": "listen_choose",
+      "audio": "I like swimming.",
+      "options": ["I like swimming.", "I like cooking.", "I like football."],
+      "answer": "I like swimming."
+    },
+    {
+      "id": "everyday-a1-u19-e04",
+      "type": "build_sentence",
+      "prompt": "Tôi nghe nhạc trên xe buýt.",
+      "tiles": ["listen", "I", "music", "to", "on", "the", "bus", "at"],
+      "answer": ["I", "listen", "to", "music", "on", "the", "bus"],
+      "accepted": [["on", "the", "bus", "I", "listen", "to", "music"]],
+      "hint_vi": "“listen” cần có “to” trước thứ mình nghe."
+    },
+    {
+      "id": "everyday-a1-u19-e05",
+      "type": "choose_meaning",
+      "prompt": "everyday-a1-u19-watch-films",
+      "options": ["nghe nhạc", "xem phim", "đọc sách"],
+      "answer": "xem phim"
+    },
+    {
+      "id": "everyday-a1-u19-e06",
+      "type": "type_answer",
+      "prompt": "Bạn có thích nấu ăn không?",
+      "answer": "Do you like cooking?"
+    },
+    {
+      "id": "everyday-a1-u19-e07",
+      "type": "listen_choose",
+      "audio": "Do you like football?",
+      "options": ["Do you like films?", "Do you play football?", "Do you like football?"],
+      "answer": "Do you like football?"
+    },
+    {
+      "id": "everyday-a1-u19-e08",
+      "type": "choose_english",
+      "prompt": "Không, tôi không thích.",
+      "options": ["No, I don't.", "No, I do.", "Yes, I do."],
+      "answer": "No, I don't.",
+      "hint_vi": "Trả lời “không” thì dùng “don't”."
+    },
+    {
+      "id": "everyday-a1-u19-e09",
+      "type": "build_sentence",
+      "prompt": "Thứ Bảy tôi xem phim.",
+      "tiles": ["watch", "I", "films", "on", "Saturday", "at"],
+      "answer": ["I", "watch", "films", "on", "Saturday"],
+      "accepted": [["on", "Saturday", "I", "watch", "films"]]
+    },
+    {
+      "id": "everyday-a1-u19-e10",
+      "type": "choose_meaning",
+      "prompt": "everyday-a1-u19-free-time",
+      "options": ["Bạn sống ở đâu?", "Lúc rảnh bạn làm gì?", "Bạn có thích ... không?"],
+      "answer": "Lúc rảnh bạn làm gì?"
+    },
+    {
+      "id": "everyday-a1-u19-e11",
+      "type": "type_answer",
+      "prompt": "Tôi thích bơi.",
+      "answer": "I like swimming."
+    },
+    {
+      "id": "everyday-a1-u19-e12",
+      "type": "choose_english",
+      "prompt": "Lúc rảnh, tôi đọc sách.",
+      "options": ["In my free time, I watch films.", "In my free time, I read books.", "I like books."],
+      "answer": "In my free time, I read books."
+    },
+    {
+      "id": "everyday-a1-u19-e13",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "What do you do in your free time?", "vi": "Lúc rảnh bạn làm gì?" },
+        { "speaker": "B", "en": "I play football. Do you like football?", "vi": "Tôi đá bóng. Bạn có thích bóng đá không?" },
+        { "speaker": "A", "en": "No, I don't. I like swimming.", "vi": "Không, tôi không thích. Tôi thích bơi." }
+      ],
+      "question": "Lúc rảnh người đàn ông làm gì?",
+      "options": ["đá bóng", "bơi", "đọc sách", "xem phim"],
+      "answer": "đá bóng"
+    },
+    {
+      "id": "everyday-a1-u19-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Do you like music, Nam?", "vi": "Nam có thích nghe nhạc không?" },
+        { "speaker": "B", "en": "Yes, I do. I listen to music on the bus.", "vi": "Có. Tôi nghe nhạc trên xe buýt." },
+        { "speaker": "A", "en": "Do you like films?", "vi": "Bạn có thích xem phim không?" },
+        { "speaker": "B", "en": "No, I don't. I like books.", "vi": "Không. Tôi thích đọc sách." }
+      ],
+      "question": "Nam không thích gì?",
+      "options": ["nghe nhạc", "xem phim", "đọc sách"],
+      "answer": "xem phim"
+    },
+    {
+      "id": "everyday-a1-u19-e15",
+      "type": "speak",
+      "text": "I play football on Sunday.",
+      "vi": "Chủ nhật tôi đá bóng."
+    },
+    {
+      "id": "everyday-a1-u19-e16",
+      "type": "speak",
+      "text": "Do you like music?",
+      "vi": "Bạn có thích nghe nhạc không?"
+    }
+  ]
+}
