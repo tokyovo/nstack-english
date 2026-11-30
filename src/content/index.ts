@@ -6,7 +6,7 @@ import { parseUnit, type Track, type Unit } from './schema';
 
 export type { Access, UnitSummary } from './access';
 export type { Exercise, ExerciseType, Level, Track, Unit, Word } from './schema';
-export { isTemplate, levels, tracks, wordAudio } from './schema';
+export { exampleItemId, isTemplate, sentenceItemId, levels, tracks, wordAudio } from './schema';
 export { unitLabel } from './unit-label';
 
 function load(data: unknown): Unit {

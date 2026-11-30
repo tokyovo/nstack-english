@@ -49,10 +49,11 @@ test('a parent sees each learner with lessons finished and words due', async ({ 
 
   const parent = page.getByTestId(`profile-${session.profiles[0].id}`);
   await expect(parent.getByText('Bạn', { exact: true })).toBeVisible();
-  await expect(parent.getByText('Đã học xong 0 bài, chưa có từ cần ôn')).toBeVisible();
+  await expect(parent.getByText('Đã học xong 0 bài, chưa có gì cần ôn')).toBeVisible();
   const child = page.getByTestId(`profile-${childId}`);
   await expect(child.getByText('Bé Na')).toBeVisible();
-  await expect(child.getByText('Đã học xong 1 bài, 9 từ cần ôn')).toBeVisible();
+  // Everyday A0 u1: 9 words and 2 sentences, all due.
+  await expect(child.getByText('Đã học xong 1 bài, 11 từ và câu cần ôn')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -84,7 +85,7 @@ test('a parent adds, renames and deletes a child profile', async ({ page, reques
   await button(page, 'Xóa hồ sơ').click();
   await expect(page.getByText('Đã xóa hồ sơ của Bin.')).toBeVisible();
   await page.reload();
-  await expect(page.getByText('Đã học xong 0 bài, chưa có từ cần ôn')).toBeVisible();
+  await expect(page.getByText('Đã học xong 0 bài, chưa có gì cần ôn')).toBeVisible();
   await expect(page.getByText('Bin', { exact: true })).toHaveCount(0);
 
   const me = await request.get('/api/me', { headers: { authorization: `Bearer ${session.token}` } });
@@ -177,7 +178,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     const session = await signUp(request);
     await addChild(request, session, 'Bé Na');
     await openSignedIn(page, session, '/profiles');
-    await expect(page.getByText('Đã học xong 0 bài, chưa có từ cần ôn')).toHaveCount(2);
+    await expect(page.getByText('Đã học xong 0 bài, chưa có gì cần ôn')).toHaveCount(2);
     await expectNoSeriousAxeViolations(page);
 
     await button(page, 'Sửa hồ sơ Bé Na').click();

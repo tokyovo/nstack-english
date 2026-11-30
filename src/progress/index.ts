@@ -15,7 +15,8 @@ export {
 
 const KEY_PREFIX = 'hocenglish.progress.';
 
-export type Answer = { itemId: string; correct: boolean };
+/** `box`: the review box the answer moved the item to, when the review gives one. */
+export type Answer = { itemId: string; correct: boolean; box?: number };
 
 export type LessonResult = { unitId: string; correct: number; total: number };
 
@@ -60,7 +61,7 @@ function withAnswer(progress: Progress, answer: Answer, at: string): Progress {
   const history = progress.answers[answer.itemId] ?? [];
   return {
     ...progress,
-    answers: { ...progress.answers, [answer.itemId]: mergeAnswers(history, [{ at, correct: answer.correct }]) },
+    answers: { ...progress.answers, [answer.itemId]: mergeAnswers(history, [answer.box === undefined ? { at, correct: answer.correct } : { at, correct: answer.correct, box: answer.box }]) },
     days: mergeDays(progress.days, [localDay(new Date(at))]),
   };
 }

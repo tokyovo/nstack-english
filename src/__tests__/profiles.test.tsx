@@ -125,11 +125,11 @@ describe('Profiles screen (/profiles)', () => {
 
     const parent = await screen.findByTestId('profile-p1');
     expect(within(parent).getByText('Bạn')).toBeOnTheScreen();
-    expect(await within(parent).findByText('Đã học xong 0 bài, chưa có từ cần ôn')).toBeOnTheScreen();
+    expect(await within(parent).findByText('Đã học xong 0 bài, chưa có gì cần ôn')).toBeOnTheScreen();
     const child = screen.getByTestId('profile-c1');
     expect(within(child).getByText('Bé Na')).toBeOnTheScreen();
-    // Everyday unit 1 has 9 words, none answered since the lesson, so all of them are due.
-    expect(await within(child).findByText('Đã học xong 1 bài, 9 từ cần ôn')).toBeOnTheScreen();
+    // Everyday unit 1 has 9 words and 2 sentences, none answered since the lesson, so all of them are due.
+    expect(await within(child).findByText('Đã học xong 1 bài, 11 từ và câu cần ôn')).toBeOnTheScreen();
   });
 
   it('adds a child with a nickname and a picture', async () => {

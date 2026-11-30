@@ -185,8 +185,8 @@ describe('a profile progress summary', () => {
     const fetchMock = await signedInThen({ status: 200, body: progress });
     const anHourLater = new Date('2026-11-20T09:00:00.000Z');
 
-    // Unit 1 has 9 words; all but "hello" waited past their 10 minutes in box 1.
-    expect(await loadProgressSummary('c1', anHourLater)).toEqual({ lessonsCompleted: 1, wordsDue: 8 });
+    // Unit 1 has 9 words and 2 sentences; all but "hello" waited past their 10 minutes in box 1.
+    expect(await loadProgressSummary('c1', anHourLater)).toEqual({ lessonsCompleted: 1, itemsDue: 10 });
     expect(sent(fetchMock)).toMatchObject({ url: '/api/profiles/c1/progress', authorization: 'Bearer tok-1' });
   });
 
@@ -201,14 +201,14 @@ describe('a profile progress summary', () => {
     // Unit 4 has 10 words, none answered since the lesson a day ago.
     expect(await loadProgressSummary('c1', new Date('2026-11-21T08:00:00.000Z'))).toEqual({
       lessonsCompleted: 1,
-      wordsDue: 10,
+      itemsDue: 12,
     });
   });
 
   it('is nothing learned yet for a new profile', async () => {
     await signedInThen({ status: 200, body: { ...progress, lessons: {}, answers: {} } });
 
-    expect(await loadProgressSummary('c1', new Date())).toEqual({ lessonsCompleted: 0, wordsDue: 0 });
+    expect(await loadProgressSummary('c1', new Date())).toEqual({ lessonsCompleted: 0, itemsDue: 0 });
   });
 
   it('is unavailable while offline or when the answer is not progress', async () => {

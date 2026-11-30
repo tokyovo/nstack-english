@@ -71,6 +71,15 @@ async function answerReviewStep(page: Page) {
     }
     await page.getByLabel('Câu trả lời bằng tiếng Anh').fill(typed);
     await page.getByLabel('Câu trả lời bằng tiếng Anh').press('Enter');
+  } else if (instruction === 'Xếp các từ thành câu tiếng Anh') {
+    // A sentence of the lesson, built again: found by its Vietnamese prompt.
+    let sentence: Exercise | undefined;
+    for (const exercise of unit.exercises) {
+      if (exercise.type === 'build_sentence' && (await page.getByText(exercise.prompt, { exact: true }).isVisible())) sentence = exercise;
+    }
+    if (sentence?.type !== 'build_sentence') throw new Error('no sentence of the unit on screen');
+    for (const tile of sentence.answer) await button(page, tile).first().click();
+    await button(page, 'Kiểm tra').click();
   } else {
     throw new Error(`unexpected review step "${instruction}"`);
   }
@@ -84,22 +93,23 @@ test('a learner reviews the words of a lesson a day later and sees the due count
 
   await page.goto('/');
   const panel = page.getByTestId('review-panel');
-  await expect(panel).toContainText('Chưa có từ cần ôn');
-  await expect(panel).toContainText('Học xong một bài để có từ ôn tập.');
+  await expect(panel).toContainText('Chưa có từ hay câu nào cần ôn');
+  await expect(panel).toContainText('Học xong một bài để có từ và câu ôn tập.');
 
   await finishLesson(page);
   await page.goto('/');
-  await expect(panel).toContainText('Từ bạn vừa học sẽ đến lúc ôn sau ít phút. Hãy quay lại sau nhé.');
+  await expect(panel).toContainText('Từ và câu bạn vừa học sẽ đến lúc ôn sau ít phút. Hãy quay lại sau nhé.');
 
   await page.clock.setSystemTime(new Date(START.getTime() + DAY));
   await page.reload();
-  const total = unit.words.length;
-  await expect(page.getByTestId('due-count')).toHaveText(`${total} từ cần ôn`);
+  // Its words and the sentences its build_sentence exercises asked for.
+  const total = unit.words.length + unit.exercises.filter((exercise) => exercise.type === 'build_sentence').length;
+  await expect(page.getByTestId('due-count')).toHaveText(`${total} từ và câu cần ôn`);
   await page.getByRole('link', { name: 'Ôn tập ngay' }).click();
 
   await expect(page).toHaveURL(/\/review$/);
   for (let i = 1; i <= total; i++) {
-    await expect(page.getByText(`Từ ${i}/${total}`)).toBeVisible();
+    await expect(page.getByText(`Câu ${i}/${total}`)).toBeVisible();
     if (i === 1) await expectNoSeriousAxeViolations(page);
     await answerReviewStep(page);
     await expect(page.getByText('Đúng rồi!')).toBeVisible();
@@ -109,16 +119,16 @@ test('a learner reviews the words of a lesson a day later and sees the due count
   }
 
   await expect(page.getByRole('heading', { name: 'Xong phần ôn tập!' })).toBeVisible();
-  await expect(page.getByText(`Bạn nhớ đúng ${total}/${total} từ.`)).toBeVisible();
+  await expect(page.getByText(`Bạn nhớ đúng ${total}/${total} câu.`)).toBeVisible();
   await expect(page.getByTestId('burst')).toHaveCount(0, { timeout: 5000 });
   await expect(page.getByTestId('words-count')).toHaveText(String(total));
-  await expect(page.getByText('từ đã ôn')).toBeVisible();
+  await expect(page.getByText('câu đã ôn')).toBeVisible();
   if (process.env.SCREENS_DIR) await page.screenshot({ path: `${process.env.SCREENS_DIR}/review-result.png`, fullPage: true });
   await expectNoSeriousAxeViolations(page);
 
   await page.getByRole('link', { name: 'Về trang chủ', exact: true }).click();
   // The home screen opened before the review stays mounted, hidden, under this one.
-  await expect(page.getByText('Bạn đã ôn hết từ đến hạn. Hãy quay lại sau nhé.')).toBeVisible();
+  await expect(page.getByText('Bạn đã ôn hết những gì đến hạn. Hãy quay lại sau nhé.')).toBeVisible();
   await expect(page.getByTestId('due-count').filter({ visible: true })).toHaveCount(0);
   expect(errors).toEqual([]);
 });
