@@ -1,14 +1,14 @@
 # Verify
 | Check | Speed | Command | Last result |
 |---|---|---|---|
-| typecheck | fast | npm run typecheck | pass (2026-11-29, 9b7c2a9) |
-| lint | fast | npm run lint | pass (2026-11-29, 9b7c2a9) |
-| unit | fast | npm test | pass, 740 tests (2026-11-29, 9b7c2a9) |
-| server | fast | npm run test:server | pass (2026-11-29, 9b7c2a9) |
-| drive | fast | npm run test:drive | pass (2026-11-29, 9b7c2a9) |
-| e2e | full | npm run e2e | pass, 64 tests + 4 screenshot-only skipped (2026-11-29, ce03c87); under load average > 16 two specs time out, run with the machine otherwise idle |
-| drive check | full | npm run drive -- check | pass (2026-11-29, c70c2c8) |
-| android | full | npm run drive -- android-build && npm run drive -- android-start && npm run drive -- android-test | build 229 s (x86_64); Maestro lesson + review pass (2026-11-29, 9b7c2a9); review waits 10+ real minutes, run it alone with a long timeout; start the emulator from the same checkout that runs the flows |
+| typecheck | fast | npm run typecheck | pass (2026-11-30, 1b4e5ab) |
+| lint | fast | npm run lint | pass (2026-11-30, 1b4e5ab) |
+| unit | fast | npm test | pass, 875 tests (2026-11-30, 1b4e5ab) |
+| server | fast | npm run test:server | pass, 167 tests (2026-11-30, 1b4e5ab) |
+| drive | fast | npm run test:drive | pass, 14 tests (2026-11-30, 1b4e5ab) |
+| e2e | full | npm run e2e | pass, 64 tests + 4 screenshot-only skipped (2026-11-30, 1b4e5ab); under load average > 16 two specs time out, run with the machine otherwise idle |
+| drive check | full | npm run drive -- check | pass (2026-11-30, 1b4e5ab) |
+| android | full | npm run drive -- android-build && npm run drive -- android-start && npm run drive -- android-test | build 229 s (x86_64); Maestro lesson (with a dialogue) + review (with sentences) pass (2026-11-30, 1b4e5ab); review waits 10+ real minutes and the review itself takes about 12, run it alone with a long timeout; start the emulator from the same checkout that runs the flows |
 
 ## Drive
 How an agent runs and uses the app on its own, without touching anyone's data.
