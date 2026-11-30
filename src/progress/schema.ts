@@ -21,8 +21,11 @@ export type LessonCompletion = {
   timesCompleted: number;
 };
 
-/** One answer to an exercise; review scheduling will read this history. */
-export type AnswerRecord = { at: string; correct: boolean };
+/**
+ * One answer to an item. `box` (1 to 6) is the review box the answer moved the item to, saved by
+ * the review (src/review/schedule.ts); lesson answers and answers saved by earlier versions have none.
+ */
+export type AnswerRecord = { at: string; correct: boolean; box?: number };
 
 export type Progress = {
   schemaVersion: typeof PROGRESS_SCHEMA_VERSION;
@@ -119,6 +122,18 @@ function isAnswerHistory(value: unknown): value is AnswerRecord[] {
   );
 }
 
+/**
+ * Each answer as `{ at, correct }`, with its `box` only when it is a whole number from 1 to 6: a box
+ * from a later version with more boxes, or any other field, is dropped rather than the document refused.
+ */
+function cleanAnswers(answers: Record<string, AnswerRecord[]>): Record<string, AnswerRecord[]> {
+  const clean = (answer: AnswerRecord): AnswerRecord =>
+    Number.isInteger(answer.box) && Number(answer.box) >= 1 && Number(answer.box) <= 6
+      ? { at: answer.at, correct: answer.correct, box: answer.box }
+      : { at: answer.at, correct: answer.correct };
+  return Object.fromEntries(Object.entries(answers).map(([id, history]) => [id, history.map(clean)]));
+}
+
 /** A real calendar date written `YYYY-MM-DD`. */
 function isDay(value: unknown): value is string {
   return (
@@ -168,7 +183,7 @@ export function parseProgress(saved: unknown, profileId: string, { now }: ParseO
     schemaVersion: PROGRESS_SCHEMA_VERSION,
     profileId,
     lessons: document.lessons,
-    answers: document.answers,
+    answers: cleanAnswers(document.answers),
     days: mergeDays(days, []),
   };
 }

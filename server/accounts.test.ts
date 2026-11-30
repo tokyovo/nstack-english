@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { after, before, beforeEach, describe, test } from 'node:test';
 
-import { MAX_SIGNUPS, MAX_SIGNUPS_PER_ADDRESS, hashPassword } from './accounts.ts';
-import { startServer, type RunningServer } from './server.ts';
+import { MAX_FAILURES_PER_EMAIL, MAX_SIGNUPS, MAX_SIGNUPS_PER_ADDRESS, clientKey, hashPassword } from './accounts.ts';
+import { startServer, type RunningServer, type ServerConfig } from './server.ts';
 
 /** The body of a signup, signin or /api/me answer. */
 type AccountBody = {
@@ -534,5 +534,330 @@ describe('sign-up rate limit before hashing', () => {
 
     assert.deepEqual(statuses, [201, 409, 409, 409, 409, 429]);
     assert.equal(hashes, 5);
+  });
+});
+
+/** A server on a fresh database; `clock` is read on every request. */
+async function testServer(prefix: string, config: Partial<ServerConfig>, clock: () => number) {
+  const dir = mkdtempSync(join(tmpdir(), prefix));
+  const server = await startServer({ port: 0, dbPath: join(dir, 'app.sqlite'), now: () => new Date(clock()), ...config });
+  return {
+    server,
+    close: async () => {
+      await server.close();
+      rmSync(dir, { recursive: true, force: true });
+    },
+  };
+}
+
+function postFrom(server: RunningServer, path: string, body: unknown, headers: Record<string, string> = {}) {
+  return fetch(`${server.url}${path}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...headers },
+    body: JSON.stringify(body),
+  });
+}
+
+describe('sign-in limit per email and client address (behind a proxy)', () => {
+  let clock = Date.parse('2026-11-28T09:00:00Z');
+  let running: Awaited<ReturnType<typeof testServer>>;
+  let emailCounter = 0;
+
+  before(async () => {
+    running = await testServer('signin-address-test-', { trustProxy: 'x-forwarded-for', signupsPerAddress: 1000 }, () => clock);
+  });
+
+  after(() => running.close());
+
+  beforeEach(() => {
+    clock += 16 * MINUTE;
+  });
+
+  const from = (address: string) => ({ 'x-forwarded-for': address });
+
+  async function account() {
+    emailCounter += 1;
+    const email = `owner${emailCounter}@example.com`;
+    const password = 'correct horse';
+    const response = await postFrom(running.server, '/api/auth/signup', { email, password }, from('198.51.100.200'));
+    assert.equal(response.status, 201);
+    const { device } = (await response.json()) as { device: string };
+    return { email, password, device };
+  }
+
+  async function failFrom(address: string, email: string, times: number, device?: string) {
+    for (let i = 0; i < times; i += 1) {
+      const body = { email, password: 'not the password', ...(device ? { device } : {}) };
+      const response = await postFrom(running.server, '/api/auth/signin', body, from(address));
+      assert.equal(response.status, 401, `failure ${i + 1} from ${address}`);
+    }
+  }
+
+  function signIn(address: string, email: string, password: string, device?: string) {
+    return postFrom(running.server, '/api/auth/signin', { email, password, ...(device ? { device } : {}) }, from(address));
+  }
+
+  /** Failures for `email` from enough new clients to reach the limit for devices it does not know. */
+  async function guessFromMany(email: string, prefix = '203.0.113') {
+    for (let i = 0; i < MAX_FAILURES_PER_EMAIL / 10; i += 1) {
+      for (let j = 0; j < 10; j += 1) {
+        const response = await postFrom(running.server, '/api/auth/signin', { email, password: 'guess' }, from(`${prefix}.${i}`));
+        // 429 once earlier failures in the test already reached the limit.
+        assert.ok([401, 429].includes(response.status), `guess from ${prefix}.${i}: ${response.status}`);
+      }
+    }
+  }
+
+  test('sign-up and sign-in give the device a token, the same one back when the device sends it', async () => {
+    const { email, password, device } = await account();
+    assert.match(device, /^[A-Za-z0-9_-]{43}$/);
+
+    const again = await signIn('198.51.100.7', email, password, device);
+    assert.equal(((await again.json()) as { device: string }).device, device);
+    const fresh = await signIn('198.51.100.7', email, password);
+    assert.notEqual(((await fresh.json()) as { device: string }).device, device);
+  });
+
+  test('a token the server did not make for this account is replaced, never kept', async () => {
+    const chosen = 'A'.repeat(43);
+    const a = await postFrom(running.server, '/api/auth/signup', { email: 'chooser@example.com', password: 'correct horse', device: chosen }, from('198.51.100.9'));
+    const aDevice = ((await a.json()) as { device: string }).device;
+    assert.notEqual(aDevice, chosen);
+    const other = await account();
+
+    const signedIn = await signIn('198.51.100.9', other.email, other.password, aDevice);
+
+    assert.notEqual(((await signedIn.json()) as { device: string }).device, aDevice, "another account's token is not shared");
+  });
+
+  test('a known device that used up its own 10 still signs in with the right password as any other client would', async () => {
+    const { email, password, device } = await account();
+    // Someone who read the token off a shared computer uses up its count.
+    await failFrom('9.9.9.9', email, 10, device);
+
+    assert.equal((await signIn('1.1.1.1', email, password, device)).status, 200);
+  });
+
+  test("someone who knows a learner's email cannot lock the learner out from another address", async () => {
+    const { email, password } = await account();
+    await failFrom('203.0.113.66', email, 10);
+    assert.equal((await signIn('203.0.113.66', email, password)).status, 429, 'the guesser is locked out');
+
+    assert.equal((await signIn('198.51.100.7', email, password)).status, 200, 'the learner still signs in');
+  });
+
+  test('each address has its own 10 failures for an email', async () => {
+    const { email, password } = await account();
+    await failFrom('203.0.113.66', email, 10);
+
+    await failFrom('203.0.113.67', email, 9);
+
+    assert.equal((await signIn('203.0.113.67', email, password)).status, 200);
+  });
+
+  test('a right password clears only its own address', async () => {
+    const { email, password } = await account();
+    await failFrom('203.0.113.66', email, 10);
+    await failFrom('198.51.100.7', email, 9);
+    assert.equal((await signIn('198.51.100.7', email, password)).status, 200);
+
+    assert.equal((await signIn('203.0.113.66', email, password)).status, 429);
+    await failFrom('198.51.100.7', email, 9);
+    assert.equal((await signIn('198.51.100.7', email, password)).status, 200);
+  });
+
+  test('guesses spread over many addresses are stopped for that email on devices it does not know', async () => {
+    const { email, password } = await account();
+    await guessFromMany(email);
+
+    assert.equal((await signIn('192.0.2.50', email, password)).status, 429);
+  });
+
+  test('a device the learner signed in on stays open wherever it connects from, while others guess the email', async () => {
+    const { email, password, device } = await account();
+    await guessFromMany(email);
+    // Mobile data: a new carrier address after every reconnect, and the guesser's own address too.
+    for (const address of ['192.0.2.77', '2402:800:aaaa:100::5', '203.0.113.0']) {
+      assert.equal((await signIn(address, email, password, device)).status, 200, address);
+    }
+  });
+
+  test("a device's own failures are its own: 10 for an email, and nobody else's count against it", async () => {
+    const { email, password, device } = await account();
+    await failFrom('113.161.0.1', email, 10);
+    await guessFromMany(email);
+    assert.equal((await signIn('113.161.0.1', email, password, device)).status, 200, 'same address as the guesser');
+
+    await failFrom('113.161.0.1', email, 10, device);
+    assert.equal((await signIn('113.161.0.1', email, password, device)).status, 429);
+  });
+
+  test("a device token of another account, or made up, counts as no token", async () => {
+    const victim = await account();
+    const other = await account();
+    await guessFromMany(victim.email);
+
+    assert.equal((await signIn('192.0.2.60', victim.email, victim.password, other.device)).status, 429);
+    assert.equal((await signIn('192.0.2.61', victim.email, victim.password, 'A'.repeat(43))).status, 429);
+  });
+
+  test('a wrong password never makes a device known', async () => {
+    const { email, password } = await account();
+    const stranger = await signIn('203.0.113.9', 'nobody@example.com', 'whatever');
+    assert.equal(stranger.status, 401);
+    const failed = await postFrom(running.server, '/api/auth/signin', { email, password: 'wrong', device: 'B'.repeat(43) }, from('203.0.113.9'));
+    assert.equal(failed.status, 401);
+    await guessFromMany(email, '198.18.0');
+
+    assert.equal((await signIn('203.0.113.9', email, password, 'B'.repeat(43))).status, 429);
+  });
+
+  test('failures for made-up emails from a shared address never block a learner on that address', async () => {
+    const { email, password } = await account();
+    for (let i = 0; i < 150; i += 1) {
+      const response = await postFrom(running.server, '/api/auth/signin', { email: `junk${i}@example.com`, password: 'x' }, from('203.0.113.99'));
+      assert.equal(response.status, 401, `junk ${i + 1}`);
+    }
+
+    assert.equal((await signIn('203.0.113.99', email, password)).status, 200);
+  });
+
+  test('the addresses of one IPv6 /64 count as one client', async () => {
+    const { email, password } = await account();
+    for (let i = 0; i < 10; i += 1) {
+      const response = await postFrom(running.server, '/api/auth/signin', { email, password: 'wrong' }, from(`2001:db8:1:2::${i.toString(16)}`));
+      assert.equal(response.status, 401);
+    }
+
+    assert.equal((await signIn('2001:0db8:0001:0002:ffff::1', email, password)).status, 429);
+    assert.equal((await signIn('2001:db8:1:3::1', email, password)).status, 200);
+  });
+
+  test('an IPv4 address written IPv4-mapped is the same client', async () => {
+    const { email, password } = await account();
+    await failFrom('203.0.113.70', email, 10);
+
+    assert.equal((await signIn('::ffff:203.0.113.70', email, password)).status, 429);
+  });
+
+  test('the per-email limit resets after 15 minutes', async () => {
+    const { email, password } = await account();
+    await guessFromMany(email);
+    clock += 15 * MINUTE;
+
+    assert.equal((await signIn('192.0.2.51', email, password)).status, 200);
+  });
+});
+
+describe('client address for the limits', () => {
+  let clock = Date.parse('2026-11-28T09:00:00Z');
+  let emailCounter = 0;
+  const signUpBody = () => {
+    emailCounter += 1;
+    return { email: `addr${emailCounter}@example.com`, password: 'correct horse' };
+  };
+
+  test('without TRUST_PROXY, forwarded headers are ignored: a forged X-Forwarded-For does not escape the sign-up limit', async () => {
+    const running = await testServer('no-proxy-test-', { signupsPerAddress: 2 }, () => clock);
+    try {
+      const statuses: number[] = [];
+      for (let i = 0; i < 3; i += 1) {
+        const forged = { 'x-forwarded-for': `203.0.113.${i}`, 'cf-connecting-ip': `198.51.100.${i}` };
+        statuses.push((await postFrom(running.server, '/api/auth/signup', signUpBody(), forged)).status);
+      }
+      assert.deepEqual(statuses, [201, 201, 429]);
+    } finally {
+      await running.close();
+    }
+  });
+
+  test('without TRUST_PROXY, a forged X-Forwarded-For does not escape the sign-in limit', async () => {
+    const running = await testServer('no-proxy-signin-test-', {}, () => clock);
+    try {
+      for (let i = 0; i < 10; i += 1) {
+        const response = await postFrom(running.server, '/api/auth/signin', { email: 'someone@example.com', password: 'x' }, { 'x-forwarded-for': `203.0.113.${i}` });
+        assert.equal(response.status, 401);
+      }
+      const next = await postFrom(running.server, '/api/auth/signin', { email: 'someone@example.com', password: 'x' }, { 'x-forwarded-for': '203.0.113.200' });
+      assert.equal(next.status, 429);
+    } finally {
+      await running.close();
+    }
+  });
+
+  test('TRUST_PROXY=x-forwarded-for counts the last address, the one the proxy added', async () => {
+    const running = await testServer('xff-test-', { trustProxy: 'x-forwarded-for', signupsPerAddress: 2 }, () => clock);
+    try {
+      const statuses: number[] = [];
+      // The client controls everything before the proxy's own entry, so a changing first entry is the same client.
+      for (let i = 0; i < 3; i += 1) {
+        const headers = { 'x-forwarded-for': `10.0.0.${i}, 203.0.113.5` };
+        statuses.push((await postFrom(running.server, '/api/auth/signup', signUpBody(), headers)).status);
+      }
+      const other = await postFrom(running.server, '/api/auth/signup', signUpBody(), { 'x-forwarded-for': '203.0.113.6' });
+      assert.deepEqual(statuses, [201, 201, 429]);
+      assert.equal(other.status, 201);
+    } finally {
+      await running.close();
+    }
+  });
+
+  test('TRUST_PROXY=cloudflare counts CF-Connecting-IP and ignores X-Forwarded-For', async () => {
+    const running = await testServer('cf-test-', { trustProxy: 'cloudflare', signupsPerAddress: 2 }, () => clock);
+    try {
+      const statuses: number[] = [];
+      for (let i = 0; i < 3; i += 1) {
+        const headers = { 'cf-connecting-ip': '203.0.113.5', 'x-forwarded-for': `203.0.113.${100 + i}` };
+        statuses.push((await postFrom(running.server, '/api/auth/signup', signUpBody(), headers)).status);
+      }
+      const other = await postFrom(running.server, '/api/auth/signup', signUpBody(), { 'cf-connecting-ip': '203.0.113.6' });
+      assert.deepEqual(statuses, [201, 201, 429]);
+      assert.equal(other.status, 201);
+    } finally {
+      await running.close();
+    }
+  });
+
+  test('with TRUST_PROXY but no header, the socket peer is counted', async () => {
+    const running = await testServer('proxy-missing-header-test-', { trustProxy: 'cloudflare', signupsPerAddress: 1 }, () => clock);
+    try {
+      assert.equal((await postFrom(running.server, '/api/auth/signup', signUpBody())).status, 201);
+      assert.equal((await postFrom(running.server, '/api/auth/signup', signUpBody())).status, 429);
+    } finally {
+      await running.close();
+    }
+  });
+});
+
+describe('clientKey', () => {
+  test('keeps IPv4 as it is and unwraps IPv4-mapped IPv6', () => {
+    assert.equal(clientKey('203.0.113.5'), '203.0.113.5');
+    assert.equal(clientKey('::ffff:203.0.113.5'), '203.0.113.5');
+    assert.equal(clientKey('::FFFF:203.0.113.5'), '203.0.113.5');
+    assert.equal(clientKey('0:0:0:0:0:ffff:203.0.113.5'), '203.0.113.5');
+  });
+
+  test('cuts IPv6 to its /64, however it is written', () => {
+    const key = '2001:db8:1:2::/64';
+    for (const address of ['2001:db8:1:2::1', '2001:0DB8:0001:0002:abcd:0:0:9', '2001:db8:1:2:ffff:ffff:ffff:ffff', 'fe80::1%eth0'.replace('fe80::1', '2001:db8:1:2::7')]) {
+      assert.equal(clientKey(address), key, address);
+    }
+    assert.equal(clientKey('::1'), '0:0:0:0::/64');
+    assert.notEqual(clientKey('2001:db8:1:3::1'), key);
+  });
+
+  test('keeps text that is not an address as written, lowercased', () => {
+    assert.equal(clientKey('unknown'), 'unknown');
+    assert.equal(clientKey('1:2:3'), '1:2:3');
+    assert.equal(clientKey('1::2::3'), '1::2::3');
+  });
+
+  test('reads IPv4 written inside IPv6, brackets and spaces', () => {
+    assert.equal(clientKey('::1.2.3.4'), '1.2.3.4');
+    assert.equal(clientKey('::ffff:0102:0304'), '1.2.3.4');
+    assert.equal(clientKey('::ffff:0:1.2.3.4'), '1.2.3.4');
+    assert.equal(clientKey('2001:db8:1:2::1.2.3.4'), '2001:db8:1:2::/64');
+    assert.equal(clientKey('[2001:db8:1:2::1]'), '2001:db8:1:2::/64');
+    assert.equal(clientKey(' 1.2.3.4 '), '1.2.3.4');
   });
 });

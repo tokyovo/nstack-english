@@ -277,4 +277,31 @@ describe('migrate', () => {
     db.prepare("DELETE FROM users WHERE id = 'u'").run();
     assert.equal(db.prepare('SELECT count(*) AS n FROM entitlements').get()?.n, 0);
   });
+  test('0006_signin_failures_address keeps every failure row, with an empty address, and reruns cleanly', () => {
+    const repoMigrations = join(import.meta.dirname, 'migrations');
+    for (const name of ['0001_accounts.sql', '0002_progress.sql', '0003_family.sql', '0004_entitlements.sql', '0005_signup_attempts.sql']) {
+      copyFileSync(join(repoMigrations, name), join(migrationsDir, name));
+    }
+    migrate(db, migrationsDir);
+    const addFailure = db.prepare('INSERT INTO signin_failures (email, failed_at) VALUES (?, ?)');
+    for (let i = 0; i < 500; i += 1) addFailure.run(`user${i % 50}@example.com`, i);
+    const before = db.prepare('SELECT email, failed_at FROM signin_failures ORDER BY rowid').all();
+
+    copyFileSync(join(repoMigrations, '0006_signin_failures_address.sql'), join(migrationsDir, '0006_signin_failures_address.sql'));
+    assert.deepEqual(migrate(db, migrationsDir), ['0006_signin_failures_address.sql']);
+
+    const after = db.prepare('SELECT email, failed_at, address FROM signin_failures ORDER BY rowid').all();
+    assert.deepEqual(after.map((row) => ({ ...row })), before.map((row) => ({ ...row, address: '' })));
+    db.prepare("INSERT INTO signin_failures (email, address, failed_at) VALUES ('a@b.co', '203.0.113.1', 1)").run();
+    const schemaAfter = schema(db);
+    assert.deepEqual(migrate(db, migrationsDir), []);
+    assert.deepEqual(schema(db), schemaAfter);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM signin_failures').get()?.n, 501);
+
+    db.exec('PRAGMA foreign_keys = ON');
+    db.prepare("INSERT INTO users (id, email, password_hash, created_at) VALUES ('u', 'a@b.co', 'x', 0)").run();
+    db.prepare("INSERT INTO signin_devices (user_id, device_hash, seen_at) VALUES ('u', 'h', 0)").run();
+    db.prepare("DELETE FROM users WHERE id = 'u'").run();
+    assert.equal(db.prepare('SELECT count(*) AS n FROM signin_devices').get()?.n, 0);
+  });
 });

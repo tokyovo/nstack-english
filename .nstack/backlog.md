@@ -7,7 +7,6 @@
 - 7 (v1 r2 c4) A free learner with a finished premium unit and no copy asks the server (403) on every progress change; remember the refusal. Evidence: T25b builder
 - 7 (v1 r1 c5) Passwords over 256 characters get the "at least 8 characters" message. Evidence: accounts-sync security review round 2
 - 7 (v1 r1 c5) lang="en" on the type_answer English input. Evidence: learn-core fix builder
-- 7 (v1 r1 c5) Server HOST setting so a physical phone on the LAN can reach a dev API. Evidence: T2 builder
 - 7 (v2 r1 c4) kids-a2-u9-breakfast picture `cooking` reads as cook/fry; find a clearer breakfast picture. Evidence: native reader 2026-11-28
 - 7 (v1 r3 c3) Two e2e specs time out at load average > 16 (verify.md e2e note): find which waits depend on real time and make them deterministic as in #15. Evidence: verify.md, run 5
 - 6 (v1 r2 c3) Triage 20 moderate npm audit advisories in production dependencies. Evidence: npm audit --omit=dev 2026-11-28

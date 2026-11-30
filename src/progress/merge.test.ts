@@ -222,3 +222,42 @@ describe('mergeProgress', () => {
     expect(Object.getPrototypeOf(merged.answers)).toBe(Object.prototype);
   });
 });
+
+describe('mergeProgress with review boxes', () => {
+  const at = (day: number) => `2026-11-${String(10 + day).padStart(2, '0')}T08:00:00.000Z`;
+
+  it('keeps the box saved with an answer through a merge', () => {
+    const a = progress({}, { item: [{ at: at(0), correct: true, box: 2 }] });
+    const b = progress({}, { item: [{ at: at(1), correct: false, box: 1 }] });
+
+    expect(mergeProgress(a, b).answers.item).toEqual([
+      { at: at(0), correct: true, box: 2 },
+      { at: at(1), correct: false, box: 1 },
+    ]);
+  });
+
+  it('merges an older copy without boxes with a newer one with boxes, in any order, to the same history', () => {
+    const old = progress({}, { item: [0, 1, 2, 3, 4].map((day) => ({ at: at(day), correct: day !== 2 })) });
+    const fresh = progress({}, { item: [5, 6, 7].map((day, i) => ({ at: at(day), correct: true, box: 4 + i })) });
+    const other = progress({}, { item: [{ at: at(8), correct: false, box: 5 }] });
+
+    const abc = mergeProgress(mergeProgress(old, fresh), other);
+    expect(mergeProgress(old, mergeProgress(fresh, other))).toEqual(abc);
+    expect(mergeProgress(mergeProgress(other, old), fresh)).toEqual(abc);
+    expect(mergeProgress(abc, abc)).toEqual(abc);
+    // Cut to the latest 7, the newest answer, with its box, is always kept.
+    expect(abc.answers.item).toHaveLength(7);
+    expect(abc.answers.item.at(-1)).toEqual({ at: at(8), correct: false, box: 5 });
+  });
+
+  it('keeps the same answer saved with and without a box as two answers, the one without first', () => {
+    const a = progress({}, { item: [{ at: at(0), correct: true }] });
+    const b = progress({}, { item: [{ at: at(0), correct: true, box: 2 }] });
+
+    expect(mergeProgress(a, b)).toEqual(mergeProgress(b, a));
+    expect(mergeProgress(a, b).answers.item).toEqual([
+      { at: at(0), correct: true },
+      { at: at(0), correct: true, box: 2 },
+    ]);
+  });
+});

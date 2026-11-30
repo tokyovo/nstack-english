@@ -17,7 +17,7 @@ import { illustrations } from '@/pictures/illustrations';
 import { reviewUnits } from '@/premium';
 import { type createProgressStore } from '@/progress';
 import { useAnswerSaver } from '@/progress/use-answer-saver';
-import { whyNothingDue, type NothingDue } from '@/review/schedule';
+import { boxAfter, whyNothingDue, type NothingDue } from '@/review/schedule';
 import { reviewSession, type ReviewItem } from '@/review/session';
 import { canRecognise } from '@/speech/recognition';
 
@@ -97,7 +97,7 @@ function Result({ correct, total }: { correct: number; total: number }) {
   );
 }
 
-/** A review of the words due now, from the first exercise to the result. Answers go under each word id. */
+/** A review of the items due now, from the first exercise to the result. Answers go under each item id, with the box each leads to. */
 export function ReviewSession({ store, profileId, now = systemClock, random = Math.random }: Props) {
   const saver = useAnswerSaver(store, profileId);
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
@@ -138,7 +138,7 @@ export function ReviewSession({ store, profileId, now = systemClock, random = Ma
 
   function onAnswer(item: ReviewItem, isCorrect: boolean) {
     if (isCorrect) setCorrect((n) => n + 1);
-    saver.record({ itemId: item.wordId, correct: isCorrect });
+    saver.record({ itemId: item.itemId, correct: isCorrect, box: boxAfter(item.box, isCorrect) });
   }
 
   switch (phase.kind) {
@@ -166,7 +166,7 @@ export function ReviewSession({ store, profileId, now = systemClock, random = Ma
             total={items.length}
           />
           <ExerciseStep
-            key={item.wordId}
+            key={item.itemId}
             exercise={item.exercise}
             words={phase.words}
             onAnswer={(isCorrect) => onAnswer(item, isCorrect)}

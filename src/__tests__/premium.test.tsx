@@ -192,7 +192,7 @@ describe('a premium lesson', () => {
 
 const DAY = 24 * 60 * 60 * 1000;
 
-/** Finishes `unitId` on this device a day ago, as a sync from another device leaves it: its words are due now. */
+/** Finishes `unitId` on this device a day ago, as a sync from another device leaves it: its words and sentences are due now (u1: 9 + 2, u4: 10 + 2). */
 function finishedADayAgo(unitId: string) {
   return createProgressStore({ now: () => new Date(Date.now() - DAY) }).completeLesson(LOCAL_PROFILE_ID, {
     unitId,
@@ -208,11 +208,11 @@ describe('premium words in review', () => {
     await finishedADayAgo('everyday-a0-u4');
     await renderApp('/');
 
-    expect(await screen.findByText('10 từ cần ôn')).toBeOnTheScreen();
+    expect(await screen.findByText('12 từ và câu cần ôn')).toBeOnTheScreen();
 
     await userEvent.press(screen.getByRole('link', { name: 'Ôn tập ngay' }));
 
-    expect(await screen.findByText('Từ 1/10')).toBeOnTheScreen();
+    expect(await screen.findByText('Câu 1/12')).toBeOnTheScreen();
     // The first word is asked by its English, not by its id.
     expect(screen.getByText('water')).toBeOnTheScreen();
     expect(screen.queryByText('everyday-a0-u4-water')).toBeNull();
@@ -226,7 +226,7 @@ describe('premium words in review', () => {
     server.online = false;
     await renderApp('/review');
 
-    expect(await screen.findByText('Từ 1/10')).toBeOnTheScreen();
+    expect(await screen.findByText('Câu 1/12')).toBeOnTheScreen();
   });
 
   it('leaves out, without an error, a finished premium unit a free learner cannot fetch', async () => {
@@ -236,11 +236,11 @@ describe('premium words in review', () => {
     await finishedADayAgo('everyday-a0-u4');
     await renderApp('/');
 
-    expect(await screen.findByText('9 từ cần ôn')).toBeOnTheScreen();
+    expect(await screen.findByText('11 từ và câu cần ôn')).toBeOnTheScreen();
 
     await userEvent.press(screen.getByRole('link', { name: 'Ôn tập ngay' }));
 
-    expect(await screen.findByText('Từ 1/9')).toBeOnTheScreen();
+    expect(await screen.findByText('Câu 1/11')).toBeOnTheScreen();
   });
 
   it('leaves out the kept copy of a finished premium unit once Premium has ended, online, and drops it', async () => {
@@ -252,11 +252,11 @@ describe('premium words in review', () => {
     server.plan = 'free';
     await renderApp('/');
 
-    expect(await screen.findByText('9 từ cần ôn')).toBeOnTheScreen();
+    expect(await screen.findByText('11 từ và câu cần ôn')).toBeOnTheScreen();
 
     await userEvent.press(screen.getByRole('link', { name: 'Ôn tập ngay' }));
 
-    expect(await screen.findByText('Từ 1/9')).toBeOnTheScreen();
+    expect(await screen.findByText('Câu 1/11')).toBeOnTheScreen();
     expect(await AsyncStorage.getItem('hocenglish.premiumUnit.everyday-a0-u4')).toBeNull();
   });
 
@@ -268,7 +268,7 @@ describe('premium words in review', () => {
     server.online = false;
     await renderApp('/');
 
-    expect(await screen.findByText('9 từ cần ôn')).toBeOnTheScreen();
+    expect(await screen.findByText('11 từ và câu cần ôn')).toBeOnTheScreen();
   });
 });
 

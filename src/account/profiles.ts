@@ -7,7 +7,7 @@ import { reviewUnits } from '@/premium';
 import { createProgressStore, isLessonCompleted } from '@/progress';
 import { parseProgress } from '@/progress/schema';
 import { readNickname, type ProfilePicture } from '@/profiles/child-profile';
-import { dueWords } from '@/review/schedule';
+import { dueItems } from '@/review/schedule';
 
 /** Everything a child profile holds: a nickname and a picture, nothing else. */
 export type ChildInput = { name: string; picture: ProfilePicture };
@@ -30,7 +30,7 @@ export type ProfileError = { code: ProfileErrorCode; field?: ProfileField };
 
 export type ProfileResult = { ok: true } | { ok: false; error: ProfileError };
 
-export type ProgressSummary = { lessonsCompleted: number; wordsDue: number };
+export type ProgressSummary = { lessonsCompleted: number; itemsDue: number };
 
 const fieldOf: Partial<Record<ProfileErrorCode, ProfileField>> = {
   invalid_name: 'name',
@@ -52,7 +52,7 @@ export async function deleteChild(profileId: string): Promise<ProfileResult> {
   return result;
 }
 
-/** Lessons finished and words due at `now` (over the units home reviews); undefined when the progress cannot be read now. */
+/** Lessons finished and items (words, phrases, sentences) due at `now` (over the units home reviews); undefined when the progress cannot be read now. */
 export async function loadProgressSummary(profileId: string, now: Date): Promise<ProgressSummary | undefined> {
   const token = await accountToken();
   if (!token) return undefined;
@@ -61,7 +61,7 @@ export async function loadProgressSummary(profileId: string, now: Date): Promise
   if (!progress) return undefined;
   return {
     lessonsCompleted: tracks.flatMap(unitsOf).filter((unit) => isLessonCompleted(progress, unit.id)).length,
-    wordsDue: dueWords(progress, await reviewUnits(progress), now).length,
+    itemsDue: dueItems(progress, await reviewUnits(progress), now).length,
   };
 }
 

@@ -48,6 +48,19 @@ export function wordAudio(word: Word): string {
   return word.audio ?? word.en;
 }
 
+/** The id a word's example phrase is reviewed and saved under: never a content id, which has no `#`. */
+export function exampleItemId(word: Pick<Word, 'id'>): string {
+  return `${word.id}#example`;
+}
+
+/**
+ * The id the sentence of a build_sentence exercise is reviewed and saved under: its own, not the
+ * exercise's, so lesson answers (which carry no review box) never move it.
+ */
+export function sentenceItemId(exercise: Pick<Exercise, 'id'>): string {
+  return `${exercise.id}#sentence`;
+}
+
 /**
  * A pattern to fill in, such as "My name is ..." or "Where is the ...?": taught and recognised,
  * but not a sentence the learner can type or say as written.
