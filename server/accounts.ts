@@ -13,8 +13,20 @@ export type Profile = { id: string; kind: 'owner' | 'child'; name: string; pictu
 export type SessionScope = { kind: 'account' } | { kind: 'profile'; profileId: string };
 export type AuthEnv = { Variables: { user: User; token: string; scope: SessionScope } };
 
-export type AccountOptions = { signupsPerAddress?: number; hash?: (password: string) => Promise<string> };
-type Credentials = { email: string; password: string };
+/**
+ * Which proxy, if any, sits in front of the server and says who the client is:
+ * `cloudflare` reads CF-Connecting-IP, `x-forwarded-for` the last X-Forwarded-For entry
+ * (the one the proxy added). Unset, only the socket peer counts and those headers are ignored,
+ * since any client can send them.
+ */
+export type TrustProxy = 'cloudflare' | 'x-forwarded-for';
+export type AccountOptions = {
+  signupsPerAddress?: number;
+  hash?: (password: string) => Promise<string>;
+  trustProxy?: TrustProxy;
+};
+/** `device`: the device token the server gave this device before, when it sent a well-formed one. */
+type Credentials = { email: string; password: string; device?: string };
 type ErrorBody = { error: string; field?: 'email' | 'password' };
 
 const SESSION_DAYS = 90;
@@ -25,7 +37,19 @@ const MAX_PASSWORD = 256;
 const MAX_EMAIL = 254;
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DAY = 24 * 60 * 60 * 1000;
+/** Failed sign-ins per email from one client address in `FAILURE_WINDOW`. */
 const MAX_FAILURES = 10;
+/**
+ * Failed sign-ins for one email in `FAILURE_WINDOW` from all clients without a device token the
+ * account knows, past which only devices the account knows may still try (guesses spread over
+ * many addresses).
+ */
+export const MAX_FAILURES_PER_EMAIL = 20;
+/** How long a device the account signed up or signed in on stays known. */
+const DEVICE_DAYS = 180;
+/** A device token as the server makes them: 32 random bytes, base64url. */
+const DEVICE_SHAPE = /^[A-Za-z0-9_-]{43}$/;
+const DEVICE_BUCKET = 'device:';
 const FAILURE_WINDOW = 15 * 60 * 1000;
 /** Sign-ups allowed per email, and by default per client address, in `SIGNUP_WINDOW`. */
 export const MAX_SIGNUPS = 5;
@@ -42,11 +66,12 @@ const tooManySignups: ErrorBody = { error: 'too_many_signups' };
  * Sign-up, sign-in, sign-out and `GET /api/me`, mounted at `/api`.
  * `now` is injected so tests can move the clock. `signupsPerAddress` caps sign-ups from one
  * client address per 15 minutes. `hash` hashes a new password (tests count its calls).
+ * `trustProxy` says which forwarded header names the client address (see `TrustProxy`).
  */
 export function accountRoutes(
   db: DatabaseSync,
   now: () => Date,
-  { signupsPerAddress = MAX_SIGNUPS_PER_ADDRESS, hash = hashPassword }: AccountOptions = {},
+  { signupsPerAddress = MAX_SIGNUPS_PER_ADDRESS, hash = hashPassword, trustProxy }: AccountOptions = {},
 ) {
   const app = new Hono<AuthEnv>();
   const requireUser = requireUserMiddleware(db, now);
@@ -54,8 +79,7 @@ export function accountRoutes(
   app.use('/auth/*', bodyLimit({ maxSize: 4 * 1024, onError: (c) => c.json({ error: 'invalid_body' }, 413) }));
 
   app.post('/auth/signup', async (c) => {
-    // The socket peer: no proxy sits in front of the server, so forwarded headers are not trusted.
-    const address = getConnInfo(c).remote.address ?? 'unknown';
+    const address = clientAddress(c, trustProxy);
     if (!countSignup(db, 'address', address, signupsPerAddress, now())) return c.json(tooManySignups, 429);
     const input = await readCredentials(c);
     if ('error' in input) return c.json(input, 400);
@@ -66,21 +90,27 @@ export function accountRoutes(
     const passwordHash = await hash(input.password);
     const user = createUser(db, input.email, passwordHash, now());
     if (!user) return c.json({ error: 'email_taken', field: 'email' } satisfies ErrorBody, 409);
-    return c.json(signedIn(db, user, now()), 201);
+    return c.json({ ...signedIn(db, user, now()), device: rememberDevice(db, user.id, undefined, now()) }, 201);
   });
 
   app.post('/auth/signin', async (c) => {
     const input = await readCredentials(c);
     if ('error' in input) return c.json(invalidCredentials, 401);
-    if (!countAttempt(db, input.email, now())) {
+    const row = db.prepare('SELECT id, email, password_hash FROM users WHERE email = ?').get(input.email);
+    const knownDevice =
+      row !== undefined && input.device !== undefined && isKnownDevice(db, String(row.id), input.device, now());
+    // A device the account knows counts on its own, whatever address it connects from.
+    const device = knownDevice && input.device ? DEVICE_BUCKET + sha256(input.device) : undefined;
+    const client = countAttempt(db, input.email, device, clientAddress(c, trustProxy), now());
+    if (client === undefined) {
       return c.json({ error: 'too_many_attempts' } satisfies ErrorBody, 429);
     }
-    const row = db.prepare('SELECT id, email, password_hash FROM users WHERE email = ?').get(input.email);
     // An unknown email still pays for one scrypt, so timing does not reveal which emails exist.
     const matches = await verifyPassword(input.password, row ? String(row.password_hash) : await dummyHash());
     if (!row || !matches) return c.json(invalidCredentials, 401);
-    db.prepare('DELETE FROM signin_failures WHERE email = ?').run(input.email);
-    return c.json(signedIn(db, { id: String(row.id), email: String(row.email) }, now()));
+    db.prepare('DELETE FROM signin_failures WHERE email = ? AND address = ?').run(input.email, client);
+    const user = { id: String(row.id), email: String(row.email) };
+    return c.json({ ...signedIn(db, user, now()), device: rememberDevice(db, user.id, knownDevice ? input.device : undefined, now()) });
   });
 
   app.post('/auth/signout', requireUser, (c) => {
@@ -145,7 +175,11 @@ async function readCredentials(c: Context): Promise<Credentials | ErrorBody> {
     return { error: 'invalid_email', field: 'email' };
   }
   if (typeof password !== 'string') return { error: 'weak_password', field: 'password' };
-  return { email: normalised, password };
+  const { device } = body as Record<string, unknown>;
+  // A missing or malformed device token is no token: the device gets a new one.
+  return typeof device === 'string' && DEVICE_SHAPE.test(device)
+    ? { email: normalised, password, device }
+    : { email: normalised, password };
 }
 
 /** Inserts the user and their owner profile; undefined when the email is taken. */
@@ -208,16 +242,114 @@ function sessionForToken(db: DatabaseSync, token: string, at: Date): { user: Use
 
 /**
  * Counts a sign-in attempt for `email` as a failure before its password is checked, so parallel
- * attempts cannot all pass the limit while scrypt runs (a right password clears the count).
- * False when 10 attempts in the last 15 minutes already failed; older ones are deleted.
- * Synchronous from check to insert, so no other request runs in between.
+ * attempts cannot all pass the limit while scrypt runs (a right password clears the count for the
+ * client it was counted under). Returns that client, or undefined when the attempt is refused.
+ * - `device` (`device:<hash>`, for a device the account knows) is counted first: 10 failures per
+ *   email in the last 15 minutes, which nobody else's failures count against, so someone who knows
+ *   a learner's email cannot lock the learner out of a device they signed in on.
+ * - Without one, or once the device has had its 10 (its token may have been read off a shared
+ *   computer), the client address is counted: 10 for this email from this address, and 20 for this
+ *   email from all addresses together.
+ * Nothing counts failures per address over many emails, so a shared address (a carrier NAT) never
+ * blocks the learners behind it. Older rows are deleted. Synchronous from check to insert, so no
+ * other request runs in between.
  */
-function countAttempt(db: DatabaseSync, email: string, at: Date): boolean {
+function countAttempt(db: DatabaseSync, email: string, device: string | undefined, address: string, at: Date): string | undefined {
   db.prepare('DELETE FROM signin_failures WHERE failed_at <= ?').run(at.getTime() - FAILURE_WINDOW);
-  const row = db.prepare('SELECT count(*) AS n FROM signin_failures WHERE email = ?').get(email);
-  if (Number(row?.n) >= MAX_FAILURES) return false;
-  db.prepare('INSERT INTO signin_failures (email, failed_at) VALUES (?, ?)').run(email, at.getTime());
-  return true;
+  const failures = (client: string) =>
+    Number(db.prepare('SELECT count(*) AS n FROM signin_failures WHERE email = ? AND address = ?').get(email, client)?.n);
+  const record = (client: string) => {
+    db.prepare('INSERT INTO signin_failures (email, address, failed_at) VALUES (?, ?, ?)').run(email, client, at.getTime());
+    return client;
+  };
+  if (device !== undefined && failures(device) < MAX_FAILURES) return record(device);
+  if (failures(address) >= MAX_FAILURES) return undefined;
+  const all = db
+    .prepare("SELECT count(*) AS n FROM signin_failures WHERE email = ? AND address NOT LIKE 'device:%'")
+    .get(email);
+  if (Number(all?.n) >= MAX_FAILURES_PER_EMAIL) return undefined;
+  return record(address);
+}
+
+/** Whether `userId` signed up or signed in with `device` in the last 180 days. */
+function isKnownDevice(db: DatabaseSync, userId: string, device: string, at: Date): boolean {
+  const row = db
+    .prepare('SELECT 1 FROM signin_devices WHERE user_id = ? AND device_hash = ? AND seen_at > ?')
+    .get(userId, sha256(device), at.getTime() - DEVICE_DAYS * DAY);
+  return row !== undefined;
+}
+
+/**
+ * Called only after the right password: remembers the device for `userId` and returns its token:
+ * `known`, a token the server already made for this account, or else a new one. A token the
+ * client chose, or one made for another account, is never kept. Only the hash is stored.
+ */
+function rememberDevice(db: DatabaseSync, userId: string, known: string | undefined, at: Date): string {
+  const token = known ?? randomBytes(32).toString('base64url');
+  db.prepare('DELETE FROM signin_devices WHERE seen_at <= ?').run(at.getTime() - DEVICE_DAYS * DAY);
+  db.prepare(
+    'INSERT INTO signin_devices (user_id, device_hash, seen_at) VALUES (?, ?, ?) ON CONFLICT (user_id, device_hash) DO UPDATE SET seen_at = excluded.seen_at',
+  ).run(userId, sha256(token), at.getTime());
+  return token;
+}
+
+/**
+ * The client's address for the rate limits. Forwarded headers count only when `trustProxy`
+ * names the proxy in front (the server must then be reachable only through it); otherwise,
+ * or when the header is missing or blank, the socket peer.
+ */
+function clientAddress(c: Context, trustProxy: TrustProxy | undefined): string {
+  const peer = getConnInfo(c).remote.address ?? 'unknown';
+  let address = peer;
+  if (trustProxy === 'cloudflare') address = c.req.header('cf-connecting-ip')?.trim() || peer;
+  if (trustProxy === 'x-forwarded-for') address = c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim() || peer;
+  return clientKey(address);
+}
+
+/**
+ * One key per client: an IPv4 address written inside IPv6 (mapped, translated or compatible) is
+ * that IPv4 address, and an IPv6 address is its /64 (one home or phone gets a whole /64, so each
+ * of its addresses is not a new client). Anything else is kept as written, trimmed and lowercased.
+ */
+export function clientKey(address: string): string {
+  const text = address.trim().toLowerCase().replace(/^\[(.*)\]$/, '$1').replace(/%.*$/, '');
+  if (!text.includes(':')) return text;
+  const groups = expandIPv6(text);
+  if (!groups) return text;
+  const zero = (from: number, to: number) => groups.slice(from, to).every((group) => group === 0);
+  const dotted = /\d+\.\d+\.\d+\.\d+$/.test(text);
+  const mapped = zero(0, 5) && groups[5] === 0xffff;
+  const translated = zero(0, 4) && groups[4] === 0xffff && groups[5] === 0;
+  if (mapped || translated || (dotted && zero(0, 6))) {
+    return [groups[6] >> 8, groups[6] & 0xff, groups[7] >> 8, groups[7] & 0xff].join('.');
+  }
+  return `${groups.slice(0, 4).map((group) => group.toString(16)).join(':')}::/64`;
+}
+
+/** The 8 groups of an IPv6 address (a final dotted IPv4 part is two groups), or undefined when it is not one. */
+function expandIPv6(text: string): number[] | undefined {
+  let rest = text;
+  const tail: string[] = [];
+  const ipv4 = /(?:^|:)(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(text);
+  if (ipv4) {
+    const bytes = ipv4.slice(1).map(Number);
+    if (bytes.some((byte) => byte > 255)) return undefined;
+    // What is before the IPv4 part, keeping a "::" that ends it but not a single ":".
+    rest = text.slice(0, text.length - ipv4[0].length + (ipv4[0].startsWith(':') ? 1 : 0));
+    if (rest.endsWith(':') && !rest.endsWith('::')) rest = rest.slice(0, -1);
+    tail.push(((bytes[0] << 8) | bytes[1]).toString(16), ((bytes[2] << 8) | bytes[3]).toString(16));
+  }
+  const halves = rest.split('::');
+  if (halves.length > 2) return undefined;
+  const part = (half: string) => (half === '' ? [] : half.split(':'));
+  const head = part(halves[0]);
+  const after = halves.length === 2 ? [...part(halves[1]), ...tail] : [];
+  const before = halves.length === 2 ? head : [...head, ...tail];
+  const missing = 8 - before.length - after.length;
+  if (halves.length === 1 ? missing !== 0 : missing < 1) return undefined;
+  const groups = [...before, ...Array<string>(halves.length === 2 ? missing : 0).fill('0'), ...after];
+  if (!groups.every((group) => /^[0-9a-f]{1,4}$/.test(group))) return undefined;
+  return groups.map((group) => parseInt(group, 16));
 }
 
 /**
