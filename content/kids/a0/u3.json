@@ -128,7 +128,7 @@
         { "speaker": "A", "en": "One, two, three, four...", "vi": "Một, hai, ba, bốn..." },
         { "speaker": "B", "en": "Five, six!", "vi": "Năm, sáu!" }
       ],
-      "question": "Bạn thứ hai đếm tiếp những số nào?",
+      "question": "Bố đếm tiếp những số nào?",
       "options": ["năm, sáu", "bốn, năm", "sáu, bảy", "ba, bốn"],
       "answer": "năm, sáu"
     }

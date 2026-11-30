@@ -6,7 +6,7 @@
   "title": "Bốn mùa",
   "picture": "maple_leaf",
   "goals": [
-    "Con gọi được tên bốn mùa: xuân, hạ, thu, đông",
+    "Con gọi được tên bốn mùa: xuân, hè, thu, đông",
     "Con nói được mỗi mùa trời thế nào: “In summer, it's hot.”"
   ],
   "note_vi": "Nói về một mùa, tiếng Anh dùng “in”: “in summer” (vào mùa hè). Cụm này đứng đầu hay cuối câu đều được: “In summer, it's hot.” hoặc “It's hot in summer.” (Mùa hè trời nóng.). Trước tên mùa không cần “the”. Người Anh gọi mùa thu là “autumn”, người Mỹ hay gọi là “fall”. Miền Nam nước mình chỉ có mùa mưa và mùa khô; bố mẹ có thể kể cho con nghe về bốn mùa ở miền Bắc.",
@@ -23,7 +23,7 @@
       "id": "kids-a2-u20-summer",
       "en": "summer",
       "vi": "mùa hè",
-      "picture": "sunflower",
+      "picture": "beach_with_umbrella",
       "example": { "en": "In summer, it's hot.", "vi": "Mùa hè trời nóng." }
     },
     {
@@ -122,7 +122,10 @@
       "type": "build_sentence",
       "prompt": "Mùa con thích nhất là mùa xuân.",
       "tiles": ["season", "is", "My", "spring", "favourite", "summer"],
-      "answer": ["My", "favourite", "season", "is", "spring"]
+      "answer": ["My", "favourite", "season", "is", "spring"],
+      "accepted": [
+        ["spring", "is", "My", "favourite", "season"]
+      ]
     },
     {
       "id": "kids-a2-u20-e11",
@@ -147,10 +150,10 @@
       "id": "kids-a2-u20-e14",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "My favourite season is winter.", "vi": "Mùa mình thích nhất là mùa đông." },
-        { "speaker": "B", "en": "Winter? It's cold! My favourite season is summer.", "vi": "Mùa đông á? Lạnh lắm! Mùa mình thích nhất là mùa hè." }
+        { "speaker": "A", "en": "My favourite season is winter.", "vi": "Con thích nhất là mùa đông." },
+        { "speaker": "B", "en": "Winter? It's cold! My favourite season is summer.", "vi": "Mùa đông á? Lạnh lắm! Bố thích nhất là mùa hè." }
       ],
-      "question": "Bạn thứ hai thích mùa nào nhất?",
+      "question": "Bố thích mùa nào nhất?",
       "options": ["mùa đông", "mùa hè", "mùa xuân", "mùa thu"],
       "answer": "mùa hè"
     },

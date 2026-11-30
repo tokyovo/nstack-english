@@ -7,9 +7,9 @@
   "picture": "bus",
   "goals": [
     "Con gọi được tên các loại xe: xe buýt, xe đạp, xe máy, tắc-xi, xe tải, trực thăng",
-    "Con hỏi và nói được đi học bằng gì: “I go to school by bus.”"
+    "Con hỏi và nói được đến trường bằng gì: “I go to school by bus.”, “I walk to school.”"
   ],
-  "note_vi": "“I go to school by ...” nghĩa là “Con đi học bằng ...”. Sau “by” là tên xe, không có “a”: “by bus”, “by bike”, không nói “by a bus”. Đi bộ thì nói “on foot”: “I go to school on foot.”. Con đã học “car”, “train”, “plane”, “boat” ở bài Đồ chơi; chúng cũng đi với “by”: “by car”. Hỏi bạn: “How do you go to school?” (Bạn đi học bằng gì?).",
+  "note_vi": "“I go to school by ...” nghĩa là “Con đi học bằng ...”. Sau “by” là tên xe, không có “a”: “by bus”, “by bike”, không nói “by a bus”. Đi bộ thì nói “I walk to school.” (Con đi bộ đến trường.). Con đã học “car”, “train”, “plane”, “boat” ở bài Đồ chơi; chúng cũng đi với “by”: “by car”. Hỏi ai đó: “How do you get to school?” (Bạn đến trường bằng gì?); trả lời ngắn cũng được: “By bus!”. Hỏi lại người kia thì nói “How about you?” (Còn bạn?).",
   "source": "original",
   "words": [
     {
@@ -43,11 +43,10 @@
     },
     { "id": "kids-a1-u17-helicopter", "en": "helicopter", "vi": "máy bay trực thăng", "picture": "helicopter" },
     {
-      "id": "kids-a1-u17-on-foot",
-      "en": "on foot",
-      "vi": "đi bộ",
-      "picture": "person_walking",
-      "example": { "en": "I go to school on foot.", "vi": "Con đi bộ đến trường." }
+      "id": "kids-a1-u17-i-walk-to-school",
+      "en": "I walk to school.",
+      "vi": "Con đi bộ đến trường.",
+      "picture": "person_walking"
     },
     {
       "id": "kids-a1-u17-i-go-to-school-by",
@@ -58,11 +57,13 @@
       "example": { "en": "I go to school by bike.", "vi": "Con đi học bằng xe đạp." }
     },
     {
-      "id": "kids-a1-u17-how-do-you-go-to-school",
-      "en": "How do you go to school?",
-      "vi": "Con đi học bằng gì?",
-      "abstract": true
-    }
+      "id": "kids-a1-u17-how-do-you-get-to-school",
+      "en": "How do you get to school?",
+      "vi": "Con đến trường bằng gì?",
+      "abstract": true,
+      "example": { "en": "How do you get to school? By bus?", "vi": "Con đến trường bằng gì? Bằng xe buýt à?" }
+    },
+    { "id": "kids-a1-u17-how-about-you", "en": "How about you?", "vi": "Còn bạn thì sao?", "abstract": true }
   ],
   "exercises": [
     {
@@ -117,9 +118,9 @@
     {
       "id": "kids-a1-u17-e08",
       "type": "choose_meaning",
-      "prompt": "kids-a1-u17-on-foot",
-      "options": ["xe đạp", "đi bộ", "xe máy"],
-      "answer": "đi bộ"
+      "prompt": "kids-a1-u17-i-walk-to-school",
+      "options": ["Con đi xe đạp đến trường.", "Con đi bộ đến trường.", "Con đi xe buýt đến trường."],
+      "answer": "Con đi bộ đến trường."
     },
     {
       "id": "kids-a1-u17-e09",
@@ -150,18 +151,18 @@
     {
       "id": "kids-a1-u17-e13",
       "type": "speak",
-      "text": "How do you go to school?",
-      "vi": "Bạn đi học bằng gì?"
+      "text": "I walk to school.",
+      "vi": "Con đi bộ đến trường."
     },
     {
       "id": "kids-a1-u17-e14",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "How do you go to school?", "vi": "Bạn đi học bằng gì?" },
-        { "speaker": "B", "en": "I go to school by motorbike. How do you go to school?", "vi": "Mình đi học bằng xe máy. Còn bạn đi học bằng gì?" },
-        { "speaker": "A", "en": "I go to school on foot.", "vi": "Mình đi bộ đến trường." }
+        { "speaker": "A", "en": "How do you get to school?", "vi": "Thầy đến trường bằng gì ạ?" },
+        { "speaker": "B", "en": "By motorbike! How about you?", "vi": "Thầy đi xe máy. Còn con?" },
+        { "speaker": "A", "en": "I walk to school.", "vi": "Con đi bộ đến trường ạ." }
       ],
-      "question": "Bạn thứ hai đi học bằng gì?",
+      "question": "Thầy giáo đến trường bằng gì?",
       "options": ["đi bộ", "xe máy", "xe buýt", "xe đạp"],
       "answer": "xe máy"
     },
@@ -169,10 +170,10 @@
       "id": "kids-a1-u17-e15",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Look! A big truck!", "vi": "Nhìn kìa! Một chiếc xe tải to!" },
-        { "speaker": "B", "en": "It's a bus! A yellow bus!", "vi": "Xe buýt đấy! Xe buýt màu vàng!" }
+        { "speaker": "A", "en": "Look! A big truck!", "vi": "Bố nhìn kìa! Một chiếc xe tải to!" },
+        { "speaker": "B", "en": "No, it's a bus! A yellow bus!", "vi": "Không phải, xe buýt đấy con! Xe buýt màu vàng!" }
       ],
-      "question": "Bạn thứ hai nói đó là xe gì?",
+      "question": "Bố nói đó là xe gì?",
       "options": ["xe tải to", "xe buýt màu vàng", "xe buýt màu đỏ", "xe tắc-xi màu vàng"],
       "answer": "xe buýt màu vàng"
     }

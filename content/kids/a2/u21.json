@@ -3,15 +3,15 @@
   "track": "kids",
   "level": "a2",
   "number": 21,
-  "title": "Kỳ nghỉ của em",
-  "picture": "beach_with_umbrella",
+  "title": "Kỳ nghỉ của con",
+  "picture": "umbrella_on_ground",
   "goals": [
     "Con kể được kỳ nghỉ của mình đã đi đâu, thấy gì: “I went to the beach.”, “I saw the sea.”",
     "Con nói được kỳ nghỉ thế nào: “It was fun!”"
   ],
   "note_vi": "Kể chuyện đã qua, tiếng Việt chỉ cần thêm “đã” hay “hôm qua”, còn tiếng Anh đổi chính từ chỉ việc làm: “go” (đi) thành “went” (đã đi), “see” (thấy) thành “saw” (đã thấy), “is” thành “was”: “It was fun!” (Vui lắm!). Khi hỏi “Where did you go?” (Con đã đi đâu?) thì “go” giữ nguyên, vì “did” đã cho biết là chuyện đã qua. Sau kỳ nghỉ, bố mẹ hỏi “Where did you go?”, con kể “I went to ... I saw ...”.",
   "source": "original",
-  "names": ["Tom", "Sa Pa"],
+  "names": ["Sa Pa"],
   "words": [
     {
       "id": "kids-a2-u21-holiday",
@@ -24,7 +24,7 @@
       "id": "kids-a2-u21-beach",
       "en": "beach",
       "vi": "bãi biển",
-      "picture": "beach_with_umbrella",
+      "picture": "umbrella_on_ground",
       "example": { "en": "I went to the beach.", "vi": "Con đã đi biển." }
     },
     {
@@ -32,7 +32,7 @@
       "en": "sea",
       "vi": "biển",
       "picture": "water_wave",
-      "example": { "en": "I saw the sea.", "vi": "Con đã được ngắm biển." }
+      "example": { "en": "I saw the sea.", "vi": "Con đã nhìn thấy biển." }
     },
     {
       "id": "kids-a2-u21-mountain",
@@ -157,10 +157,10 @@
       "id": "kids-a2-u21-e14",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Where did you go?", "vi": "Bạn đã đi đâu chơi?" },
-        { "speaker": "B", "en": "I went to Sa Pa. I saw a big mountain.", "vi": "Mình đã đi Sa Pa. Mình thấy một ngọn núi to." },
-        { "speaker": "A", "en": "Was it cold?", "vi": "Ở đó có lạnh không?" },
-        { "speaker": "B", "en": "Yes! It was cold. It was fun!", "vi": "Có! Lạnh lắm. Mà vui lắm!" }
+        { "speaker": "A", "en": "Where did you go on holiday?", "vi": "Kỳ nghỉ vừa rồi chú đi đâu thế ạ?" },
+        { "speaker": "B", "en": "I went to Sa Pa. I saw a big mountain.", "vi": "Chú đi Sa Pa. Chú thấy một ngọn núi to lắm." },
+        { "speaker": "A", "en": "Was it cold?", "vi": "Ở đó có lạnh không ạ?" },
+        { "speaker": "B", "en": "Yes, it was cold! But it was fun!", "vi": "Có! Lạnh lắm. Nhưng vui lắm!" }
       ],
       "question": "Ở Sa Pa trời thế nào?",
       "options": ["nóng", "ấm", "lạnh", "mưa nhiều"],
@@ -170,11 +170,11 @@
       "id": "kids-a2-u21-e15",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Where did you go, Tom?", "vi": "Tom đã đi đâu chơi thế?" },
-        { "speaker": "B", "en": "I went to the beach. I saw a big fish in the sea!", "vi": "Mình đã đi biển. Mình thấy một con cá to dưới biển!" }
+        { "speaker": "A", "en": "Where did you go, Grandpa?", "vi": "Ông đã đi đâu thế ạ?" },
+        { "speaker": "B", "en": "I went to the beach. I saw a big fish in the sea!", "vi": "Ông đi biển. Ông thấy một con cá to dưới biển!" }
       ],
-      "question": "Tom đã thấy gì dưới biển?",
-      "options": ["một vỏ ốc", "một con cá to", "một con vịt", "một chiếc thuyền"],
+      "question": "Ông đã thấy gì dưới biển?",
+      "options": ["một vỏ ốc", "một con cá to", "một con cá nhỏ", "một chiếc thuyền"],
       "answer": "một con cá to"
     },
     {

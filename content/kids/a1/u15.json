@@ -3,13 +3,13 @@
   "track": "kids",
   "level": "a1",
   "number": 15,
-  "title": "Nhà của em",
+  "title": "Nhà của con",
   "picture": "house_with_garden",
   "goals": [
     "Con gọi được tên các phòng và đồ vật trong nhà",
     "Con hỏi và trả lời được một thứ ở đâu: “Where's the cat?” “It's in the kitchen.”"
   ],
-  "note_vi": "“Where's the ...?” nghĩa là “... đâu rồi?”; “Where's” là cách nói nhanh của “Where is”. Trả lời: “It's in the ...” (Nó ở trong ...). Khi cả hai người đều biết đang nói con mèo nào, cái cửa nào, tiếng Anh thêm “the”: “the cat”, “the door”. Chỗ ở đứng cuối câu: “It's in the kitchen.”. Bố mẹ giấu một món đồ chơi, con hỏi “Where's the ball?” rồi đi tìm.",
+  "note_vi": "“Where's the ...?” nghĩa là “... đâu rồi?”; “Where's” là cách nói nhanh của “Where is”. Trả lời: “It's in the ...” (Nó ở trong ...). Khi cả hai người đều biết đang nói con mèo nào, cái cửa nào, tiếng Anh thêm “the”: “the cat”, “the door”. Từ chỉ nơi chốn đứng cuối câu: “It's in the kitchen.”. Bố mẹ giấu một món đồ chơi, con hỏi “Where's the ball?” rồi đi tìm.",
   "source": "original",
   "words": [
     {
@@ -23,14 +23,14 @@
       "id": "kids-a1-u15-bedroom",
       "en": "bedroom",
       "vi": "phòng ngủ",
-      "picture": "bed",
+      "picture": "person_in_bed",
       "example": { "en": "It's in the bedroom.", "vi": "Nó ở trong phòng ngủ." }
     },
     {
       "id": "kids-a1-u15-kitchen",
       "en": "kitchen",
       "vi": "nhà bếp",
-      "picture": "cooking",
+      "picture": "shallow_pan_of_food",
       "example": { "en": "Mom is in the kitchen.", "vi": "Mẹ đang ở trong bếp." }
     },
     { "id": "kids-a1-u15-bathroom", "en": "bathroom", "vi": "phòng tắm", "picture": "bathtub" },
@@ -172,7 +172,7 @@
       "type": "listen_dialogue",
       "lines": [
         { "speaker": "A", "en": "Dad, where's my book?", "vi": "Bố ơi, sách của con đâu rồi?" },
-        { "speaker": "B", "en": "It's in your bag. Open your bag!", "vi": "Nó ở trong cặp của con ấy. Con mở cặp ra xem!" }
+        { "speaker": "B", "en": "It's in your bag. Look in your bag!", "vi": "Nó ở trong cặp của con ấy. Con xem trong cặp ấy!" }
       ],
       "question": "Quyển sách ở đâu?",
       "options": ["trong nhà bếp", "trong phòng ngủ", "trong cặp sách", "trên ghế"],

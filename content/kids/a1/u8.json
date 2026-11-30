@@ -131,8 +131,8 @@
       "id": "kids-a1-u8-e15",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Is this your pen?", "vi": "Đây là bút bi của bạn à?" },
-        { "speaker": "B", "en": "It's a pencil. My pencil!", "vi": "Đó là bút chì. Bút chì của mình!" }
+        { "speaker": "A", "en": "Is this your pen?", "vi": "Đây là bút bi của bố ạ?" },
+        { "speaker": "B", "en": "No, it's a pencil. It's my pencil!", "vi": "Không phải, đây là bút chì. Bút chì của bố đấy!" }
       ],
       "question": "Đồ vật đó là gì?",
       "options": ["bút bi", "bút chì", "thước kẻ", "bút sáp màu"],

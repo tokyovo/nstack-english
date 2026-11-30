@@ -30,7 +30,7 @@
       "id": "kids-a2-u19-play-football",
       "en": "play football",
       "vi": "đá bóng",
-      "picture": "soccer_ball",
+      "picture": "goal_net",
       "example": { "en": "Let's play football!", "vi": "Mình đá bóng đi!" }
     },
     {
@@ -164,23 +164,23 @@
       "id": "kids-a2-u19-e14",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Can you swim?", "vi": "Bạn có biết bơi không?" },
-        { "speaker": "B", "en": "Yes, I can. Can you swim?", "vi": "Có, mình biết. Bạn có biết bơi không?" },
-        { "speaker": "A", "en": "No, I can't.", "vi": "Không, mình không biết." }
+        { "speaker": "A", "en": "Can you swim?", "vi": "Bố có biết bơi không?" },
+        { "speaker": "B", "en": "Yes, I can! Can you?", "vi": "Có, bố biết! Còn con?" },
+        { "speaker": "A", "en": "No, I can't.", "vi": "Không, con không biết." }
       ],
       "question": "Ai biết bơi?",
-      "options": ["chỉ bạn thứ nhất", "chỉ bạn thứ hai", "cả hai bạn", "không bạn nào"],
-      "answer": "chỉ bạn thứ hai"
+      "options": ["chỉ con", "chỉ bố", "cả hai bố con", "không ai"],
+      "answer": "chỉ bố"
     },
     {
       "id": "kids-a2-u19-e15",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Can you ride a bike?", "vi": "Bạn có biết đi xe đạp không?" },
-        { "speaker": "B", "en": "No, I can't. I can play football!", "vi": "Không, mình không biết. Mình biết đá bóng!" },
-        { "speaker": "A", "en": "Let's play football!", "vi": "Mình đá bóng đi!" }
+        { "speaker": "A", "en": "Can you ride a bike?", "vi": "Bố có biết đi xe đạp không?" },
+        { "speaker": "B", "en": "No, I can't. But I can play football!", "vi": "Không, bố không biết. Nhưng bố biết đá bóng!" },
+        { "speaker": "A", "en": "Let's play football!", "vi": "Mình đá bóng đi bố!" }
       ],
-      "question": "Bạn thứ hai biết làm gì?",
+      "question": "Bố biết làm gì?",
       "options": ["đi xe đạp", "bơi", "đá bóng", "nhảy múa"],
       "answer": "đá bóng"
     },

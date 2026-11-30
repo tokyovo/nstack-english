@@ -133,11 +133,11 @@
       "id": "kids-a1-u7-e15",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "I have a robot.", "vi": "Mình có một con rô-bốt." },
-        { "speaker": "B", "en": "I have a drum. Let's play!", "vi": "Mình có một cái trống. Mình chơi đi!" },
-        { "speaker": "A", "en": "Let's play!", "vi": "Chơi thôi!" }
+        { "speaker": "A", "en": "I have a robot.", "vi": "Con có một con rô-bốt." },
+        { "speaker": "B", "en": "I have a drum. Let's play!", "vi": "Bố có một cái trống. Mình chơi nhé!" },
+        { "speaker": "A", "en": "Let's play!", "vi": "Chơi thôi bố!" }
       ],
-      "question": "Bạn thứ hai có đồ chơi gì?",
+      "question": "Bố có đồ chơi gì?",
       "options": ["con rô-bốt", "cái trống", "quả bóng", "ô tô"],
       "answer": "cái trống"
     }

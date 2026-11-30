@@ -13,7 +13,7 @@
       "id": "kids-a0-u12-hat",
       "en": "hat",
       "vi": "cái mũ (cái nón)",
-      "picture": "womans_hat",
+      "picture": "billed_cap",
       "example": { "en": "It's a red hat.", "vi": "Đó là cái mũ đỏ." }
     },
     {
@@ -112,7 +112,10 @@
       "prompt": "Con đi giày vào nào!",
       "tiles": ["your", "Put", "shoes", "on", "hat"],
       "answer": ["Put", "on", "your", "shoes"],
-      "fixedOrder": "“Put on” (mặc vào, đi vào) là một cụm đứng đầu câu; “on” ở đây không chỉ chỗ nên không chuyển xuống cuối."
+      "accepted": [
+        ["Put", "your", "shoes", "on"]
+      ],
+      "fixedOrder": "“on” ở đây đi với “put” (mặc vào, đi vào), không chỉ chỗ, nên không đưa lên đầu câu; “Put your shoes on” cũng đúng."
     },
     {
       "id": "kids-a0-u12-e11",
@@ -130,11 +133,10 @@
       "id": "kids-a0-u12-e13",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Put on your hat!", "vi": "Con đội mũ vào nào!" },
-        { "speaker": "B", "en": "A red hat?", "vi": "Mũ đỏ ạ?" },
-        { "speaker": "A", "en": "A yellow hat!", "vi": "Mũ vàng con ạ!" }
+        { "speaker": "A", "en": "A red hat?", "vi": "Mũ đỏ hả bố?" },
+        { "speaker": "B", "en": "No, your yellow hat! Put on your yellow hat!", "vi": "Không, mũ vàng của con cơ! Con đội mũ vàng vào nào!" }
       ],
-      "question": "Mẹ bảo con đội mũ màu gì?",
+      "question": "Bố bảo con đội mũ màu gì?",
       "options": ["màu đỏ", "màu vàng", "màu xanh lá", "màu trắng"],
       "answer": "màu vàng"
     },

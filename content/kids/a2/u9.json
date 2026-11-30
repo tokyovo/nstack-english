@@ -139,11 +139,10 @@
       "id": "kids-a2-u9-e16",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Good morning! Get up!", "vi": "Chào buổi sáng! Dậy thôi con!" },
-        { "speaker": "B", "en": "Good morning, Mom!", "vi": "Con chào mẹ buổi sáng!" },
-        { "speaker": "A", "en": "Let's eat breakfast!", "vi": "Mình ăn sáng nào!" }
+        { "speaker": "A", "en": "Good morning, Dad!", "vi": "Con chào bố ạ!" },
+        { "speaker": "B", "en": "Good morning! Let's eat breakfast!", "vi": "Chào con! Mình ăn sáng nào!" }
       ],
-      "question": "Mẹ rủ con làm gì?",
+      "question": "Bố rủ con làm gì?",
       "options": ["ăn sáng", "ăn trưa", "đi ngủ", "ăn tối"],
       "answer": "ăn sáng"
     }

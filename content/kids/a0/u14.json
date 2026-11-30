@@ -9,7 +9,7 @@
     "Con gọi được tên mặt trời, mưa, mây, gió, tuyết",
     "Con nói được trời nóng hay lạnh: “It's hot!”, “It's cold!”"
   ],
-  "note_vi": "Nói trời nóng hay lạnh, tiếng Anh bắt đầu bằng “It's”: “It's hot!” (Nóng quá!), “It's cold!” (Lạnh quá!). Ở đây “It's” chỉ trời, không chỉ con vật hay đồ vật nào. Mỗi sáng bố mẹ cùng con nhìn ra cửa sổ và nói: “Look! Rain!” (Nhìn kìa! Mưa!).",
+  "note_vi": "Nói trời nóng hay lạnh, tiếng Anh bắt đầu bằng “It's”: “It's hot!” (Nóng quá!), “It's cold!” (Lạnh quá!). Ở đây “It's” chỉ trời, không chỉ con vật hay đồ vật nào. Mỗi sáng bố mẹ cùng con nhìn ra cửa sổ và nói điều con thấy: “Look! Rain!”, “Look! Sun!”.",
   "source": "original",
   "words": [
     { "id": "kids-a0-u14-sun", "en": "sun", "vi": "mặt trời", "picture": "sun" },
@@ -149,11 +149,11 @@
       "id": "kids-a0-u14-e14",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "It's hot!", "vi": "Nóng quá!" },
-        { "speaker": "B", "en": "Look! A big cloud!", "vi": "Nhìn kìa! Một đám mây to!" }
+        { "speaker": "A", "en": "It's hot!", "vi": "Nóng quá bố ơi!" },
+        { "speaker": "B", "en": "Look! A big cloud!", "vi": "Con nhìn kìa! Một đám mây to!" }
       ],
-      "question": "Người thứ hai chỉ cho người kia xem gì?",
-      "options": ["mặt trời", "một đám mây to", "mưa", "tuyết"],
+      "question": "Bố chỉ cho con xem gì?",
+      "options": ["mặt trời", "một đám mây to", "một đám mây nhỏ", "mưa"],
       "answer": "một đám mây to"
     }
   ]

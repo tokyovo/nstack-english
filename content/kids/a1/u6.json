@@ -149,11 +149,11 @@
       "id": "kids-a1-u6-e15",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "This is my family.", "vi": "Đây là gia đình của mình." },
-        { "speaker": "B", "en": "Baby?", "vi": "Em bé à?" },
-        { "speaker": "A", "en": "My sister!", "vi": "Em gái của mình đấy!" }
+        { "speaker": "A", "en": "This is my family.", "vi": "Đây là gia đình của con ạ." },
+        { "speaker": "B", "en": "Is this your baby brother?", "vi": "Đây là em trai của con à?" },
+        { "speaker": "A", "en": "No, this is my baby sister!", "vi": "Không ạ, đây là em gái con!" }
       ],
-      "question": "Em bé là ai của bạn A?",
+      "question": "Em bé là ai của bạn nhỏ?",
       "options": ["em trai", "em gái", "mẹ", "bà"],
       "answer": "em gái"
     }

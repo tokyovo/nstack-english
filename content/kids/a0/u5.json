@@ -130,11 +130,11 @@
       "id": "kids-a0-u5-e15",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Touch your nose!", "vi": "Con chạm vào mũi nào!" },
-        { "speaker": "B", "en": "Nose! Touch your ear!", "vi": "Mũi đây! Mẹ chạm vào tai nào!" },
+        { "speaker": "A", "en": "Touch your nose!", "vi": "Bố chạm vào mũi đi!" },
+        { "speaker": "B", "en": "Nose! Touch your ear!", "vi": "Mũi đây! Giờ con chạm vào tai nào!" },
         { "speaker": "A", "en": "Ear!", "vi": "Tai đây!" }
       ],
-      "question": "Bạn thứ hai bảo chạm vào đâu?",
+      "question": "Bố bảo chạm vào đâu?",
       "options": ["mũi", "tai", "mắt", "miệng"],
       "answer": "tai"
     }

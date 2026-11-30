@@ -3,7 +3,7 @@
   "track": "kids",
   "level": "a0",
   "number": 13,
-  "title": "Hình khối",
+  "title": "Hình dạng",
   "picture": "star",
   "goals": [
     "Con gọi được tên năm hình: tròn, vuông, tam giác, ngôi sao, trái tim",
@@ -144,7 +144,7 @@
       "type": "listen_dialogue",
       "lines": [
         { "speaker": "A", "en": "A big heart?", "vi": "Trái tim to à?" },
-        { "speaker": "B", "en": "A small heart. A pink heart!", "vi": "Trái tim nhỏ. Trái tim màu hồng!" }
+        { "speaker": "B", "en": "No, a small heart! A pink heart!", "vi": "Không, trái tim nhỏ! Trái tim màu hồng!" }
       ],
       "question": "Trái tim như thế nào?",
       "options": ["nhỏ, màu hồng", "to, màu hồng", "nhỏ, màu đỏ", "to, màu đỏ"],

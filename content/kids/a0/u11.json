@@ -3,10 +3,10 @@
   "track": "kids",
   "level": "a0",
   "number": 11,
-  "title": "Đồ ăn của em",
+  "title": "Đồ ăn của con",
   "picture": "steaming_bowl",
   "goals": ["Con gọi được tên bảy món ăn, đồ uống quen thuộc", "Con nói được “I like ...” để kể món mình thích"],
-  "note_vi": "“I like ...” nghĩa là “Con thích ...”. Với cơm, bánh mì, sữa, nước thì không thêm “a”: “I like bread.”, không nói “I like a bread.”. Trong bữa ăn, bố mẹ hỏi “Rice?”, “Milk?”, con trả lời “I like rice!”.",
+  "note_vi": "“I like ...” nghĩa là “Con thích ...”. Với cơm, bánh mì, sữa, nước thì không thêm “a”: “I like bread.”, không nói “I like a bread.”. Muốn xin gì, con nói tên món rồi thêm “please”: “Water, please!” (Con xin nước ạ!). “No” nghĩa là “không”. Trong bữa ăn, bố mẹ chỉ vào từng món và hỏi “Rice?”, “Milk?”, con nói “Rice! I like rice!”.",
   "source": "original",
   "words": [
     {
@@ -53,6 +53,20 @@
       "abstract": true,
       "audio": "I like",
       "example": { "en": "I like cake!", "vi": "Con thích bánh ngọt!" }
+    },
+    {
+      "id": "kids-a0-u11-please",
+      "en": "please",
+      "vi": "ạ (khi xin hay nhờ)",
+      "abstract": true,
+      "example": { "en": "Milk, please!", "vi": "Con xin sữa ạ!" }
+    },
+    {
+      "id": "kids-a0-u11-no",
+      "en": "no",
+      "vi": "không",
+      "abstract": true,
+      "example": { "en": "No, rice, please!", "vi": "Không ạ, con xin cơm cơ!" }
     }
   ],
   "exercises": [
@@ -154,10 +168,11 @@
       "id": "kids-a0-u11-e14",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Milk?", "vi": "Con uống sữa nhé?" },
-        { "speaker": "B", "en": "Water. I like water.", "vi": "Con uống nước ạ. Con thích nước." }
+        { "speaker": "A", "en": "Water, please!", "vi": "Bố ơi, con xin nước ạ!" },
+        { "speaker": "B", "en": "Milk?", "vi": "Sữa à?" },
+        { "speaker": "A", "en": "No, water, please! I like water.", "vi": "Không ạ, con uống nước cơ! Con thích uống nước." }
       ],
-      "question": "Con muốn uống gì?",
+      "question": "Bạn ấy muốn uống gì?",
       "options": ["sữa", "nước", "nước cam", "không uống gì"],
       "answer": "nước"
     }

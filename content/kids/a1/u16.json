@@ -150,7 +150,7 @@
       "id": "kids-a1-u16-e14",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Where's my kite?", "vi": "Con diều của mình đâu rồi?" },
+        { "speaker": "A", "en": "Where's my kite?", "vi": "Bố ơi, diều của con đâu rồi?" },
         { "speaker": "B", "en": "Look! It's in the tree!", "vi": "Nhìn kìa! Nó mắc trên cây!" }
       ],
       "question": "Con diều ở đâu?",
@@ -161,10 +161,10 @@
       "id": "kids-a1-u16-e15",
       "type": "listen_dialogue",
       "lines": [
-        { "speaker": "A", "en": "Let's run!", "vi": "Mình chạy đi!" },
-        { "speaker": "B", "en": "Let's play on the slide!", "vi": "Mình chơi cầu trượt đi!" }
+        { "speaker": "A", "en": "Let's run!", "vi": "Mình chạy đi bố!" },
+        { "speaker": "B", "en": "Let's play on the slide!", "vi": "Mình chơi cầu trượt đi con!" }
       ],
-      "question": "Bạn thứ hai rủ chơi gì?",
+      "question": "Bố rủ con chơi gì?",
       "options": ["chạy", "nhảy", "cầu trượt", "thả diều"],
       "answer": "cầu trượt"
     }

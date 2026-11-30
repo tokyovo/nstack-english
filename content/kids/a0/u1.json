@@ -140,7 +140,7 @@
         { "speaker": "A", "en": "What's this?", "vi": "Đây là con gì?" },
         { "speaker": "B", "en": "It's a duck.", "vi": "Đó là con vịt." }
       ],
-      "question": "Bạn nhỏ nói đó là con gì?",
+      "question": "Đó là con gì?",
       "options": ["con gà", "con vịt", "con chim", "con cá"],
       "answer": "con vịt"
     }
