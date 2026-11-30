@@ -275,7 +275,7 @@ describe('review session: phrases and sentences', () => {
     const right = (days: number) => ({ at: new Date(Date.parse(COMPLETED) + days * DAY).toISOString(), correct: true });
     for (const word of cafe.words) progress.answers[word.id] = [right(0.5), right(0.6)];
     // The sentence is answered so it is not due at the same time.
-    progress.answers['everyday-a0-u5-e04'] = [right(0.6)];
+    progress.answers['everyday-a0-u5-e04#sentence'] = [right(0.6)];
     return progress;
   }
   const phrasesDue = new Date(Date.parse(COMPLETED) + 0.6 * DAY + 10 * MINUTE);
@@ -331,11 +331,11 @@ describe('review session: phrases and sentences', () => {
 
   it('asks a due sentence as its build_sentence exercise again, its tiles reshuffled', () => {
     const [item] = reviewSession(completed('everyday-a0-u5'), [cafe], aDayLater, () => 0.99).filter(
-      (entry) => entry.itemId === 'everyday-a0-u5-e04'
+      (entry) => entry.itemId === 'everyday-a0-u5-e04#sentence'
     );
 
     expect(item.exercise).toMatchObject({
-      id: 'everyday-a0-u5-e04',
+      id: 'everyday-a0-u5-e04#sentence',
       type: 'build_sentence',
       prompt: 'Tôi thích trà.',
       answer: ['I', 'like', 'tea'],
@@ -352,7 +352,7 @@ describe('review session: phrases and sentences', () => {
       'everyday-a0-u5-coffee': 3,
       'everyday-a0-u5-tea': 3,
       'everyday-a0-u5-water': 3,
-      'everyday-a0-u5-e04': 2,
+      'everyday-a0-u5-e04#sentence': 2,
       'everyday-a0-u5-coffee#example': 1,
       'everyday-a0-u5-tea#example': 1,
       'everyday-a0-u5-water#example': 1,
@@ -381,5 +381,29 @@ describe('review session: phrases and sentences', () => {
     const session = reviewSession(completed('work-a0-u4'), [shown], aDayLater, first, { speak: true });
 
     expect(session[0].exercise).toMatchObject({ type: 'speak', text: 'Hi there, everyone' });
+  });
+
+  it('never offers a phrase that reads and sounds as the answer does, only its punctuation differing', () => {
+    const counting: Unit = { ...unit('everyday-a0-u6', [
+      ['Nine', 'Chín'],
+      ['Ten', 'Mười'],
+      ['Seven', 'Bảy'],
+      ['Six', 'Sáu'],
+    ]) };
+    const examples = ['Eight, nine, ten.', 'Eight, nine, ten!', 'Seven, eight, nine.', 'Six, seven, eight.'];
+    counting.words = counting.words.map((word, i) => ({ ...word, example: { en: examples[i], vi: examples[i] } }));
+    const progress = completed('everyday-a0-u6');
+    const right = (days: number) => ({ at: new Date(Date.parse(COMPLETED) + days * DAY).toISOString(), correct: true });
+    for (const word of counting.words) progress.answers[word.id] = [right(0.5), right(0.6)];
+
+    for (const pickAt of [0, 0.3, 0.6, 0.9]) {
+      const session = reviewSession(progress, [counting], phrasesDue, () => pickAt);
+      for (const { exercise } of session) {
+        if (exercise.type !== 'listen_choose' && exercise.type !== 'choose_english') continue;
+        const normal = (text: string) => text.replace(/[.!?]$/, '');
+        const same = exercise.options.filter((option) => normal(option) === normal(exercise.answer));
+        expect(same).toEqual([exercise.answer]);
+      }
+    }
   });
 });

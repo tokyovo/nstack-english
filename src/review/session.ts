@@ -4,6 +4,7 @@
 // tiles. Options come only from items the learner has met in the same track. Where the device can
 // hear speech, one word or phrase per session is said aloud instead.
 import { isTemplate, wordAudio, type Exercise, type Unit, type Word } from '@/content';
+import { sameAnswerText } from '@/lesson/answers';
 import type { Progress } from '@/progress';
 
 import { dueItems, learnedItems, type Box, type ScheduledItem } from './schedule';
@@ -35,9 +36,16 @@ function pick<T>(items: readonly T[], random: () => number): T[] {
   return picked;
 }
 
-/** The answer and up to three other texts from `pool`, the answer at a random place. */
+/**
+ * The answer and up to three other texts from `pool`, the answer at a random place. Texts judged
+ * the same as the answer, or as each other ("Eight, nine, ten." and "...ten!"), are offered once.
+ */
 function optionsFor(answer: string, pool: readonly string[], random: () => number): string[] {
-  const others = pick([...new Set(pool)].filter((text) => text !== answer), random).slice(0, OPTION_COUNT - 1);
+  const distinct: string[] = [];
+  for (const text of pool) {
+    if (![answer, ...distinct].some((kept) => sameAnswerText(kept, text))) distinct.push(text);
+  }
+  const others = pick(distinct, random).slice(0, OPTION_COUNT - 1);
   others.splice(Math.floor(random() * (others.length + 1)), 0, answer);
   return others;
 }
@@ -91,7 +99,7 @@ function phraseExercise(item: Phrase, kind: PhraseKind, sameTrack: readonly Phra
 }
 
 function sentenceExercise(item: Sentence, random: () => number): Exercise {
-  return { ...item.exercise, tiles: shuffledTiles(item.exercise.tiles, random) };
+  return { ...item.exercise, id: item.id, tiles: shuffledTiles(item.exercise.tiles, random) };
 }
 
 /** What a word or phrase item asks the learner to say, or undefined when it cannot be said as written. */

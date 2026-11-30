@@ -281,18 +281,22 @@ describe('review schedule: phrases and sentences', () => {
     expect(kinds(progress)).toEqual([
       ['word', 'everyday-a0-u3-coffee'],
       ['word', 'everyday-a0-u3-tea'],
-      ['sentence', 'everyday-a0-u3-e02'],
-      ['sentence', 'everyday-a0-u3-e03'],
+      ['sentence', 'everyday-a0-u3-e02#sentence'],
+      ['sentence', 'everyday-a0-u3-e03#sentence'],
     ]);
-    expect(scheduleOf(progress, 'everyday-a0-u3-e02', among)).toEqual({ box: 1, dueAt: '2026-11-27T08:10:00.000Z' });
+    expect(scheduleOf(progress, 'everyday-a0-u3-e02#sentence', among)).toEqual({ box: 1, dueAt: '2026-11-27T08:10:00.000Z' });
   });
 
-  it('a sentence is scheduled from its own answers, read under the exercise id, the lesson answers before the unit was finished ignored', () => {
+  it('a sentence is scheduled from its review answers, read under its own id, never from the lesson exercise', () => {
     const progress = progressWith(
       { 'everyday-a0-u3': COMPLETED },
       {
+        // Lesson answers, before and after the unit was finished (a replay), do not move it.
         'everyday-a0-u3-e02': [
           { at: at(-5 * MINUTE), correct: false },
+          { at: at(3 * DAY), correct: false },
+        ],
+        'everyday-a0-u3-e02#sentence': [
           { at: at(1 * DAY), correct: true },
           { at: at(2 * DAY), correct: true },
           { at: at(5 * DAY), correct: false },
@@ -300,7 +304,7 @@ describe('review schedule: phrases and sentences', () => {
       },
     );
 
-    expect(scheduleOf(progress, 'everyday-a0-u3-e02', among)).toEqual({ box: 2, dueAt: '2026-12-03T08:00:00.000Z' });
+    expect(scheduleOf(progress, 'everyday-a0-u3-e02#sentence', among)).toEqual({ box: 2, dueAt: '2026-12-03T08:00:00.000Z' });
   });
 
   it("a word's example phrase comes into review once the word reaches box 3, in box 1, 10 minutes later", () => {
@@ -360,14 +364,14 @@ describe('review schedule: phrases and sentences', () => {
       {
         [coffee]: [{ at: at(1 * DAY), correct: true }, { at: at(2 * DAY), correct: true }],
         'everyday-a0-u3-tea': [{ at: at(1 * DAY), correct: true }],
-        'everyday-a0-u3-e03': [{ at: at(1 * DAY), correct: true }],
+        'everyday-a0-u3-e03#sentence': [{ at: at(1 * DAY), correct: true }],
       },
     );
 
     expect(dueIds(progress, completedAt + 2 * DAY + 10 * MINUTE, among)).toEqual([
-      'everyday-a0-u3-e02',
+      'everyday-a0-u3-e02#sentence',
       'everyday-a0-u3-tea',
-      'everyday-a0-u3-e03',
+      'everyday-a0-u3-e03#sentence',
       coffeePhrase,
     ]);
   });

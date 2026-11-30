@@ -33,7 +33,8 @@ function mergeLesson(a: LessonCompletion, b: LessonCompletion): LessonCompletion
  * Answers kept per item. The review schedule (src/review/schedule.ts) moves an item one box up or
  * down per answer, so the whole history would matter; but each review answer is saved with the box
  * it led to, and the schedule starts from the latest such answer, so the answers before it can be
- * cut without changing any box. Keeping the latest N of a union is still idempotent, commutative and associative.
+ * cut without changing any box. Only an app from before boxes saves review answers without one;
+ * seven of those after the last boxed answer start the walk again at box 1, never higher. Keeping the latest N of a union is still idempotent, commutative and associative.
  */
 export const KEPT_ANSWERS = 7;
 

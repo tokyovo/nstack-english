@@ -15,6 +15,11 @@ function normalise(text: string): string {
     .trim();
 }
 
+/** Whether two texts are the same answer as answers are judged: case, commas and final punctuation aside. */
+export function sameAnswerText(a: string, b: string): boolean {
+  return normalise(a) === normalise(b);
+}
+
 function matchesAny(given: string, expected: string[]): boolean {
   const typed = normalise(given);
   return typed !== '' && expected.some((text) => normalise(text) === typed);

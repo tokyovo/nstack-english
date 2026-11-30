@@ -370,7 +370,7 @@ describe('profile progress', () => {
       const { token, profileId } = await signUp();
       const sent = document(profileId);
       sent.answers['everyday-a0-u1-hello#example'] = [{ at: '2026-11-27T08:01:00.000Z', correct: true, box: 2 }];
-      sent.answers['everyday-a0-u1-e06'] = [{ at: '2026-11-27T08:02:00.000Z', correct: false, box: 1 }];
+      sent.answers['everyday-a0-u1-e06#sentence'] = [{ at: '2026-11-27T08:02:00.000Z', correct: false, box: 1 }];
       sent.answers['everyday-a0-u1-made-up#example'] = [{ at: '2026-11-27T08:03:00.000Z', correct: true }];
 
       const response = await putProgress(profileId, sent, token);
@@ -378,7 +378,7 @@ describe('profile progress', () => {
       const body = (await response.json()) as { answers: Record<string, unknown> };
       assert.equal(response.status, 200);
       assert.deepEqual(body.answers['everyday-a0-u1-hello#example'], [{ at: '2026-11-27T08:01:00.000Z', correct: true, box: 2 }]);
-      assert.deepEqual(body.answers['everyday-a0-u1-e06'], [{ at: '2026-11-27T08:02:00.000Z', correct: false, box: 1 }]);
+      assert.deepEqual(body.answers['everyday-a0-u1-e06#sentence'], [{ at: '2026-11-27T08:02:00.000Z', correct: false, box: 1 }]);
       assert.equal(body.answers['everyday-a0-u1-made-up#example'], undefined);
     });
 

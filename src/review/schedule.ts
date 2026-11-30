@@ -5,12 +5,14 @@
 // - a word (its id), from when its unit is first finished;
 // - a word's example phrase (`exampleItemId`), from when the word first reaches box 3, so a
 //   phrase comes once its word is known;
-// - a sentence a build_sentence exercise asks for (the exercise id), from when its unit is first
-//   finished. Its lesson answers before then do not count; lesson answers after then do.
+// - a sentence a build_sentence exercise asks for (`sentenceItemId`), from when its unit is first
+//   finished. Lesson answers to the exercise are saved under the exercise id and never move it.
 // An item enters box 1. A right answer moves it up one box, a wrong one down one box (box 1
 // stays box 1). An answer saved with a `box` (as the review saves them) puts the item in that box,
 // so the box never depends on answers older than the last such one, which a merge may have cut.
-import { exampleItemId, type Exercise, type Track, type Unit, type Word } from '@/content';
+// Every answer the review saves has one; only an app from before boxes saves answers without, and
+// seven of those in a row after the last boxed one can cut it, which then walks from box 1.
+import { exampleItemId, sentenceItemId, type Exercise, type Track, type Unit, type Word } from '@/content';
 import type { AnswerRecord, Progress } from '@/progress';
 
 const MINUTE = 60 * 1000;
@@ -106,7 +108,7 @@ function itemsOfUnit(progress: Progress, unit: Unit): ScheduledItem[] {
   }
   const sentences = unit.exercises.flatMap((exercise): ScheduledItem[] =>
     exercise.type === 'build_sentence'
-      ? [{ ...origin(exercise.id), kind: 'sentence', exercise, ...timing(walk(enteredAt, answersOf(exercise.id))) }]
+      ? [{ ...origin(sentenceItemId(exercise)), kind: 'sentence', exercise, ...timing(walk(enteredAt, answersOf(sentenceItemId(exercise)))) }]
       : []
   );
   return [...words, ...sentences, ...phrases];

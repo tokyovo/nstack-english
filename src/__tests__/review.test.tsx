@@ -37,6 +37,8 @@ const sentences = unit.exercises.filter((exercise): exercise is Sentence => exer
 /** Everything a review a day after the lesson asks, in order. */
 const items: (Word | Sentence)[] = [...unit.words, ...sentences];
 const isSentence = (item: Word | Sentence): item is Sentence => 'type' in item;
+/** The id a review saves an item's answers under: a sentence has its own, not the exercise's. */
+const reviewId = (item: Word | Sentence) => (isSentence(item) ? `${item.id}#sentence` : item.id);
 
 function StackLayout() {
   return <Stack screenOptions={{ headerShown: false }} />;
@@ -59,7 +61,7 @@ function finishLessonAgo(ago: number) {
 /** Answers every word and sentence of everyday A0 u1 right, as a review session `ago` milliseconds before now does. */
 async function reviewAllAgo(ago: number) {
   const store = createProgressStore({ now: () => new Date(Date.now() - ago) });
-  for (const item of items) await store.recordAnswer(LOCAL_PROFILE_ID, { itemId: item.id, correct: true, box: 2 });
+  for (const item of items) await store.recordAnswer(LOCAL_PROFILE_ID, { itemId: reviewId(item), correct: true, box: 2 });
 }
 
 async function press(name: string | RegExp) {
@@ -162,7 +164,7 @@ describe('Review (/review)', () => {
     // Each answer is saved with the box it moved the item to: a miss in box 1 stays in box 1.
     expect(progress.answers[unit.words[0].id]).toEqual([expect.objectContaining({ correct: false, box: 1 })]);
     expect(progress.answers[unit.words[1].id]).toEqual([expect.objectContaining({ correct: true, box: 2 })]);
-    expect(progress.answers[sentences[0].id]).toEqual([expect.objectContaining({ correct: true, box: 2 })]);
+    expect(progress.answers[reviewId(sentences[0])]).toEqual([expect.objectContaining({ correct: true, box: 2 })]);
     expect(Object.keys(progress.answers)).toHaveLength(total);
   });
 
@@ -212,12 +214,12 @@ describe('Review (/review)', () => {
     await press('Tiếp tục');
 
     expect(await screen.findByText('Chưa lưu được kết quả. Hãy thử lại.')).toBeOnTheScreen();
-    expect((await createProgressStore().load(LOCAL_PROFILE_ID)).answers[items[last].id]).toBeUndefined();
+    expect((await createProgressStore().load(LOCAL_PROFILE_ID)).answers[reviewId(items[last])]).toBeUndefined();
     await press('Thử lại');
 
     expect(await screen.findByRole('heading', { name: 'Xong phần ôn tập!' })).toBeOnTheScreen();
     const progress = await createProgressStore().load(LOCAL_PROFILE_ID);
-    expect(progress.answers[items[last].id]).toHaveLength(1);
+    expect(progress.answers[reviewId(items[last])]).toHaveLength(1);
     expect(Object.keys(progress.answers)).toHaveLength(items.length);
   });
 
