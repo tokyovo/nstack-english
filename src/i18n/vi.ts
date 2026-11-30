@@ -191,6 +191,7 @@ export const vi = {
   'lesson.listenDialogue': 'Nghe đoạn hội thoại rồi trả lời',
   'lesson.readDialogue': 'Đọc đoạn hội thoại rồi trả lời',
   'lesson.dialogueTranscript': 'Lời đoạn hội thoại',
+  'lesson.dialogueSpeaker': 'Người nói {speaker}',
   'lesson.buildSentence': 'Xếp các từ thành câu tiếng Anh',
   'lesson.buildEmpty': 'Chạm vào các từ bên dưới theo đúng thứ tự.',
   'lesson.removeTile': 'Bỏ “{tile}”',

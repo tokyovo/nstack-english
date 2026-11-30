@@ -74,11 +74,18 @@ function DialogueTranscript({ lines, withMeaning }: { lines: readonly DialogueLi
   const theme = useTheme();
   const hue = theme[useLessonHue()];
   return (
-    <PromptCard testID="dialogue-transcript" aria-label={t('lesson.dialogueTranscript')} style={styles.transcript}>
+    <PromptCard
+      testID="dialogue-transcript"
+      role="group"
+      aria-label={t('lesson.dialogueTranscript')}
+      style={styles.transcript}>
       {lines.map((line, i) => (
         <View key={i} style={styles.line}>
           {/* A filled, B outlined: the two voices told apart at a glance. */}
           <View
+            accessible
+            role="img"
+            aria-label={t('lesson.dialogueSpeaker', { speaker: line.speaker })}
             style={[
               styles.speaker,
               line.speaker === 'A'

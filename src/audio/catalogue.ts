@@ -176,7 +176,6 @@ export function plannedEntry(text: string): { key: string; entry: AudioEntry } {
   const fix = paceFixes[audioText(text)] ?? {};
   if (isDialogue(text)) {
     const lines = dialogueLines(text);
-    const fix = paceFixes[audioText(text)] ?? {};
     const dialogue: AudioEntry = {
       text: audioText(text),
       spoken: lines.map((line) => line.spoken).join('\n'),

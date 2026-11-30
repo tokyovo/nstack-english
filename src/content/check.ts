@@ -215,13 +215,14 @@ function minimalPairs(units: readonly Unit[]): string[] {
     });
 }
 
-/** Every cross-unit problem in the given units, as "<id>: <what>"; empty when all is well. */
 /** Every topic unit has a dialogue to listen to; a pronunciation drill trains sounds, not talk. */
 export function unitsWithoutDialogue(units: readonly Unit[]): string[] {
   return units
     .filter((u) => u.kind !== 'pronunciation' && !u.exercises.some((e) => e.type === 'listen_dialogue'))
     .map((u) => `${u.id}: needs at least one listen_dialogue`);
 }
+
+/** Every cross-unit problem in the given units, as "<id>: <what>"; empty when all is well. */
 
 export function checkContent(units: readonly Unit[], sourceIds: readonly string[]): string[] {
   return [...duplicateIds(units), ...unlistedSources(units, sourceIds), ...wordOrder(units), ...templatesAsked(units), ...unmovedPhrases(units), ...typingForYoungest(units), ...minimalPairs(units)];

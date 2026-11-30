@@ -333,7 +333,8 @@ describe('listen_dialogue', () => {
     expect(within(transcript).getByText('Chào Lan! Lan khỏe không?')).toBeOnTheScreen();
     expect(within(transcript).getByText("I'm fine, thank you.")).toBeOnTheScreen();
     expect(within(transcript).getByText('Mình khỏe, cảm ơn.')).toBeOnTheScreen();
-    expect(within(transcript).getAllByText(/^[AB]$/).map((label) => label.props.children)).toEqual(['A', 'B']);
+    expect(transcript.props).toMatchObject({ role: 'group', 'aria-label': 'Lời đoạn hội thoại' });
+    expect(within(transcript).getAllByRole('img').map((badge) => badge.props['aria-label'])).toEqual(['Người nói A', 'Người nói B']);
     // The right answer is Vietnamese, so the sheet offers no recording of it.
     expect(screen.queryByTestId('listen-answer')).toBeNull();
   });
