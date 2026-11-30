@@ -144,7 +144,7 @@ export async function startServer(config: ServerConfig): Promise<RunningServer> 
 
   return {
     url: `http://${localHost(host)}:${address.port}`,
-    listening: host,
+    listening: address.address,
     close: () =>
       new Promise<void>((resolve, reject) => {
         server.close((error) => {

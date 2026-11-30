@@ -4,7 +4,7 @@ import { callApi, type ApiReply } from '@/api/client';
 import { LOCAL_PROFILE_ID } from '@/progress/schema';
 import { isProfilePicture, type ProfilePicture } from '@/profiles/child-profile';
 
-import { deleteSession, readSession, writeSession } from './session-storage';
+import { deleteSession, readDeviceToken, readSession, writeDeviceToken, writeSession } from './session-storage';
 
 export type User = { id: string; email: string };
 /** A child's `picture` is one of PROFILE_PICTURES; the owner has none. */
@@ -190,10 +190,17 @@ export async function loadAccount(): Promise<AccountState> {
   return current ? { status: 'signedIn', user: current.user, profiles: current.profiles } : { status: 'signedOut' };
 }
 
+/** A device token as the server makes them (server/accounts.ts). */
+const DEVICE_TOKEN = /^[A-Za-z0-9_-]{43}$/;
+
 async function startSession(path: `/api/${string}`, email: string, password: string): Promise<AccountResult> {
-  const reply = await callApi(path, { method: 'POST', body: { email, password } });
+  const saved = await readDeviceToken();
+  const device = saved !== null && DEVICE_TOKEN.test(saved) ? saved : undefined;
+  const reply = await callApi(path, { method: 'POST', body: { email, password, ...(device && { device }) } });
   const session = reply.status === 200 || reply.status === 201 ? parseSession(reply.body) : undefined;
   if (!session) return { ok: false, error: errorOf(reply) };
+  const given = 'body' in reply && isRecord(reply.body) ? reply.body.device : undefined;
+  if (typeof given === 'string' && DEVICE_TOKEN.test(given) && given !== device) await writeDeviceToken(given);
   await changeSession(() => session);
   return { ok: true, user: session.user, profiles: session.profiles };
 }

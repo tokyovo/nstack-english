@@ -216,7 +216,7 @@ describe('HOST', () => {
     const server = await startServer({ port: 0, dbPath: join(dir, 'app.sqlite'), host: '0.0.0.0' });
     try {
       assert.match(server.url, /^http:\/\/127\.0\.0\.1:\d+$/);
-      assert.equal(server.listening, '0.0.0.0');
+      assert.equal(server.listening, '0.0.0.0', 'the address the socket is bound to');
       assert.equal((await fetch(`${server.url}/api/health`)).status, 200);
     } finally {
       await server.close();

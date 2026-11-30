@@ -1,4 +1,5 @@
 import { loadAccount, signIn, signOut, signUp } from '@/account';
+import { deleteDeviceToken } from '@/account/session-storage';
 
 // The device keychain is not available in Jest: an in-memory stand-in with the same API.
 jest.mock('expo-secure-store', () => {
@@ -37,6 +38,7 @@ function serverReplies(...replies: Reply[]) {
 afterEach(async () => {
   serverReplies({ status: 204 });
   await signOut();
+  await deleteDeviceToken();
   jest.restoreAllMocks();
 });
 
@@ -97,6 +99,55 @@ describe('signing up and in', () => {
     serverReplies({ status: 429, body: { error: 'too_many_signups' } });
 
     expect(await signUp(demo.email, demo.password)).toEqual({ ok: false, error: { code: 'too_many_signups' } });
+  });
+});
+
+describe('the device token', () => {
+  const device = 'd'.repeat(43);
+
+  it('keeps the token the server gives at sign-up and sends it with the next sign-in, also after signing out', async () => {
+    const fetchMock = serverReplies(
+      { status: 201, body: { ...signedInBody, device } },
+      { status: 204 },
+      { status: 200, body: { ...signedInBody, device } }
+    );
+
+    await signUp(demo.email, demo.password);
+    await signOut();
+    await signIn(demo.email, demo.password);
+
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual(demo);
+    expect(JSON.parse(String(fetchMock.mock.calls[2][1]?.body))).toEqual({ ...demo, device });
+  });
+
+  it('sends it with a failed sign-in too, and keeps a new one the server gives', async () => {
+    const newer = 'e'.repeat(43);
+    const fetchMock = serverReplies(
+      { status: 200, body: { ...signedInBody, device } },
+      { status: 401, body: { error: 'invalid_credentials' } },
+      { status: 200, body: { ...signedInBody, device: newer } },
+      { status: 200, body: signedInBody }
+    );
+
+    await signIn(demo.email, demo.password);
+    await signIn(demo.email, 'wrong password');
+    await signIn(demo.email, demo.password);
+    await signIn(demo.email, demo.password);
+
+    const sent = fetchMock.mock.calls.map(([, init]) => JSON.parse(String(init?.body)).device);
+    expect(sent).toEqual([undefined, device, device, newer]);
+  });
+
+  it('ignores a token that is not one the server makes', async () => {
+    const fetchMock = serverReplies(
+      { status: 200, body: { ...signedInBody, device: 'short' } },
+      { status: 200, body: signedInBody }
+    );
+
+    await signIn(demo.email, demo.password);
+    await signIn(demo.email, demo.password);
+
+    expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toEqual(demo);
   });
 });
 

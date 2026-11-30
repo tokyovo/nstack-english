@@ -19,8 +19,10 @@ Every English word and sentence a learner hears is a generated MP3 in `content/a
 - `TRUST_PROXY`: set only when a reverse proxy sits in front and the server cannot be reached around it. `cloudflare` takes the client address from `CF-Connecting-IP`; `x-forwarded-for` from the last `X-Forwarded-For` entry (the one the proxy adds). Unset, those headers are ignored and the socket peer is the client, since any client can send them.
 - `SIGNUPS_PER_ADDRESS` (default 30): sign-ups from one client address per 15 minutes.
 
-Sign-in limits, per 15 minutes, with a client being an IPv4 address or an IPv6 /64:
+Sign-in limits, per 15 minutes. A *client* is a device the account has signed in on before, else an IPv4 address or an IPv6 /64.
 - 10 failed sign-ins for one email from one client. A right password clears that count.
-- 50 failed sign-ins for one email from all clients. Past that, only clients the account signed up or signed in from in the last 90 days may still try, so guesses spread over many addresses stop. The learner can still sign in from their usual phone or home network.
+- 20 failed sign-ins for one email over all clients that are not known devices. Past that, only devices the account knows may still try, so guesses spread over many addresses stop. Before this change the limit was 10 for an email from everywhere together.
 
-Nothing limits one client over many emails. Failures typed at a shared address (a carrier NAT, a school) therefore never block the other learners behind it. Someone who knows a learner's email can lock the learner out of new addresses only, never out of an address the learner has used.
+How a device becomes known: after the right password at sign-up or sign-in, the server gives the app a device token (32 random bytes). The app keeps it in the keychain, or in localStorage on web, and keeps it after signing out. The server stores only its hash, for 180 days after last use. A sign-in that sends a known token counts only its own failures, wherever the device connects from (mobile data changes address often). So someone who knows a learner's email can never lock the learner out of a device they have signed in on. They can block only a device the learner has never signed in on, for up to 15 minutes at a time. That case can't be told apart from an attacker without a second factor.
+
+Nothing limits one client over many emails. Failures typed at a shared address (a carrier NAT, a school) therefore never block the other learners behind it.
