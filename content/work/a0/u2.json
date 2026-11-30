@@ -182,6 +182,18 @@
       "prompt": "bác sĩ",
       "answer": "doctor",
       "accepted": ["a doctor"]
+    },
+    {
+      "id": "work-a0-u2-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Hello, I'm Anna. What do you do?", "vi": "Xin chào, tôi là Anna. Anh làm nghề gì?" },
+        { "speaker": "B", "en": "I'm an engineer. What do you do?", "vi": "Tôi là kỹ sư. Còn chị làm nghề gì?" },
+        { "speaker": "A", "en": "I'm a nurse.", "vi": "Tôi là y tá." }
+      ],
+      "question": "Anna làm nghề gì?",
+      "options": ["Y tá", "Kỹ sư", "Bác sĩ", "Giáo viên"],
+      "answer": "Y tá"
     }
   ]
 }

@@ -1,0 +1,213 @@
+{
+  "id": "work-a0-u10",
+  "track": "work",
+  "level": "a0",
+  "number": 10,
+  "title": "Ngày và ca làm",
+  "picture": "tear-off_calendar",
+  "goals": [
+    "Có thể nói tên các ngày trong tuần",
+    "Có thể nói mình làm việc vào ngày nào",
+    "Có thể nói hôm nay, ngày mai mình làm ca sáng hay ca tối"
+  ],
+  "note_vi": "Tên các ngày trong tuần luôn viết hoa chữ cái đầu: Monday, Tuesday. Trước tên ngày dùng “on”: “I work on Monday.” (Tôi làm việc vào thứ Hai.) Với “today” (hôm nay) và “tomorrow” (ngày mai) thì không cần “on”: “I work the morning shift today.”",
+  "source": "original",
+  "names": ["Lan", "Nam", "Tom", "Anna"],
+  "words": [
+    {
+      "id": "work-a0-u10-monday",
+      "en": "Monday",
+      "vi": "thứ Hai",
+      "abstract": true,
+      "example": { "en": "I work on Monday.", "vi": "Tôi làm việc vào thứ Hai." }
+    },
+    {
+      "id": "work-a0-u10-tuesday",
+      "en": "Tuesday",
+      "vi": "thứ Ba",
+      "abstract": true,
+      "example": { "en": "See you on Tuesday.", "vi": "Hẹn gặp lại vào thứ Ba." }
+    },
+    {
+      "id": "work-a0-u10-wednesday",
+      "en": "Wednesday",
+      "vi": "thứ Tư",
+      "abstract": true,
+      "example": { "en": "The meeting is on Wednesday.", "vi": "Cuộc họp vào thứ Tư." }
+    },
+    {
+      "id": "work-a0-u10-thursday",
+      "en": "Thursday",
+      "vi": "thứ Năm",
+      "abstract": true,
+      "example": { "en": "I work on Tuesday and Thursday.", "vi": "Tôi làm việc vào thứ Ba và thứ Năm." }
+    },
+    {
+      "id": "work-a0-u10-friday",
+      "en": "Friday",
+      "vi": "thứ Sáu",
+      "abstract": true,
+      "example": { "en": "See you on Friday, Anna.", "vi": "Hẹn gặp lại chị vào thứ Sáu nhé, Anna." }
+    },
+    {
+      "id": "work-a0-u10-saturday-and-sunday",
+      "en": "Saturday and Sunday",
+      "vi": "thứ Bảy và Chủ nhật",
+      "abstract": true,
+      "example": { "en": "I work on Saturday and Sunday.", "vi": "Tôi làm việc vào thứ Bảy và Chủ nhật." }
+    },
+    {
+      "id": "work-a0-u10-i-work-on",
+      "en": "I work on ...",
+      "vi": "Tôi làm việc vào ...",
+      "abstract": true,
+      "audio": "I work on",
+      "example": { "en": "I work on Monday and Wednesday.", "vi": "Tôi làm việc vào thứ Hai và thứ Tư." }
+    },
+    {
+      "id": "work-a0-u10-morning-shift",
+      "en": "morning shift",
+      "vi": "ca sáng",
+      "picture": "sunrise",
+      "example": { "en": "I work the morning shift.", "vi": "Tôi làm ca sáng." }
+    },
+    {
+      "id": "work-a0-u10-evening-shift",
+      "en": "evening shift",
+      "vi": "ca tối",
+      "picture": "sunset",
+      "example": { "en": "I work the evening shift on Friday.", "vi": "Thứ Sáu tôi làm ca tối." }
+    },
+    {
+      "id": "work-a0-u10-today",
+      "en": "today",
+      "vi": "hôm nay",
+      "abstract": true,
+      "example": { "en": "I work the evening shift today.", "vi": "Hôm nay tôi làm ca tối." }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "work-a0-u10-e01",
+      "type": "choose_meaning",
+      "prompt": "work-a0-u10-tuesday",
+      "options": ["thứ Hai", "thứ Ba", "thứ Năm"],
+      "answer": "thứ Ba"
+    },
+    {
+      "id": "work-a0-u10-e02",
+      "type": "choose_english",
+      "prompt": "thứ Tư",
+      "options": ["Wednesday", "Thursday", "Tuesday"],
+      "answer": "Wednesday"
+    },
+    {
+      "id": "work-a0-u10-e03",
+      "type": "listen_choose",
+      "audio": "Thursday",
+      "options": ["Tuesday", "Thursday", "Friday"],
+      "answer": "Thursday",
+      "hint_vi": "“Tuesday” và “Thursday” nghe gần giống nhau: “Thurs-” có âm “th” (đặt lưỡi giữa hai hàm răng)."
+    },
+    {
+      "id": "work-a0-u10-e04",
+      "type": "choose_meaning",
+      "prompt": "work-a0-u10-morning-shift",
+      "options": ["ca tối", "ca sáng", "hôm nay"],
+      "answer": "ca sáng"
+    },
+    {
+      "id": "work-a0-u10-e05",
+      "type": "build_sentence",
+      "prompt": "Tôi làm việc vào thứ Hai.",
+      "tiles": ["on", "Monday", "work", "I", "today"],
+      "answer": ["I", "work", "on", "Monday"],
+      "accepted": [["on", "Monday", "I", "work"]],
+      "hint_vi": "Trước tên ngày dùng “on”."
+    },
+    {
+      "id": "work-a0-u10-e06",
+      "type": "choose_english",
+      "prompt": "ca tối",
+      "options": ["morning shift", "evening shift", "Good afternoon"],
+      "answer": "evening shift"
+    },
+    {
+      "id": "work-a0-u10-e07",
+      "type": "listen_choose",
+      "audio": "I work on Saturday and Sunday.",
+      "options": ["I work on Saturday and Sunday.", "I work on Tuesday and Thursday.", "I work on Monday and Friday."],
+      "answer": "I work on Saturday and Sunday."
+    },
+    {
+      "id": "work-a0-u10-e08",
+      "type": "build_sentence",
+      "prompt": "Hôm nay tôi làm ca sáng.",
+      "tiles": ["shift", "the", "today", "I", "morning", "work", "evening"],
+      "answer": ["I", "work", "the", "morning", "shift", "today"],
+      "accepted": [["today", "I", "work", "the", "morning", "shift"]]
+    },
+    {
+      "id": "work-a0-u10-e09",
+      "type": "choose_meaning",
+      "prompt": "work-a0-u10-saturday-and-sunday",
+      "options": ["thứ Ba và thứ Năm", "thứ Bảy và Chủ nhật", "thứ Hai và thứ Sáu"],
+      "answer": "thứ Bảy và Chủ nhật"
+    },
+    {
+      "id": "work-a0-u10-e10",
+      "type": "type_answer",
+      "prompt": "hôm nay",
+      "answer": "today"
+    },
+    {
+      "id": "work-a0-u10-e11",
+      "type": "choose_english",
+      "prompt": "Hẹn gặp lại vào thứ Sáu.",
+      "options": ["See you on Friday.", "See you on Monday.", "See you tomorrow."],
+      "answer": "See you on Friday."
+    },
+    {
+      "id": "work-a0-u10-e12",
+      "type": "type_answer",
+      "prompt": "thứ Tư",
+      "answer": "Wednesday"
+    },
+    {
+      "id": "work-a0-u10-e13",
+      "type": "speak",
+      "text": "I work on Monday and Wednesday.",
+      "vi": "Tôi làm việc vào thứ Hai và thứ Tư."
+    },
+    {
+      "id": "work-a0-u10-e14",
+      "type": "speak",
+      "text": "I work the evening shift today.",
+      "vi": "Hôm nay tôi làm ca tối."
+    },
+    {
+      "id": "work-a0-u10-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Good morning, Nam. I work on Monday, Wednesday and Friday.", "vi": "Chào anh Nam. Tôi làm việc vào thứ Hai, thứ Tư và thứ Sáu." },
+        { "speaker": "B", "en": "I work on Tuesday and Friday.", "vi": "Tôi làm việc vào thứ Ba và thứ Sáu." },
+        { "speaker": "A", "en": "See you on Friday, Nam.", "vi": "Hẹn gặp anh vào thứ Sáu nhé, anh Nam." }
+      ],
+      "question": "Hai người cùng làm việc vào ngày nào?",
+      "options": ["Thứ Sáu", "Thứ Hai", "Thứ Ba", "Thứ Tư"],
+      "answer": "Thứ Sáu"
+    },
+    {
+      "id": "work-a0-u10-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Tom, what shift do you work tomorrow?", "vi": "Anh Tom, ngày mai anh làm ca nào?" },
+        { "speaker": "B", "en": "The morning shift. And you?", "vi": "Ca sáng. Còn chị?" },
+        { "speaker": "A", "en": "I work the evening shift tomorrow.", "vi": "Ngày mai tôi làm ca tối." }
+      ],
+      "question": "Ngày mai anh Tom làm ca nào?",
+      "options": ["Ca sáng", "Ca tối", "Anh ấy được nghỉ"],
+      "answer": "Ca sáng"
+    }
+  ]
+}

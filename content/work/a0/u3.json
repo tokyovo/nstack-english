@@ -175,6 +175,19 @@
       "prompt": "máy tính",
       "answer": "computer",
       "accepted": ["a computer", "the computer", "PC", "laptop", "a laptop"]
+    },
+    {
+      "id": "work-a0-u3-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Good morning, Nam. Where is the meeting room?", "vi": "Chào anh Nam. Phòng họp ở đâu vậy?" },
+        { "speaker": "B", "en": "It's there.", "vi": "Ở kia." },
+        { "speaker": "A", "en": "Where is the printer?", "vi": "Máy in ở đâu?" },
+        { "speaker": "B", "en": "The printer? It's here.", "vi": "Máy in à? Ở đây." }
+      ],
+      "question": "Theo anh Nam, máy in ở đâu?",
+      "options": ["Ở đây", "Ở kia", "Trong phòng họp"],
+      "answer": "Ở đây"
     }
   ]
 }

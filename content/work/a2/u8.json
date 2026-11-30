@@ -202,6 +202,19 @@
       "type": "speak",
       "text": "I worked as a driver for 3 years.",
       "vi": "Trước đây tôi làm tài xế 3 năm."
+    },
+    {
+      "id": "work-a2-u8-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Good morning, Nam. Tell me about yourself.", "vi": "Chào anh Nam. Hãy giới thiệu về bản thân anh." },
+        { "speaker": "B", "en": "I'm a cook. I worked as a cook for 3 years.", "vi": "Tôi là đầu bếp. Tôi đã làm đầu bếp trong 3 năm." },
+        { "speaker": "A", "en": "Thank you. When can you start?", "vi": "Cảm ơn anh. Khi nào anh có thể bắt đầu đi làm?" },
+        { "speaker": "B", "en": "I can start on Monday.", "vi": "Tôi có thể bắt đầu vào thứ Hai." }
+      ],
+      "question": "Anh Nam có thể bắt đầu đi làm khi nào?",
+      "options": ["Thứ Hai", "Thứ Sáu", "Hôm nay"],
+      "answer": "Thứ Hai"
     }
   ]
 }

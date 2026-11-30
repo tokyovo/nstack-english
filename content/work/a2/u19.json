@@ -1,0 +1,209 @@
+{
+  "id": "work-a2-u19",
+  "track": "work",
+  "level": "a2",
+  "number": 19,
+  "title": "Xin nghỉ phép",
+  "picture": "face_with_thermometer",
+  "goals": [
+    "Có thể gọi điện báo quản lý hôm nay mình bị ốm, không đi làm được",
+    "Có thể xin nghỉ một ngày vào tuần sau và nói lý do",
+    "Có thể chúc đồng nghiệp mau khỏe"
+  ],
+  "note_vi": "Khi báo nghỉ, mở đầu bằng lời xin lỗi rồi nói lý do ngắn gọn: “I'm sorry, I can't come in today. I'm sick.” “Come in” ở đây là đến chỗ làm. Xin phép lịch sự bằng “Can I have ...?”: “Can I have a day off next week?” (Tuần sau tôi xin nghỉ một ngày được không?). “I have to ...” là “tôi phải ...”, theo sau là động từ nguyên mẫu: “I have to see a doctor.”",
+  "source": "original",
+  "names": ["Lan", "Nam", "Tom", "Anna", "Mr. Brown", "Ms. Hoa"],
+  "words": [
+    {
+      "id": "work-a2-u19-sick",
+      "en": "sick",
+      "vi": "bị ốm",
+      "picture": "face_with_thermometer",
+      "example": { "en": "Tom is sick today.", "vi": "Hôm nay anh Tom bị ốm." }
+    },
+    {
+      "id": "work-a2-u19-headache",
+      "en": "a headache",
+      "vi": "đau đầu",
+      "picture": "face_with_head-bandage",
+      "example": { "en": "I have a headache.", "vi": "Tôi bị đau đầu." }
+    },
+    {
+      "id": "work-a2-u19-im-sorry",
+      "en": "I'm sorry",
+      "vi": "Tôi xin lỗi",
+      "abstract": true,
+      "example": { "en": "I'm sorry, Mr. Brown.", "vi": "Tôi xin lỗi ông Brown." }
+    },
+    {
+      "id": "work-a2-u19-i-cant-come-in-today",
+      "en": "I can't come in today",
+      "vi": "Hôm nay tôi không đến làm được",
+      "abstract": true,
+      "example": { "en": "I'm sorry, I can't come in today. I'm sick.", "vi": "Tôi xin lỗi, hôm nay tôi không đến làm được. Tôi bị ốm." }
+    },
+    {
+      "id": "work-a2-u19-i-have-to",
+      "en": "I have to ...",
+      "vi": "Tôi phải ...",
+      "abstract": true,
+      "audio": "I have to",
+      "example": { "en": "I have to finish the report today.", "vi": "Hôm nay tôi phải làm xong báo cáo." }
+    },
+    {
+      "id": "work-a2-u19-see-a-doctor",
+      "en": "see a doctor",
+      "vi": "đi khám bác sĩ",
+      "picture": "stethoscope",
+      "example": { "en": "I have to see a doctor.", "vi": "Tôi phải đi khám bác sĩ." }
+    },
+    {
+      "id": "work-a2-u19-day-off",
+      "en": "a day off",
+      "vi": "một ngày nghỉ",
+      "picture": "calendar",
+      "example": { "en": "Can I have a day off on Friday?", "vi": "Thứ Sáu tôi xin nghỉ một ngày được không?" }
+    },
+    {
+      "id": "work-a2-u19-can-i-have",
+      "en": "Can I have ...?",
+      "vi": "Cho tôi xin ... được không?",
+      "abstract": true,
+      "audio": "Can I have",
+      "example": { "en": "Can I have a day off next week?", "vi": "Tuần sau tôi xin nghỉ một ngày được không?" }
+    },
+    {
+      "id": "work-a2-u19-next-week",
+      "en": "next week",
+      "vi": "tuần sau",
+      "abstract": true,
+      "example": { "en": "I have a job interview next week.", "vi": "Tuần sau tôi có một buổi phỏng vấn xin việc." }
+    },
+    {
+      "id": "work-a2-u19-get-well-soon",
+      "en": "Get well soon",
+      "vi": "Mau khỏe nhé",
+      "picture": "folded_hands",
+      "example": { "en": "Don't worry, Lan. Get well soon.", "vi": "Đừng lo, Lan. Mau khỏe nhé." }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "work-a2-u19-e01",
+      "type": "choose_meaning",
+      "prompt": "work-a2-u19-sick",
+      "options": ["bị ốm", "đau đầu", "bị hỏng"],
+      "answer": "bị ốm"
+    },
+    {
+      "id": "work-a2-u19-e02",
+      "type": "choose_english",
+      "prompt": "tuần sau",
+      "options": ["next week", "tomorrow", "today"],
+      "answer": "next week"
+    },
+    {
+      "id": "work-a2-u19-e03",
+      "type": "listen_choose",
+      "audio": "I'm sorry, I can't come in today.",
+      "options": ["I'm sorry, I can't come in today.", "I'm sorry, I can't come in tomorrow.", "I'm sorry, I can't send an email today."],
+      "answer": "I'm sorry, I can't come in today."
+    },
+    {
+      "id": "work-a2-u19-e04",
+      "type": "build_sentence",
+      "prompt": "Tuần sau tôi xin nghỉ một ngày được không?",
+      "tiles": ["a", "Can", "next", "off", "I", "week", "day", "have", "today"],
+      "answer": ["Can", "I", "have", "a", "day", "off", "next", "week"],
+      "fixedOrder": "Đây là câu hỏi bắt đầu bằng “Can”, nên “next week” đứng cuối câu."
+    },
+    {
+      "id": "work-a2-u19-e05",
+      "type": "choose_meaning",
+      "prompt": "work-a2-u19-get-well-soon",
+      "options": ["Đừng lo", "Mau khỏe nhé", "Tôi xin lỗi"],
+      "answer": "Mau khỏe nhé"
+    },
+    {
+      "id": "work-a2-u19-e06",
+      "type": "choose_english",
+      "prompt": "Tôi phải đi khám bác sĩ.",
+      "options": ["I have to see a doctor.", "I'm a doctor.", "I have a headache."],
+      "answer": "I have to see a doctor."
+    },
+    {
+      "id": "work-a2-u19-e07",
+      "type": "type_answer",
+      "prompt": "Tôi bị đau đầu.",
+      "answer": "I have a headache.",
+      "accepted": ["I've got a headache."]
+    },
+    {
+      "id": "work-a2-u19-e08",
+      "type": "listen_choose",
+      "audio": "Can I have a day off on Friday?",
+      "options": ["Can I have a day off on Friday?", "Can I have a day off on Monday?", "Can I have a day off next week?"],
+      "answer": "Can I have a day off on Friday?"
+    },
+    {
+      "id": "work-a2-u19-e09",
+      "type": "build_sentence",
+      "prompt": "Tôi xin lỗi, hôm nay tôi bị ốm.",
+      "tiles": ["sick", "I'm", "today", "sorry", "I'm", "come"],
+      "answer": ["I'm", "sorry", "I'm", "sick", "today"],
+      "fixedOrder": "“today” thuộc câu thứ hai “I'm sick today”, không đưa lên trước “I'm sorry”."
+    },
+    {
+      "id": "work-a2-u19-e10",
+      "type": "choose_meaning",
+      "prompt": "work-a2-u19-i-have-to",
+      "options": ["Tôi phải ...", "Tôi muốn ...", "Tôi có thể ..."],
+      "answer": "Tôi phải ..."
+    },
+    {
+      "id": "work-a2-u19-e11",
+      "type": "type_answer",
+      "prompt": "Mau khỏe nhé.",
+      "answer": "Get well soon.",
+      "accepted": ["Get well soon!"]
+    },
+    {
+      "id": "work-a2-u19-e12",
+      "type": "speak",
+      "text": "I'm sorry, I can't come in today. I'm sick.",
+      "vi": "Tôi xin lỗi, hôm nay tôi không đến làm được. Tôi bị ốm."
+    },
+    {
+      "id": "work-a2-u19-e13",
+      "type": "speak",
+      "text": "Can I have a day off next week?",
+      "vi": "Tuần sau tôi xin nghỉ một ngày được không?"
+    },
+    {
+      "id": "work-a2-u19-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Hello, Mr. Brown. This is Lan. I'm sorry, I can't come in today.", "vi": "Chào ông Brown. Tôi là Lan đây. Tôi xin lỗi, hôm nay tôi không đến làm được." },
+        { "speaker": "B", "en": "What happened, Lan?", "vi": "Có chuyện gì vậy, Lan?" },
+        { "speaker": "A", "en": "I'm sick. I have a headache. I have to see a doctor.", "vi": "Tôi bị ốm. Tôi bị đau đầu. Tôi phải đi khám bác sĩ." },
+        { "speaker": "B", "en": "Don't worry. Get well soon.", "vi": "Đừng lo. Mau khỏe nhé." }
+      ],
+      "question": "Vì sao hôm nay chị Lan không đi làm?",
+      "options": ["Chị ấy bị ốm, đau đầu", "Chị ấy có buổi phỏng vấn xin việc", "Chị ấy làm ca tối"],
+      "answer": "Chị ấy bị ốm, đau đầu"
+    },
+    {
+      "id": "work-a2-u19-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Mr. Brown, can I have a day off next week?", "vi": "Ông Brown, tuần sau tôi xin nghỉ một ngày được không ạ?" },
+        { "speaker": "B", "en": "Next week? What day?", "vi": "Tuần sau à? Ngày nào?" },
+        { "speaker": "A", "en": "On Friday. I have to see a doctor.", "vi": "Thứ Sáu ạ. Tôi phải đi khám bác sĩ." },
+        { "speaker": "B", "en": "Yes, of course.", "vi": "Được, tất nhiên rồi." }
+      ],
+      "question": "Chị ấy xin nghỉ ngày nào?",
+      "options": ["Thứ Sáu tuần sau", "Thứ Hai tuần sau", "Thứ Sáu tuần này"],
+      "answer": "Thứ Sáu tuần sau"
+    }
+  ]
+}

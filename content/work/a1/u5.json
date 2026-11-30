@@ -187,6 +187,19 @@
       "type": "speak",
       "text": "Can you call me back?",
       "vi": "Anh/chị gọi lại cho tôi được không?"
+    },
+    {
+      "id": "work-a1-u5-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Hello. Can I speak to Mr. Brown?", "vi": "Xin chào. Cho tôi gặp ông Brown được không?" },
+        { "speaker": "B", "en": "He's not here. Can I take a message?", "vi": "Ông ấy không có ở đây. Chị có muốn để lại lời nhắn không?" },
+        { "speaker": "A", "en": "Yes, thank you. I'm Lan. My phone number is 0912 345 678.", "vi": "Vâng, cảm ơn anh. Tôi là Lan. Số điện thoại của tôi là 0912 345 678." },
+        { "speaker": "B", "en": "Thank you, Lan. Goodbye.", "vi": "Cảm ơn chị Lan. Chào chị." }
+      ],
+      "question": "Người nghe máy làm gì?",
+      "options": ["Ghi lại lời nhắn và số điện thoại của chị Lan", "Chuyển máy cho ông Brown", "Gửi email cho chị Lan"],
+      "answer": "Ghi lại lời nhắn và số điện thoại của chị Lan"
     }
   ]
 }

@@ -191,6 +191,19 @@
       "type": "speak",
       "text": "Please take a seat.",
       "vi": "Mời anh/chị ngồi."
+    },
+    {
+      "id": "work-a1-u6-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Good morning. How can I help you?", "vi": "Chào anh. Tôi có thể giúp gì cho anh?" },
+        { "speaker": "B", "en": "Good morning. Is there a toilet here?", "vi": "Chào chị. Ở đây có nhà vệ sinh không?" },
+        { "speaker": "A", "en": "Yes, there is. It's there.", "vi": "Có ạ. Ở kia." },
+        { "speaker": "B", "en": "Thank you.", "vi": "Cảm ơn chị." }
+      ],
+      "question": "Người khách hỏi gì?",
+      "options": ["Ở đây có nhà vệ sinh không", "Giá bao nhiêu tiền", "Ông Brown có ở đây không"],
+      "answer": "Ở đây có nhà vệ sinh không"
     }
   ]
 }

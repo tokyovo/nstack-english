@@ -1,0 +1,209 @@
+{
+  "id": "work-a2-u18",
+  "track": "work",
+  "level": "a2",
+  "number": 18,
+  "title": "Email ngắn",
+  "picture": "incoming_envelope",
+  "goals": [
+    "Có thể mở đầu và kết thúc một email công việc ngắn",
+    "Có thể cảm ơn và nói lý do mình viết email",
+    "Có thể báo đã gửi báo cáo và tài liệu đính kèm"
+  ],
+  "note_vi": "Email công việc ngắn thường có bốn phần: lời chào “Dear Mr. Brown,” (Kính gửi ông Brown), một câu cảm ơn hoặc nêu lý do “Thank you for your email.” / “I'm writing to ...”, nội dung bằng vài câu ngắn, và lời chào cuối “Best regards,” rồi tên mình. “Sent” là quá khứ của “send”: “I sent the report yesterday.” (Hôm qua tôi đã gửi báo cáo.)",
+  "source": "original",
+  "names": ["Lan", "Nam", "Tom", "Anna", "Mr. Brown", "Ms. Hoa"],
+  "words": [
+    {
+      "id": "work-a2-u18-dear",
+      "en": "Dear ...",
+      "vi": "Kính gửi ...",
+      "abstract": true,
+      "audio": "Dear",
+      "example": { "en": "Dear Ms. Hoa,", "vi": "Kính gửi chị Hoa," }
+    },
+    {
+      "id": "work-a2-u18-thank-you-for",
+      "en": "Thank you for ...",
+      "vi": "Cảm ơn anh/chị về ...",
+      "abstract": true,
+      "audio": "Thank you for",
+      "example": { "en": "Thank you for your email.", "vi": "Cảm ơn anh/chị đã gửi email." }
+    },
+    {
+      "id": "work-a2-u18-im-writing-to",
+      "en": "I'm writing to ...",
+      "vi": "Tôi viết email này để ...",
+      "abstract": true,
+      "audio": "I'm writing to",
+      "example": { "en": "I'm writing to tell you about the meeting on Friday.", "vi": "Tôi viết email này để báo anh/chị về cuộc họp vào thứ Sáu." }
+    },
+    {
+      "id": "work-a2-u18-best-regards",
+      "en": "Best regards",
+      "vi": "Trân trọng",
+      "abstract": true,
+      "example": { "en": "Best regards, Lan", "vi": "Trân trọng, Lan" }
+    },
+    {
+      "id": "work-a2-u18-report",
+      "en": "report",
+      "vi": "báo cáo",
+      "picture": "page_facing_up",
+      "example": { "en": "Can you send the report today?", "vi": "Hôm nay anh/chị gửi báo cáo được không?" }
+    },
+    {
+      "id": "work-a2-u18-attached",
+      "en": "attached",
+      "vi": "được đính kèm",
+      "picture": "paperclip",
+      "example": { "en": "The report is attached.", "vi": "Báo cáo được đính kèm theo email." }
+    },
+    {
+      "id": "work-a2-u18-sent",
+      "en": "sent",
+      "vi": "đã gửi",
+      "picture": "outbox_tray",
+      "example": { "en": "I sent the order to Mr. Brown.", "vi": "Tôi đã gửi đơn hàng cho ông Brown." }
+    },
+    {
+      "id": "work-a2-u18-yesterday",
+      "en": "yesterday",
+      "vi": "hôm qua",
+      "abstract": true,
+      "example": { "en": "I sent the report yesterday.", "vi": "Hôm qua tôi đã gửi báo cáo." }
+    },
+    {
+      "id": "work-a2-u18-reply",
+      "en": "reply",
+      "vi": "trả lời (thư, email)",
+      "picture": "envelope_with_arrow",
+      "example": { "en": "Can you reply today, please?", "vi": "Hôm nay anh/chị trả lời giúp tôi được không?" }
+    },
+    {
+      "id": "work-a2-u18-i-would-like-to",
+      "en": "I would like to ...",
+      "vi": "Tôi muốn ... (lịch sự)",
+      "abstract": true,
+      "audio": "I would like to",
+      "example": { "en": "I would like to order 20 boxes.", "vi": "Tôi muốn đặt 20 thùng hàng." }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "work-a2-u18-e01",
+      "type": "choose_meaning",
+      "prompt": "work-a2-u18-best-regards",
+      "options": ["Kính gửi ...", "Trân trọng", "Cảm ơn anh/chị về ..."],
+      "answer": "Trân trọng"
+    },
+    {
+      "id": "work-a2-u18-e02",
+      "type": "choose_english",
+      "prompt": "báo cáo",
+      "options": ["report", "reply", "order"],
+      "answer": "report"
+    },
+    {
+      "id": "work-a2-u18-e03",
+      "type": "listen_choose",
+      "audio": "Thank you for your email.",
+      "options": ["Thank you for your email.", "Thank you for your order.", "I sent you an email."],
+      "answer": "Thank you for your email."
+    },
+    {
+      "id": "work-a2-u18-e04",
+      "type": "build_sentence",
+      "prompt": "Hôm qua tôi đã gửi báo cáo.",
+      "tiles": ["the", "sent", "yesterday", "I", "report", "send", "today"],
+      "answer": ["I", "sent", "the", "report", "yesterday"],
+      "accepted": [["yesterday", "I", "sent", "the", "report"]],
+      "hint_vi": "Việc đã xong hôm qua: dùng “sent”, không dùng “send”."
+    },
+    {
+      "id": "work-a2-u18-e05",
+      "type": "choose_meaning",
+      "prompt": "work-a2-u18-attached",
+      "options": ["được đính kèm", "đã gửi", "trả lời (thư, email)"],
+      "answer": "được đính kèm"
+    },
+    {
+      "id": "work-a2-u18-e06",
+      "type": "choose_english",
+      "prompt": "Tôi viết email này để báo anh/chị về cuộc họp.",
+      "options": ["I'm writing to tell you about the meeting.", "I'm calling about the meeting.", "Thank you for the meeting."],
+      "answer": "I'm writing to tell you about the meeting."
+    },
+    {
+      "id": "work-a2-u18-e07",
+      "type": "type_answer",
+      "prompt": "Báo cáo được đính kèm.",
+      "answer": "The report is attached.",
+      "accepted": ["The report's attached.", "Report attached."]
+    },
+    {
+      "id": "work-a2-u18-e08",
+      "type": "listen_choose",
+      "audio": "Dear Mr. Brown,",
+      "options": ["Dear Mr. Brown,", "Hello, Mr. Brown.", "Goodbye, Mr. Brown."],
+      "answer": "Dear Mr. Brown,"
+    },
+    {
+      "id": "work-a2-u18-e09",
+      "type": "build_sentence",
+      "prompt": "Tôi muốn đặt 20 thùng hàng.",
+      "tiles": ["to", "would", "20", "I", "order", "like", "boxes", "sent"],
+      "answer": ["I", "would", "like", "to", "order", "20", "boxes"]
+    },
+    {
+      "id": "work-a2-u18-e10",
+      "type": "choose_meaning",
+      "prompt": "work-a2-u18-yesterday",
+      "options": ["hôm nay", "hôm qua", "ngày mai"],
+      "answer": "hôm qua"
+    },
+    {
+      "id": "work-a2-u18-e11",
+      "type": "type_answer",
+      "prompt": "Cảm ơn anh/chị đã gửi email.",
+      "answer": "Thank you for your email.",
+      "accepted": ["Thanks for your email.", "Thank you for the email."]
+    },
+    {
+      "id": "work-a2-u18-e12",
+      "type": "speak",
+      "text": "I sent the report yesterday.",
+      "vi": "Hôm qua tôi đã gửi báo cáo."
+    },
+    {
+      "id": "work-a2-u18-e13",
+      "type": "speak",
+      "text": "Can you reply today, please?",
+      "vi": "Hôm nay anh/chị trả lời giúp tôi được không?"
+    },
+    {
+      "id": "work-a2-u18-e14",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Nam, I sent the report yesterday. Can you reply today?", "vi": "Anh Nam, hôm qua tôi đã gửi báo cáo. Hôm nay anh trả lời được không?" },
+        { "speaker": "B", "en": "Sorry, Lan. I can't send an email right now. The internet isn't working.", "vi": "Xin lỗi chị Lan. Bây giờ tôi không gửi email được. Mạng internet không chạy." },
+        { "speaker": "A", "en": "Don't worry. You can reply tomorrow.", "vi": "Anh đừng lo. Mai anh trả lời cũng được." }
+      ],
+      "question": "Vì sao anh Nam chưa trả lời email?",
+      "options": ["Vì mạng internet không chạy", "Vì anh ấy chưa đọc báo cáo", "Vì máy tính của anh ấy bị hỏng"],
+      "answer": "Vì mạng internet không chạy"
+    },
+    {
+      "id": "work-a2-u18-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Tom, can you send the report to Mr. Brown today?", "vi": "Anh Tom, hôm nay anh gửi báo cáo cho ông Brown được không?" },
+        { "speaker": "B", "en": "I sent it yesterday. The report is attached to my email.", "vi": "Tôi gửi hôm qua rồi. Báo cáo được đính kèm trong email của tôi." },
+        { "speaker": "A", "en": "Yesterday? Thank you, Tom.", "vi": "Hôm qua à? Cảm ơn anh Tom." }
+      ],
+      "question": "Anh Tom gửi báo cáo cho ông Brown khi nào?",
+      "options": ["Hôm qua", "Hôm nay", "Ngày mai"],
+      "answer": "Hôm qua"
+    }
+  ]
+}
