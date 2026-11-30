@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import type { Unit } from '@/content';
 import { readUnits } from '@/content/files';
 import { emptyProgress, type Progress } from '@/progress/schema';
-import { reviewSession } from '@/review/session';
+import { phraseTiles, reviewSession } from '@/review/session';
 
 const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
@@ -72,7 +72,7 @@ describe('review session', () => {
   it('asks about each due word once, the longest-waiting first, as choose_meaning, listen_choose, type_answer in turn', () => {
     const session = reviewSession(completed('everyday-a0-u1'), [greetings], aDayLater, first);
 
-    expect(session.map((item) => [item.wordId, item.exercise.type])).toEqual([
+    expect(session.map((item) => [item.itemId, item.exercise.type])).toEqual([
       ['everyday-a0-u1-hello', 'choose_meaning'],
       ['everyday-a0-u1-goodbye', 'listen_choose'],
       ['everyday-a0-u1-thank-you', 'type_answer'],
@@ -91,7 +91,7 @@ describe('review session', () => {
     const session = reviewSession(completed('everyday-a0-u3'), [many], aDayLater, first);
 
     expect(session).toHaveLength(20);
-    expect(session[19].wordId).toBe('everyday-a0-u3-word19');
+    expect(session[19].itemId).toBe('everyday-a0-u3-word19');
   });
 
   it('builds each exercise from the word: its meaning, its sound, its spelling', () => {
@@ -121,10 +121,10 @@ describe('review session', () => {
     };
     expect(session).toHaveLength(9);
 
-    for (const { wordId, exercise } of session) {
+    for (const { itemId, exercise } of session) {
       if (exercise.type === 'type_answer') continue;
       if (exercise.type !== 'choose_meaning' && exercise.type !== 'listen_choose') throw new Error(exercise.type);
-      const track = wordId.startsWith('kids') ? 'kids' : 'everyday';
+      const track = itemId.startsWith('kids') ? 'kids' : 'everyday';
       const options = new Set(exercise.options);
       // Kids has learned only 3 words, so it offers all 3.
       expect(options.size).toBe(track === 'kids' ? 3 : 4);
@@ -150,7 +150,7 @@ describe('review session', () => {
   it('asks the longest due phrase aloud, once per session, when the device can hear speech', () => {
     const session = reviewSession(completed('everyday-a0-u1'), [greetings], aDayLater, first, { speak: true });
 
-    expect(session.map((item) => [item.wordId, item.exercise.type])).toEqual([
+    expect(session.map((item) => [item.itemId, item.exercise.type])).toEqual([
       ['everyday-a0-u1-hello', 'choose_meaning'],
       ['everyday-a0-u1-goodbye', 'listen_choose'],
       ['everyday-a0-u1-thank-you', 'speak'],
@@ -197,7 +197,7 @@ describe('review session', () => {
   it('never asks a template to be typed or said, only recognised by meaning or sound', () => {
     const session = reviewSession(completed('work-a0-u2'), [templates], aDayLater, first, { speak: true });
 
-    expect(session.map((item) => [item.wordId, item.exercise.type])).toEqual([
+    expect(session.map((item) => [item.itemId, item.exercise.type])).toEqual([
       ["work-a0-u2-i'm-a-...-/-i'm-an-...", 'choose_meaning'],
       ['work-a0-u2-my-name-is-...', 'listen_choose'],
       ['work-a0-u2-where-is-the-...?', 'choose_meaning'],
@@ -245,4 +245,141 @@ describe('review session', () => {
       expect(asked.filter((text) => text.includes('...'))).toEqual([]);
     }
   );
+});
+
+describe('review session: phrases and sentences', () => {
+  const cafe: Unit = {
+    ...unit('everyday-a0-u5', [
+      ['Coffee', 'Cà phê'],
+      ['Tea', 'Trà'],
+      ['Water', 'Nước'],
+    ]),
+    exercises: [
+      {
+        id: 'everyday-a0-u5-e04',
+        type: 'build_sentence',
+        prompt: 'Tôi thích trà.',
+        tiles: ['tea', 'I', 'like', 'coffee'],
+        answer: ['I', 'like', 'tea'],
+        accepted: [['tea', 'I', 'like']],
+      },
+    ],
+  };
+  cafe.words[0] = { ...cafe.words[0], example: { en: 'A coffee, please.', vi: 'Cho tôi một cà phê.' } };
+  cafe.words[1] = { ...cafe.words[1], example: { en: 'I really like green tea.', vi: 'Tôi rất thích trà xanh.' } };
+  cafe.words[2] = { ...cafe.words[2], example: { en: 'Water, please.', vi: 'Cho tôi nước.' } };
+
+  /** Each word answered right twice, so it is in box 3 and its phrase has come into review. */
+  function phrasesLearned(): Progress {
+    const progress = completed('everyday-a0-u5');
+    const right = (days: number) => ({ at: new Date(Date.parse(COMPLETED) + days * DAY).toISOString(), correct: true });
+    for (const word of cafe.words) progress.answers[word.id] = [right(0.5), right(0.6)];
+    // The sentence is answered so it is not due at the same time.
+    progress.answers['everyday-a0-u5-e04'] = [right(0.6)];
+    return progress;
+  }
+  const phrasesDue = new Date(Date.parse(COMPLETED) + 0.6 * DAY + 10 * MINUTE);
+
+  it('splits a phrase into tiles without commas and final punctuation', () => {
+    expect(phraseTiles('A coffee, please.')).toEqual(['A', 'coffee', 'please']);
+    expect(phraseTiles("I'm fine,  thank you!")).toEqual(["I'm", 'fine', 'thank', 'you']);
+  });
+
+  it('asks the due phrases in turn as build_sentence, listen_choose and choose_english', () => {
+    const session = reviewSession(phrasesLearned(), [cafe], phrasesDue, first);
+
+    expect(session.map((item) => [item.itemId, item.exercise.type])).toEqual([
+      ['everyday-a0-u5-coffee#example', 'build_sentence'],
+      ['everyday-a0-u5-tea#example', 'listen_choose'],
+      ['everyday-a0-u5-water#example', 'choose_english'],
+    ]);
+    expect(session[0].exercise).toMatchObject({ prompt: 'Cho tôi một cà phê.', answer: ['A', 'coffee', 'please'] });
+    expect(session[1].exercise).toMatchObject({ audio: 'I really like green tea.', answer: 'I really like green tea.' });
+    expect(session[2].exercise).toMatchObject({ prompt: 'Cho tôi nước.', answer: 'Water, please.' });
+  });
+
+  it('offers other learned phrases of the track as options, the answer among them', () => {
+    const [, listen, choose] = reviewSession(phrasesLearned(), [cafe], phrasesDue, Math.random);
+    const phrases = cafe.words.map((word) => word.example?.en);
+
+    for (const { exercise } of [listen, choose]) {
+      if (exercise.type !== 'listen_choose' && exercise.type !== 'choose_english') throw new Error(exercise.type);
+      expect(new Set(exercise.options).size).toBe(3);
+      for (const option of exercise.options) expect(phrases).toContain(option);
+    }
+  });
+
+  it('builds the tiles of a phrase in an order that is not already the answer', () => {
+    for (let seed = 0; seed < 20; seed += 1) {
+      const [build] = reviewSession(phrasesLearned(), [cafe], phrasesDue, () => (seed % 10) / 10);
+      if (build.exercise.type !== 'build_sentence') throw new Error(build.exercise.type);
+      expect([...build.exercise.tiles].sort()).toEqual([...build.exercise.answer].sort());
+      expect(build.exercise.tiles).not.toEqual(build.exercise.answer);
+    }
+  });
+
+  it('a phrase that is the only one learned is built, since there is nothing to choose from', () => {
+    const progress = phrasesLearned();
+    delete progress.answers['everyday-a0-u5-coffee'];
+    delete progress.answers['everyday-a0-u5-water'];
+
+    const session = reviewSession(progress, [cafe], phrasesDue, first);
+    const phrase = session.find((item) => item.itemId === 'everyday-a0-u5-tea#example');
+
+    expect(phrase?.exercise).toMatchObject({ type: 'build_sentence', answer: ['I', 'really', 'like', 'green', 'tea'] });
+  });
+
+  it('asks a due sentence as its build_sentence exercise again, its tiles reshuffled', () => {
+    const [item] = reviewSession(completed('everyday-a0-u5'), [cafe], aDayLater, () => 0.99).filter(
+      (entry) => entry.itemId === 'everyday-a0-u5-e04'
+    );
+
+    expect(item.exercise).toMatchObject({
+      id: 'everyday-a0-u5-e04',
+      type: 'build_sentence',
+      prompt: 'Tôi thích trà.',
+      answer: ['I', 'like', 'tea'],
+      accepted: [['tea', 'I', 'like']],
+    });
+    if (item.exercise.type !== 'build_sentence') throw new Error();
+    expect([...item.exercise.tiles].sort()).toEqual(['I', 'coffee', 'like', 'tea']);
+  });
+
+  it('gives each item its box now, for the review to save the box the answer leads to', () => {
+    const session = reviewSession(phrasesLearned(), [cafe], new Date(Date.parse(COMPLETED) + 30 * DAY), first);
+
+    expect(Object.fromEntries(session.map((item) => [item.itemId, item.box]))).toEqual({
+      'everyday-a0-u5-coffee': 3,
+      'everyday-a0-u5-tea': 3,
+      'everyday-a0-u5-water': 3,
+      'everyday-a0-u5-e04': 2,
+      'everyday-a0-u5-coffee#example': 1,
+      'everyday-a0-u5-tea#example': 1,
+      'everyday-a0-u5-water#example': 1,
+    });
+  });
+
+  it('asks the longest phrase aloud, as said in its example, when the device can hear speech', () => {
+    const session = reviewSession(phrasesLearned(), [cafe], phrasesDue, first, { speak: true });
+
+    expect(session[1].exercise).toEqual({
+      id: 'everyday-a0-u5-tea#example',
+      type: 'speak',
+      text: 'I really like green tea.',
+      vi: 'Tôi rất thích trà xanh.',
+    });
+    expect(session.filter((item) => item.exercise.type === 'speak')).toHaveLength(1);
+  });
+
+  it('ranks what is said aloud by the text spoken, not the text shown', () => {
+    const shown = unit('work-a0-u4', [
+      ['Hi', 'Chào'],
+      ['OK', 'Được'],
+    ]);
+    shown.words[0] = { ...shown.words[0], audio: 'Hi there, everyone' };
+
+    const session = reviewSession(completed('work-a0-u4'), [shown], aDayLater, first, { speak: true });
+
+    expect(session[0].exercise).toMatchObject({ type: 'speak', text: 'Hi there, everyone' });
+  });
 });

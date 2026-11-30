@@ -1,4 +1,4 @@
-import { parseProgress } from './schema';
+import { PROGRESS_SCHEMA_VERSION, parseProgress } from './schema';
 
 const lesson = {
   firstCompletedAt: '2026-11-20T08:00:00.000Z',
@@ -101,5 +101,61 @@ describe('parseProgress', () => {
     it('still refuses a day that is not in the calendar', () => {
       expect(parseProgress(withDays(['2026-11-29', '2026-02-30']), 'p1', { now })).toBeNull();
     });
+  });
+});
+
+describe('parseProgress: review boxes saved with answers', () => {
+  /** Saved before review answers carried a box: what every learner has on the device and the server today. */
+  const beforeBoxes = {
+    schemaVersion: 2,
+    profileId: 'p1',
+    lessons: { 'everyday-a0-u1': lesson },
+    answers: {
+      'everyday-a0-u1-hello': [
+        { at: '2026-11-25T08:01:00.000Z', correct: true },
+        { at: '2026-11-26T08:01:00.000Z', correct: false },
+      ],
+    },
+    days: ['2026-11-25', '2026-11-26'],
+  };
+
+  it('reads progress saved before boxes existed exactly as it was', () => {
+    expect(parseProgress(beforeBoxes, 'p1')).toEqual(beforeBoxes);
+  });
+
+  it('keeps the version at 2, so an app from before boxes still reads what this one saves', () => {
+    // An older app refuses a newer version (it sets the copy aside); answers with a box still pass its checks.
+    expect(PROGRESS_SCHEMA_VERSION).toBe(2);
+    const saved = parseProgress(
+      { ...beforeBoxes, answers: { 'everyday-a0-u1-hello': [{ at: '2026-11-25T08:01:00.000Z', correct: true, box: 2 }] } },
+      'p1'
+    );
+    expect(saved?.schemaVersion).toBe(2);
+    for (const answer of saved?.answers['everyday-a0-u1-hello'] ?? []) {
+      expect(typeof answer.at).toBe('string');
+      expect(typeof answer.correct).toBe('boolean');
+    }
+  });
+
+  it('keeps a box from 1 to 6 with its answer', () => {
+    const answers = [1, 2, 3, 4, 5, 6].map((box, i) => ({ at: `2026-11-2${i}T08:00:00.000Z`, correct: true, box }));
+
+    expect(parseProgress({ ...beforeBoxes, answers: { item: answers } }, 'p1')?.answers.item).toEqual(answers);
+  });
+
+  it('drops a box that is not a whole number from 1 to 6, and any other field, keeping the answer', () => {
+    const at = '2026-11-25T08:00:00.000Z';
+    for (const box of [0, 7, 2.5, '3', null, -1]) {
+      const parsed = parseProgress({ ...beforeBoxes, answers: { item: [{ at, correct: true, box }] } }, 'p1');
+      expect(parsed?.answers.item).toEqual([{ at, correct: true }]);
+    }
+    const extra = parseProgress({ ...beforeBoxes, answers: { item: [{ at, correct: false, box: 2, note: 'x' }] } }, 'p1');
+    expect(extra?.answers.item).toEqual([{ at, correct: false, box: 2 }]);
+  });
+
+  it('reads answers under phrase and sentence ids like any other item', () => {
+    const answers = { 'everyday-a0-u1-hello#example': [{ at: '2026-11-25T08:00:00.000Z', correct: true, box: 2 }] };
+
+    expect(parseProgress({ ...beforeBoxes, answers }, 'p1')?.answers).toEqual(answers);
   });
 });

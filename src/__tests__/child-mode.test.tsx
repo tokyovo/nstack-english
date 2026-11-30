@@ -152,7 +152,7 @@ describe('child mode', () => {
 
     await renderApp('/review');
 
-    expect(await screen.findByRole('heading', { name: 'Chưa có từ cần ôn' })).toBeOnTheScreen();
+    expect(await screen.findByRole('heading', { name: 'Chưa có từ hay câu nào cần ôn' })).toBeOnTheScreen();
   });
 
   it.each(['/account', '/profiles'])('puts %s behind the parent gate while a child is learning', async (path) => {

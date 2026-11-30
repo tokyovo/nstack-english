@@ -26,7 +26,7 @@ import type { Plan } from '@/premium';
 import { usePlan, useReviewUnits } from '@/premium/use-premium';
 import { nextLesson } from '@/progress/next-lesson';
 import { useProgress, type ProgressState } from '@/progress/use-progress';
-import { dueWords, whyNothingDue } from '@/review/schedule';
+import { dueItems, whyNothingDue } from '@/review/schedule';
 
 const TRACK_PICTURE_SIZE = 96;
 const TILE_SIZE = 48;
@@ -145,7 +145,7 @@ function ReviewPanel({ state }: { state: ProgressState }) {
   const theme = useTheme();
   const units = useReviewUnits(state.status === 'ready' ? state.progress : undefined);
   if (state.status !== 'ready' || !units) return null;
-  const due = dueWords(state.progress, units, new Date()).length;
+  const due = dueItems(state.progress, units, new Date()).length;
   const shadow = `${Elevation.offset.width}px ${Elevation.offset.height}px ${Elevation.radius}px ${theme.shadow}`;
 
   return (

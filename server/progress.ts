@@ -3,7 +3,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import { Hono, type Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 
-import type { Unit } from '../src/content/schema.ts';
+import { exampleItemId, type Unit } from '../src/content/schema.ts';
 import { mergeProgress } from '../src/progress/merge.ts';
 import { emptyProgress, parseProgress, type Progress } from '../src/progress/schema.ts';
 import { requireUserMiddleware, type AuthEnv, type SessionScope, type User } from './accounts.ts';
@@ -55,12 +55,13 @@ export function progressRoutes(db: DatabaseSync, now: () => Date, units: readonl
 
 type ContentIds = { units: Set<string>; items: Set<string> };
 
-/** Unit ids, and the word and exercise ids answers are saved under, of every unit, free and premium. */
+/** Unit ids, and the word, example phrase and exercise ids answers are saved under, of every unit, free and premium. */
 function contentIds(units: readonly Unit[]): ContentIds {
   const ids: ContentIds = { units: new Set(), items: new Set() };
   for (const unit of units) {
     ids.units.add(unit.id);
     for (const { id } of [...unit.words, ...unit.exercises]) ids.items.add(id);
+    for (const word of unit.words) if (word.example) ids.items.add(exampleItemId(word));
   }
   return ids;
 }

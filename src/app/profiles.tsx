@@ -71,7 +71,7 @@ function useSummaries(profiles: Profile[]): Record<string, SummaryState> {
 function summaryLine(state: SummaryState | undefined): string {
   if (!state || state.status === 'loading') return t('profiles.summaryLoading');
   if (state.status === 'unavailable') return t('profiles.summaryUnavailable');
-  const { lessonsCompleted: lessons, wordsDue: due } = state.summary;
+  const { lessonsCompleted: lessons, itemsDue: due } = state.summary;
   return due === 0 ? t('profiles.summaryNoneDue', { lessons }) : t('profiles.summary', { lessons, due });
 }
 

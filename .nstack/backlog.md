@@ -20,6 +20,7 @@
 - 5 (v1 r1 c3) /profiles fetches finished premium units per profile on each load; cache per session. Evidence: plans fix builder
 - 5 (v1 r1 c3) After a forced sign-out, guest answers made before a different account signs in are cleared with the previous account's copy. Evidence: accounts-sync fix builder
 - 5 (v1 r1 c3) `longestPhraseIndex` (src/review/session.ts) ranks the speak word by `en` length, not by the spoken `wordAudio` text; harmless now. Evidence: voices review 2026-11-29
+- 5 (v1 r1 c3) TRUST_PROXY setting so the sign-up limit counts the real client behind a reverse proxy. Evidence: T34 builder
 
 ## Rejected
 - Honest self-service subscription (trial terms, manage/cancel, restore purchases): needs store and card integration, a hard stop parked in needs-human.md. Reconsider if: payments are connected.

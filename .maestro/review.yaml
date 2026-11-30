@@ -11,7 +11,7 @@ appId: app.hocenglish
     clearState: false
 # The review panel sits below the three track cards: scroll down to it (the wait covers a cold start).
 - scrollUntilVisible:
-    element: "Từ bạn vừa học sẽ đến lúc ôn sau ít phút. Hãy quay lại sau nhé."
+    element: "Từ và câu bạn vừa học sẽ đến lúc ôn sau ít phút. Hãy quay lại sau nhé."
     timeout: 60000
 - assertVisible: "Ôn tập"
 
@@ -40,7 +40,7 @@ appId: app.hocenglish
     id: "due-count"
 - tapOn:
     id: "review-start"
-- assertVisible: "Từ 1/[0-9]+"
+- assertVisible: "Câu 1/[0-9]+"
 
 # Each step (options, typing, or speaking where the device can recognise speech) is answered by
 # steps/answer-step.yaml; right or wrong, each answer is recorded.
@@ -58,6 +58,6 @@ appId: app.hocenglish
 - tapOn:
     id: "home"
 - scrollUntilVisible:
-    element: "Bạn đã ôn hết từ đến hạn. Hãy quay lại sau nhé."
+    element: "Bạn đã ôn hết những gì đến hạn. Hãy quay lại sau nhé."
 - assertNotVisible:
     id: "due-count"

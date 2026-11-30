@@ -30,18 +30,27 @@ function mergeLesson(a: LessonCompletion, b: LessonCompletion): LessonCompletion
 }
 
 /**
- * Answers kept per item. The review schedule (src/review/schedule.ts) puts a word in box
- * 1 + right answers since its last wrong one, capped at box 6, so only the last 5 answers can
- * change it; 7 leaves a margin if boxes are added. Keeping the latest N of a union is still idempotent, commutative and associative.
+ * Answers kept per item. The review schedule (src/review/schedule.ts) moves an item one box up or
+ * down per answer, so the whole history would matter; but each review answer is saved with the box
+ * it led to, and the schedule starts from the latest such answer, so the answers before it can be
+ * cut without changing any box. Keeping the latest N of a union is still idempotent, commutative and associative.
  */
 export const KEPT_ANSWERS = 7;
+
+/** One answer is one (time, correct, box) triple; the same answer saved twice is kept once. */
+function answerKey(answer: AnswerRecord): string {
+  return `${answer.at}|${answer.correct}|${answer.box ?? ''}`;
+}
 
 /** The union of two histories of one item, oldest first, cut to the latest KEPT_ANSWERS. */
 export function mergeAnswers(a: AnswerRecord[], b: AnswerRecord[]): AnswerRecord[] {
   const byKey = new Map<string, AnswerRecord>();
-  for (const answer of [...a, ...b]) byKey.set(`${answer.at}|${answer.correct}`, answer);
+  for (const answer of [...a, ...b]) byKey.set(answerKey(answer), answer);
   return [...byKey.values()]
-    .sort((x, y) => compareTimes(x.at, y.at) || Number(x.correct) - Number(y.correct))
+    .sort(
+      (x, y) =>
+        compareTimes(x.at, y.at) || Number(x.correct) - Number(y.correct) || (x.box ?? 0) - (y.box ?? 0)
+    )
     .slice(-KEPT_ANSWERS);
 }
 

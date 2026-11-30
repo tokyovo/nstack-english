@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { after, before, describe, test } from 'node:test';
 
+import type { AnswerRecord } from '../src/progress/schema.ts';
 import { startServer, type RunningServer } from './server.ts';
 
 type Account = { token: string; profileId: string };
@@ -80,7 +81,7 @@ describe('profile progress', () => {
           timesCompleted: 1,
         },
       },
-      answers: { [`${unitId}-e01`]: [{ at: '2026-11-27T07:59:00.000Z', correct: true }] },
+      answers: { [`${unitId}-e01`]: [{ at: '2026-11-27T07:59:00.000Z', correct: true }] } as Record<string, AnswerRecord[]>,
       days: ['2026-11-27'],
     };
   }
@@ -363,6 +364,22 @@ describe('profile progress', () => {
       assert.equal(response.status, 200);
       assert.deepEqual(await response.json(), expected);
       assert.deepEqual(await (await getProgress(profileId, token)).json(), expected);
+    });
+
+    test("keeps review answers to a word's example phrase and to a sentence, with their saved boxes", async () => {
+      const { token, profileId } = await signUp();
+      const sent = document(profileId);
+      sent.answers['everyday-a0-u1-hello#example'] = [{ at: '2026-11-27T08:01:00.000Z', correct: true, box: 2 }];
+      sent.answers['everyday-a0-u1-e06'] = [{ at: '2026-11-27T08:02:00.000Z', correct: false, box: 1 }];
+      sent.answers['everyday-a0-u1-made-up#example'] = [{ at: '2026-11-27T08:03:00.000Z', correct: true }];
+
+      const response = await putProgress(profileId, sent, token);
+
+      const body = (await response.json()) as { answers: Record<string, unknown> };
+      assert.equal(response.status, 200);
+      assert.deepEqual(body.answers['everyday-a0-u1-hello#example'], [{ at: '2026-11-27T08:01:00.000Z', correct: true, box: 2 }]);
+      assert.deepEqual(body.answers['everyday-a0-u1-e06'], [{ at: '2026-11-27T08:02:00.000Z', correct: false, box: 1 }]);
+      assert.equal(body.answers['everyday-a0-u1-made-up#example'], undefined);
     });
 
     test('many PUTs of new answers keep at most 7 answers per item stored', async () => {
