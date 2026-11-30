@@ -176,6 +176,19 @@
       "prompt": "Tạm biệt",
       "answer": "Goodbye",
       "accepted": ["Good-bye", "Good bye", "Bye"]
+    },
+    {
+      "id": "work-a0-u1-e15",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Good morning, Mr. Brown.", "vi": "Chào ông Brown ạ." },
+        { "speaker": "B", "en": "Good morning, Ms. Hoa.", "vi": "Chào chị Hoa." },
+        { "speaker": "A", "en": "This is my colleague, Nam.", "vi": "Đây là đồng nghiệp của tôi, anh Nam." },
+        { "speaker": "B", "en": "Hello, Nam. Nice to meet you.", "vi": "Chào anh Nam. Rất vui được gặp anh." }
+      ],
+      "question": "Chị Hoa giới thiệu ai với ông Brown?",
+      "options": ["Anh Nam, đồng nghiệp của chị", "Anh Tom, đồng nghiệp của chị", "Chị Lan, đồng nghiệp của chị"],
+      "answer": "Anh Nam, đồng nghiệp của chị"
     }
   ]
 }

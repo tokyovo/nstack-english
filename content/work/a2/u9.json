@@ -189,6 +189,19 @@
       "type": "speak",
       "text": "The printer isn't working today.",
       "vi": "Hôm nay máy in không chạy."
+    },
+    {
+      "id": "work-a2-u9-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Hello. I'm calling about the internet. It isn't working.", "vi": "Xin chào. Tôi gọi về chuyện mạng internet. Mạng không chạy." },
+        { "speaker": "B", "en": "Don't worry. I can fix it today.", "vi": "Chị đừng lo. Hôm nay tôi sửa được." },
+        { "speaker": "A", "en": "Can you fix it right now? I have a meeting at 10 o'clock.", "vi": "Anh sửa ngay bây giờ được không? Tôi có cuộc họp lúc 10 giờ." },
+        { "speaker": "B", "en": "Yes, of course.", "vi": "Vâng, tất nhiên rồi." }
+      ],
+      "question": "Vì sao chị ấy muốn sửa mạng ngay bây giờ?",
+      "options": ["Vì chị ấy có cuộc họp lúc 10 giờ", "Vì chị ấy phải gửi email cho khách", "Vì máy in cũng bị hỏng"],
+      "answer": "Vì chị ấy có cuộc họp lúc 10 giờ"
     }
   ]
 }
