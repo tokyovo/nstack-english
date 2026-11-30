@@ -17,6 +17,12 @@
     "heard": "mouse (base), mouse (small)",
     "reason": "\"mouth\" and \"mouse\" differ only in the last consonant; both recognisers hear \"mouse\" with every ending tried (. ! … , ? ; none); needs a listener to confirm"
   },
+  "2d1fe318d40bfaff": {
+    "text": "sent",
+    "voice": "am_michael",
+    "heard": "Center / center (base), Santa / Center (small)",
+    "reason": "On its own, \"sent\" in the male voice is written as \"center\" or \"Santa\" by both recognisers, with every ending tried (. ! … , none); in sentences (\"I sent it yesterday.\") it is heard right"
+  },
   "7aa9791c016d889f": {
     "text": "o'clock",
     "voice": "am_michael",
@@ -34,6 +40,12 @@
     "voice": "am_michael",
     "heard": "Vishing (base), Vöschen (small)",
     "reason": "both recognisers mishear the isolated word with every ending tried (. ! … , ? ; none); needs a listener to confirm the file says \"fish\""
+  },
+  "b6dd4dd01dac9cd9": {
+    "text": "I'll",
+    "voice": "am_michael",
+    "heard": "I/O (base), Isle (small)",
+    "reason": "\"I'll\" on its own sounds the same as \"isle\" and \"aisle\" (/aɪl/); in sentences (\"I'll turn it off now.\") it is heard right"
   },
   "c2c3ff18f02e0e53": {
     "text": "ear",

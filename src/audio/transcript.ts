@@ -1,6 +1,7 @@
 // Compares a text with what a speech recogniser heard in its audio file, ignoring how either
 // writes the same words: case, punctuation, contractions, numbers up to 100, digit lists
-// ("456" for "four, five, six") and dollar amounts.
+// ("456" for "four, five, six"), dollar amounts, email addresses ("@" and "." read "at" and
+// "dot"), homophones and American spellings.
 
 const ones = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
   'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
@@ -52,12 +53,37 @@ function expand(word: string): string[] {
 
 /** The words of `text` as spoken, in a form two spellings of the same speech share. */
 export function spokenWords(text: string): string[] {
-  const words = text.toLowerCase().replace(/[‘’]/g, "'").match(/\$?[a-z0-9]+(?:'[a-z]+)*/g) ?? [];
+  const said = text
+    .toLowerCase()
+    .replace(/[‘’]/g, "'")
+    // An email address as it is read: "anna@hotel.com" is "anna at hotel dot com".
+    .replace(/@/g, ' at ')
+    .replace(/([a-z0-9])\.(?=[a-z])/g, '$1 dot ');
+  const words = said.match(/\$?[a-z0-9]+(?:'[a-z]+)*/g) ?? [];
   return words.flatMap(expand);
 }
 
 /** Words that sound the same, so a recogniser cannot tell which was said: each to one spelling. */
-const homophones: Record<string, string> = { buy: 'by', bye: 'by', t: 'tea', i: 'eye', sun: 'son', too: 'to', two: 'to', pair: 'pear', high: 'hi' };
+const homophones: Record<string, string> = {
+  buy: 'by',
+  bye: 'by',
+  t: 'tea',
+  i: 'eye',
+  sun: 'son',
+  too: 'to',
+  two: 'to',
+  pair: 'pear',
+  high: 'hi',
+  know: 'no',
+  hour: 'our',
+  where: 'wear',
+  see: 'sea',
+  c: 'sea',
+  // Not homophones but spellings: what a recogniser writes for "OK", and American spellings of British words.
+  okay: 'ok',
+  favourite: 'favorite',
+  colour: 'color',
+};
 
 const nameSlot = Symbol('name');
 type Slot = string | typeof nameSlot;

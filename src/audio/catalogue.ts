@@ -93,7 +93,13 @@ export function voiceFor(key: string): Voice {
 }
 
 /** Spellings the voice says wrongly, written as they are said: kokoro-js reads "Ms." as "Miss". */
-const sayAs: [RegExp, string][] = [[/\bMs\./g, 'Mizz']];
+const sayAs: [RegExp, string][] = [
+  [/\bMs\./g, 'Mizz'],
+  // An email address as it is read out; written with "@" and "." the voice runs it together.
+  [/([a-z0-9])@([a-z0-9]+)\.([a-z]+)/gi, '$1 at $2 dot $3'],
+  // A past tense before "the": a short pause keeps its final sound, which otherwise sounds like the present.
+  [/\b(checked|cleaned|closed) the\b/g, '$1, the'],
+];
 
 /**
  * Texts the transcription check found misheard with their own ending (or a full stop), and the
@@ -112,10 +118,12 @@ const endings: Record<string, string> = {
   arm: '!',
   cheap: '…',
   cook: ',',
+  cake: ',',
   cup: ',',
   foot: '…',
   home: '',
   in: '!',
+  "It's in the": '…',
   'Do you like football?': '!',
   key: ',',
   sheet: '!',
@@ -131,6 +139,14 @@ const endings: Record<string, string> = {
 const paceFixes: Record<string, { speed?: number; slow?: number }> = {
   "It's a": { speed: 0.95, slow: 0.85 },
   'Can you help me?': { slow: 0.85 },
+  'Sign here, please': { slow: 0.87 },
+  'How about you?': { slow: 0.85 },
+  'Look! Rain!': { slow: 0.85 },
+  'Look! Rain!\nRain! It\'s cold!': { slow: 0.85 },
+  "What's this?\nIt's a duck.": { slow: 0.85 },
+  'wet floor': { slow: 0.85 },
+  'see a doctor': { slow: 0.85 },
+  'Good morning, Nam. Where is the meeting room?\nIt\'s there.\nWhere is the printer?\nThe printer? It\'s here.': { speed: 0.85 },
   'Do you like football?': { slow: 0.88 },
   'Nam, what do you think?': { slow: 0.85 },
   'next to': { slow: 0.85 },
@@ -160,14 +176,15 @@ export function plannedEntry(text: string): { key: string; entry: AudioEntry } {
   const fix = paceFixes[audioText(text)] ?? {};
   if (isDialogue(text)) {
     const lines = dialogueLines(text);
+    const fix = paceFixes[audioText(text)] ?? {};
     const dialogue: AudioEntry = {
       text: audioText(text),
       spoken: lines.map((line) => line.spoken).join('\n'),
       voice: lines[0].voice,
-      speed: pace.phrase,
+      speed: fix.speed ?? pace.phrase,
       ...audioSettings,
       file: `${key}.mp3`,
-      slow: { speed: pace.slow, file: `${key}-slow.mp3` },
+      slow: { speed: fix.slow ?? pace.slow, file: `${key}-slow.mp3` },
       lines,
     };
     return { key, entry: dialogue };
