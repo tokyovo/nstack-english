@@ -618,6 +618,26 @@ describe('sign-in limit per email and client address (behind a proxy)', () => {
     assert.notEqual(((await fresh.json()) as { device: string }).device, device);
   });
 
+  test('a token the server did not make for this account is replaced, never kept', async () => {
+    const chosen = 'A'.repeat(43);
+    const a = await postFrom(running.server, '/api/auth/signup', { email: 'chooser@example.com', password: 'correct horse', device: chosen }, from('198.51.100.9'));
+    const aDevice = ((await a.json()) as { device: string }).device;
+    assert.notEqual(aDevice, chosen);
+    const other = await account();
+
+    const signedIn = await signIn('198.51.100.9', other.email, other.password, aDevice);
+
+    assert.notEqual(((await signedIn.json()) as { device: string }).device, aDevice, "another account's token is not shared");
+  });
+
+  test('a known device that used up its own 10 still signs in with the right password as any other client would', async () => {
+    const { email, password, device } = await account();
+    // Someone who read the token off a shared computer uses up its count.
+    await failFrom('9.9.9.9', email, 10, device);
+
+    assert.equal((await signIn('1.1.1.1', email, password, device)).status, 200);
+  });
+
   test("someone who knows a learner's email cannot lock the learner out from another address", async () => {
     const { email, password } = await account();
     await failFrom('203.0.113.66', email, 10);

@@ -194,13 +194,13 @@ export async function loadAccount(): Promise<AccountState> {
 const DEVICE_TOKEN = /^[A-Za-z0-9_-]{43}$/;
 
 async function startSession(path: `/api/${string}`, email: string, password: string): Promise<AccountResult> {
-  const saved = await readDeviceToken();
+  const saved = await readDeviceToken(email);
   const device = saved !== null && DEVICE_TOKEN.test(saved) ? saved : undefined;
   const reply = await callApi(path, { method: 'POST', body: { email, password, ...(device && { device }) } });
   const session = reply.status === 200 || reply.status === 201 ? parseSession(reply.body) : undefined;
   if (!session) return { ok: false, error: errorOf(reply) };
   const given = 'body' in reply && isRecord(reply.body) ? reply.body.device : undefined;
-  if (typeof given === 'string' && DEVICE_TOKEN.test(given) && given !== device) await writeDeviceToken(given);
+  if (typeof given === 'string' && DEVICE_TOKEN.test(given) && given !== device) await writeDeviceToken(email, given);
   await changeSession(() => session);
   return { ok: true, user: session.user, profiles: session.profiles };
 }

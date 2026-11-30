@@ -19,10 +19,13 @@ Every English word and sentence a learner hears is a generated MP3 in `content/a
 - `TRUST_PROXY`: set only when a reverse proxy sits in front and the server cannot be reached around it. `cloudflare` takes the client address from `CF-Connecting-IP`; `x-forwarded-for` from the last `X-Forwarded-For` entry (the one the proxy adds). Unset, those headers are ignored and the socket peer is the client, since any client can send them.
 - `SIGNUPS_PER_ADDRESS` (default 30): sign-ups from one client address per 15 minutes.
 
-Sign-in limits, per 15 minutes. A *client* is a device the account has signed in on before, else an IPv4 address or an IPv6 /64.
-- 10 failed sign-ins for one email from one client. A right password clears that count.
-- 20 failed sign-ins for one email over all clients that are not known devices. Past that, only devices the account knows may still try, so guesses spread over many addresses stop. Before this change the limit was 10 for an email from everywhere together.
+Sign-in limits, per 15 minutes:
+- A device the account has signed in on before has 10 failed sign-ins for that email of its own. Nobody else's failures count against it.
+- Any other client (an IPv4 address or an IPv6 /64), including a known device that has used up its own 10: 10 failed sign-ins for one email from one address, and 20 for one email from all addresses together. Past that, only known devices may still try, so guesses spread over many addresses stop. Before this change the limit was 10 for an email from everywhere together.
+- A right password clears the count it was counted under.
 
-How a device becomes known: after the right password at sign-up or sign-in, the server gives the app a device token (32 random bytes). The app keeps it in the keychain, or in localStorage on web, and keeps it after signing out. The server stores only its hash, for 180 days after last use. A sign-in that sends a known token counts only its own failures, wherever the device connects from (mobile data changes address often). So someone who knows a learner's email can never lock the learner out of a device they have signed in on. They can block only a device the learner has never signed in on, for up to 15 minutes at a time. That case can't be told apart from an attacker without a second factor.
+How a device becomes known: after the right password at sign-up or sign-in, the server makes a device token (32 random bytes) for that account and gives it to the app. A token the app chose, or one made for another account, is never kept. The app keeps one token per email that signed in on it, in the keychain (localStorage on web), also after signing out. The server stores only the hash, for 180 days after last use. A sign-in with a known token counts on its own, wherever the device connects from (mobile data changes address often).
+
+So someone who knows a learner's email cannot lock the learner out of a device they have signed in on since device tokens were added. They can block, for up to 15 minutes at a time, only sign-ins from devices without one. That includes a device still signed in from before this change, until it next signs in, and a learner on a device they have never signed in on. Telling those learners apart from an attacker needs a second factor.
 
 Nothing limits one client over many emails. Failures typed at a shared address (a carrier NAT, a school) therefore never block the other learners behind it.

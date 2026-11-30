@@ -1,5 +1,5 @@
 import { loadAccount, signIn, signOut, signUp } from '@/account';
-import { deleteDeviceToken } from '@/account/session-storage';
+import { deleteDeviceTokens } from '@/account/session-storage';
 
 // The device keychain is not available in Jest: an in-memory stand-in with the same API.
 jest.mock('expo-secure-store', () => {
@@ -38,7 +38,7 @@ function serverReplies(...replies: Reply[]) {
 afterEach(async () => {
   serverReplies({ status: 204 });
   await signOut();
-  await deleteDeviceToken();
+  await deleteDeviceTokens();
   jest.restoreAllMocks();
 });
 
@@ -136,6 +136,25 @@ describe('the device token', () => {
 
     const sent = fetchMock.mock.calls.map(([, init]) => JSON.parse(String(init?.body)).device);
     expect(sent).toEqual([undefined, device, device, newer]);
+  });
+
+  it('keeps one token per email, so accounts sharing the device each send their own', async () => {
+    const other = { email: 'lan@hocenglish.test', password: 'mat-khau-cua-lan' };
+    const otherDevice = 'f'.repeat(43);
+    const fetchMock = serverReplies(
+      { status: 200, body: { ...signedInBody, device } },
+      { status: 200, body: { ...signedInBody, device: otherDevice } },
+      { status: 200, body: signedInBody },
+      { status: 200, body: signedInBody }
+    );
+
+    await signIn(demo.email, demo.password);
+    await signIn(other.email, other.password);
+    await signIn(demo.email.toUpperCase(), demo.password);
+    await signIn(other.email, other.password);
+
+    const sent = fetchMock.mock.calls.map(([, init]) => JSON.parse(String(init?.body)).device);
+    expect(sent).toEqual([undefined, undefined, device, otherDevice]);
   });
 
   it('ignores a token that is not one the server makes', async () => {

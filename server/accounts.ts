@@ -90,7 +90,7 @@ export function accountRoutes(
     const passwordHash = await hash(input.password);
     const user = createUser(db, input.email, passwordHash, now());
     if (!user) return c.json({ error: 'email_taken', field: 'email' } satisfies ErrorBody, 409);
-    return c.json({ ...signedIn(db, user, now()), device: rememberDevice(db, user.id, input.device, now()) }, 201);
+    return c.json({ ...signedIn(db, user, now()), device: rememberDevice(db, user.id, undefined, now()) }, 201);
   });
 
   app.post('/auth/signin', async (c) => {
@@ -100,8 +100,9 @@ export function accountRoutes(
     const knownDevice =
       row !== undefined && input.device !== undefined && isKnownDevice(db, String(row.id), input.device, now());
     // A device the account knows counts on its own, whatever address it connects from.
-    const client = knownDevice && input.device ? DEVICE_BUCKET + sha256(input.device) : clientAddress(c, trustProxy);
-    if (!countAttempt(db, input.email, client, knownDevice, now())) {
+    const device = knownDevice && input.device ? DEVICE_BUCKET + sha256(input.device) : undefined;
+    const client = countAttempt(db, input.email, device, clientAddress(c, trustProxy), now());
+    if (client === undefined) {
       return c.json({ error: 'too_many_attempts' } satisfies ErrorBody, 429);
     }
     // An unknown email still pays for one scrypt, so timing does not reveal which emails exist.
@@ -109,7 +110,7 @@ export function accountRoutes(
     if (!row || !matches) return c.json(invalidCredentials, 401);
     db.prepare('DELETE FROM signin_failures WHERE email = ? AND address = ?').run(input.email, client);
     const user = { id: String(row.id), email: String(row.email) };
-    return c.json({ ...signedIn(db, user, now()), device: rememberDevice(db, user.id, input.device, now()) });
+    return c.json({ ...signedIn(db, user, now()), device: rememberDevice(db, user.id, knownDevice ? input.device : undefined, now()) });
   });
 
   app.post('/auth/signout', requireUser, (c) => {
@@ -240,29 +241,34 @@ function sessionForToken(db: DatabaseSync, token: string, at: Date): { user: Use
 }
 
 /**
- * Counts a sign-in attempt for `email` from `client` as a failure before its password is checked,
- * so parallel attempts cannot all pass the limit while scrypt runs (a right password clears the
- * count for that email and client). `client` is `device:<hash>` for a device the account knows
- * (`knownDevice`), else the client address. False when, in the last 15 minutes, 10 attempts for
- * this email from this client already failed, or, for a client that is not a known device, 20 for
- * this email from all such clients; older ones are deleted. Failures without a known device never
- * count against a known device, so someone who knows a learner's email cannot lock the learner
- * out of a device they signed in on, wherever it connects from. Nothing counts failures per
- * address over many emails, so a shared address (a carrier NAT) never blocks the learners behind it.
- * Synchronous from check to insert, so no other request runs in between.
+ * Counts a sign-in attempt for `email` as a failure before its password is checked, so parallel
+ * attempts cannot all pass the limit while scrypt runs (a right password clears the count for the
+ * client it was counted under). Returns that client, or undefined when the attempt is refused.
+ * - `device` (`device:<hash>`, for a device the account knows) is counted first: 10 failures per
+ *   email in the last 15 minutes, which nobody else's failures count against, so someone who knows
+ *   a learner's email cannot lock the learner out of a device they signed in on.
+ * - Without one, or once the device has had its 10 (its token may have been read off a shared
+ *   computer), the client address is counted: 10 for this email from this address, and 20 for this
+ *   email from all addresses together.
+ * Nothing counts failures per address over many emails, so a shared address (a carrier NAT) never
+ * blocks the learners behind it. Older rows are deleted. Synchronous from check to insert, so no
+ * other request runs in between.
  */
-function countAttempt(db: DatabaseSync, email: string, client: string, knownDevice: boolean, at: Date): boolean {
+function countAttempt(db: DatabaseSync, email: string, device: string | undefined, address: string, at: Date): string | undefined {
   db.prepare('DELETE FROM signin_failures WHERE failed_at <= ?').run(at.getTime() - FAILURE_WINDOW);
-  const own = db.prepare('SELECT count(*) AS n FROM signin_failures WHERE email = ? AND address = ?').get(email, client);
-  if (Number(own?.n) >= MAX_FAILURES) return false;
-  if (!knownDevice) {
-    const all = db
-      .prepare("SELECT count(*) AS n FROM signin_failures WHERE email = ? AND address NOT LIKE 'device:%'")
-      .get(email);
-    if (Number(all?.n) >= MAX_FAILURES_PER_EMAIL) return false;
-  }
-  db.prepare('INSERT INTO signin_failures (email, address, failed_at) VALUES (?, ?, ?)').run(email, client, at.getTime());
-  return true;
+  const failures = (client: string) =>
+    Number(db.prepare('SELECT count(*) AS n FROM signin_failures WHERE email = ? AND address = ?').get(email, client)?.n);
+  const record = (client: string) => {
+    db.prepare('INSERT INTO signin_failures (email, address, failed_at) VALUES (?, ?, ?)').run(email, client, at.getTime());
+    return client;
+  };
+  if (device !== undefined && failures(device) < MAX_FAILURES) return record(device);
+  if (failures(address) >= MAX_FAILURES) return undefined;
+  const all = db
+    .prepare("SELECT count(*) AS n FROM signin_failures WHERE email = ? AND address NOT LIKE 'device:%'")
+    .get(email);
+  if (Number(all?.n) >= MAX_FAILURES_PER_EMAIL) return undefined;
+  return record(address);
 }
 
 /** Whether `userId` signed up or signed in with `device` in the last 180 days. */
@@ -274,11 +280,12 @@ function isKnownDevice(db: DatabaseSync, userId: string, device: string, at: Dat
 }
 
 /**
- * Called only after the right password: remembers the device for `userId` and returns its token,
- * the one it sent or, when it sent none, a new one. Only the hash is stored.
+ * Called only after the right password: remembers the device for `userId` and returns its token:
+ * `known`, a token the server already made for this account, or else a new one. A token the
+ * client chose, or one made for another account, is never kept. Only the hash is stored.
  */
-function rememberDevice(db: DatabaseSync, userId: string, device: string | undefined, at: Date): string {
-  const token = device ?? randomBytes(32).toString('base64url');
+function rememberDevice(db: DatabaseSync, userId: string, known: string | undefined, at: Date): string {
+  const token = known ?? randomBytes(32).toString('base64url');
   db.prepare('DELETE FROM signin_devices WHERE seen_at <= ?').run(at.getTime() - DEVICE_DAYS * DAY);
   db.prepare(
     'INSERT INTO signin_devices (user_id, device_hash, seen_at) VALUES (?, ?, ?) ON CONFLICT (user_id, device_hash) DO UPDATE SET seen_at = excluded.seen_at',
