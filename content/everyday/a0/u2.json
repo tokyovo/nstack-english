@@ -193,6 +193,20 @@
       "audio": "Thank you",
       "options": ["Thank you", "three", "ten"],
       "answer": "Thank you"
+    },
+    {
+      "id": "everyday-a0-u2-e17",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Six, three, nine, one.", "vi": "Sáu, ba, chín, một." },
+        { "speaker": "B", "en": "Six, three, five, one?", "vi": "Sáu, ba, năm, một à?" },
+        { "speaker": "A", "en": "Nine. Six, three, nine, one.", "vi": "Chín cơ. Sáu, ba, chín, một." },
+        { "speaker": "B", "en": "Six, three, nine, one. Thank you.", "vi": "Sáu, ba, chín, một. Cảm ơn bạn." }
+      ],
+      "question": "Dãy số đúng là gì?",
+      "options": ["6391", "6351", "6931"],
+      "answer": "6391",
+      "hint_vi": "Nghe kỹ “five” (năm) và “nine” (chín)."
     }
   ]
 }

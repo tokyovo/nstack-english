@@ -194,6 +194,18 @@
       "type": "speak",
       "text": "It's very hot in summer.",
       "vi": "Mùa hè trời rất nóng."
+    },
+    {
+      "id": "everyday-a2-u13-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Hi, Nam! What's the weather like in Da Nang?", "vi": "Chào Nam! Thời tiết ở Đà Nẵng thế nào?" },
+        { "speaker": "B", "en": "It's very hot and sunny. And in Hanoi?", "vi": "Rất nóng và có nắng. Còn ở Hà Nội?" },
+        { "speaker": "A", "en": "It's raining in Hanoi. It's cold.", "vi": "Hà Nội đang mưa. Trời lạnh." }
+      ],
+      "question": "Thời tiết ở Đà Nẵng thế nào?",
+      "options": ["rất nóng và có nắng", "đang mưa và lạnh", "ấm và có nắng"],
+      "answer": "rất nóng và có nắng"
     }
   ]
 }

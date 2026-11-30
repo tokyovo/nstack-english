@@ -195,6 +195,19 @@
       "prompt": "everyday-a0-u4-please",
       "options": ["cảm ơn", "làm ơn, vui lòng", "xin chào"],
       "answer": "làm ơn, vui lòng"
+    },
+    {
+      "id": "everyday-a0-u4-e17",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Coffee, Nam?", "vi": "Nam uống cà phê nhé?" },
+        { "speaker": "B", "en": "Tea, please. I like tea.", "vi": "Cho tôi trà nhé. Tôi thích trà." },
+        { "speaker": "A", "en": "Tea and bread?", "vi": "Trà với bánh mì nhé?" },
+        { "speaker": "B", "en": "Thank you!", "vi": "Cảm ơn bạn!" }
+      ],
+      "question": "Nam muốn uống gì?",
+      "options": ["cà phê", "trà", "sữa"],
+      "answer": "trà"
     }
   ]
 }

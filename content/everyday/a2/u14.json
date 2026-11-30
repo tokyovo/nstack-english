@@ -201,6 +201,18 @@
       "type": "speak",
       "text": "I had noodles yesterday.",
       "vi": "Hôm qua tôi ăn mì."
+    },
+    {
+      "id": "everyday-a2-u14-e17",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "What did you do last night, Nam?", "vi": "Tối qua bạn làm gì vậy, Nam?" },
+        { "speaker": "B", "en": "I went home and cooked fish. And you?", "vi": "Tôi về nhà và nấu cá. Còn bạn?" },
+        { "speaker": "A", "en": "I went to a restaurant. The noodles were delicious!", "vi": "Tôi đi nhà hàng. Mì ngon lắm!" }
+      ],
+      "question": "Tối qua Nam đã làm gì?",
+      "options": ["về nhà và nấu cá", "đi nhà hàng ăn mì", "ở lại làm việc"],
+      "answer": "về nhà và nấu cá"
     }
   ]
 }

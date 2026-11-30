@@ -194,6 +194,18 @@
       "type": "type_answer",
       "prompt": "Đây là cái bút của tôi.",
       "answer": "This is my pen."
+    },
+    {
+      "id": "everyday-a0-u5-e17",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Nam, my bag, please.", "vi": "Nam ơi, đưa giúp tôi cái túi." },
+        { "speaker": "B", "en": "This black bag?", "vi": "Cái túi đen này à?" },
+        { "speaker": "A", "en": "My bag is red.", "vi": "Túi của tôi màu đỏ cơ." }
+      ],
+      "question": "Túi của người phụ nữ màu gì?",
+      "options": ["màu đen", "màu đỏ", "màu trắng"],
+      "answer": "màu đỏ"
     }
   ]
 }

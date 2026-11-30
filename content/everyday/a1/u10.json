@@ -191,6 +191,18 @@
       "type": "speak",
       "text": "The kitchen is next to my room.",
       "vi": "Nhà bếp ở bên cạnh phòng tôi."
+    },
+    {
+      "id": "everyday-a1-u10-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "Nam, where is my phone?", "vi": "Nam ơi, điện thoại của tôi đâu rồi?" },
+        { "speaker": "B", "en": "It's on the table in the kitchen.", "vi": "Nó ở trên bàn trong bếp." },
+        { "speaker": "A", "en": "Thank you!", "vi": "Cảm ơn bạn!" }
+      ],
+      "question": "Điện thoại ở đâu?",
+      "options": ["trên bàn trong bếp", "trên giường trong phòng ngủ", "trên bàn trong phòng ngủ"],
+      "answer": "trên bàn trong bếp"
     }
   ]
 }

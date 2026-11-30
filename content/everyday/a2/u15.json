@@ -210,6 +210,18 @@
       "type": "speak",
       "text": "We are going to visit friends this weekend.",
       "vi": "Cuối tuần này chúng tôi sẽ đi thăm bạn bè."
+    },
+    {
+      "id": "everyday-a2-u15-e16",
+      "type": "listen_dialogue",
+      "lines": [
+        { "speaker": "A", "en": "What are you going to do this weekend?", "vi": "Cuối tuần này bạn định làm gì?" },
+        { "speaker": "B", "en": "I'm going to visit my mother in Da Nang. And you?", "vi": "Tôi định về Đà Nẵng thăm mẹ. Còn bạn?" },
+        { "speaker": "A", "en": "My husband and I are going to stay home.", "vi": "Vợ chồng tôi định ở nhà." }
+      ],
+      "question": "Cuối tuần này người đàn ông định làm gì?",
+      "options": ["thăm mẹ ở Đà Nẵng", "ở nhà", "đi biển", "thăm bạn bè ở Hà Nội"],
+      "answer": "thăm mẹ ở Đà Nẵng"
     }
   ]
 }
