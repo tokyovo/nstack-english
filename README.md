@@ -19,4 +19,8 @@ Every English word and sentence a learner hears is a generated MP3 in `content/a
 - `TRUST_PROXY`: set only when a reverse proxy sits in front and the server cannot be reached around it. `cloudflare` takes the client address from `CF-Connecting-IP`; `x-forwarded-for` from the last `X-Forwarded-For` entry (the one the proxy adds). Unset, those headers are ignored and the socket peer is the client, since any client can send them.
 - `SIGNUPS_PER_ADDRESS` (default 30): sign-ups from one client address per 15 minutes.
 
-Sign-in limits, per 15 minutes: 10 failed sign-ins for one email from one client address, and 100 failed sign-ins from one address over all emails. A right password clears the count for its email and address. Failures from one address never block the same email from another address, so someone who knows a learner's email cannot lock the learner out.
+Sign-in limits, per 15 minutes, with a client being an IPv4 address or an IPv6 /64:
+- 10 failed sign-ins for one email from one client. A right password clears that count.
+- 50 failed sign-ins for one email from all clients. Past that, only clients the account signed up or signed in from in the last 90 days may still try, so guesses spread over many addresses stop. The learner can still sign in from their usual phone or home network.
+
+Nothing limits one client over many emails. Failures typed at a shared address (a carrier NAT, a school) therefore never block the other learners behind it. Someone who knows a learner's email can lock the learner out of new addresses only, never out of an address the learner has used.

@@ -38,8 +38,13 @@ const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DAY = 24 * 60 * 60 * 1000;
 /** Failed sign-ins per email from one client address in `FAILURE_WINDOW`. */
 const MAX_FAILURES = 10;
-/** Failed sign-ins from one client address over all emails in `FAILURE_WINDOW` (guessing many accounts). */
-export const MAX_FAILURES_PER_ADDRESS = 100;
+/**
+ * Failed sign-ins for one email over all client addresses in `FAILURE_WINDOW`, past which only
+ * addresses the account is known from may still try (guesses spread over many addresses).
+ */
+export const MAX_FAILURES_PER_EMAIL = 50;
+/** How long an address the account signed up or signed in from stays known. */
+const KNOWN_DAYS = 90;
 const FAILURE_WINDOW = 15 * 60 * 1000;
 /** Sign-ups allowed per email, and by default per client address, in `SIGNUP_WINDOW`. */
 export const MAX_SIGNUPS = 5;
@@ -80,6 +85,7 @@ export function accountRoutes(
     const passwordHash = await hash(input.password);
     const user = createUser(db, input.email, passwordHash, now());
     if (!user) return c.json({ error: 'email_taken', field: 'email' } satisfies ErrorBody, 409);
+    rememberAddress(db, user.id, address, now());
     return c.json(signedIn(db, user, now()), 201);
   });
 
@@ -87,14 +93,16 @@ export function accountRoutes(
     const input = await readCredentials(c);
     if ('error' in input) return c.json(invalidCredentials, 401);
     const address = clientAddress(c, trustProxy);
-    if (!countAttempt(db, input.email, address, now())) {
+    const row = db.prepare('SELECT id, email, password_hash FROM users WHERE email = ?').get(input.email);
+    const known = row !== undefined && isKnownAddress(db, String(row.id), address, now());
+    if (!countAttempt(db, input.email, address, known, now())) {
       return c.json({ error: 'too_many_attempts' } satisfies ErrorBody, 429);
     }
-    const row = db.prepare('SELECT id, email, password_hash FROM users WHERE email = ?').get(input.email);
     // An unknown email still pays for one scrypt, so timing does not reveal which emails exist.
     const matches = await verifyPassword(input.password, row ? String(row.password_hash) : await dummyHash());
     if (!row || !matches) return c.json(invalidCredentials, 401);
     db.prepare('DELETE FROM signin_failures WHERE email = ? AND address = ?').run(input.email, address);
+    rememberAddress(db, String(row.id), address, now());
     return c.json(signedIn(db, { id: String(row.id), email: String(row.email) }, now()));
   });
 
@@ -225,18 +233,37 @@ function sessionForToken(db: DatabaseSync, token: string, at: Date): { user: Use
  * Counts a sign-in attempt for `email` from `address` as a failure before its password is checked,
  * so parallel attempts cannot all pass the limit while scrypt runs (a right password clears the
  * count for that email and address). False when, in the last 15 minutes, 10 attempts for this
- * email from this address, or 100 from this address in all, already failed; older ones are deleted.
- * Keyed by address as well as email so that failures from someone else's address never lock a
- * learner out. Synchronous from check to insert, so no other request runs in between.
+ * email from this address already failed, or, from an address the account is not `known` from,
+ * 50 for this email from all addresses; older ones are deleted. Nothing counts failures per
+ * address over many emails, so failures from a shared address (a carrier NAT) never block the
+ * learners behind it, and failures from elsewhere never block a learner on a known address.
+ * Synchronous from check to insert, so no other request runs in between.
  */
-function countAttempt(db: DatabaseSync, email: string, address: string, at: Date): boolean {
+function countAttempt(db: DatabaseSync, email: string, address: string, known: boolean, at: Date): boolean {
   db.prepare('DELETE FROM signin_failures WHERE failed_at <= ?').run(at.getTime() - FAILURE_WINDOW);
   const pair = db.prepare('SELECT count(*) AS n FROM signin_failures WHERE email = ? AND address = ?').get(email, address);
   if (Number(pair?.n) >= MAX_FAILURES) return false;
-  const all = db.prepare('SELECT count(*) AS n FROM signin_failures WHERE address = ?').get(address);
-  if (Number(all?.n) >= MAX_FAILURES_PER_ADDRESS) return false;
+  if (!known) {
+    const all = db.prepare('SELECT count(*) AS n FROM signin_failures WHERE email = ?').get(email);
+    if (Number(all?.n) >= MAX_FAILURES_PER_EMAIL) return false;
+  }
   db.prepare('INSERT INTO signin_failures (email, address, failed_at) VALUES (?, ?, ?)').run(email, address, at.getTime());
   return true;
+}
+
+/** Whether `userId` signed up or signed in from `address` in the last 90 days. */
+function isKnownAddress(db: DatabaseSync, userId: string, address: string, at: Date): boolean {
+  const row = db
+    .prepare('SELECT 1 FROM signin_known WHERE user_id = ? AND address = ? AND seen_at > ?')
+    .get(userId, address, at.getTime() - KNOWN_DAYS * DAY);
+  return row !== undefined;
+}
+
+function rememberAddress(db: DatabaseSync, userId: string, address: string, at: Date) {
+  db.prepare('DELETE FROM signin_known WHERE seen_at <= ?').run(at.getTime() - KNOWN_DAYS * DAY);
+  db.prepare(
+    'INSERT INTO signin_known (user_id, address, seen_at) VALUES (?, ?, ?) ON CONFLICT (user_id, address) DO UPDATE SET seen_at = excluded.seen_at',
+  ).run(userId, address, at.getTime());
 }
 
 /**
@@ -246,11 +273,38 @@ function countAttempt(db: DatabaseSync, email: string, address: string, at: Date
  */
 function clientAddress(c: Context, trustProxy: TrustProxy | undefined): string {
   const peer = getConnInfo(c).remote.address ?? 'unknown';
-  if (trustProxy === 'cloudflare') return c.req.header('cf-connecting-ip')?.trim() || peer;
-  if (trustProxy === 'x-forwarded-for') {
-    return c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim() || peer;
-  }
-  return peer;
+  let address = peer;
+  if (trustProxy === 'cloudflare') address = c.req.header('cf-connecting-ip')?.trim() || peer;
+  if (trustProxy === 'x-forwarded-for') address = c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim() || peer;
+  return clientKey(address);
+}
+
+/**
+ * One key per client: an IPv4-mapped IPv6 address is its IPv4 address, and an IPv6 address is its
+ * /64 (one home or phone gets a whole /64, so each of its addresses is not a new client).
+ * Anything else is kept as written, lowercased.
+ */
+export function clientKey(address: string): string {
+  const text = address.toLowerCase().replace(/%.*$/, '');
+  const mapped = /^(?:0{0,4}:){0,5}:?ffff:(\d{1,3}(?:\.\d{1,3}){3})$/.exec(text);
+  if (mapped) return mapped[1];
+  if (!text.includes(':')) return text;
+  const groups = expandIPv6(text);
+  return groups ? `${groups.slice(0, 4).join(':')}::/64` : text;
+}
+
+/** The 8 groups of an IPv6 address, each without leading zeros, or undefined when it is not one. */
+function expandIPv6(text: string): string[] | undefined {
+  const halves = text.split('::');
+  if (halves.length > 2) return undefined;
+  const part = (half: string) => (half === '' ? [] : half.split(':'));
+  const head = part(halves[0]);
+  const tail = halves.length === 2 ? part(halves[1]) : [];
+  const missing = 8 - head.length - tail.length;
+  if (halves.length === 1 ? missing !== 0 : missing < 1) return undefined;
+  const groups = [...head, ...Array<string>(halves.length === 2 ? missing : 0).fill('0'), ...tail];
+  if (!groups.every((group) => /^[0-9a-f]{1,4}$/.test(group))) return undefined;
+  return groups.map((group) => group.replace(/^0+(?=.)/, ''));
 }
 
 /**

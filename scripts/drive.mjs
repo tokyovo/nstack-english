@@ -174,7 +174,8 @@ async function startInstance({ build }) {
     cwd: ROOT,
     detached: true,
     stdio: ['ignore', out, out],
-    env: { ...process.env, PORT: String(port), DB_PATH: db, WEB_DIR: DIST },
+    // HOST is fixed to match the url below; TRUST_PROXY is dropped, since no proxy sits in front of drive.
+    env: { ...withoutKey(process.env, 'TRUST_PROXY'), HOST: '127.0.0.1', PORT: String(port), DB_PATH: db, WEB_DIR: DIST },
   });
   child.unref();
   if (child.pid === undefined) throw new UsageError('could not start the server process');
@@ -575,4 +576,14 @@ try {
   if (!(error instanceof UsageError)) throw error;
   process.stderr.write(`${error.message}\n`);
   process.exitCode = error.exitCode;
+}
+
+/**
+ * @param {NodeJS.ProcessEnv} env
+ * @param {string} key
+ */
+function withoutKey(env, key) {
+  const copy = { ...env };
+  delete copy[key];
+  return copy;
 }

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { after, before, beforeEach, describe, test } from 'node:test';
 
-import { MAX_FAILURES_PER_ADDRESS, MAX_SIGNUPS, MAX_SIGNUPS_PER_ADDRESS, hashPassword } from './accounts.ts';
+import { MAX_FAILURES_PER_EMAIL, MAX_SIGNUPS, MAX_SIGNUPS_PER_ADDRESS, clientKey, hashPassword } from './accounts.ts';
 import { startServer, type RunningServer, type ServerConfig } from './server.ts';
 
 /** The body of a signup, signin or /api/me answer. */
@@ -623,25 +623,57 @@ describe('sign-in limit per email and client address (behind a proxy)', () => {
     assert.equal((await signIn('198.51.100.7', email, password)).status, 200);
   });
 
-  test(`one address guessing many emails is stopped after ${MAX_FAILURES_PER_ADDRESS} failures in all`, async () => {
-    const target = await account();
-    for (let i = 0; i < MAX_FAILURES_PER_ADDRESS; i += 1) {
-      const response = await postFrom(running.server, '/api/auth/signin', { email: `guess${i}@example.com`, password: 'x' }, from('203.0.113.99'));
-      assert.equal(response.status, 401, `guess ${i + 1}`);
-    }
+  test('guesses spread over many addresses are stopped for that email, from any address the learner has not used', async () => {
+    const { email, password } = await account();
+    for (let i = 0; i < MAX_FAILURES_PER_EMAIL / 10; i += 1) await failFrom(`203.0.113.${i}`, email, 10);
 
-    assert.equal((await signIn('203.0.113.99', target.email, target.password)).status, 429);
-    assert.equal((await signIn('198.51.100.7', target.email, target.password)).status, 200);
+    const fresh = await signIn('192.0.2.50', email, password);
+    assert.equal(fresh.status, 429, 'a new address is refused once the email has had its failures');
+    assert.equal((await signIn('198.51.100.200', email, password)).status, 200, 'the address the learner signed up from still signs in');
   });
 
-  test('the per-address total also resets after 15 minutes', async () => {
-    const target = await account();
-    for (let i = 0; i < MAX_FAILURES_PER_ADDRESS; i += 1) {
-      await postFrom(running.server, '/api/auth/signin', { email: `later${i}@example.com`, password: 'x' }, from('203.0.113.98'));
+  test('an address the learner signed in from before stays open while others guess the email', async () => {
+    const { email, password } = await account();
+    assert.equal((await signIn('198.51.100.7', email, password)).status, 200);
+    for (let i = 0; i < MAX_FAILURES_PER_EMAIL / 10; i += 1) await failFrom(`203.0.113.${i}`, email, 10);
+
+    assert.equal((await signIn('198.51.100.7', email, password)).status, 200);
+  });
+
+  test('failures for made-up emails from a shared address never block a learner on that address', async () => {
+    const { email, password } = await account();
+    for (let i = 0; i < 150; i += 1) {
+      const response = await postFrom(running.server, '/api/auth/signin', { email: `junk${i}@example.com`, password: 'x' }, from('203.0.113.99'));
+      assert.equal(response.status, 401, `junk ${i + 1}`);
     }
+
+    assert.equal((await signIn('203.0.113.99', email, password)).status, 200);
+  });
+
+  test('the addresses of one IPv6 /64 count as one client', async () => {
+    const { email, password } = await account();
+    for (let i = 0; i < 10; i += 1) {
+      const response = await postFrom(running.server, '/api/auth/signin', { email, password: 'wrong' }, from(`2001:db8:1:2::${i.toString(16)}`));
+      assert.equal(response.status, 401);
+    }
+
+    assert.equal((await signIn('2001:0db8:0001:0002:ffff::1', email, password)).status, 429);
+    assert.equal((await signIn('2001:db8:1:3::1', email, password)).status, 200);
+  });
+
+  test('an IPv4 address written IPv4-mapped is the same client', async () => {
+    const { email, password } = await account();
+    await failFrom('203.0.113.70', email, 10);
+
+    assert.equal((await signIn('::ffff:203.0.113.70', email, password)).status, 429);
+  });
+
+  test('the per-email limit resets after 15 minutes', async () => {
+    const { email, password } = await account();
+    for (let i = 0; i < MAX_FAILURES_PER_EMAIL / 10; i += 1) await failFrom(`203.0.113.${i}`, email, 10);
     clock += 15 * MINUTE;
 
-    assert.equal((await signIn('203.0.113.98', target.email, target.password)).status, 200);
+    assert.equal((await signIn('192.0.2.51', email, password)).status, 200);
   });
 });
 
@@ -722,5 +754,29 @@ describe('client address for the limits', () => {
     } finally {
       await running.close();
     }
+  });
+});
+
+describe('clientKey', () => {
+  test('keeps IPv4 as it is and unwraps IPv4-mapped IPv6', () => {
+    assert.equal(clientKey('203.0.113.5'), '203.0.113.5');
+    assert.equal(clientKey('::ffff:203.0.113.5'), '203.0.113.5');
+    assert.equal(clientKey('::FFFF:203.0.113.5'), '203.0.113.5');
+    assert.equal(clientKey('0:0:0:0:0:ffff:203.0.113.5'), '203.0.113.5');
+  });
+
+  test('cuts IPv6 to its /64, however it is written', () => {
+    const key = '2001:db8:1:2::/64';
+    for (const address of ['2001:db8:1:2::1', '2001:0DB8:0001:0002:abcd:0:0:9', '2001:db8:1:2:ffff:ffff:ffff:ffff', 'fe80::1%eth0'.replace('fe80::1', '2001:db8:1:2::7')]) {
+      assert.equal(clientKey(address), key, address);
+    }
+    assert.equal(clientKey('::1'), '0:0:0:0::/64');
+    assert.notEqual(clientKey('2001:db8:1:3::1'), key);
+  });
+
+  test('keeps text that is not an address as written, lowercased', () => {
+    assert.equal(clientKey('unknown'), 'unknown');
+    assert.equal(clientKey('1:2:3'), '1:2:3');
+    assert.equal(clientKey('1::2::3'), '1::2::3');
   });
 });

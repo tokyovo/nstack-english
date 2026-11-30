@@ -297,5 +297,11 @@ describe('migrate', () => {
     assert.deepEqual(migrate(db, migrationsDir), []);
     assert.deepEqual(schema(db), schemaAfter);
     assert.equal(db.prepare('SELECT count(*) AS n FROM signin_failures').get()?.n, 501);
+
+    db.exec('PRAGMA foreign_keys = ON');
+    db.prepare("INSERT INTO users (id, email, password_hash, created_at) VALUES ('u', 'a@b.co', 'x', 0)").run();
+    db.prepare("INSERT INTO signin_known (user_id, address, seen_at) VALUES ('u', '203.0.113.1', 0)").run();
+    db.prepare("DELETE FROM users WHERE id = 'u'").run();
+    assert.equal(db.prepare('SELECT count(*) AS n FROM signin_known').get()?.n, 0);
   });
 });
