@@ -16,6 +16,7 @@ export const exerciseTypes = [
   'build_sentence',
   'type_answer',
   'speak',
+  'listen_dialogue',
 ] as const;
 export type ExerciseType = (typeof exerciseTypes)[number];
 
@@ -74,7 +75,21 @@ export type Exercise = ExerciseBase &
       }
     | { type: 'type_answer'; prompt: string; answer: string; accepted?: string[] }
     | { type: 'speak'; /** English the learner says */ text: string; vi: string }
+    | {
+        /** A short exchange heard as one clip, then a question in Vietnamese about what was said. */
+        type: 'listen_dialogue';
+        lines: DialogueLine[];
+        question: string;
+        /** Vietnamese answers to the question. */
+        options: string[];
+        answer: string;
+      }
   );
+
+/** The text a dialogue's clip says: its lines in order, one per line. */
+export function dialogueText(lines: readonly Pick<DialogueLine, 'en'>[]): string {
+  return lines.map((line) => line.en).join('\n');
+}
 
 export type Unit = {
   id: string;
@@ -109,7 +124,14 @@ const exerciseKeys: Record<ExerciseType, string[]> = {
   build_sentence: ['prompt', 'tiles', 'answer', 'accepted', 'fixedOrder'],
   type_answer: ['prompt', 'answer', 'accepted'],
   speak: ['text', 'vi'],
+  listen_dialogue: ['lines', 'question', 'options', 'answer'],
 };
+const lineKeys = ['speaker', 'en', 'vi'];
+/** Who says a line of a dialogue: A in a female voice, B in a male one. */
+export const speakers = ['A', 'B'] as const;
+export type Speaker = (typeof speakers)[number];
+export type DialogueLine = { speaker: Speaker; en: string; vi: string };
+const DIALOGUE_LINES = { min: 2, max: 6 };
 
 /** Collects errors as "<where>: <what>" while reading untyped JSON. */
 class Reader {
@@ -303,7 +325,40 @@ function parseExercise(r: Reader, value: unknown, at: string, unitId: string, ki
     }
     case 'speak':
       return { ...base, type: 'speak', text: r.text(fields, 'text', id), vi: r.text(fields, 'vi', id) };
+    case 'listen_dialogue': {
+      const lines = parseLines(r, fields, id);
+      const exercise = {
+        ...base,
+        type: 'listen_dialogue' as const,
+        lines,
+        question: r.text(fields, 'question', id),
+        options: r.texts(fields, 'options', id, choice),
+        answer: r.text(fields, 'answer', id),
+      };
+      checkOptions(r, id, exercise.options, exercise.answer);
+      return exercise;
+    }
   }
+}
+
+/** The lines of a dialogue: 2 to 6, each said by A or B in turn, with its Vietnamese meaning. */
+function parseLines(r: Reader, fields: Fields, id: string): DialogueLine[] {
+  const values = r.list(fields, 'lines', id);
+  if (values.length < DIALOGUE_LINES.min || values.length > DIALOGUE_LINES.max) {
+    r.fail(`${id}.lines`, `needs ${DIALOGUE_LINES.min} to ${DIALOGUE_LINES.max} lines, has ${values.length}`);
+  }
+  const lines = values.map((value, i) => {
+    const at = `${id}.lines.${i}`;
+    const line = r.fields(value, at, lineKeys);
+    return { speaker: r.oneOf(line, 'speaker', at, speakers), en: r.text(line, 'en', at), vi: r.text(line, 'vi', at) };
+  });
+  if (lines.length > 0 && lines[0].speaker !== 'A') r.fail(`${id}.lines.0`, 'a dialogue starts with A');
+  lines.forEach((line, i) => {
+    if (i > 0 && line.speaker === lines[i - 1].speaker) {
+      r.fail(`${id}.lines.${i}`, `${line.speaker} speaks twice in a row; a dialogue takes turns`);
+    }
+  });
+  return lines;
 }
 
 /** Reads one unit file's JSON. Never throws: a broken unit comes back with every error found. */

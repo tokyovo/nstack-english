@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { wordAudio, type Unit } from '../content/schema.ts';
+import { dialogueText, wordAudio, type Unit } from '../content/schema.ts';
 import { audioKey, audioText } from './key.ts';
 
 export const voices = ['af_heart', 'am_michael'] as const;
@@ -58,7 +58,29 @@ export type AudioEntry = {
   file: string;
   /** Phrases and sentences only: the same text rendered slower, for "Nghe chậm". */
   slow?: SlowClip;
+  /**
+   * A dialogue only (a text of several lines): each line as given to the voice, in its speaker's
+   * voice, rendered one after another with `DIALOGUE_GAP` seconds between, as one file.
+   */
+  lines?: DialogueClipLine[];
 };
+
+export type DialogueClipLine = { spoken: string; voice: Voice };
+
+/** The pause between two lines of a dialogue, in seconds: a turn, not a breath. */
+export const DIALOGUE_GAP = 0.45;
+
+/** A dialogue's clip text holds one line per speaker turn (dialogueText in content/schema.ts). */
+export function isDialogue(text: string): boolean {
+  return audioText(text).includes('\n');
+}
+
+/** Speaker A, who opens every dialogue, has the female voice; B the male one. */
+function dialogueLines(text: string): DialogueClipLine[] {
+  return audioText(text)
+    .split('\n')
+    .map((line, i) => ({ spoken: spokenText(line), voice: voices[i % 2] }));
+}
 
 /** content/audio/manifest.json: key -> how its file was rendered. */
 export type AudioManifest = Record<string, AudioEntry>;
@@ -133,6 +155,20 @@ export function plannedEntry(text: string): { key: string; entry: AudioEntry } {
   const key = audioKey(text);
   const word = isSingleWord(text);
   const fix = paceFixes[audioText(text)] ?? {};
+  if (isDialogue(text)) {
+    const lines = dialogueLines(text);
+    const dialogue: AudioEntry = {
+      text: audioText(text),
+      spoken: lines.map((line) => line.spoken).join('\n'),
+      voice: lines[0].voice,
+      speed: pace.phrase,
+      ...audioSettings,
+      file: `${key}.mp3`,
+      slow: { speed: pace.slow, file: `${key}-slow.mp3` },
+      lines,
+    };
+    return { key, entry: dialogue };
+  }
   const entry: AudioEntry = {
     text: audioText(text),
     spoken: spokenText(text),
@@ -201,6 +237,7 @@ export function audioTexts(units: readonly Unit[]): string[] {
     ...unit.exercises.flatMap((exercise) => {
       if (exercise.type === 'listen_choose') return [exercise.audio];
       if (exercise.type === 'speak') return [exercise.text];
+      if (exercise.type === 'listen_dialogue') return [dialogueText(exercise.lines)];
       return [];
     }),
   ]);
@@ -230,7 +267,10 @@ function staleFields(stored: AudioEntry, planned: AudioEntry): string[] {
     .filter((field) => stored[field] !== planned[field])
     .map((field) => `${field} ${String(stored[field])}, now ${String(planned[field])}`);
   const [slowBefore, slowNow] = [describeSlow(stored.slow), describeSlow(planned.slow)];
-  return slowBefore === slowNow ? changed : [...changed, `slow ${slowBefore}, now ${slowNow}`];
+  if (slowBefore !== slowNow) changed.push(`slow ${slowBefore}, now ${slowNow}`);
+  const [linesBefore, linesNow] = [JSON.stringify(stored.lines ?? null), JSON.stringify(planned.lines ?? null)];
+  if (linesBefore !== linesNow) changed.push(`lines ${linesBefore}, now ${linesNow}`);
+  return changed;
 }
 
 /** Whether a stored entry was rendered exactly as `planned` says. */

@@ -28,6 +28,7 @@ export async function answerRight(page: Page, exercise: Exercise) {
     case 'choose_meaning':
     case 'choose_english':
     case 'listen_choose':
+    case 'listen_dialogue':
       await button(page, exercise.answer).click();
       return;
     case 'build_sentence':

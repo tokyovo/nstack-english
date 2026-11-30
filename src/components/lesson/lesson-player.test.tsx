@@ -45,6 +45,7 @@ async function answer(exercise: Exercise, right: boolean) {
     case 'choose_meaning':
     case 'choose_english':
     case 'listen_choose':
+    case 'listen_dialogue':
       await press(right ? exercise.answer : (exercise.options.find((o) => o !== exercise.answer) ?? ''));
       return;
     case 'build_sentence': {

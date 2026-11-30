@@ -1,4 +1,4 @@
-import { checkContent, englishTokens, picturesWithoutFile } from './check';
+import { checkContent, englishTokens, picturesWithoutFile, unitsWithoutDialogue } from './check';
 import type { Exercise, Unit, Word } from './schema';
 
 function unit(id: string, words: Word[], exercises: Exercise[], extra: Partial<Unit> = {}): Unit {
@@ -246,5 +246,38 @@ describe('picturesWithoutFile', () => {
       'kids-a0-u1: picture "paw_prints" has no file in assets/pictures/ (run `npm run pictures`)',
       'kids-a0-u1-dog: picture "dog_fase" has no file in assets/pictures/ (run `npm run pictures`)',
     ]);
+  });
+});
+
+describe('dialogues', () => {
+  const talk = (id: string, lines: [string, string][]): Exercise => ({
+    id,
+    type: 'listen_dialogue',
+    lines: lines.map(([en, vi], i) => ({ speaker: i % 2 ? 'B' : 'A', en, vi })),
+    question: 'Họ nói gì?',
+    options: ['Chào nhau', 'Cảm ơn nhau', 'Tạm biệt nhau'],
+    answer: 'Chào nhau',
+  });
+
+  it('accepts a dialogue made of words taught in its unit or earlier, and names the unit lists', () => {
+    const u1 = unit('everyday-a0-u1', [hello, bye], [talk('everyday-a0-u1-e1', [['Hello, Lan!', 'Chào Lan!'], ['Hello!', 'Chào!']])], {
+      names: ['Lan'],
+    });
+
+    expect(checkContent([u1], ['original'])).toEqual([]);
+  });
+
+  it('reports a word of a dialogue line that is not taught yet', () => {
+    const u1 = unit('everyday-a0-u1', [hello, bye], [talk('everyday-a0-u1-e1', [['Hello!', 'Chào!'], ['Goodbye, friend.', 'Tạm biệt bạn.']])]);
+
+    expect(checkContent([u1], ['original'])).toEqual(['everyday-a0-u1-e1: "friend" is not taught in this unit or earlier']);
+  });
+
+  it('lists topic units with no dialogue to listen to; a pronunciation drill needs none', () => {
+    const withTalk = unit('everyday-a0-u1', [hello, bye], [talk('everyday-a0-u1-e1', [['Hello!', 'Chào!'], ['Goodbye!', 'Tạm biệt!']])]);
+    const without = unit('everyday-a0-u2', [thanks], []);
+    const drill = unit('everyday-a1-u16', [], [], { kind: 'pronunciation' });
+
+    expect(unitsWithoutDialogue([withTalk, without, drill])).toEqual(['everyday-a0-u2: needs at least one listen_dialogue']);
   });
 });
