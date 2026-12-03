@@ -13,7 +13,7 @@
 // Models download once to ~/.cache/hoc-english/models (never into git). Needs ffmpeg on PATH.
 import { execFile, fork, spawnSync, type ChildProcess } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { availableParallelism, homedir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 
@@ -53,7 +53,8 @@ const recognisers = {
   small: { model: 'onnx-community/whisper-small.en', revision: '482fb8ba081b6e906f92efe103622316b2a0cc69' },
 } as const;
 type Recogniser = keyof typeof recognisers;
-const maxWorkers = 6;
+// At most 6, and never more than the machine's cores: each worker holds a speech model in memory.
+const maxWorkers = Math.max(1, Math.min(6, availableParallelism()));
 
 /** One file to render or transcribe: a text's clip or its slow clip. */
 /** `lines`: a dialogue, each line rendered in its own voice and joined with DIALOGUE_GAP between. */
